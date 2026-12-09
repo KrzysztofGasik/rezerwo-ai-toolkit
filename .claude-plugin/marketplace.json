@@ -1,7 +1,7 @@
 {
   "name": "rezerwo-skills",
   "owner": {
-    "name": "Brave"
+    "name": "Rezerwo"
   },
   "metadata": {
     "description": "Wspólny zestaw skilli SDLC dla zespołu Rezerwo, z kontrolą bezpieczeństwa, evalami i review agentem w CI.",
@@ -11,7 +11,7 @@
     {
       "name": "rezerwo-skills",
       "source": "./plugins/rezerwo-skills",
-      "description": "Zestaw skilli SDLC: plan, review planu, implementacja, review implementacji, oraz skille pomocnicze (opis PR-a, przypadki testowe, ADR).",
+      "description": "Zestaw skilli SDLC: plan, review planu, implementacja, review implementacji, orkiestrator całego przepływu oraz skille pomocnicze (opis PR-a, przypadki testowe, ADR).",
       "version": "0.2.0"
     }
   ]

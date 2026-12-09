@@ -43,6 +43,8 @@ cases:
   - id: krotka-nazwa
     fixture: mini-app            # katalog w fixtures/
     setup: refund-change         # opcjonalnie: łatka z fixtures/mini-app/patches/ – trafia do changes.diff
+    with_skills: [rez-plan]      # opcjonalnie: inne skille z pluginu potrzebne w przebiegu (np. ogniwa
+                                 # orkiestratora); zawsze w wersji z main, w obu wariantach
     prompt: "Polecenie tak, jak napisałby je człowiek."
     output: .plans/T-201.md      # opcjonalnie: oceniany jest ten plik (albo "@diff" – zmiany w kodzie),
                                  # domyślnie końcowa odpowiedź modelu

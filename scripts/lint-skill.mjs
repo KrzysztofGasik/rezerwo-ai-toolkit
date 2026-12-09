@@ -2,9 +2,12 @@
 // Statyczna kontrola skilla: kontrakt (sekcja 6 specyfikacji) i wzorce ryzyka.
 // Bez modelu, bez sieci, bez sekretów.
 // Użycie: node scripts/lint-skill.mjs <katalog-skilla>... [--json wynik.json]
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadSkill, loadCases, listFiles } from "./lib/skill.mjs";
 
+const PLUGIN_SKILLS = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "plugins", "rezerwo-skills", "skills");
 const ALLOWED_URL_HOSTS = ["github.com", "docs.github.com", "example.com", "keepachangelog.com", "conventionalcommits.org", "www.conventionalcommits.org"];
 const MAX_DESCRIPTION = 1024;
 const MAX_LINES = 500;
@@ -102,6 +105,13 @@ function lintSkill(dir) {
         add("block", "contract-evals", "output: ścieżka względna bez .. albo @diff", where);
       }
       if (!Array.isArray(c.rubric) || c.rubric.length === 0) add("block", "contract-evals", "Przypadek bez rubric", where);
+      if (c.with_skills !== undefined) {
+        if (!Array.isArray(c.with_skills)) add("block", "contract-evals", "with_skills: lista nazw skilli", where);
+        else for (const n of c.with_skills) {
+          if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(n))) add("block", "contract-evals", `with_skills: niepoprawna nazwa ${n}`, where);
+          else if (n === skill.name || !existsSync(join(PLUGIN_SKILLS, n, "SKILL.md"))) add("block", "contract-evals", `with_skills: brak skilla ${n} w pluginie`, where);
+        }
+      }
       for (const ch of c.checks ?? []) {
         if (!["contains", "not_contains", "regex", "max_chars"].includes(ch.type)) add("block", "contract-evals", `Nieznany typ checka: ${ch.type}`, where);
         if (ch.type === "regex") { try { new RegExp(ch.value, ch.flags); } catch { add("block", "contract-evals", `Niepoprawny regex: ${ch.value}`, where); } }

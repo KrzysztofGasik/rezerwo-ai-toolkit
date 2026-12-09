@@ -115,7 +115,7 @@ console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_
 test("run-eval: tryb przed/po, output @diff, .git poza katalogiem agenta, bez sekretów w git", () => {
   const tmp = mkdtempSync(join(tmpdir(), "eval-"));
   // Dwie wersje skilla z jednym przypadkiem @diff.
-  const cases = "cases:\n  - id: diff-case\n    fixture: mini-app\n    prompt: zmień kod\n    output: \"@diff\"\n    checks:\n      - type: contains\n        value: \"+++ b/src/added.ts\"\n    rubric: [r]\n  - id: second\n    fixture: mini-app\n    prompt: druga\n    rubric: [r]\n";
+  const cases = "cases:\n  - id: diff-case\n    fixture: mini-app\n    with_skills: [rez-plan]\n    prompt: zmień kod\n    output: \"@diff\"\n    checks:\n      - type: contains\n        value: \"+++ b/src/added.ts\"\n    rubric: [r]\n  - id: second\n    fixture: mini-app\n    prompt: druga\n    rubric: [r]\n";
   for (const v of ["base", "cand"]) {
     mkdirSync(join(tmp, v, "demo-skill", "evals"), { recursive: true });
     writeFileSync(join(tmp, v, "demo-skill", "SKILL.md"), `---\nname: demo-skill\ndescription: x\n---\n${v}\n`);
@@ -130,7 +130,7 @@ if (args.includes("--json-schema")) {
   const crit = [{ criterion: 1, points: 2, reason: "ok" }];
   console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_cost_usd: 0.01, structured_output: { A: crit, B: crit } }));
 } else {
-  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), skill: fs.existsSync(".claude/skills/demo-skill/SKILL.md") && fs.readFileSync(".claude/skills/demo-skill/SKILL.md", "utf8").trim().split("\\n").pop() }) + "\\n");
+  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), skill: fs.existsSync(".claude/skills/demo-skill/SKILL.md") && fs.readFileSync(".claude/skills/demo-skill/SKILL.md", "utf8").trim().split("\\n").pop(), helper: fs.existsSync(".claude/skills/rez-plan/SKILL.md"), helperEvals: fs.existsSync(".claude/skills/rez-plan/evals") }) + "\\n");
   fs.writeFileSync("src/added.ts", "export const x = 1;\\n");
   console.log(JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Skill", input: { skill: "demo-skill" } }] } }));
   console.log(JSON.stringify({ type: "result", result: "gotowe", is_error: false, total_cost_usd: 0.02, usage: { input_tokens: 1, output_tokens: 1 } }));
@@ -148,6 +148,7 @@ if (args.includes("--json-schema")) {
   const calls = readFileSync(log, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   assert.deepEqual(calls.map((c) => c.skill), ["cand", "base"], "kandydat z PR-a, baseline z bazy");
   assert.ok(calls.every((c) => !c.gitInWork), ".git nie leży w katalogu agenta");
+  assert.ok(calls.every((c) => c.helper && !c.helperEvals), "with_skills instaluje rez-plan bez evals/ w obu wariantach");
 });
 
 test("lint: dowiązanie symboliczne w skillu blokuje", async () => {
