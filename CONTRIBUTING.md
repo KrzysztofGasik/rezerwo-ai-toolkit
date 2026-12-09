@@ -1,4 +1,8 @@
-# Jak dodać skill
+# Jak poprawić albo dodać skill
+
+Na warsztacie najczęściej **poprawiasz istniejący skill** `rez-*`. Wtedy zmieniasz tylko jego
+`SKILL.md` (i ewentualnie `evals/cases.yaml`), a eval porówna twoją wersję z wersją z `main`.
+Nowy skill dodajesz tak samo, tylko w nowym katalogu.
 
 ## 1. Gałąź, nie fork
 
@@ -6,7 +10,7 @@ Otwieraj pull request z gałęzi w tym repozytorium. PR z forka nie dostaje sekr
 bezpieczeństwa modelem się nie uruchomi, a check `gate` będzie czerwony.
 
 ```bash
-git switch -c skill/<nazwa-skilla>
+git switch -c skill/<twoje-imie>-<nazwa-skilla>
 ```
 
 ## 2. Katalog skilla
@@ -40,6 +44,8 @@ cases:
     fixture: mini-app            # katalog w fixtures/
     setup: refund-change         # opcjonalnie: łatka z fixtures/mini-app/patches/ – trafia do changes.diff
     prompt: "Polecenie tak, jak napisałby je człowiek."
+    output: .plans/T-201.md      # opcjonalnie: oceniany jest ten plik (albo "@diff" – zmiany w kodzie),
+                                 # domyślnie końcowa odpowiedź modelu
     checks:                      # deterministyczne, liczone skryptem
       - type: contains           # contains | not_contains | regex | max_chars
         value: "## Sekcja"
@@ -56,7 +62,8 @@ przewagę tam, gdzie wnosi wiedzę, której model nie ma: konwencje zespołu, wy
 kolejność, limity. Tego dotyczą checki – inaczej eval pokaże „brak poprawy”, nawet jeśli skill jest dobry.
 
 Fixture `mini-app` zawiera moduł zwrotów za rezerwacje sal, kryteria akceptacji w `kryteria/`,
-notatki decyzyjne w `decyzje/` i łatki w `patches/`. Jeśli potrzebujesz innych danych, dodaj pliki
+tickety w `tickety/`, notatki decyzyjne w `decyzje/` i łatki w `patches/` (część z nich dodaje plany
+w `.plans/` albo gotowe implementacje do review). Jeśli potrzebujesz innych danych, dodaj pliki
 do fixture'a w osobnym PR-ze (wymaga review właściciela).
 
 ## 3. Sprawdź lokalnie
@@ -73,7 +80,12 @@ eval, dodaj etykietę **`run-eval`** (zdejmuje się sama po przebiegu – każdy
 
 Jak czytać wynik evalu:
 
-- **Ze skillem / bez skilla** – punkty za checki plus punkty od sędziego.
+- **Przed (main) / Po (PR)** – gdy poprawiasz istniejący skill: ta sama lista przypadków uruchomiona
+  na wersji z `main` i na twojej. Punkty za checki plus punkty od sędziego, który nie wie, która wersja jest która.
+  Patrz też na koszt: dłuższy skill bywa droższy, a nie lepszy.
+- **Ze skillem / bez skilla** – gdy dodajesz nowy skill.
+- **⚠️ zmienione przypadki** – PR zmienia też `evals/cases.yaml`. Obie wersje oceniono na przypadkach z PR-a;
+  recenzent powinien sprawdzić, czy zmiana przypadków nie ułatwia zadania.
 - **⚠️ skill się nie uruchomił** – model nie uznał skilla za pasujący do polecenia. Popraw `description`.
 - Jeden przebieg na wariant: różnice o 1–2 pkt mogą być szumem.
 

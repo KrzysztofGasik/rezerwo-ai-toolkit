@@ -1,10 +1,32 @@
 # rezerwo-skills
 
-Wspólny zestaw skilli dla agentów AI w projekcie Rezerwo oraz CI, które pilnuje jakości
-i bezpieczeństwa każdego nowego skilla. Repozytorium jest materiałem warsztatowym: pokazuje,
-jak utrzymywać zestaw skilli, do którego pisze wiele osób.
+Wspólny zestaw skilli dla agentów AI w projekcie Rezerwo oraz CI, które pilnuje jakości,
+bezpieczeństwa i kosztu skilli. Repozytorium jest materiałem warsztatowym: pokazuje, jak utrzymywać
+zestaw skilli, do którego pisze wiele osób, i jak te skille pracują w przepływie od ticketu do PR-a.
 
-## Co tu jest
+## Układ
+
+| Katalog | Co jest w środku |
+|---|---|
+| `plugins/rezerwo-skills/skills/` | Skille (plugin Claude Code) |
+| `app/` | Aplikacja Rezerwo (API .NET 10 + frontend Next.js) do ćwiczeń z implementacji – instrukcja w [`app/README.md`](app/README.md) |
+| `.plans/` | Plany, review planów i review implementacji po angielsku (`<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md`) |
+| `fixtures/mini-app/` | Mały wymyślony projekt, na którym działają evale skilli |
+| `scripts/`, `prompts/`, `schemas/` | CI: lint, kontrola bezpieczeństwa, eval, review agentem, raporty, Langfuse |
+| `demo/` | Źródła gałęzi demonstracyjnych (nie są częścią pluginu) |
+
+## Skille
+
+Przepływ SDLC:
+
+| Skill | Wejście → wyjście |
+|---|---|
+| [`rez-plan`](plugins/rezerwo-skills/skills/rez-plan/SKILL.md) | ticket → `.plans/<TICKET>.md`: zakres, pliki, kroki, testy, ryzyka |
+| [`rez-plan-review`](plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md) | plan + ticket → `.plans/<TICKET>-review.md`: werdykt i uwagi z wagą |
+| [`rez-implement`](plugins/rezerwo-skills/skills/rez-implement/SKILL.md) | plan → kod i testy, krok po kroku |
+| [`rez-implementation-review`](plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md) | diff + plan + ticket → `.plans/<TICKET>-impl-review.md`: werdykt i uwagi |
+
+Pomocnicze:
 
 | Skill | Do czego |
 |---|---|
@@ -12,55 +34,124 @@ jak utrzymywać zestaw skilli, do którego pisze wiele osób.
 | [`tests-from-criteria`](plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) | Przypadki testowe Given/When/Then z kryteriów akceptacji |
 | [`decision-record`](plugins/rezerwo-skills/skills/decision-record/SKILL.md) | Zapis decyzji architektonicznej (ADR) z notatki lub wątku |
 
+Prefiks `rez-` odróżnia skille od wbudowanych komend Claude Code (`/plan`, `/review`, `/security-review`).
+
+### Dlaczego te skille, a nie wasze
+
+Repozytorium jest publiczne, więc nie ma w nim skilli z żadnego prawdziwego projektu. Ćwiczymy
+mechanikę: jak poprawić skill i udowodnić, że jest lepszy, jak CI pilnuje bezpieczeństwa i ile kosztuje
+review agentem. U siebie zrobicie to samo na własnym zestawie skilli do planowania i review.
+
+## Ćwiczenia
+
+### W2: popraw skill i udowodnij, że jest lepszy
+
+1. `git switch -c skill/<twoje-imie>-<skill>` i popraw jeden ze skilli `rez-*`.
+2. `npm run lint`, potem pull request z gałęzi (nie z forka – patrz [CONTRIBUTING.md](CONTRIBUTING.md)).
+3. CI uruchamia lint i kontrolę bezpieczeństwa. Dodaj etykietę **`run-eval`**: eval uruchomi każdy
+   przypadek z `evals/cases.yaml` na wersji z `main` („przed”) i na twojej („po”) i porówna wynik oraz koszt.
+
+### W3: od ticketu do PR-a
+
+Zadanie: [`app/tickets/REZ-101.md`](app/tickets/REZ-101.md) (liczba rezerwacji sali w bieżącym tygodniu, API).
+Szybsze osoby: zadania zapasowe w [`app/archive/prior-tickets/`](app/archive/prior-tickets/).
+Przygotowanie aplikacji: `cd app && ./setup.sh all` (Windows: `./setup.ps1 all`).
+
+W katalogu głównym repozytorium uruchom `claude` i przejdź przez przepływ:
+`rez-plan` → `rez-plan-review` → `rez-implement` → PR (opis: `pr-description`).
+Plan i review planu trafiają do `.plans/` i są częścią PR-a. Funkcji nie testujemy w przeglądarce –
+patrzymy, co zrobi CI.
+
+### W4: review w CI i jego koszt
+
+PR ze zmianami w `app/` lub `.plans/` przechodzi przez [`app-check`](.github/workflows/app-check.yml):
+build i testy aplikacji, review planu (`rez-plan-review`) i review implementacji (`rez-implementation-review`)
+agentem. Skille, skrypty i prompty pochodzą z `main`, nie z PR-a. Koszt każdego przebiegu trafia
+do komentarza w PR-ze i do Langfuse.
+
 ## Jak działa kontrola skilli
 
-Każdy pull request, który zmienia coś w `plugins/*/skills/`, przechodzi przez workflow
-[`skill-check`](.github/workflows/skill-check.yml):
+Każdy pull request przechodzi przez workflow [`skill-check`](.github/workflows/skill-check.yml):
 
 1. **Lint** – kontrakt skilla (frontmatter, długość, evale) i wzorce ryzyka (`curl`, `.env`,
    nieograniczony `Bash`, pliki wykonywalne). Bez modelu, zawsze.
 2. **Kontrola bezpieczeństwa** – model czyta skill (tylko odczyt) i ocenia: wstrzykiwanie poleceń,
    wyciek danych, destrukcyjne komendy, nadmiarowe uprawnienia, instrukcje sprzeczne z celem.
-3. **Eval** – po dodaniu etykiety `run-eval`: każdy przypadek z `evals/cases.yaml` uruchamiany
-   ze skillem i bez niego na małym projekcie [`fixtures/mini-app`](fixtures/mini-app). Wynik to
-   punkty za checki i ocenę sędziego, koszt w dolarach, czas i informacja, czy skill się uruchomił.
-4. **Raport** – jeden komentarz w PR-ze, aktualizowany przy kolejnych pushach, oraz artefakt
-   `metrics.json` (kontrakt w [`schemas/metrics.json`](schemas/metrics.json)) do dashboardu.
+3. **Eval** – po dodaniu etykiety `run-eval`. Zmieniony skill: wersja z PR-a kontra wersja z `main`.
+   Nowy skill: ze skillem kontra bez skilla. Wynik to punkty za checki i ocenę sędziego, koszt, czas
+   i informacja, czy skill się uruchomił.
+4. **Raport** – jeden komentarz w PR-ze, aktualizowany przy kolejnych pushach, artefakt
+   `metrics.json` (kontrakt w [`schemas/metrics.json`](schemas/metrics.json)) i ślad w Langfuse.
 
 Merge wymaga zielonego checka `gate` (lint i kontrola bezpieczeństwa) oraz review właściciela.
 Eval jest informacją dla autora i recenzenta, nie warunkiem merge'a.
 
-## Instalacja w projekcie
+## Langfuse
 
-**Jako plugin Claude Code** – skille aktualizują się razem z pluginem:
+Każdy przebieg `skill-check` i `app-check` wysyła jeden ślad (OTLP) z metadanymi PR-a i jedną
+generacją na wywołanie modelu (model, tokeny, koszt). Po zamknięciu PR-a workflow
+[`langfuse-pr-closed`](.github/workflows/langfuse-pr-closed.yml) dopisuje do jego śladów ocenę
+`merged` (1/0) – stąd porównanie kosztu review PR-ów przyjętych i odrzuconych. Bez sekretów
+`LANGFUSE_PUBLIC_KEY` i `LANGFUSE_SECRET_KEY` wysyłka jest pomijana.
+
+## Dokumentacja (OpenWiki)
+
+Po merge'u do `main` workflow [`openwiki`](.github/workflows/openwiki.yml) generuje dokumentację
+(zakres w [`openwiki/INSTRUCTIONS.md`](openwiki/INSTRUCTIONS.md)) i publikuje ją na GitHub Pages.
+
+## Instalacja
+
+**W tym repozytorium** skille są dostępne od razu: `.claude/settings.json` deklaruje marketplace
+z tego repozytorium i włącza plugin. Te same ustawienia blokują agentowi odczyt `app/.env` i bazy
+produkcyjnej aplikacji, a hook z `app/.claude/hooks/` przerywa komendy na środowisku chronionym. Jeśli `claude` ich nie widzi:
 
 ```
-/plugin marketplace add <org>/rezerwo-skills
+/plugin marketplace add ./
+/plugin install rezerwo-skills@rezerwo-skills
+```
+
+Ustawienia projektu działają dopiero po zaufaniu katalogowi. W trybie bez interakcji (`claude -p`)
+albo do szybkiego testu zmienionego skilla:
+
+```bash
+claude --plugin-dir ./plugins/rezerwo-skills
+```
+
+**W innym projekcie, jako plugin Claude Code** – skille aktualizują się razem z pluginem:
+
+```
+/plugin marketplace add <org>/<repo>
 /plugin install rezerwo-skills@rezerwo-skills
 ```
 
 **Przez `npx skills`** – skille lądują w repozytorium projektu i można je modyfikować:
 
 ```bash
-npx skills add <org>/rezerwo-skills -a claude-code
+npx skills add <org>/<repo> -a claude-code
 ```
 
-## Dodanie skilla
+## Windows
 
-Instrukcja w [CONTRIBUTING.md](CONTRIBUTING.md).
+Aplikacja działa natywnie (`setup.ps1`, `check.ps1`). Sandbox Claude Code (`/sandbox`, ćwiczenie W5)
+działa tylko w WSL2: zainstaluj w nim `bubblewrap` i `socat`, a repozytorium sklonuj do `~/`,
+nie do `/mnt/c`.
 
 ## Uruchamianie lokalnie
 
-Wymaga Node 22+ (testy fixture'a: Node 23+). Kontrola bezpieczeństwa i eval wymagają
-zalogowanego Claude Code albo `ANTHROPIC_API_KEY` i kosztują.
+Wymaga Node 22+ (testy fixture'a: Node 23+). Kontrola bezpieczeństwa, eval i review agentem
+wymagają zalogowanego Claude Code albo `ANTHROPIC_API_KEY` i kosztują.
 
 ```bash
 npm ci
 npm run lint                     # lint wszystkich skilli, bez sieci
 npm test                         # testy skryptów, bez modelu
-node scripts/security-review.mjs plugins/rezerwo-skills/skills/pr-description
-node scripts/run-eval.mjs plugins/rezerwo-skills/skills/pr-description --case refund-policy-change --raw .eval-runs/raw
+node scripts/security-review.mjs plugins/rezerwo-skills/skills/rez-plan
+node scripts/run-eval.mjs <katalog-nowej-wersji> --baseline plugins/rezerwo-skills/skills/rez-plan-review --case review-cooling-off-plan --raw .eval-runs/raw
 ```
 
-Zmienne: `EVAL_MODEL`, `EVAL_JUDGE_MODEL`, `SECURITY_MODEL`, `EVAL_BUDGET_USD` (domyślnie 2),
-`EVAL_CASE_BUDGET_USD` (0,5), `KEEP_RUNS=1` zostawia kopie robocze do wglądu.
+Zmienne: `EVAL_MODEL`, `EVAL_JUDGE_MODEL`, `SECURITY_MODEL`, `REVIEW_MODEL`, `EVAL_BUDGET_USD` (domyślnie 2),
+`EVAL_CASE_BUDGET_USD` (0,5), `REVIEW_BUDGET_USD` (0,5), `KEEP_RUNS=1` zostawia kopie robocze do wglądu.
+
+Sekrety i zmienne repozytorium: `ANTHROPIC_API_KEY` (osobny klucz z niskim limitem, unieważniany
+po warsztacie), `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, zmienna `LANGFUSE_HOST`
+(np. `https://cloud.langfuse.com`), opcjonalnie `EVAL_BUDGET_USD`, `REVIEW_BUDGET_USD`, `OPENWIKI_MODEL_ID`.
