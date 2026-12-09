@@ -38,7 +38,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENWIKI_PROVIDER: anthropic
-          OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID }}
+          OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID || 'claude-haiku-5-5' }}
         run: npx --yes "openwiki@${OPENWIKI_VERSION}" --init -p
       - name: Export visualizer
         run: npx --yes "openwiki@${OPENWIKI_VERSION}" visualize openwiki --export site

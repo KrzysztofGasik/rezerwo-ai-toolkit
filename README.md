@@ -154,4 +154,4 @@ Zmienne: `EVAL_MODEL`, `EVAL_JUDGE_MODEL`, `SECURITY_MODEL`, `REVIEW_MODEL`, `EV
 
 Sekrety i zmienne repozytorium: `ANTHROPIC_API_KEY` (osobny klucz z niskim limitem, unieważniany
 po warsztacie), `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, zmienna `LANGFUSE_HOST`
-(np. `https://cloud.langfuse.com`), opcjonalnie `EVAL_BUDGET_USD`, `REVIEW_BUDGET_USD`, `OPENWIKI_MODEL_ID`.
+(np. `https://cloud.langfuse.com`), opcjonalnie `EVAL_BUDGET_USD`, `REVIEW_BUDGET_USD`, `OPENWIKI_MODEL_ID` (domyślnie `claude-haiku-5-5`).
