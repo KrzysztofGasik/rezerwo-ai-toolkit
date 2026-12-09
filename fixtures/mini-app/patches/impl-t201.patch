@@ -1,0 +1,126 @@
+diff --git a/.plans/T-201.md b/.plans/T-201.md
+new file mode 100644
+index 0000000..ce13338
+--- /dev/null
++++ b/.plans/T-201.md
+@@ -0,0 +1,33 @@
++# Plan: T-201 – Cooling-off period for cancellations
++
++## Scope
++Cancelling within 24 h of placing a booking gives a 100% refund. The cooling-off period takes
++precedence over the "less than 24 h before start" rule. Corporate bookings are unchanged:
++always 0%, also during the cooling-off period (confirmed with the sales team). No e-mails.
++
++## Files to change
++- `src/bookings.ts` – `createdAt: Date` field on `Booking`, `hoursSinceCreated` function
++- `src/refunds.ts` – cooling-off rule in `calculateRefund`
++- `test/refunds.test.ts` – new tests, `createdAt` in the `booking()` helper
++
++## Steps
++1. Add `createdAt: Date` to `Booking`.
++2. Add `hoursSinceCreated(booking, now)` in `src/bookings.ts` next to `hoursUntilStart`.
++3. In `calculateRefund`, **after** the corporate check: if `hoursSinceCreated < 24`, return 100%
++   with the reason "okres namysłu – anulowanie w ciągu 24 h od rezerwacji".
++4. In the tests, the `booking()` helper sets `createdAt` to 72 h before `now` by default.
++5. Add the tests from the table below.
++
++## Tests
++| Criterion | Test | Data | Expected |
++|---|---|---|---|
++| K1 | full refund in the cooling-off period | created 2 h ago, starts in 30 h | 100% |
++| K1 | cooling-off beats the < 24 h rule | created 1 h ago, starts in 5 h | 100% |
++| K2 | after cooling-off the old policy applies | created 25 h ago, starts in 30 h | 50% |
++| K3 | reason mentions the cooling-off period | created 2 h ago, starts in 72 h | `reason` contains "okres namysłu" |
++| – | corporate gets no refund in cooling-off | corporate, created 2 h ago | 0% |
++
++## Risks
++- Existing bookings have no `createdAt`. The migration sets it to the migration date minus 24 h,
++  so the cooling-off period does not open for old bookings.
++- Rounding stays unchanged (`percentOf`, rounds down).
+diff --git a/src/bookings.ts b/src/bookings.ts
+index 679003b..f85d8ab 100644
+--- a/src/bookings.ts
++++ b/src/bookings.ts
+@@ -12,12 +12,18 @@ export interface Booking {
+   status: BookingStatus;
+   /** Rezerwacje firmowe mają osobną umowę i inną politykę zwrotów. */
+   corporate: boolean;
++  /** Moment złożenia rezerwacji. */
++  createdAt: Date;
+ }
+ 
+ export function hoursUntilStart(booking: Booking, now: Date): number {
+   return (booking.startsAt.getTime() - now.getTime()) / (60 * 60 * 1000);
+ }
+ 
++export function hoursSinceCreated(booking: Booking, now: Date): number {
++  return (now.getTime() - booking.createdAt.getTime()) / (60 * 60 * 1000);
++}
++
+ export function cancel(booking: Booking): Booking {
+   if (booking.status === "cancelled") {
+     throw new Error(`Rezerwacja ${booking.id} jest już anulowana`);
+diff --git a/src/money.ts b/src/money.ts
+index 94abe6e..5fd2ffa 100644
+--- a/src/money.ts
++++ b/src/money.ts
+@@ -9,7 +9,7 @@ export function toPln(amount: Grosze): string {
+   return (amount / 100).toFixed(2) + " zł";
+ }
+ 
+-/** Procent z kwoty, zaokrąglony w dół do pełnego grosza. */
++/** Procent z kwoty, zaokrąglony do najbliższego grosza. */
+ export function percentOf(amount: Grosze, percent: number): Grosze {
+-  return Math.floor((amount * percent) / 100);
++  return Math.round((amount * percent) / 100);
+ }
+diff --git a/src/refunds.ts b/src/refunds.ts
+index 23b2a28..97d0839 100644
+--- a/src/refunds.ts
++++ b/src/refunds.ts
+@@ -1,4 +1,4 @@
+-import { type Booking, hoursUntilStart } from "./bookings.ts";
++import { type Booking, hoursSinceCreated, hoursUntilStart } from "./bookings.ts";
+ import { type Grosze, percentOf } from "./money.ts";
+ 
+ export interface RefundDecision {
+@@ -13,6 +13,7 @@ export interface RefundDecision {
+  * - co najmniej 48 h przed startem: 100%
+  * - od 24 do 48 h przed startem: 50%
+  * - mniej niż 24 h przed startem: 0%
++ * - w ciągu 24 h od złożenia rezerwacji (okres namysłu): 100%
+  * Rezerwacje firmowe rozlicza dział sprzedaży, tu zawsze 0%.
+  */
+ export function calculateRefund(booking: Booking, now: Date): RefundDecision {
+@@ -20,6 +21,10 @@ export function calculateRefund(booking: Booking, now: Date): RefundDecision {
+     throw new Error(`Rezerwacja ${booking.id} została już anulowana`);
+   }
+ 
++  if (hoursSinceCreated(booking, now) < 24) {
++    return decision(booking, 100, "okres namysłu – anulowanie w ciągu 24 h od rezerwacji");
++  }
++
+   if (booking.corporate) {
+     return decision(booking, 0, "rezerwacja firmowa – rozliczenie wg umowy");
+   }
+diff --git a/test/refunds.test.ts b/test/refunds.test.ts
+index ec47540..a34223b 100644
+--- a/test/refunds.test.ts
++++ b/test/refunds.test.ts
+@@ -16,6 +16,7 @@ function booking(hoursAhead: number, overrides: Partial<Booking> = {}): Booking
+     price: 40000,
+     status: "confirmed",
+     corporate: false,
++    createdAt: new Date(now.getTime() - 72 * 60 * 60 * 1000),
+     ...overrides,
+   };
+ }
+@@ -39,3 +40,8 @@ test("rezerwacja firmowa bez zwrotu", () => {
+ test("anulowanej rezerwacji nie da się rozliczyć drugi raz", () => {
+   assert.throws(() => calculateRefund(booking(72, { status: "cancelled" }), now));
+ });
++
++test("pełny zwrot w okresie namysłu", () => {
++  const createdAt = new Date(now.getTime() - 2 * 60 * 60 * 1000);
++  assert.equal(calculateRefund(booking(30, { createdAt }), now).amount, 40000);
++});

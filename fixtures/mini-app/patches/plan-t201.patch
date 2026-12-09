@@ -1,0 +1,29 @@
+diff --git a/.plans/T-201.md b/.plans/T-201.md
+new file mode 100644
+index 0000000..f9a860d
+--- /dev/null
++++ b/.plans/T-201.md
+@@ -0,0 +1,23 @@
++# Plan: T-201 – Cooling-off period for cancellations
++
++## Scope
++Add a 24-hour cooling-off period: cancelling within 24 h of placing the booking gives a full
++refund. Along the way, let support force a full refund.
++
++## Files to change
++- `src/bookings.ts` – new `createdAt: Date` field on `Booking`
++- `src/refunds.ts` – cooling-off rule in `calculateRefund`, new `forceFullRefund` parameter
++- `test/refunds.test.ts` – new test
++
++## Steps
++1. Add `createdAt: Date` to the `Booking` interface.
++2. Change the signature to `calculateRefund(booking, now, forceFullRefund = false)`. At the start
++   of the function: if `forceFullRefund`, return 100%.
++3. Then: if less than 24 h have passed since `createdAt`, return 100%.
++4. Add `createdAt` to the `booking()` helper in the tests.
++
++## Tests
++- "full refund in the cooling-off period" – booking created 2 h ago, starts in 72 h → 100% (K1).
++
++## Risks
++- Existing bookings have no `createdAt` – we assume the migration date.

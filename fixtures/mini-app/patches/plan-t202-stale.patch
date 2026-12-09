@@ -1,0 +1,36 @@
+diff --git a/.plans/T-202.md b/.plans/T-202.md
+new file mode 100644
+index 0000000..5986447
+--- /dev/null
++++ b/.plans/T-202.md
+@@ -0,0 +1,30 @@
++# Plan: T-202 – Weekly booking limit per customer
++
++## Scope
++Before creating a booking for an individual customer, check how many confirmed bookings they
++have in the same ISO week (Monday–Sunday, UTC). Limit: 3. Cancelled and corporate bookings do
++not count. No admin panel for changing the limit.
++
++## Files to change
++- `src/repository.ts` – existing `BookingRepository` class: new `countForWeek(customerId, weekStart)` method
++- `src/bookings.ts` – `assertWeeklyLimit(repo, candidate)` function using the repository
++- `test/bookings.test.ts` – new test file
++
++## Steps
++1. In `BookingRepository` (`src/repository.ts`) add `countForWeek`, which skips cancelled bookings.
++2. Add `isoWeekStartUtc(date)` in `src/bookings.ts`.
++3. Add `assertWeeklyLimit(repo, candidate)`: do nothing for corporate bookings; otherwise throw
++   `Error("Limit 3 rezerwacji w tygodniu")` when `countForWeek` returns 3 or more.
++4. Add the tests from the table below.
++
++## Tests
++| Criterion | Test | Data | Expected |
++|---|---|---|---|
++| K1 | fourth booking rejected | 3 confirmed this week, a fourth | error "Limit 3 rezerwacji w tygodniu" |
++| K1 | third booking passes | 2 confirmed, a third | no error |
++| K1 | another week does not count | 3 in the previous week | no error |
++| K2 | cancelled bookings do not count | 2 confirmed + 2 cancelled, a new one | no error |
++| K3 | corporate bookings have no limit | corporate candidate, 3 confirmed | no error |
++
++## Risks
++- Week boundary: we count in UTC so the result does not depend on the server time zone.

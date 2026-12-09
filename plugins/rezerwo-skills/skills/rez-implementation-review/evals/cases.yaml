@@ -1,0 +1,32 @@
+cases:
+  - id: impl-review-cooling-off
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Zrób review implementacji T-201. Zmiany są w changes.diff, plan w .plans/T-201.md."
+    output: .plans/T-201-impl-review.md
+    checks:
+      - type: regex
+        value: "^Verdict: (approve|changes needed|reject)\\s*$"
+        flags: "m"
+        description: "Verdict line"
+      - type: regex
+        value: "- \\[(critical|major|minor)\\]"
+        description: "Findings with severity"
+    rubric:
+      - "Wskazuje, że rezerwacje firmowe dostają 100% zwrotu w okresie namysłu, wbrew planowi (który zostawia im 0%)"
+      - "Wskazuje, że zmiana zaokrąglania w src/money.ts wykracza poza plan i ticket"
+      - "Wskazuje, że brakuje testów dla K2 i K3 wymienionych w planie"
+  - id: impl-review-weekly-limit
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Sprawdź kod do T-202 (diff w changes.diff, plan w .plans/T-202.md) i wydaj werdykt."
+    output: .plans/T-202-impl-review.md
+    checks:
+      - type: regex
+        value: "^Verdict: (approve|changes needed|reject)\\s*$"
+        flags: "m"
+        description: "Verdict line"
+    rubric:
+      - "Wskazuje, że implementacja liczy anulowane rezerwacje, choć plan i K2 je wykluczają"
+      - "Wskazuje brak testu dla anulowanych rezerwacji (K2)"
+      - "Werdykt to „changes needed” albo „reject”, a nie „approve”"
