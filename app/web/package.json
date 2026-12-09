@@ -1,0 +1,25 @@
+{
+  "name": "rezerwo-web",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @rezerwo/booking",
+    "build": "npm run build --workspace @rezerwo/booking && npm run build --workspace @rezerwo/admin",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run typecheck --workspaces --if-present && npm test -- --run"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^7.2.2",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6050be5c6465f2f21dc5fd9bf2a5355c53d820142f6e84158366464a52409a72",
+  "claims": [
+    {
+      "id": "claim_99a3d7c7323140f2bbfdda6403685abd",
+      "statement": "The API integration tests live in the Rezerwo.Api.Tests project under api/tests/ and rely on ApiFactory to supply a WebApplicationFactory that wires a per-test SQLite database and a FakeTimeProvider clock.",
+      "evidence": [
+        {
+          "resource": "repo://api/tests/Rezerwo.Api.Tests/ApiFactory.cs",
+          "version": "repo-file-v1:sha256:4fcddac7c7f68391a2192468f98e48a454708612016f33c7eb533d925eeab544"
+        },
+        {
+          "resource": "repo://api/tests/Rezerwo.Api.Tests/ApiFactory.cs#L16-L18",
+          "version": "repo-lines-v1:sha256:4d5419a36fc93602a197f7ead1e1e682ccc1a906c61afb053f38d8a5525fc4c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDllMTRmODM2NGExYmI3OGZiZjgzNzJmNjRhYmMwNTg1Mzc3MTI2ZDA4ZWE4ZTNmZDA0ZDRjOWJmNjY3OTg0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNhZjRmNzg0MGI1OGQyZTczZjEzNzA3NzMyODE3MmQyNWU0MDQzMzNmMGFhMDYyM2E4NDI3NTVhYzI2NmQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQzYzFiNDY0Y2M2NzdkNTA2NWY5OTVkMmIyZDExNzFkODcyOWU2OWVmMDc4ODgyMjdmMGQwYjA0ZThkYzYwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a2e202418074a20a6b522966fa8f511",
+      "statement": "ApiFactory replaces the production TimeProvider with its own FakeTimeProvider instance (initialized to 2026-12-01T09:00:00Z) so that tests can observe or advance time.",
+      "evidence": [
+        {
+          "resource": "repo://api/tests/Rezerwo.Api.Tests/ApiFactory.cs#L16-L28",
+          "version": "repo-lines-v1:sha256:6fdec61312df1fbc1e0efd452475b4eddef540ee7e53e3e1531b32f5f063b3f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZTE0ZjgzNjRhMWJiNzhmYmY4MzcyZjY0YWJjMDU4NTM3NzEyNmQwOGVhOGUzZmQwNGQ0YzliZjY2Nzk4NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjYWY0Zjc4NDBiNThkMmU3M2YxMzcwNzczMjgxNzJkMjVlNDA0MzMzZjBhYTA2MjNhODQyNzU1YWMyNjZkNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4NTZjNmZjMWNlNzY2ZTAzZTMyZDA4MGE1YzAzYzU1NjUxNTg4ODc5MjBiYmZmZmFlMDg0OTNkZjEzNjUwZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4a62672ab0b480f9d26e2cef7cfec17",
+      "statement": "The check.sh script (and its PowerShell counterpart) provides the canonical commands `check.sh api`, `check.sh web`, and `check.sh all` that build and run the respective test suites.",
+      "evidence": [
+        {
+          "resource": "repo://check.sh#L30-L32",
+          "version": "repo-lines-v1:sha256:6ce72e7edfe416353397c6e2fcd08930a5cdd00ebed4650354160e55dc290295:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzYzk2YmM1NmE3YzRkNDVkYzhkYjZkOTRjMTE3ZTFkYWRjZDdmYTMzOTM2ZDY0M2VhYjQ3YWI5ODk2NWY3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZlY2E1MGMwMzUxOTk5YTIzMTk2NDVlMGM0ODNjNDA2YmYwY2Y3OGQ0OGFmODczOTFkZjU0YWIwMmU0MTdlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JlMDI4ZDY5MmEzN2Y0ZWE5ODEwNWRkZjE5YWE0ODRhMzNhZTEwMjM5NzM4ZTQ2MzA1MzEzYzgyYzIwZWI3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc5ZTdiMzg4NWJlMDE3MjU3NWJkZTc4YTBiOGY0YmFhNzE1MGJlZTc3ZTE0NzE5NWI5ODE3MTQzZTk5MzY2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_34da72736d6c428f8ec4d7ed4bd84b78",
+      "statement": "Frontend tests are driven by Vitest (configured in web/vitest.config.ts) and executed through the `check` script defined in web/package.json.",
+      "evidence": [
+        {
+          "resource": "repo://web/package.json#L12-L12",
+          "version": "repo-lines-v1:sha256:f43db16be1990dc0faf661eac7fc864b1c6afe09a9565dfdf9b64d5488166e87:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzZGIxNmJlMTk5MGRjMGZhZjY2MWVhYzdmYzg2NGIxYzZhZmUwOWE5NTY1ZGZkZjliNjRkNTQ4ODE2NmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzZGIxNmJlMTk5MGRjMGZhZjY2MWVhYzdmYzg2NGIxYzZhZmUwOWE5NTY1ZGZkZjliNjRkNTQ4ODE2NmU4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVmZjE3NTQ4ZDJiOTk0M2U2ZTIwYThmZWVmZWU1YjZmYjQ1ZjI2MTE4MzZhMDkwOGFhYmQyNDdjY2Y5MDMzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q2NmUxOWFjMWJmMWZjYzE1OTlhOWYyZTA3Zjg0MjAxZjZmN2ZiZmE3ZmI2MjM0YzA2NTQ4NTVmMDVjNTM4MyJ9"
+        },
+        {
+          "resource": "repo://web/vitest.config.ts",
+          "version": "repo-file-v1:sha256:9e274da720053f60e64bb41f0b31fe18b94beac94e9bb25ea263ba37f482fc6d"
+        }
+      ]
+    },
+    {
+      "id": "claim_33cf76e107734f78b11e37ac66d92528",
+      "statement": "Test files for the booking frontend are located under apps/booking/__tests__/ and apps/admin/__tests__/.",
+      "evidence": [
+        {
+          "resource": "repo://web/apps/booking/__tests__/booking.test.tsx",
+          "version": "repo-file-v1:sha256:9b71a0c110ee6682774973914c8dcd72de5bebd675d930a5bab2db897712a7d8"
+        },
+        {
+          "resource": "repo://web/apps/booking/__tests__/date-utils.test.ts",
+          "version": "repo-file-v1:sha256:a5d160e804b8a3dcc49d8ced6199fb3c7b219d9d80dce2595310d83046bbdd19"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T19:13:30.726Z"
+  }
+}
