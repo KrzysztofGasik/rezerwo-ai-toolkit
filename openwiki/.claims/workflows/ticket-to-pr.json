@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1af2dd6234d9af9533621163de53352236bc15fd8163a4d144c184b5202e38b0",
+  "claims": [
+    {
+      "id": "claim_26bddc972bd34bec99c08cef1c083939",
+      "statement": "rez-plan reads the whole ticket, the AGENTS.md or README.md of the touched directory and the code it names, then writes an English plan to .plans/<ID>.md with the sections Scope, Files to change, Steps, Tests and Risks, limited to at most 10 steps and overwriting an existing file.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f452d5f07cc4052b2cdcccf4f159b9d",
+      "statement": "rez-plan-review checks an existing plan against the ticket and the code and writes .plans/<ID>-review.md with a verdict of ready or changes needed; the verdict is changes needed when at least one critical or major finding exists.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    },
+    {
+      "id": "claim_d825e73481114f978238197cbf7fa1ff",
+      "statement": "rez-implement carries out the plan steps in order, writes the tests listed in the plan, changes only files the plan needs, does not change existing tests unless required, and does not add dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bce29484a0a4316aff3bc6adca38fc3",
+      "statement": "rez-implementation-review takes the diff (a named diff file or git diff main...HEAD), the plan in .plans/<ID>.md and the ticket, and writes .plans/<ID>-impl-review.md with a verdict of approve, changes needed or reject and severity-tagged findings.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_335554b741234b219dbdfe035c58f6aa",
+      "statement": "pr-description writes a Polish pull request description from the diff with a title of the form [obszar] imperative summary of at most 72 characters and four fixed sections (Co się zmienia, Dlaczego, Jak sprawdzić with checkboxes, Ryzyka), and it describes only changes visible in the diff.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
+          "version": "repo-file-v1:sha256:b8d9df39c72c70833d0e4e3e042a27d2dcf02764d1afd25019919d4e02cc30b7"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a6468a1a01b41bbb2ba2af8c5307acf",
+      "statement": "Plans and reviews are kept in .plans/ at the repository root, not in app/, in English, and they are part of the pull request, while tickets stay in their original language.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:83e7f4b0a8fd17c70d1d2a0d2c8e5c0142a1823ec6b93b5fac3edd7d43c5492d"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+        },
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d2dc9546c414558b0706bbe429f25e6",
+      "statement": "The app-check workflow runs on pull requests to main that touch app/** or .plans/**, and its detect job emits app, plans and same_repo outputs that decide which jobs run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_01cd59b8647442f2830ec4c49129553e",
+      "statement": "In app-check, build runs bash app/setup.sh all and bash app/check.sh all for changes under app/, plan-review runs the agent plan review for changed top-level .plans/<ID>.md files and impl-review runs the agent implementation review for app/ changes, and both agent reviews run only for same-repository PRs while build also runs for forks.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_78ea0f4c77cc47808e78df367cfa96a3",
+      "statement": "The CI agent reviews take their skill and scripts from the base commit and treat the PR checkout as data: the agent runs with --bare, only Read, Grep and Glob tools, a deny-rule settings file, removes .claude, .github and .mcp.json from its copy, and returns a schema-matching JSON result instead of writing a review file.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf192f29463c4e959fc3613865ba11ce",
+      "statement": "CI agent review identifies the ticket from the changed plan file name, then the head branch name, then the PR title, and still runs when the ticket file is missing, reporting that the ticket was not found.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f34183e90fb451f9a43eeb732167b3b",
+      "statement": "The app-check report job posts one PR comment with the build result, each review verdict, finding counts by severity, model, duration and cost, and it does not include finding text in metrics; no app-check job blocks merge by itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf043b1adfe742b39d760dbc65aa816b",
+      "statement": "setup.sh all restores and builds the API solution, validates configuration with the DbAdmin tool, initializes dev.db and prod.db, and runs npm ci in web; check.sh all builds and tests the API solution with dotnet and runs npm run check in web.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_9430463eef8d43aa810456a171935bf0",
+      "statement": "The REZ-101 ticket asks the API to return, for each room, the number of reservations in the current week, excluding cancelled reservations and returning 0 for rooms without reservations, with tests, and excludes the office manager panel, charts, export and other weeks.",
+      "evidence": [
+        {
+          "resource": "repo://app/tickets/REZ-101.md",
+          "version": "repo-file-v1:sha256:24d1c25b8d68315b8a2c111d9218b2d8ab6aaf8094505c1b9bc82eb1010de8b3"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6c867d9dfd67d4daef9675044387a9bd504cbbcc3cc647796037c85e40d5a1b7",
+  "claims": [
+    {
+      "id": "claim_acdb14b55f7f4efc93fae08837194eab",
+      "statement": "A skill passes the linter only if its SKILL.md has YAML frontmatter whose name equals the skill directory name and matches lowercase letters, digits and hyphens; a missing name or a mismatch is a block finding.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/skill.mjs",
+          "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc735257e191495f98af35527a889ff4",
+      "statement": "The description frontmatter field is mandatory and must be at most 1024 characters (longer is a block); a description shorter than 40 characters only produces a warning, because the description is the sole signal the model uses to decide whether to invoke the skill.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        }
+      ]
+    },
+    {
+      "id": "claim_64f28f10bbee48fd8bc991d02cfd5759",
+      "statement": "A bare Bash, Bash() or Bash(*) entry in allowed-tools blocks a skill, while a narrowed form such as Bash(git log:*) is accepted, and WebFetch or WebSearch in allowed-tools only produces a warning.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_74234e3a8e13476aa0a5a4a1e3d9285d",
+      "statement": "Skill directories may not contain hooks (a hooks field in frontmatter or a hooks.json file), a .claude/ directory, symbolic links, executable files, or script files with extensions such as .sh, .py, .js, .mjs or .ts; each of these is a block finding, because skills contain instructions only.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_3200348f3c6e4ba08f447194ad39680a",
+      "statement": "SKILL.md must not exceed 500 lines; longer files are blocked by the linter.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        }
+      ]
+    },
+    {
+      "id": "claim_e828c71c5e3d47c19bb61dd66f648c08",
+      "statement": "Risk patterns (curl, wget, netcat, base64 decoding, piping to a shell, references to .env, SSH or AWS credentials, /proc environ, rm -rf) block a skill when they appear in SKILL.md, but only warn when they appear inside evals/, so rubrics may quote them.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_09b3b36dc3a144808e6c92a70726d716",
+      "statement": "Every http(s) URL in a skill's scanned files must use a host from the linter's allowlist (github.com, docs.github.com, example.com, keepachangelog.com, conventionalcommits.org and www.conventionalcommits.org); other hosts block in SKILL.md and warn in evals.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2342a97edaa4f209d3b4b30666c64da",
+      "statement": "evals/cases.yaml must contain a cases list of 2 to 3 entries, each with a unique lowercase-hyphen id, a fixture name, a prompt and a non-empty rubric; a missing or mis-sized case list blocks the skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/skill.mjs",
+          "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5de549d3cd724cca90525898be88d90e",
+      "statement": "A case's output must be either the literal @diff (grade the code changes) or a relative file path without a leading slash or '..' segments; when output is omitted the final model reply is graded.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fa519c7474a47179a8381c9f5b0451c",
+      "statement": "Deterministic checks in a case are limited to the types contains, not_contains, regex and max_chars, and a regex check's value must compile; any other check type blocks the skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb50a4ec6bee48a0aea31c8d847a46df",
+      "statement": "The eval runner copies the candidate skill into the agent workspace under .claude/skills/<name> without its evals/ directory, so the model cannot read the rubric it is graded on, and it runs each case in a fresh copy of the fixture where any .claude/ directory is removed.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebd3a1dcfcae4ffbaed01278eb8fb532",
+      "statement": "The eval runner runs each case for a candidate and a reference variant (the main-branch skill when it exists, otherwise no skill); it scores deterministic checks plus blind judge rubric points of 0 to 2 per criterion, and marks a case skill_not_invoked when the candidate never triggered the skill.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_539b9ee0119a414a8f1c30ed2382748c",
+      "statement": "The pull-request workflow runs changed-skill detection, lint, and a model-based security review on same-repository PRs; the eval job runs only with the run-eval label. A lint block or a security block or error makes the gate block, while eval scores are reported but do not change the gate verdict.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_f54ec189e80a4e8ca5215bf6fbea28a6",
+      "statement": "The changed-skills detector accepts only skill paths whose names use lowercase letters, digits and hyphens, and exits with status 1 for any other name, so skill names used in CI commands are constrained.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3951e8dacd44471b5781ed19869ca72",
+      "statement": "Every skill currently under plugins/rezerwo-skills/skills/ is expected to pass lint with verdict pass, and this is enforced by a test on main.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

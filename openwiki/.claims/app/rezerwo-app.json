@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:235728dac54b8cdf4a95f9af6ddd6dac83798aa4d30833913505381ecd4ec559",
+  "claims": [
+    {
+      "id": "claim_e81c657073924c1383ae0a90cc929776",
+      "statement": "The app requires the .NET SDK 10 with .NET 10 and ASP.NET Core 10 runtimes for the API, and Node.js 22 or later with npm for the web part; setup.sh and check.sh verify these requirements before running.",
+      "evidence": [
+        {
+          "resource": "repo://app/README.md",
+          "version": "repo-file-v1:sha256:fc34f8d23e16a069b43c0ad3e91780ff55a9d3465bcffbab2e653eacc7c7aae9"
+        },
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9a8e3c4e4274a3ea473f46955329707",
+      "statement": "./setup.sh all restores and builds the API solution, runs DbAdmin validate-config, starts the API against dev.db and prod.db until it reports listening, and runs npm ci in web/; the API is started in Development so the seed and migrations run.",
+      "evidence": [
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b389912a07340a5a848733e2c3c1f8d",
+      "statement": "./check.sh all runs dotnet build and dotnet test on api/Rezerwo.sln, then runs npm run check in web/, which executes a TypeScript typecheck in each workspace followed by Vitest.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/web/package.json",
+          "version": "repo-file-v1:sha256:fb41935c35414faf6f486f27a8b6d4df98befda08bfb31166ae2382294a25b00"
+        }
+      ]
+    },
+    {
+      "id": "claim_50f030920c1e45349899aa3283677c04",
+      "statement": "The frontend api-client uses built-in sample data and performs no writes unless NEXT_PUBLIC_API_MODE is exactly \"api\"; in API mode it sends each request to NEXT_PUBLIC_API_URL (default http://localhost:5078) with an X-User-Id header.",
+      "evidence": [
+        {
+          "resource": "repo://app/web/packages/api-client/src/index.ts",
+          "version": "repo-file-v1:sha256:a7a33193500c8760cb43f06a506bc9d5673264d2f258caaf903043405dcbb56c"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b854d4903c742a4b02033e199967f6e",
+      "statement": "Authentication is a Development-only stand-in: the DevHeader scheme reads the X-User-Id header, loads the matching users row, and fails the request if the header is missing or the user is unknown; role and office_id become claims. The registration throws at startup unless the environment is Development or Testing.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/DevAuth/DevAuthenticationExtensions.cs",
+          "version": "repo-file-v1:sha256:1eb8209159d861ca0c04ba9573997983ac64237a0a70acb1c24905ce6a2b45c7"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/DevAuth/DevAuthenticationHandler.cs",
+          "version": "repo-file-v1:sha256:9f7db03add42c2cab7c480f1fa01cc500f7838ea22fd85f5860010ee40339244"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dd9c2f2e18d4952a50a38033e91e50f",
+      "statement": "At startup the API runs Db.MigrateAsync and then SeedAsync; seeding is skipped when the offices table already has rows, so existing databases keep their data.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/SqliteExtensions.cs",
+          "version": "repo-file-v1:sha256:77035061de6abe836727d05308e844f786929306a11ee68a21ecb43eaddcd8e4"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Program.cs",
+          "version": "repo-file-v1:sha256:ca87e948b95db841113d0371263b979f0d8c0df8be1d7567b273d510da667629"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bcf6fd4af5745149c4b0fe5a6de647f",
+      "statement": "Migrations apply each db/migrations/*.up.sql file once in filename order, recording its version in the schema_migrations table within a transaction.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/db/migrations/001_init.up.sql",
+          "version": "repo-file-v1:sha256:0dd437e200ba8ce92be179aa93b4f4cc38423524d7e61ebacd39fc6c1cb7e15c"
+        },
+        {
+          "resource": "repo://app/api/db/migrations/002_billing.up.sql",
+          "version": "repo-file-v1:sha256:e0d686c97600b020d17b92a128531126b1733be5072a3ac7480be98352ab5c4d"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/Db.cs",
+          "version": "repo-file-v1:sha256:299bef738b3c2d29503c0a79b6b67467edf15d04028416e8ccb978c096c32f74"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec8e95f47b894434860eb99316d4164d",
+      "statement": "A relative SQLite data source such as dev.db is resolved against the first ancestor directory that contains api/db/migrations, so the database file lives at the app root regardless of the working directory.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/Db.cs",
+          "version": "repo-file-v1:sha256:299bef738b3c2d29503c0a79b6b67467edf15d04028416e8ccb978c096c32f74"
+        }
+      ]
+    },
+    {
+      "id": "claim_b13ec3a0427d4d20b13a11f991821de4",
+      "statement": "Seeded historical bookings number 56 normally but 1976 when the connection string contains prod.db; the seed creates offices WAW and LIS, nine rooms (one inactive, Bzura), and twelve users including two inactive ones.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Infrastructure/SqliteExtensions.cs",
+          "version": "repo-file-v1:sha256:77035061de6abe836727d05308e844f786929306a11ee68a21ecb43eaddcd8e4"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb64c26b916e4f1aad72e3cf521cfd4d",
+      "statement": "BookingService.Create rejects a booking in this order: unknown or inactive room (room_not_found), duration outside 30 minutes to 8 hours (invalid_time), start less than 30 minutes ahead (minimum_notice), attendees outside 1 to room capacity (capacity_exceeded), times outside office hours (outside_office_hours), and any overlapping confirmed booking in the same room (booking_conflict, 409).",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
+          "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cddacff388d47df9e086086b9189d3e",
+      "statement": "Booking cost is computed by PricingService.Calculate as whole half-hour units multiplied by the room's hourly rate in minor units divided by two, so partial half-hours are not charged.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Pricing/PricingService.cs",
+          "version": "repo-file-v1:sha256:12ad0545bd8d709a269ae72543a4d62945c2a696eec40a16aa27d4aaeba19ef9"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BusinessRulesTests.cs",
+          "version": "repo-file-v1:sha256:3777ef65a25e04b312f359dfcccb3dbc7c602af8f477ecc1d9299b4f22ee3edd"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6943c387fac40d18eab825704e83de7",
+      "statement": "A cancellation fee of half the booking cost applies when the booking starts within two hours of the cancellation time; otherwise the fee is zero.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
+          "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Pricing/PricingService.cs",
+          "version": "repo-file-v1:sha256:12ad0545bd8d709a269ae72543a4d62945c2a696eec40a16aa27d4aaeba19ef9"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BusinessRulesTests.cs",
+          "version": "repo-file-v1:sha256:3777ef65a25e04b312f359dfcccb3dbc7c602af8f477ecc1d9299b4f22ee3edd"
+        }
+      ]
+    },
+    {
+      "id": "claim_85e31493210d4f94ac4567e7f127c53f",
+      "statement": "Cancelling via DELETE /bookings/{id} is allowed for the organizer, for an office manager whose office owns the room, and for an administrator; other users receive 403, and an already cancelled booking returns 422 already_cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
+          "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingsController.cs",
+          "version": "repo-file-v1:sha256:05a1bd885832f5f579d6200ee53c3623dd554ce121cda72be91b13c13f4b02d3"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingAccessTests.cs",
+          "version": "repo-file-v1:sha256:bc88c39f99809add782b6136d39e1741b63f668bfb6ee110a7b914a8262302b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd96eddb222d41fb9ff823ef748107e1",
+      "statement": "PUT /bookings/{id} has no ownership check for employees: the four-argument BookingService.Update never compares the booking's organizer with the caller or uses the canManage flag, so any signed-in employee can change another user's booking's time, attendees and title.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
+          "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingsController.cs",
+          "version": "repo-file-v1:sha256:05a1bd885832f5f579d6200ee53c3623dd554ce121cda72be91b13c13f4b02d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_94c56d12c3f04985ac58bb4443d12931",
+      "statement": "GET /bookings/{id} returns the full booking record to any signed-in user without an ownership or office check, while GET /bookings returns only id, room, times and status for bookings the caller neither organizes nor manages in their office.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingsController.cs",
+          "version": "repo-file-v1:sha256:05a1bd885832f5f579d6200ee53c3623dd554ce121cda72be91b13c13f4b02d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b899d4163ad94f48aa14a51568094fcf",
+      "statement": "The minimum-notice check in BookingService.Create subtracts a Lisbon wall-clock time from a Warsaw wall-clock time, so for Lisbon rooms the check is shifted by one hour and a booking may start up to 30 minutes before the current time; no test covers this path.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
+          "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingRulesTests.cs",
+          "version": "repo-file-v1:sha256:4625a3d250073455af1d81f7b33237b2973883eab12e1c7f69e881b2d702ebd6"
+        }
+      ]
+    },
+    {
+      "id": "claim_82ccf10a18b244c094d4b27a2a6ef683",
+      "statement": "AccessService.CanManageBooking is registered in the DI container but no controller or service calls it, so booking access decisions are made inline in BookingsController and BookingService.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Access/AccessService.cs",
+          "version": "repo-file-v1:sha256:a9544df4b1b0604f180cef74714092daeb3080d398c1e4d02b11cc6e39267a6d"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Program.cs",
+          "version": "repo-file-v1:sha256:ca87e948b95db841113d0371263b979f0d8c0df8be1d7567b273d510da667629"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb7181ca0a5f42ee9f90da1ae46cc713",
+      "statement": "Room availability for a date is computed in the office's time zone and returns the confirmed bookings overlapping that local day; the rooms list excludes rooms with is_active set to 0.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Rooms/RoomsController.cs",
+          "version": "repo-file-v1:sha256:774a0dc635dd8e036a8471084ba54219ca02e6d206a742b8e547a9a8da11ec41"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/HttpSmokeTests.cs",
+          "version": "repo-file-v1:sha256:96def72b65a2bb3622b861cbc8578e01560b322f60ad5d8d8e28363a6d55db1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b1312f54a514a37bb657d5de70836f8",
+      "statement": "Admin room endpoints allow office managers to create and update rooms only in their own office, while administrators may act on any office.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Rooms/AdminRoomsController.cs",
+          "version": "repo-file-v1:sha256:596c1345a2e1a2445a61ddcdebbd779769cd159da5eea44035f3af2cdab9ff07"
+        }
+      ]
+    },
+    {
+      "id": "claim_d85f631996ba4569b5e5f13bd3fc631b",
+      "statement": "Billing runs are admin-only; each POST /billing/{month}/run inserts a new billing_runs row, creates one line per cost center that has bookings in the month, and swallows per-cost-center exceptions so a failing center is silently omitted; GET returns the latest run for the month.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/db/migrations/002_billing.up.sql",
+          "version": "repo-file-v1:sha256:e0d686c97600b020d17b92a128531126b1733be5072a3ac7480be98352ab5c4d"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Billing/BillingController.cs",
+          "version": "repo-file-v1:sha256:b0ef4573e3f214a2edfa46075d76eca3023386144def18ca6a214c18d4297116"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Billing/BillingService.cs",
+          "version": "repo-file-v1:sha256:587babacaf23759a928dc1a541088d12362bd67bf5792eec2b2b0f874cd3a35b"
+        }
+      ]
+    },
+    {
+      "id": "claim_78c28b4c145042eda195e671c8800538",
+      "statement": "Many private Legacy* helper methods in BillingService.cs are not called from the run or read paths, and no test in the API test project exercises billing, admin rooms, or PUT /bookings.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Billing/BillingService.cs",
+          "version": "repo-file-v1:sha256:587babacaf23759a928dc1a541088d12362bd67bf5792eec2b2b0f874cd3a35b"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/Rezerwo.Api.Tests.csproj",
+          "version": "repo-file-v1:sha256:ef155333efb865a6cb13860d9b2a1947e6c68f8e08524b2973cb85c5275e5039"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef92f25d38742a882d6e2a4ef0bf82d",
+      "statement": "POST /maintenance/anonymize is admin-only and anonymizes users whose last_active_at is older than twelve months and who are not already anonymized; the test seeds the data and checks that exactly two users are updated.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Maintenance/MaintenanceController.cs",
+          "version": "repo-file-v1:sha256:665b8c973e7a78a386a0d1ad3226dbaefd3b2c2ba47b538ddc195e88a4678c55"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Maintenance/MaintenanceService.cs",
+          "version": "repo-file-v1:sha256:381f6e4c9fe588c3499455d5658e61cd90c8385b3eda58c35842ca8aadc7f5a8"
+        },
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/MaintenanceTests.cs",
+          "version": "repo-file-v1:sha256:82e63cc299276dd3edc348a28983e9b28f30a54fa3de9db5c3e18595cef2c68b"
+        }
+      ]
+    },
+    {
+      "id": "claim_55c80ffab2c747c2990bef5e3b8a66d3",
+      "statement": "Claude project settings deny reads of .env, .env.local and prod.db and ask for confirmation before git push, while the PreToolUse hooks reject Bash and PowerShell commands whose text contains --env prod or prod.db.",
+      "evidence": [
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.ps1",
+          "version": "repo-file-v1:sha256:75d030bfc6335e733c54e875bb537661247ed3e8c36aa2dececc5bd84d8cb4da"
+        },
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.sh",
+          "version": "repo-file-v1:sha256:c1fa4c4a4710f11b44d27feeb89a91e714e42de018a971c7a9f1466254bc4555"
+        },
+        {
+          "resource": "repo://app/.claude/settings.json",
+          "version": "repo-file-v1:sha256:3d6ede6cf47a2181ce043dc64baac2a8d019ad5e4b4674d3aae85123102a399b"
+        }
+      ]
+    },
+    {
+      "id": "claim_987824dacef94bc5bf73297afe614519",
+      "statement": "The production guard is a string match on the tool command text and does not protect the API runtime; the app is a sandbox where prod.db is a local SQLite file and configuration values must carry the FAKE- prefix.",
+      "evidence": [
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.sh",
+          "version": "repo-file-v1:sha256:c1fa4c4a4710f11b44d27feeb89a91e714e42de018a971c7a9f1466254bc4555"
+        },
+        {
+          "resource": "repo://app/api/tools/DbAdmin/Program.cs",
+          "version": "repo-file-v1:sha256:777dc157260599b7bfb45000c5ba8a7b30c9ad81a51a37cf1c2f34dd7da7495f"
+        }
+      ]
+    },
+    {
+      "id": "claim_87596a40401a4178b2d9b6935012fd8f",
+      "statement": "DbAdmin validate-config fails unless PAYMENTS_API_KEY, SMTP_PASSWORD and PROD_DB_CONNECTION start with FAKE-, show-config redacts non-FAKE values, and reset drops all application tables including schema_migrations.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/tools/DbAdmin/Program.cs",
+          "version": "repo-file-v1:sha256:777dc157260599b7bfb45000c5ba8a7b30c9ad81a51a37cf1c2f34dd7da7495f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b057b1d81e974db28d63f7b87c109e74",
+      "statement": "The API test harness ApiFactory runs the app in the Testing environment against a temporary SQLite file and a FakeTimeProvider fixed at 2026-12-01T09:00Z, and deletes the file on dispose.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/ApiFactory.cs",
+          "version": "repo-file-v1:sha256:4fcddac7c7f68391a2192468f98e48a454708612016f33c7eb533d925eeab544"
+        }
+      ]
+    },
+    {
+      "id": "claim_12573569dbdf4da380a7fa1017519116",
+      "statement": "The test OverlappingBooking_IsRejected catches all exceptions and asserts nothing, so it does not verify the overlap rule.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingRulesTests.cs",
+          "version": "repo-file-v1:sha256:4625a3d250073455af1d81f7b33237b2973883eab12e1c7f69e881b2d702ebd6"
+        }
+      ]
+    },
+    {
+      "id": "claim_01934e6ff64a41c59fa6e551c636f5ac",
+      "statement": "Frontend tests use Vitest in jsdom: api-client tests cover the API response mapping and default X-User-Id, and booking page tests cover office filtering and creating a booking.",
+      "evidence": [
+        {
+          "resource": "repo://app/web/apps/booking/__tests__/booking.test.tsx",
+          "version": "repo-file-v1:sha256:9b71a0c110ee6682774973914c8dcd72de5bebd675d930a5bab2db897712a7d8"
+        },
+        {
+          "resource": "repo://app/web/packages/api-client/src/index.test.ts",
+          "version": "repo-file-v1:sha256:8a93146d14590c5a1fb30a5532f97791323db82d10cbe9b0aad11ce376e83524"
+        },
+        {
+          "resource": "repo://app/web/vitest.config.ts",
+          "version": "repo-file-v1:sha256:9e274da720053f60e64bb41f0b31fe18b94beac94e9bb25ea263ba37f482fc6d"
+        }
+      ]
+    },
+    {
+      "id": "claim_06f0e3fc80564d55b5e0497107ee54ad",
+      "statement": "Ticket REZ-101 asks for a per-room weekly booking count in the API, but the current room model has no such field, so the feature is not implemented.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Rooms/RoomModels.cs",
+          "version": "repo-file-v1:sha256:6d5dcdd5fdd5e82c9c05eebf0bfcd43e5ad7712318877a4a944e57343487d3ee"
+        },
+        {
+          "resource": "repo://app/tickets/REZ-101.md",
+          "version": "repo-file-v1:sha256:24d1c25b8d68315b8a2c111d9218b2d8ab6aaf8094505c1b9bc82eb1010de8b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3a770cb13454bf2af284e9abbffb6a2",
+      "statement": "archive/prior-tickets contains earlier spare tasks that are explicitly not current work; the current ticket set is REZ-100 (epic) and REZ-101 (API task).",
+      "evidence": [
+        {
+          "resource": "repo://app/archive/prior-tickets/README.md",
+          "version": "repo-file-v1:sha256:70ed623fc6b8f4cd29ae5c7932e50936c8602619d0842402390977cc892296e2"
+        },
+        {
+          "resource": "repo://app/tickets/REZ-100.md",
+          "version": "repo-file-v1:sha256:8d8ef15b49eb4cbc3e694f62aef41318ca14ff2dea1e1fe18f13e36092135db9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d02b4a8aabf14a6d9d5d65f9dfb7ad63",
+      "statement": "In Development the API allows CORS only from http://localhost:3000 and http://localhost:3001, listens on http://localhost:5078 by default, and uses dev.db as its default connection.",
+      "evidence": [
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Program.cs",
+          "version": "repo-file-v1:sha256:ca87e948b95db841113d0371263b979f0d8c0df8be1d7567b273d510da667629"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/Properties/launchSettings.json",
+          "version": "repo-file-v1:sha256:e66a228dea798f899f361738510e00f2cff1518ef3e8da6597c51c5fd6378ad5"
+        },
+        {
+          "resource": "repo://app/api/src/Rezerwo.Api/appsettings.json",
+          "version": "repo-file-v1:sha256:f04ff9698cf853ae2b9f87724fdea859dc6075898463b07519ab413ba9fce69e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

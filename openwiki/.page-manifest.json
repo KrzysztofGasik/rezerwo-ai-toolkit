@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/app/rezerwo-app.md": {
+      "pageVersion": "sha256:235728dac54b8cdf4a95f9af6ddd6dac83798aa4d30833913505381ecd4ec559",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/architecture/ci-scripts-toolchain.md": {
+      "pageVersion": "sha256:cd3350e2b9b64035faf2ded9de87b5b0ab5a6e3d8c8af10ac8f05cf1af270b62",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/architecture/eval-harness.md": {
+      "pageVersion": "sha256:6fbfe2073fb00bf00ae44ea1877c5cfb3d4d81ea3afff6018413f9f57518e354",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/architecture/repository-overview.md": {
+      "pageVersion": "sha256:af48680c1ce51d9312043894975c2f0f4437920e9e725760f53db5b81fff2f4e",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/concepts/skill-contract.md": {
+      "pageVersion": "sha256:6c867d9dfd67d4daef9675044387a9bd504cbbcc3cc647796037c85e40d5a1b7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/concepts/trust-boundaries.md": {
+      "pageVersion": "sha256:b1db98b2e2763d894d852f98019b2c90660d755ec590fc8078e6df3423ced9c1",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/concepts/verdicts-and-metrics.md": {
+      "pageVersion": "sha256:c9eb68ca6fecc5fc699f12635e713a3d44f10ba018141a2037bf9590a8a58a54",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/integrations/claude-code-cli.md": {
+      "pageVersion": "sha256:7ddbfd4be99e3d5217e0ee306f32db023801fc498eb897cc53af626613b35139",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/integrations/github-actions-and-comments.md": {
+      "pageVersion": "sha256:3f187550c4df2989085b5cf519159e6422f65d61ea53f24ad0b611aada7a7c10",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/integrations/langfuse-tracing.md": {
+      "pageVersion": "sha256:6f62d57b6c5064b69600af6062963528a4c2836a2a47e2df93fa04872b97e9f9",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/operations/app-check-pipeline.md": {
+      "pageVersion": "sha256:8574250a15a1c58ce8ef72c068f8da33c26dc849226ec4e7158304e0ff623fc7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/operations/cost-and-limits.md": {
+      "pageVersion": "sha256:b0025c8fe72df58120ed919169ecef10a5e95293da972bec66c264078ed89cec",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/operations/local-verification.md": {
+      "pageVersion": "sha256:8b5539cbaddd18025efde260f57dd8dd7486c816022062a0076e450cd0f6e9fe",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/operations/openwiki-generation.md": {
+      "pageVersion": "sha256:d01f63b8a2550703c7e3d9fd866a70757b2917f61bd60ecd9cb614af0ab55197",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/operations/skill-check-pipeline.md": {
+      "pageVersion": "sha256:6e692a80553f3fedf1591327419a4426053599aa2e3f4ac50a541e5bdf40faa7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:c306011842fbc71d416403f7a32e9d17951284e32b58f617766c7e562d0b8581",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/skills/helper-skills.md": {
+      "pageVersion": "sha256:89a7feee838d8f014b4fec4e6869c3c8bcfeb2b624e37fd36a19f15d351d7b55",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/skills/planning-and-review-skills.md": {
+      "pageVersion": "sha256:527a9dbdf49dcd2212e9f9d76a791fa12604b2a05826a4b75f754dad0c359b58",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/skills/skill-catalog.md": {
+      "pageVersion": "sha256:a7b522d690facb34d4726824a2ea57f5ec4a3be1c2648705ee4d870a2cb09906",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/workflows/change-a-skill.md": {
+      "pageVersion": "sha256:33a3286d0c56d0a7a0beb2efe1b24d2186c86f6dc6f12ea7b33b24a25706627d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    },
+    "/openwiki/workflows/ticket-to-pr.md": {
+      "pageVersion": "sha256:1af2dd6234d9af9533621163de53352236bc15fd8163a4d144c184b5202e38b0",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "64e523da-f93d-4101-8ee6-1e576c59c458",
+      "gitHead": "4f68580a1adcc9a033aa68545eac4f449c10902d",
+      "sourceFingerprint": "sha256:9797d55706627a8677a22638305c7807051407e6117b63ee3fd9f89bbaad10da"
+    }
+  }
+}

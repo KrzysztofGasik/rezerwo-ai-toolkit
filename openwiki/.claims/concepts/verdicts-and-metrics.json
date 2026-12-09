@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9eb68ca6fecc5fc699f12635e713a3d44f10ba018141a2037bf9590a8a58a54",
+  "claims": [
+    {
+      "id": "claim_f4a3aad1dcc54fa4914e0fb053114cbc",
+      "statement": "The lint verdict from lint-skill.mjs is block if any finding is block, warn if findings exist but none is block, and pass otherwise; the CLI exits 1 when any skill is block.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cce08e81b2f4a368cfd3b1207a14a36",
+      "statement": "The security verdict schema allows pass, warn, or block, with findings in five categories (command-injection, data-exfiltration, destructive, excessive-permissions, instruction-conflict) and levels warn or block; the schema itself has no error value.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/security-review.md",
+          "version": "repo-file-v1:sha256:8c3d9679222dca557a79280433109425bb99c5a156f471dbd53d86ece5fb19b5"
+        },
+        {
+          "resource": "repo://schemas/security-verdict.json",
+          "version": "repo-file-v1:sha256:e73239870a4bfa301333584a566af68f823a6a860bf771c145d68e9d74981626"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfff37c2fede4010a15c4a10031217ed",
+      "statement": "security-review.mjs substitutes error when the model returns no structured verdict and exits 1 on block or error, so an unevaluated skill cannot pass the security job.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_9417834f9916414b8349bb6c78b5ad60",
+      "statement": "report.mjs derives gateVerdict per skill: block when lint is block or security is block or error; warn when lint or security is warn; otherwise pass. Eval results never affect gateVerdict.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_d41b8d13ffa84fd9b008ca08d673a560",
+      "statement": "The gate job in skill-check.yml fails when detect failed, when a skill-changing PR comes from a fork, or when lint or security is not success; a PR that changes no skills passes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c8715ab4b074c999357d49626b15770",
+      "statement": "The review verdict schema uses approve, changes, and reject, and findings carry severity critical, major, or minor with at most 15 findings; agent-review.mjs records error when no structured verdict is returned and computes findingsBySeverity.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d1ba6cf58a2411481560e7e6950c5df",
+      "statement": "The plan and implementation review skills write Markdown verdicts in ready | changes needed and approve | changes needed | reject form, while the CI record uses approve, changes, and reject, so ready corresponds to approve and changes needed to changes.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a68c8234b5c8489dbee62f4c3e8599d1",
+      "statement": "App-check review verdicts are advisory: the app-check workflow's report job posts the comment and metrics regardless of review verdicts, and the only gating-relevant input shown is the build result.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        }
+      ]
+    },
+    {
+      "id": "claim_183f2adbf61a4f8f8f62d4bd8285eecf",
+      "statement": "The judge scores each rubric criterion from 0 to 2 for two answers presented as A and B in random order, and run-eval.mjs clamps each point value to 0–2 and sums them into the rubric score.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_8327773b85954d279fbbcb9b33c972ba",
+      "statement": "An eval variant's score is checksPassed plus rubricPoints; scoreMax sums checksTotal plus rubricMax over cases with status ok, and only ok cases contribute to scoreCandidate and scoreReference, so skill_not_invoked, error, and skipped_budget cases are excluded from the totals.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbe93cc26be04424b06fdd1f389ceeac",
+      "statement": "The eval comparison in the PR comment reports a positive score difference as an improvement, zero as no change, and a negative difference as a regression, and warns that one-to-two-point differences may be noise.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba48d2b4a3d34c428b85ddc79efc9dcc",
+      "statement": "metrics.json uses schemaVersion constant 2, run.kind enum skill-check or app-check, and totals with costUsd and modelCalls; it contains no raw model responses.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/metrics.json",
+          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_16e38c277a9c4f10ba7a00a9089d411b",
+      "statement": "totals.costUsd is the rounded sum of skill security and eval costs in skill-check and of review costs in app-check, while modelCalls is an estimate: skill-check counts one call per security run, two per non-skipped eval case, and one more per recorded judge cost; app-check counts one per review.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf0a4c3ce9404346874a61d91842080c",
+      "statement": "app-report.mjs stores only finding counts and severity counts in metrics.json and omits review summaries and finding text, because findings can quote PR code; the comment-level tests assert that sentinel finding text does not appear in metrics.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs",
+          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
+        }
+      ]
+    },
+    {
+      "id": "claim_85a5b377791a425e8d9891bc11748e99",
+      "statement": "report.mjs strips checks and judge details from eval cases before writing metrics, keeps only security finding category names, and keeps only lint finding counts; the lint test asserts that judge reason text does not appear in metrics.json.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf5132152436455a8ca59b3afa438907",
+      "statement": "to-langfuse.mjs sends one OTLP trace per metrics file whose root span output contains only build result, skill gates and eval scores, review verdicts with finding counts, and total cost; its trace ID is a deterministic hash of repository, kind, run ID, and attempt.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+        }
+      ]
+    },
+    {
+      "id": "claim_b70527ba52b04f83bd344d6d3ba7304d",
+      "statement": "On PR close, to-langfuse.mjs writes a merged boolean score with a deterministic ID to all traces for the PR's skill-check and app-check runs, so re-scoring overwrites instead of duplicating.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+        }
+      ]
+    },
+    {
+      "id": "claim_d386f0dfc5d344bf9b9186c46a737dce",
+      "statement": "Langfuse integration is optional: without LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY the script exits successfully without sending, and send errors are emitted as workflow warnings rather than failures.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs",
+          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

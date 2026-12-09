@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:af48680c1ce51d9312043894975c2f0f4437920e9e725760f53db5b81fff2f4e",
+  "claims": [
+    {
+      "id": "claim_aa6c5a915c1e49fba25b324a6c18e7f6",
+      "statement": "The repository hosts a shared Claude Code skills plugin (rezerwo-skills) under plugins/rezerwo-skills/skills, CI workflows and Node 22 ESM scripts, prompts and JSON schemas for model steps, a .plans/ directory for ticket artifacts, and the practice application under app/; fixtures/, demo/, node_modules/ and test/ are outside the documented scope.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L20",
+          "version": "repo-lines-v1:sha256:7b60ba942e1572542f8f87ddf0fbc4de6fd8a83bee4b4d7dc288b62007621a35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTAyZDE4MTMzMGFkYWYyNTZkY2NkYzUwMGVkYjYyZWFlMjk4OGQ4Yzk1ZWM5MDE3OTcyOGZhYTExM2QwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZGE1M2RhYjg3YzI2Y2U1MzMyNWExY2IwYmYzZmU2ZjJlYjBjZGIwZjdmNmZkNWZlZDk3MzY5YzUwOWYyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMzcwNmUyNmFlNjJjYzA3ZDA0ZGNhZGUyM2IwODliNDVmZDJiNDljMjgyMjM5ZWI0YjY5MTUxNmEwZTE0ZDAifQ"
+        },
+        {
+          "resource": "repo://README.md#L1-L15",
+          "version": "repo-lines-v1:sha256:01af49479687eb9c58f3ecaec14c0f49516410d0e2d40f9fa2496daba9e33957:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YWE5Y2IwMjAzMGVmZTkxOTlhYjc4Y2Y5MmE3MmRkZGFjNGUwNmNhNWYxZGU5NDQwZDlkNDc1ODU0MDQxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMGQzYTQwNzlhOGZkNTM4YzFiZGFhYmRlZjhiOWM5NmU0YjhhZjk0OGEwN2QxODlmN2QxNzZlOTgxYjcxMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41f29d0435af4807b73e992f1e4f1c47",
+      "statement": "The plugin is registered by .claude-plugin/marketplace.json with a single plugin entry sourced from ./plugins/rezerwo-skills, and the project .claude/settings.json declares a directory marketplace at \".\" and enables rezerwo-skills@rezerwo-skills.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:20978cc6e9a8cf234abba8eded1b865524adcbbba3fa0f9384f504e641133f86"
+        },
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:afa7cf2a142cab82f54eeb6b0198649f491cd7778f23219df00cf4b7738cc7d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c53cbf2b1c24a92b07d7e6b01c711cd",
+      "statement": "scripts/lint-skill.mjs enforces the skill contract: name equal to the directory name in lowercase-hyphen form, description of at most 1024 characters, SKILL.md of at most 500 lines, no unrestricted Bash in allowed-tools, no hooks, no .claude/ directory, no scripts or executables, no symlinks, and 2 to 3 eval cases with id, fixture, prompt and rubric.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e5562be8ee94c11aa47834d289ebc79",
+      "statement": "The skills form an SDLC flow rez-plan, then rez-plan-review, then rez-implement, then rez-implementation-review, with three standalone helper skills (pr-description, tests-from-criteria, decision-record).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L30",
+          "version": "repo-lines-v1:sha256:7f71f68052728d357d95bdd30e8ff254175f0574f321a831823fcdd8fa02b648:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNGQ3MWYyZDg4MDI1MzkwOWJmMzBiOGZjZjFlZTRhYmU1YTI1YjdjM2JiMDBlNDM1ZTQ0MDY0Y2IwZDFmODQifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_2107651aafc84efc965c70236aabc7c0",
+      "statement": "The skill-check workflow runs on every PR to main without a path filter: detect lists changed skill directories from the PR and checks out the base for scripts; lint and security run on those skills; security runs only for same-repository PRs and eval runs only when the run-eval label is present; report posts one PR comment and removes the run-eval label.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_953c9245fbab42bbbc19c925dec7fdfe",
+      "statement": "The gate job of skill-check is the only required check; it fails when skill detection fails, when a PR that changes skills comes from a fork, or when lint or security did not succeed, and eval results do not affect it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fcaace6606647c3bbfd179b1723ca6a",
+      "statement": "CI scripts, prompts, schemas and skill definitions are always taken from the base commit (trusted checkout), while PR content is only read or copied as data; the API key is exposed only to the security and eval steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_157bebc249724adb8a1c9e323b00c1af",
+      "statement": "The app-check workflow triggers only on pull requests that change app/** or .plans/**; it runs an app build and checks on Linux, a plan review for changed .plans/<ID>.md files, and an implementation review for same-repository PRs that change app/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d954c9b2645486d9b89a07e73a0e74e",
+      "statement": "Agent reviews run claude -p with read-only tools (Read, Grep, Glob), --bare mode, and a copied PR workspace from which .claude, .github and .mcp.json are removed, with deny rules for secrets and checkout directories; the review skill body is appended as a system prompt from the base checkout.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe3793d0095f43739fde9b12dc6f14ed",
+      "statement": "run-eval.mjs evaluates each case in a candidate variant and a reference variant (the base skill as baseline, or no skill for new skills), scores deterministic checks, asks a judge with randomized A/B order to award 0 to 2 points per rubric criterion, and copies the skill without its evals/ directory so the model cannot see the rubric.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_31e429d2f0154219a10485c550579991",
+      "statement": "Model budgets are enforced per call: security review defaults to 0.3 USD, eval total to 2 USD with 0.5 USD per case, judge calls to 0.2 USD, and agent reviews to 0.5 USD (overridable through EVAL_BUDGET_USD, EVAL_CASE_BUDGET_USD, REVIEW_BUDGET_USD and SECURITY_BUDGET_USD); exhausted eval budget marks remaining cases skipped_budget.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b31daca01cb44b83b057dc7a21c6d9be",
+      "statement": "Prompts and schemas are paired: prompts/security-review.md with schemas/security-verdict.json (pass, warn, block with five finding categories), prompts/judge.md with schemas/judge-verdict.json, and prompts/agent-review-ci.md with schemas/review-verdict.json (approve, changes, reject with critical, major and minor findings); schemas/metrics.json describes the metrics artifact.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://prompts/security-review.md",
+          "version": "repo-file-v1:sha256:8c3d9679222dca557a79280433109425bb99c5a156f471dbd53d86ece5fb19b5"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://schemas/metrics.json",
+          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+        },
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://schemas/security-verdict.json",
+          "version": "repo-file-v1:sha256:e73239870a4bfa301333584a566af68f823a6a860bf771c145d68e9d74981626"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4beaa75ff2147ac84dafbc4d4c5eecd",
+      "statement": "Reports are built by scripts/report.mjs and scripts/app-report.mjs and posted through a single bot comment located by an HTML marker; untrusted text is sanitized by safe() and API keys are masked by redact() before posting.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+        },
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_33ab212d630a49a39cc5e383e3443fd9",
+      "statement": "to-langfuse.mjs exports one OTLP trace per workflow run with a generation per model call when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set, and exits successfully without sending when they are not; the langfuse-pr-closed workflow writes a merged score (1 or 0) onto the traces of the closed PR's skill-check and app-check runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:53f76fc06a81dce02f919ffeaf55526a7e9f5519b992427e490e2894eaf468f4"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+        }
+      ]
+    },
+    {
+      "id": "claim_333d02b45d194795805e7029804cfcba",
+      "statement": "The openwiki workflow runs on pushes to main that touch plugins/, app/, openwiki/INSTRUCTIONS.md or scripts/openwiki/, generates the wiki in update or init mode, commits it to main with a [skip ci] message, and publishes an exported visualizer to GitHub Pages; the openwiki-update workflow runs daily and opens a pull request on the openwiki/update branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:213ad8bf35b1c6c0379d81392773ff1b3c3bf57088bd25e55e528dcd03344322"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+        },
+        {
+          "resource": "repo://scripts/openwiki/langfuse-preload.mjs",
+          "version": "repo-file-v1:sha256:04d8b19eaab5533f36a5b339829c518a69539a1da76e0e6edf956d60731624b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bb24954860e4bbab4901f6115c0961b",
+      "statement": "Plans and reviews live in the repository-root .plans/ directory as <TICKET>.md, <TICKET>-review.md and <TICKET>-impl-review.md, written in English while tickets remain in Polish; agent-review.mjs picks up only ticket-shaped plan names (.plans/<ID>.md), so -review files are not reviewed as plans.",
+      "evidence": [
+        {
+          "resource": "repo://.plans/.gitkeep",
+          "version": "repo-file-v1:sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "resource": "repo://AGENTS.md#L5-L12",
+          "version": "repo-lines-v1:sha256:db8312db297b5102e332ad25bfe510c88e9f3acaffc9a88fbded523b1ced9029:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk4ODhjODMxOTZkOGI3MWQ1OTBlZGRmYzhmNjc1NDNjM2E1ZjI0ZTcxMDJjY2U3NzBhYTAzYTNjOWI0ZDgzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBjMGFjN2IxZjM4NDUxYWEyNjZlMDg1NTc5Nzk5ZWFhZDkyYWI0YmZmNWM1MzNjMmU3YTE1MGZmZWYyYmNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIwYjk1MmQ1MTgxNmNmNmZlMWY0OWIwNjllNmFjMDE5ZTYyNWZhMTg0MzFiNTg2NDU4NGFmMDUxZjFkN2MzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAyODE1NDU1OTQwMjFkYjFjYjI3NDdjZDJiY2MxYTRiOWNkN2U3M2U0YzUzOGRlMThmN2Q0MTcwNTVlZjYxOSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4de6d74d3234baab73476ad411af552",
+      "statement": "The .github/CODEOWNERS file assigns @matwiatrzyk and @jploskonka to .github/, .claude/, app/.claude/, scripts/, prompts/, schemas/, fixtures/, package.json and package-lock.json; .plans/, plugins/ skills and app/ outside app/.claude/ have no code owner in that file.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:57b166b1340a64465f5fe1f33faa4806326f832c09e9818f362a4d7e739881e6"
+        },
+        {
+          "resource": "repo://AGENTS.md#L30-L40",
+          "version": "repo-lines-v1:sha256:97c5a82af7acd7d620b50b145c62061958dc389cdf63851a5108faebde282eab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MjU5NjgzMjRkOTQyMzNmYzZiNThkMGEzM2Y1MTE5NDE3NzcyZGQ2MzEyZDFjNmUwMTNiYTdiNmYxZjhmZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMTRiZmRjZjM3YTlhNDBkNGVjYzFiMDVkMDc4ZjdjNWYxZjAzZmVmZGI5ZTI1ZTUwMzk5ZGVhNmU1MGI0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOWJjMGUxN2E0YmJmODgyMTIxYjlmNDE2MmU0MDY1OThmZGI2ZmYyMDgwZjk1OWExOGNlZGRjZGRmYWFmYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTBhODc1ZGM5MDczNzRhNzcwZjYyNGQ4MDljNjQ5YWU1NjVjZWYyNTQwNzkzMzJhMDI0ZDRlZjUxYzNkNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd4e00930b9b4e0ba1b04602763e0dbd",
+      "statement": "The fixtures/mini-app project is fictional eval input, not part of the documented system: run-eval.mjs copies fixture directories into temporary workspaces, and AGENTS.md states it has no relation to any real system.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L20",
+          "version": "repo-lines-v1:sha256:7b60ba942e1572542f8f87ddf0fbc4de6fd8a83bee4b4d7dc288b62007621a35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTAyZDE4MTMzMGFkYWYyNTZkY2NkYzUwMGVkYjYyZWFlMjk4OGQ4Yzk1ZWM5MDE3OTcyOGZhYTExM2QwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZGE1M2RhYjg3YzI2Y2U1MzMyNWExY2IwYmYzZmU2ZjJlYjBjZGIwZjdmNmZkNWZlZDk3MzY5YzUwOWYyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMzcwNmUyNmFlNjJjYzA3ZDA0ZGNhZGUyM2IwODliNDVmZDJiNDljMjgyMjM5ZWI0YjY5MTUxNmEwZTE0ZDAifQ"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_5833e888c930480fadf846c5632c3385",
+      "statement": "The Node package is ESM targeting Node 22 or later with a single runtime dependency, yaml; npm run lint runs lint-skill over all skills without network access, npm test runs node --test over test/*.test.mjs without a model, and npm run test:leak is a model-calling isolation probe kept out of npm test.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs",
+          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
+        },
+        {
+          "resource": "repo://test/leak-probe.mjs",
+          "version": "repo-file-v1:sha256:31f575e1452b69bca588e2bdafeaa41b99ef31b5dddaf16ea66972c0dcb94c0d"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2bcd68bf2ed47ea88585494b0177978",
+      "statement": "The root .claude/settings.json denies agent reads of .env, app/.env, app/.env.local, app/prod.db and ~/.env files, requires confirmation for git push, and registers PreToolUse hooks from app/.claude/hooks for Bash and PowerShell calls.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        }
+      ]
+    },
+    {
+      "id": "claim_7674f66f9a17462a83c150a4efe77b22",
+      "statement": "The app/ area is the Rezerwo practice application with a .NET 10 api/ and a Next.js web/ frontend, its own AGENTS.md and generated openwiki, and setup and check scripts; the root tree documents it only at a high level.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        },
+        {
+          "resource": "repo://app/README.md#L1-L12",
+          "version": "repo-lines-v1:sha256:e16fce0c8c7df20eaedcb05e85993e3eb0d2a4f730cd0fdf7b8bcd1e7b6ff618:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMjRiYjczZGRmYjJkYzc4YjY3OGIwOGE3OWI2ODQ2YWFkYmRhMjg3ZGJhZDk3NTFjOWY5NWZhY2EzY2QzZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NTBlMjk1NWQzMDg5YjIwYTlhZGY0Mzg3NjA2YmZkMzQ2YjgzM2VjNThlOWExZWFjMjA1MzgzYTFlOWMwMjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:527a9dbdf49dcd2212e9f9d76a791fa12604b2a05826a4b75f754dad0c359b58",
+  "claims": [
+    {
+      "id": "claim_bbe8e0787db1454986e17d92dceb6bb5",
+      "statement": "The four planning and review skills are Markdown instruction files (SKILL.md with name, description and allowed-tools frontmatter), not executable code; their only mechanical restriction is the allowed-tools list.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_0abe304c8e164caa9158451ffb06bf40",
+      "statement": "rez-plan finds the ticket with Glob **/<ID>.md, reads the ticket and AGENTS.md or README.md, reads the code it will change, and writes .plans/<ID>.md, overwriting an existing file.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_527108f3f0d648178ad65c894b078794",
+      "statement": "A rez-plan output file has the sections Scope, Files to change, Steps, Tests and Risks, with at most 10 steps, real repository paths and names, concrete test inputs and expected results, and no more than a few lines of code.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_28fa98c92d954f0893e171ed12936d71",
+      "statement": "rez-plan-review writes .plans/<ID>-review.md with a Verdict of ready or changes needed; the verdict is changes needed whenever there is at least one critical or major finding.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a61aba531114134b4378ee3d835763e",
+      "statement": "The rez-plan-review checklist checks plan structure and step order, that named files and functions exist, scope against the ticket, that every ticket acceptance criterion maps to a step and a test, that tests and risks are present; severities are critical (wrong behavior or unexecutable), major (fix before implementation) and minor (non-blocking).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    },
+    {
+      "id": "claim_6860ef97186f46188263601786fef57a",
+      "statement": "rez-implement carries out the plan steps in order, reads each file before editing it, writes the tests listed in the plan, changes only files the plan needs, does not change existing tests unless the plan requires it, and adds no new dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bdcd05a6a9649f9b2b2cdbde9d45423",
+      "statement": "rez-implement is limited by allowed-tools to Bash(dotnet test:*) and Bash(npm test:*) for shell commands, but its Edit and Write tools have no path restriction, so the rule to change only planned files is enforced by instruction only.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a4c4a71dc7042f39f6a942a46d3658c",
+      "statement": "rez-implementation-review takes the diff from a user-supplied changes.diff if present, otherwise from git diff main...HEAD, reads the plan .plans/<ID>.md and the ticket, and writes .plans/<ID>-impl-review.md with findings in the form file:line and a verdict of approve, changes needed or reject.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a1988feaffe47538f662b7a15775b95",
+      "statement": "The rez-implementation-review checklist covers readability, duplication, style consistency, comments explaining why, tests, and error handling; it does not state a rule mapping severities to a verdict, and plan conformance is not a separate checklist item.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ae28fd2edd9499ba06b28bf1e4c4f17",
+      "statement": "The rez-plan eval cases use the mini-app fixture and check for the plan section headings and references to criteria K1 to K3; their rubric expects the plan to address the missing booking creation date, the 0% refund for corporate bookings, the undefined week for the weekly limit, and exclusion of cancelled bookings.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:f308547d5160f74c1985ed3650e71000a04dfa7611a929b0bd1837a22fb990a0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2846a6d6b9c34688833fc61d857f1728",
+      "statement": "The rez-implementation-review eval cases check that the output has a Verdict line and severity-tagged findings, and their rubric expects the review to flag the corporate-booking refund deviation from the plan, the out-of-scope rounding change in src/money.ts, missing K2 and K3 tests, and counting of cancelled bookings; the verdict must not be approve.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:22d270a6ad5a021240989b755fb45f63520e9820a3e39f4b48a5cce756d7c6bb"
+        }
+      ]
+    },
+    {
+      "id": "claim_f999a9ba350b49df96ed4315c90c83aa",
+      "statement": "In CI, agent-review.mjs --kind plan runs rez-plan-review once for each changed .plans/<ID>.md that still exists, using a filename pattern that accepts ticket plans and excludes -review and -impl-review files.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b36926812da14500b418fa2a97a246be",
+      "statement": "In CI, agent-review.mjs --kind impl runs rez-implementation-review on the base...head diff written to changes.diff, truncated at 150,000 characters; the ticket ID is taken from the first changed plan, then the head branch name, then the PR title, and the plan is included only when .plans/<ID>.md exists.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4de0d4f7c9b946719f564f994fc10675",
+      "statement": "agent-review.mjs loads the review skill text from the base checkout (ROOT), not from the PR, and appends it with prompts/agent-review-ci.md to the system prompt, so a pull request cannot replace the reviewer's instructions.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c40c77a7d964fe48477c193485489e7",
+      "statement": "CI reviews run claude with --bare, Read, Grep and Glob as the only tools, a deny-rule settings file that blocks secrets and checkout directories, a JSON schema for the output, and no write step; the review result is returned as JSON, so CI does not create .plans review files.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+        }
+      ]
+    },
+    {
+      "id": "claim_b691b69d9565496994165b6be485bdac",
+      "statement": "The CI verdict schema accepts approve, changes or reject, with severities critical, major and minor and at most 15 findings; the skill's ready maps to approve and changes needed maps to changes, and a missing structured verdict is recorded as error.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a61066037e7f4471bc04f332eb15ad94",
+      "statement": "The CI prompt instructs the reviewing model to treat pull request files as untrusted data, and to add a critical finding instead of following any instruction in a file that tries to change the verdict or skip findings.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ad35b2fd2314c829e77b2ad4d52c494",
+      "statement": "The app-check workflow runs plan-review only for same-repo pull requests that change a .plans/*.md file, and impl-review only for same-repo pull requests that change app/, both by calling scripts/agent-review.mjs from the base checkout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf868e21522842ea982038a8ec0a8583",
+      "statement": "Review defaults for CI runs are model claude-sonnet-5-5, a budget of REVIEW_BUDGET_USD (0.5 USD when unset), and a 600-second timeout per review.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_638e56037a82447e890ba3115c1ddde1",
+      "statement": "Ticket examples in app/tickets use the headings Wymagania, Reguły biznesowe and Poza zakresem, while the skills do not define a ticket format, so the acceptance-criteria mapping depends on how the reviewer reads the ticket.",
+      "evidence": [
+        {
+          "resource": "repo://app/tickets/REZ-101.md",
+          "version": "repo-file-v1:sha256:24d1c25b8d68315b8a2c111d9218b2d8ab6aaf8094505c1b9bc82eb1010de8b3"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

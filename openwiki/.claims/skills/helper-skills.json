@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:89a7feee838d8f014b4fec4e6869c3c8bcfeb2b624e37fd36a19f15d351d7b55",
+  "claims": [
+    {
+      "id": "claim_f22a023ea484446ead447762b1133ec7",
+      "statement": "The pr-description skill takes a diff (a named file such as changes.diff, or git diff main...HEAD) as input and must produce a PR description with a title line '[obszar] imperative verb + change' of at most 72 characters, followed by the sections Co się zmienia, Dlaczego, Jak sprawdzić and Ryzyka in that order, capped at 2500 characters.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
+          "version": "repo-file-v1:sha256:b8d9df39c72c70833d0e4e3e042a27d2dcf02764d1afd25019919d4e02cc30b7"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f6d8df44fad4ce4a887c8e8090601ef",
+      "statement": "The pr-description skill must describe only changes present in the diff; when the reason for a change is absent from code and comments it must write 'Powód: do uzupełnienia przez autora', and its Ryzyka section must consider pre-existing data, API clients and user communication.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
+          "version": "repo-file-v1:sha256:b8d9df39c72c70833d0e4e3e042a27d2dcf02764d1afd25019919d4e02cc30b7"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e9f75c7519b45b8ac06e8276aa28075",
+      "statement": "The pr-description eval cases use the mini-app fixture and deterministic checks for the bracketed title regex, the four section headings, checkbox steps and a 2500-character limit, plus rubric items on threshold and rounding changes.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:279c551eee7c0444aa50d94bdcb94613e7548c098cae3abba44f4122349fcd1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e8fa98c68444c0e966ed20ac02a997a",
+      "statement": "The tests-from-criteria skill reads a file of numbered acceptance criteria (K1, K2, ...), may read related repository code to align names and values without modifying it, and outputs Given/When/Then cases headed 'TC-<criterion>.<number> [pozytywny|brzegowy|negatywny]', a '## Pokrycie' table and a '## Pytania do analityka' section.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md",
+          "version": "repo-file-v1:sha256:5c5795b2cddaae1723ff976c52e7bff1677aefcfa4dd13b8b46939c38c5f1938"
+        }
+      ]
+    },
+    {
+      "id": "claim_d01ba3d6e28c4fefac8d625fde9dc779",
+      "statement": "The tests-from-criteria skill requires at least one positive case per criterion, boundary cases exactly at and just beyond any numeric threshold or limit, negative cases where a criterion forbids something, and routes any unstated requirement to the analyst questions rather than to test cases.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md",
+          "version": "repo-file-v1:sha256:5c5795b2cddaae1723ff976c52e7bff1677aefcfa4dd13b8b46939c38c5f1938"
+        }
+      ]
+    },
+    {
+      "id": "claim_278b2cf8404a4b6fa81800d2447d497d",
+      "statement": "The tests-from-criteria eval cases check the TC heading pattern, the Pokrycie and Pytania do analityka sections, a coverage row for criterion K7, and at least one [brzegowy] case, with rubric items on 12-hour threshold boundaries and a two-reschedule limit.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/tests-from-criteria/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:1e4cd2f899b29025d8efb66440c5236e533877b2644fda6e5d2ebf0ab7b5a47a"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f7350fa57f5403e8917e902d5f7f305",
+      "statement": "The decision-record skill turns a meeting note, chat thread or decision description into a single ADR whose title is '# ADR-NNNN: <affirmative decision sentence>', with Status, Data, Uczestnicy metadata and the sections Kontekst, Rozważane opcje, Decyzja, Konsekwencje and Kiedy wrócić do decyzji, capped at 4000 characters.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ad0f6dedb724e448ba79592f858c7ea",
+      "statement": "The decision-record skill numbers the ADR by taking the last number in docs/adr/ or adr/ and using the next one, defaulting to 0001 when neither exists, and writes missing required data as 'Nie ustalono' instead of guessing.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        }
+      ]
+    },
+    {
+      "id": "claim_01909c4a839b4b128748d8978165d0d1",
+      "statement": "The decision-record skill returns the ADR as its reply and writes it to a file only when the user explicitly asks, although its allowed-tools frontmatter includes Write.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f225e617a51462b9610bb19f36766f1",
+      "statement": "The decision-record eval cases check the ADR title pattern, the Konsekwencje and revisit sections, and rubric items requiring rejected options to be kept and no date or participants to be invented.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:0d0e86082fa7efbb68cb213b59411018e2a2af2855b38d3d2fa931b02ea9498b"
+        }
+      ]
+    },
+    {
+      "id": "claim_9007402dc57241998aa41ad8aad5de86",
+      "statement": "The three helper skills are standalone in the repository: the README places pr-description as the final step of the ticket flow after rez-implement, while tests-from-criteria and decision-record are listed only as helper skills outside that chain.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L26-L70",
+          "version": "repo-lines-v1:sha256:f41554730b3be84b81a727fbbd2dc6ccbbe9bdad97ff8d67792978ce6f4e8604:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWZkNzY1Zjk2ZjM2ODhkODkzZWI4NjZkMWZlYTgzYzJlNmEzODZjNzVhYzNhYjAwMzJlNGM4NTg4N2RjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzg4M2E5M2QzZDdkOGEzNWFhZjIxZTNjYmM2YzZkOTRjZGQ3M2U5NGJjMWYxOTg0YzJkMmZiMTdmZDdlODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ebd3f34200f4d669b5b42249726d48c",
+      "statement": "The test suite requires the pr-description, tests-from-criteria and decision-record skills to pass lint with verdict pass on main.",
+      "evidence": [
+        {
+          "resource": "repo://test/lint.test.mjs#L26-L35",
+          "version": "repo-lines-v1:sha256:67cc98f5700f6caef269a97462578f46840f962e3402465af47754815b88cbbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1Nzg2NzdlNTI2ZDFiMmUyMTRmNTY5MTkyMjU1ZTVlNDlhNjM3YjkzMDFmZTkzNjhkNjhhZjA0Y2E5ODI0NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZjMzOGFlZDQ1MDcxNjEzNzUxZDA3OWJmY2VmYTYxYWU2MGNmNmNlNmIwZWM0ZTNjNTc3MDcyZDRkNWVjOGEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

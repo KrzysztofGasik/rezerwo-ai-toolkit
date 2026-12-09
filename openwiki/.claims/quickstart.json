@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c306011842fbc71d416403f7a32e9d17951284e32b58f617766c7e562d0b8581",
+  "claims": [
+    {
+      "id": "claim_e6061beb385249b8b26e53bc15e64f37",
+      "statement": "The repository is the rezerwo-skills workshop set: it contains seven skills under plugins/rezerwo-skills/skills/ (rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record) plus CI scripts, prompts, schemas, plans, and the practice app in app/.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L20",
+          "version": "repo-lines-v1:sha256:cd7232afe586aa2ea969b18de1398bebce1ca6b14d9f8589f23f988f28abb59c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YTE1NjM0ZTAwOTcyZmZlNzYyNDgxYjdjOTg4MTU2OWZhOGIzNWEzNzhkYjI0M2YyMzE5NmFiNjMxNzA1NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YTZhYWMzYmYwNzI1NzQ4NGE1YWM0ZGJhOWNjNjUzNGJiOWUyNjcyZDg2OTg0OWRlNjc3MGVhMTI4YmJjM2QifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_f74fcbb83e2f416ead3170a0346596d6",
+      "statement": "The skills are published as a Claude Code plugin: .claude-plugin/marketplace.json points to ./plugins/rezerwo-skills, and the root .claude/settings.json enables rezerwo-skills@rezerwo-skills in this repository.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:20978cc6e9a8cf234abba8eded1b865524adcbbba3fa0f9384f504e641133f86"
+        },
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:afa7cf2a142cab82f54eeb6b0198649f491cd7778f23219df00cf4b7738cc7d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3534fa4138fe422c8f4fa60e4f9fce60",
+      "statement": "The skill-check workflow runs on pull requests to main and chains detect, lint, security, eval (only with the run-eval label), report, and gate; the gate fails for pull requests from forks because they have no secrets for the model-based security review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:7e10e5ec990fb9fd71cd70c1cb416080d197bf3d066a0cbe69a3bda19a18e7a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYWM2NjUyNzM3NTI0MTY3Y2JlYTI4NzIyNTI2Y2RkNzg4NThlMmEyNzc4MTY3ZjE4NzRmZTE4YjQxNmJhOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjNjOGU5NzIxYTc0MGU4YThmZWIwMmU1N2VkYTQ5NTE4YzEwZDYyOTNlZmIxYWRkYzQ3MGE4NzE1YTI4OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YmY4YWIyNmRkNmI2ZDNiMTkwZGJiNjFkYzA0OTVlYTY2Y2M2MTExNmRjYjQzZDIzM2FiMTZhZWEyMGJiOGMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L230-L265",
+          "version": "repo-lines-v1:sha256:58207de06952853e6e910888de42bd3c99b931e766034626b68ab5c5a53c962d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOThjMTIyMjljMTQ0ZTkyMDM2N2Y1NWRhMDhkOWM3NDNiMDIyMGEwMmQ1YWJiNDI2ODIxNGNkYWMxNmQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9fa0ff697ea4da8a42a7b26446bb969",
+      "statement": "CI takes scripts, prompts, and skills from the base commit of the pull request (checked out as trusted/), and reads the pull request head only as data (checked out as pr/), so a pull request cannot change the scripts that review it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L1-L12",
+          "version": "repo-lines-v1:sha256:4302df352b4041cc7abc820607a096754316f87468ff86295de5ae7a88ccefcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4M2RhNTQ1YTZhYzZhZWQ1ZGU3YzIyZWZkNThkMzZkOWM1ZWYzMmMwNGMyNDBiN2QyNDgwMDFkZmJiZDNmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzN2IzY2I4ZDk4NmFiMTUzYjNjYTRiZTFmNDlmMjFkODA3ZDY2NGI0MTExZWMzNmVlM2JmMGQ1OGIyZDBiZWUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L1-L12",
+          "version": "repo-lines-v1:sha256:6e6d6d161f576fdb4b9c08c7e79e16904d974f659fbf7fdaabb831fc356de128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYWM2NjUyNzM3NTI0MTY3Y2JlYTI4NzIyNTI2Y2RkNzg4NThlMmEyNzc4MTY3ZjE4NzRmZTE4YjQxNmJhOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OTNiYWUxNzUzNzg4ODlmYjc2NjM2MjYyNzg5ZTBhMzU5ZGQyZjYwYTY5YzYwNjNlNjRiMTMyNzkxYzQxNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZDhkOWE5Mzk2NDNmNTg0MWNhOWIwMTBkYzZjNDY2ODYzMjg3ZmFhMjJkZWJjOWM3OTEyZTk4ODE2OWI0YjMifQ"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_637a80a954274b35a67610128bb6bed6",
+      "statement": "The app-check workflow runs only on pull requests that change app/** or .plans/**; it builds and checks app/, runs an agent plan review and an agent implementation review, and posts one report comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:ba068a0db106e773b387e0971a59b813779d0aaec766dc87cd8db7bd9da26791:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjNjOGU5NzIxYTc0MGU4YThmZWIwMmU1N2VkYTQ5NTE4YzEwZDYyOTNlZmIxYWRkYzQ3MGE4NzE1YTI4OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YmY4YWIyNmRkNmI2ZDNiMTkwZGJiNjFkYzA0OTVlYTY2Y2M2MTExNmRjYjQzZDIzM2FiMTZhZWEyMGJiOGMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L60-L120",
+          "version": "repo-lines-v1:sha256:ff9d82a5444e7db308fa6b3ce33941073c80749d866831afcf2d6451a481cb49:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTc0ZmQyNTVjZTU2NzBiNDc4YWYwNDZjZDQzYzY3MzRmMjA2NTljZDExMjM4NWY3NTMzMDc1ODNiZmNkZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNGIwNzQyYTFhMGU0NWMwODkyZTRhY2NiMzdhMjBhZTk4MTlmODUxOWUxZTA5YTk0NTBiNTdmNzNhYzZiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YzMyNWJiZWM3MTZmYzgwMDNhNWQwZGZhZGQwNGI4NmM5Y2FkOWE5MTllY2RmMzViOGNhYjhhM2FmOTM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzY2QzNzc3NmU1NWUzMTk4NWEwZjJjNzUwOTVjYjBlNTdjYzZjZjU2MjVjOWM4OTY4YTI3OTE2MTIwNTg4ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d38504d0daa43078d3dea91fa7566af",
+      "statement": "The openwiki workflow regenerates the openwiki/ directory on pushes to main that change plugins, app, openwiki/INSTRUCTIONS.md, or scripts/openwiki, commits it to main, and deploys it to GitHub Pages; the scheduled openwiki-update workflow instead opens a pull request each day.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:1eb137ceaf99258446e05dfc0f2ffe702bb4688f297bfc4aaef6398bf60ff55a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZTQ3ZmVmMmJkOGY5OTE5MWRlMzQzN2UyNWNiMTM2OGVlNzg1MWZkYzk4ZGMyN2UxZWJkMGQzOGZkZDdhMDcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:0d97031b894c95d511968821fe0f411d25899c8d1fa70aacdb2dad15430edcac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNmMwOGI4ZWEzNjM5ZDJlNTEyNGU3MDg2ZGE2M2Q0MzA0NzZiYjZmMDY3N2MyOTQ3NjAzZDU3NjY1MjAwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWZlMjRkYWYzNGQxYjVjZjgzZmNhYTNmNTZhYTRjMTA3YzA1ODAzOWM4NTdiY2I2ZDUxNmQ2MjE5NDdmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZmExMzU0ZTUwYTBlMjY5ZTBhZDMwNTQyYWMxZDFkMGFjMTJkZWU1OTA1ZDJlYmIyNjhkOTQyNTk4MDljOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b431e68bc3a4484daa7bf03221323455",
+      "statement": "Generated OpenWiki pages must not be edited by hand; changes go to source files and docs, and the wiki is regenerated by OpenWiki.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L38-L47",
+          "version": "repo-lines-v1:sha256:aac27facb025388194c6bbc54957879c04324d339a5cc593482930e8865d3087:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MWRlYTI4NjMxOWNjZDllNDA3MTkxOGI3NThiMWIwNTI4ZjYxNmRkODk5ODQ1MzdiYzRjYTEyYTI4NGY1NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNTE2OTkyOWE5YjIzYTliMDAyYmIxOTAzYWEwN2VjMWRhNDgwNWY2N2UxMjUwZmM2Yzk0ODA5ZjMyZTBjN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b0803a4d2234a5aad14811c3f851736",
+      "statement": "Local verification needs Node.js 22 or later; npm ci installs the single dependency yaml, npm run lint runs the static skill linter without network or model, and npm test runs script tests without a model, while npm run test:leak runs a model and costs about USD 0.2.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L18",
+          "version": "repo-lines-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L1-L6",
+          "version": "repo-lines-v1:sha256:af36c6587f581d764c25cea244d69b3e5778d5862144adc96c55155b0ec8e0a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MzYwYjQ5YjI1YzFiMTkzMDI3NzBmYzJhNzNjNTgwZjMwNGQ5YzU2OGMyZmFhMzM0M2Q2NjAxMGY1OTg3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjYjE2NmYxYjI5ZjQ1NTBlZWY1NzZkYjM5ZjllOGI4OGJhMDM0ODgyMWExYzZjZWU1ZjM5NDUwZjRkY2ExOSJ9"
+        },
+        {
+          "resource": "repo://test/leak-probe.mjs#L1-L6",
+          "version": "repo-lines-v1:sha256:b2defb87665c4d3613bb8e685e9703ca7be32a55d7434798f4370536faef0584:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxMjRlNzk0OTgzNGNkMzUwZjMxNTNiZjMwNDNkMzYwODU3MTAxOTU5OTczYTU3OGQyMjIzMGZiNzVlNjUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI3N2Y0M2M2NGYyNzY5ZmM2NWRkYjdhODcxNTZjMmE2MzkxMDk5MmIyYWMyODBhMTNiMmYwMTVlNDkzMmQ0NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8c0c0d8d09441b4bc647ad29f4bf444",
+      "statement": "The security review, eval, and agent review scripts call Claude models and are budget-limited, so they need Claude Code or ANTHROPIC_API_KEY and cost money when run locally.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L120-L140",
+          "version": "repo-lines-v1:sha256:38af75b57aefbac893182a6d7173aba5284ced53b0bbd760b87b4a6f933af88f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2NlNjc3ZWIxYjk1MzExNzg3ZjkxNjE5NzIxNzBkOTJhODA3MjEzYTVmY2EzZjFlMDg5NjI0NTZlM2Y0ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDM3OGZhZjg0ZDNhMDEzOWE3NGI3ZjBmMjU5N2NmYjNkYmUyNzcyOWRmNjFhN2U4NzU0MzVjMzcxN2IzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNGRlMTkzNTI0MmNhYTI1ZjkwNDk0OGYyNGY2ZGNlMzY0NTllM2RiM2E4YWRlZjAyYTU0ZGMwNWMwMzY2NzEifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L1-L12",
+          "version": "repo-lines-v1:sha256:146e7b1016f20c71cd53ff6c6443ef42f855558a57d3678758db9c695baedbe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYWNiYWZiNzg3NGMzNDllMTRlYzg2NDk3YjIzZDJmOTU3ZTNlZDYxZmMzNWQ0ZDZmYWExNzM5MzAxYWQyYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMjZiYTM0N2Q4ZGQ1ZmQ5NTE5ZDhjNDYxYzAxN2RmYjEyYjBiMWFiYTRjZjAxNTk4YzBmYTYxOGZiMjBmNTYifQ"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L1-L8",
+          "version": "repo-lines-v1:sha256:de1a43b4522d5abf46321db729d08fc4fc9be1d654e852ac69769f5afd9b20df:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNkM2RiNmJlNTJmNjBjOWYxMThjZDNhZTdhZmNmNDE0N2VlMGI5YzdlNjIzMmUyODllNTBiOWVkMDVlODZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I1OGNkZjFjYWEzYzE1ZjM1YzQ2OTczOGEwZmE4NDljMTU5YzBmNWI3MWEzODk2ZGY2MjEwNWI2OWM1ZGEzNSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6fbfe2073fb00bf00ae44ea1877c5cfb3d4d81ea3afff6018413f9f57518e354",
+  "claims": [
+    {
+      "id": "claim_7323666e4ebf4ee2946f092bd9dfc36f",
+      "statement": "run-eval.mjs chooses its reference mode once at startup: it uses baseline mode when the --baseline directory contains SKILL.md, and otherwise uses without mode, so a --baseline path without SKILL.md silently falls back to comparing with and without the skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc9e7ab2f88a486e881a65a1419e21a2",
+      "statement": "Each case is run in a candidate variant, where the evaluated skill is copied to .claude/skills/<skill>/ and the evals/ subdirectory is excluded from that copy, and in a reference variant (the baseline skill or no skill), so the agent cannot read the rubric that grades it.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_ade81d9413a34f55bc0287fa31bb0bf7",
+      "statement": "Workspace preparation copies the fixture, applies the case's setup patch from patches/ with git apply, saves that patch as changes.diff in the workspace, and removes patches/ and .claude/ from the copy before the agent runs.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ba9600394f346819a71a19ccca7898a",
+      "statement": "For output @diff, the harness keeps a private git repository outside the agent workspace, created from the state before settings and skill copies are written, runs git with a clean environment and hooks and fsmonitor disabled, and grades the staged diff of the agent's changes excluding .claude.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
+          "version": "repo-lines-v1:sha256:0924b58f1b6664cbc108d9ec67b275e698d23f3a2d3da21ea9f26515ab6da756:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e59738569e2a45c8b0dcfe7c7fedd797",
+      "statement": "The graded text depends on the case output field: the final model result when no output is set, the content of a workspace-relative file (rejecting absolute paths and paths starting with ..; a missing file yields empty text), or the @diff of agent changes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2578c05cd4b040018509fbfeabe60fba",
+      "statement": "Deterministic checks support contains, not_contains, regex with optional flags, and max_chars; each passed check adds one point to the variant score, and the runner itself does not reject unknown check types, which lint-skill.mjs blocks instead.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2511800101e84b84a10d74a2a0e0ed1d",
+      "statement": "The rubric is graded by a separate tool-less judge model call in a blind A/B comparison: the candidate and reference answers are placed in random order, the judge prompt from prompts/judge.md is used, the response must match schemas/judge-verdict.json, and each criterion is clamped to 0–2 points before summing.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a6cd634233a452d8996def8e2df4cbb",
+      "statement": "A case gets status error when an agent run reports an error or the judge returns no structured output; status skill_not_invoked when the candidate ran without error but never called the skill, in which case the judge is not run; and only status ok cases are counted in the summary score totals.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d75685b974844b108aa2dea71ea674ea",
+      "statement": "Budget limits are enforced in layers: EVAL_BUDGET_USD is checked before each case and remaining cases become skipped_budget with budgetExceeded set, EVAL_CASE_BUDGET_USD is passed as --max-budget-usd to each agent invocation, and the judge call is capped at $0.20, so one started case can overshoot the total.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c4355b7de804059b11cf7d212e77166",
+      "statement": "runClaude starts claude -p with stream-json output, project-only settings, no session persistence, the disallowed tools Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, the agent tool allowlist Skill, Read, Grep, Glob, Write and Edit, and a default 300-second timeout that sends SIGTERM, and it collects skill invocations and the final result event.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec39310856a649d092eeb78098d80805",
+      "statement": "Each workspace receives a .claude/settings.json with deny rules that block reads of /proc, /sys, /etc, user credential and config files, .env files and checkout directories from the environment, and block Edit of .claude/**, so the evaluated agent cannot change its own configuration.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d2bd491edba45ff9b1a8edbd8760f38",
+      "statement": "The eval job in skill-check runs only for same-repository PRs with the run-eval label after the security job, uses scripts and fixtures from the trusted base checkout, passes --baseline when the base contains the skill, and turns a failing skill eval into a workflow warning.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_340eb209a5aa46c9b4a1415c1bc1c2a0",
+      "statement": "The report job posts eval results from the summary JSON, removes the run-eval label after the run, and reuses the previous eval section when no eval was requested; the eval is information for authors and reviewers and not a merge condition, since the required gate check covers lint and security only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_37b8a81d60a74b128514d40a1291b0ec",
+      "statement": "The summary records casesChanged when the candidate's evals/cases.yaml differs from the baseline's, so reports can flag that both variants were scored on changed cases.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4eb4df68d274cb0bd4fdf9a48c85a54",
+      "statement": "Harness testing is split: test/ci-scripts.test.mjs exercises baseline mode, the @diff output, and the absence of .git inside the agent workspace with a fake claude binary in the normal test run, while test/leak-probe.mjs checks isolation with a real model and is excluded from npm test because it costs money.",
+      "evidence": [
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
+          "version": "repo-lines-v1:sha256:0924b58f1b6664cbc108d9ec67b275e698d23f3a2d3da21ea9f26515ab6da756:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+        },
+        {
+          "resource": "repo://test/leak-probe.mjs",
+          "version": "repo-file-v1:sha256:31f575e1452b69bca588e2bdafeaa41b99ef31b5dddaf16ea66972c0dcb94c0d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

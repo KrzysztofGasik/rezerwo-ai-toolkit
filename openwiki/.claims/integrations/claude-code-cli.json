@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7ddbfd4be99e3d5217e0ee306f32db023801fc498eb897cc53af626613b35139",
+  "claims": [
+    {
+      "id": "claim_4d1c9044d1d04cd2aa6b954f501affe1",
+      "statement": "All CI calls to the Claude Code CLI go through the single runClaude function, which always passes -p, --output-format stream-json, --verbose, --setting-sources project, --no-session-persistence, and a fixed --disallowedTools list (Bash, WebFetch, WebSearch, NotebookEdit, Task, Agent) regardless of the caller's allowedTools.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L8-L19",
+          "version": "repo-lines-v1:sha256:62bfc6d4716a73166a5e0dcf1f82857f1591941b54fe8d898c9adae552cc89ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YWUzZGUzZWEzNDUzNWM5NTUyMDhkYzcyMDYxNzU5YThkODllYmE4NjExZTQzNzY1MmZlNjRlNTk0MDRkOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxOWY3MjcxZDNjNzdlNjY4MjYxMjQ1NzI3MGQ5OTM1MmQ0MDVmNzg4NDBkYTYxNTQwMmYyNGY3NjdlYmI0ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNDkzZjgxNDZmNzdjNDdmODU1ZThlMGQxYTQxN2RhMTI2NDQ4ZmI1ZjVmNjAzOWMyYzRjZDZkNmUxZDI2OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNjM1ZTc4MjgyMGYzM2Y1OWE1ZjJlNTUwZThiMjYxMzEyOGQ3NWVlNDdjMDJhM2ZkMmYwNjQ0M2YxYmEyNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a16c21c50359404c828995770a4e68ae",
+      "statement": "The --bare, --settings, --append-system-prompt-file, --allowedTools, --model, --max-budget-usd and --json-schema flags are added conditionally by runClaude based on the options each caller provides; --allowedTools is omitted when the allow list is empty, as in the judge call.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L20-L30",
+          "version": "repo-lines-v1:sha256:3c6f28bc17c7e113ab526c7ac215fb95576f074dbaa1fb2f75f295475f6d83f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNzQ4OGU4YjEwODNhOTJmZjczY2UyYzk3MTEyYzc4NmUxZmUxOTFkZmQwYTM3ZDJmM2M5MTFmMDRjYWZkZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZTk3MGU3ZDBhN2RhZGYwNjUwYTcyYjY0Y2IyYzRlMTY0ZmU5ODM2YWQ4YzI0MTE4YmI2MGJhZTAxYjRmMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzMGYzOTYyYjM4NTQ3Y2M1ZTcxYzIzMTBhNTFjZjQ0MTdhOTIyNTYzM2M5YTQ1NjFkNTFlYzdmMmFiM2YxOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNWE5MjE5MmNkZmZlNWE0MTAxMDRjNmYxMjYyZGU3MDU2MWRmYjJiYzI0ODZmMzBmMDFkNGIwMDc3ZTlkNjQifQ"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L155-L165",
+          "version": "repo-lines-v1:sha256:10c753b25839aa88532b99e953edccfcad3433cfe68f22f2e272622ef12da00c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDgzMDY2M2IyN2YwNmRhYjY1ZDVhZDUzYmI5MTE5MDg5MTFhN2RjZGEyNjMxYjBkNWNmMjQxN2VmNjkwNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MjE3NTQyMTY1NzEwNTY5NGQ1MjY1YjBiOTFlNWE1ODQ4NGI2ZmIzYTY3ZjgzNzcxMGRlNzg4YjA3NmRkZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYWViYjg1NDE1N2RmYTEyMjNhYzA4OTljMWZiMTlmOGU4YzI1NjI1OGE1YzQ2MDkxOTdiYTIyYzBmNDViNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZGIzNGQ3N2QwMzQ1OWQ2ZDM2YTRhZjVkNzliOTgxY2EyMGJlNGFmYWVhMDM3ZjI0MjNiNGVkNTU3YzljMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05ea1ab21c9842a599785406adda082d",
+      "statement": "The CLI binary is resolved from the CLAUDE_BIN environment variable with a fallback to claude on PATH; the lint job of skill-check does not install the CLI and receives no ANTHROPIC_API_KEY, so CLAUDE_BIN has no role in lint.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L26-L26",
+          "version": "repo-lines-v1:sha256:3743a9055008a495e21d4f1661a8d8f7efaa05bad2c41419d8faa1b958545fb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc0M2E5MDU1MDA4YTQ5NWUyMWQ0ZjE2NjFhOGQ4ZjdlZmFhMDViYWQyYzQxNDE5ZDhmYWExYjk1ODU0NWZiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc0M2E5MDU1MDA4YTQ5NWUyMWQ0ZjE2NjFhOGQ4ZjdlZmFhMDViYWQyYzQxNDE5ZDhmYWExYjk1ODU0NWZiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYyZGY3ZGViOTZjNjUzNmQ1NzczNmJhZjMwNmJjZmRjZDRhZmQ5MTc3NzdiMmExZWYzOGEzOTEzMThhNzUyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRiMzY5OWMwOWY3ZTVhODA0ZWFlMjdmYWEwYWMzODA5NDczNzJmYWVhOTgzMzY3NzY4YjI1NjU3YTA1ZjBiYiJ9"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4f69af30d3a4ce3a7587536da58a204",
+      "statement": "Both skill-check.yml and app-check.yml pin CLAUDE_CODE_VERSION to 2.1.340 and install @anthropic-ai/claude-code globally with npm only in steps that run the model (security and eval in skill-check; plan-review and impl-review in app-check), with ANTHROPIC_API_KEY set only in those steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_6eac940cb266485cb21db8e57c92fbb7",
+      "statement": "runClaude reads child stdout by splitting on newlines, JSON-parses each complete line, silently skips blank or invalid lines, and keeps the last result event as the final result.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L31-L64",
+          "version": "repo-lines-v1:sha256:2b4a0a430fd5e1287c6daaa8321ebd9eaf35d4fad84a57d6067bc7a64dda9a59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZTZkMWRkYjQ3MjI0N2VkMzU0ZGU4YzJmNmQ2NmRiOTc0ZWE5YjljNzEyYmRmNGIzMTFlNGUxMDdhZDVmMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZjZhNThhYmZjMTdkZWQwNzZmNzc4MzQzNWVmNzNiOTUwM2YxMjY5YjkwZDE1NjVkN2RmODE0N2YwZTNjNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NDgyNGVkNmZhMTY2MGY3NmIxNmM0MTJjNDQ4MDlkY2Q4MTM1OWQ0MDY0Y2EyZTA0OTE4NjJiMTEzYWM5OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4YjYxN2E3NTY3OTMxMDZlYmM2NTMyMzJiM2M5MmM1NjI2MWRiN2ZjYTc3ODkwNmExMmQ4YmEzNmYyN2Y1NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93850f52371d491b92698154e0b12187",
+      "statement": "The resolved object from runClaude takes its verdict-bearing fields from the final result event: structured comes from structured_output, costUsd from total_cost_usd, usage and subtype from the same event, and ok is true only when a result exists and is_error is false; without a result event subtype is no_result and isError is true.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L66-L89",
+          "version": "repo-lines-v1:sha256:72663e788c02045f400025e3f8494132a336f318f62adb0cde27ffa215111ac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOWE4MDAzNzM2Mzc4M2I1OGY5NDc4Njc4MjJhMzJlZDk3Yzk4NmQ4NzkxMzJjODkzNDBkNjU1ZTIyMWYwNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YmZiN2EwNTI2Y2E1ZDM2NzhmY2E0NWIyNGQzNWM3ZDNiNGU3NjI4ZTUyYzY0NmFlYzM1YmIyNDMwNTFlMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzhkNmMzMzQ3MGRkMTRkY2E1NWYzNDQxMGFlMzM2MDJkMTI3YjM2ZjJmYzg0MTc4ZmYzNWVjYmI3MTQxOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3537d70c28b44f40b5c660bb276da676",
+      "statement": "runClaude records skillsInvoked from assistant tool_use blocks named Skill (taking input.skill, then input.command, then input.name), records every tool name in toolsUsed, and collects permission_denials entries into deniedTools; no script in scripts/ reads toolsUsed or deniedTools.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L41-L58",
+          "version": "repo-lines-v1:sha256:412ccb7c435e6e33931272011a2d7744d50b8cc11c459f76bcc31bb9a140677e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZmM1NDU2ZjQxYjdkNGFkNWM1NjcwOTljYTA5NmEzNjhmYmY5OTAxMTNkN2I1ZGExYTliYzBiZDdmYTVlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZjM2ZGEyNmViYzUwNTllZTVjNmY2ZDk2NzgxMTE4NmQ5YTBmNzhhNjBiOTE0MTcyZTMxYmRiMWE4NTUzZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlOGJiN2I0NmU2MDBlOGY5YTBlN2IyYjJiZDAxYzc2MmQ0ODc5YTA4OWYxNjIyZjc3NTlhMDMxZTg5NDNmODUifQ"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_08dee75117e945b48eddaad1f8667f02",
+      "statement": "runClaude kills the child with SIGTERM after timeoutMs (defaults to 300 seconds, while callers set 600, 180, or 120 seconds), and it attaches no error listener to the child process, so a spawn failure such as a missing binary is not converted into a result object.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L86-L99",
+          "version": "repo-lines-v1:sha256:4542f3e544fe064b853b46b100d33d8a27cfae24d7d54684014b26e699b787f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDgzMDY2M2IyN2YwNmRhYjY1ZDVhZDUzYmI5MTE5MDg5MTFhN2RjZGEyNjMxYjBkNWNmMjQxN2VmNjkwNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjZmOTE4NDlmMWU4YzVmMzQ5MGUzM2IwZDA1ODVlZTE2ZWYzNjExNGZlNDdkYjEwY2E5M2IxMDUzOTA4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOTlkZDE3ODQ3OGM0ZTBmY2EwMDQ1ZDg4MmQ5YjAxMGRjYzgzYzVhYzU1YmJjMTEyODhkNTkzNjE0MWM5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGI3OWUzZjVhMmJhODg2ZjljZDYxMGVlNGY5MTRlYTMwOGU1Y2Q2YTM0MWRjMDJlM2U1OGI2ZTcyYjAzNTEifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L62-L66",
+          "version": "repo-lines-v1:sha256:3243bf8988c2c457852a766a858e775b5e86504a1f943e17134a8d3f6f4f57d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg2ZjQ2M2MwZjVkM2Y2Y2RiMTFlZTVjMjkxNmIwNGQyOWM2OWQxOTA1OTY1YmNkMTc5M2FhZjBlMTQxYTYyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U4YmI3YjQ2ZTYwMGU4ZjlhMGU3YjJiMmJkMDFjNzYyZDQ4NzlhMDg5ZjE2MjJmNzc1OWEwMzFlODk0M2Y4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBjNzBkNzQ1MThlZTJmNjdmYTEyNDU5ZTBmNDJmOTJhM2U0NGFlZDhiZWVlZmNiM2U3MDI4Y2JiMTc0MTkyNyJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L7-L7",
+          "version": "repo-lines-v1:sha256:26aab7dc8d3e5f5accbc6f584d472ff94cf0d8a329ec4080c8a957d05cd7863b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhYWI3ZGM4ZDNlNWY1YWNjYmM2ZjU4NGQ0NzJmZjk0Y2YwZDhhMzI5ZWM0MDgwYzhhOTU3ZDA1Y2Q3ODYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZhYWI3ZGM4ZDNlNWY1YWNjYmM2ZjU4NGQ0NzJmZjk0Y2YwZDhhMzI5ZWM0MDgwYzhhOTU3ZDA1Y2Q3ODYzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQyY2EwOWFlOWU3NTRkMmZiYjNjMDNlZjUwZjRhOTNiYWZlYWYwMDQxZmU0MjllYzkyZjYyYTQ1MTRiOTExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5YTJkZDYxZDg1MDQ3NDc0NzQyOWU4OWJlNDIxNjNkZDI1MGIzZjUzYWQxYzViNTYxMGJkMTExNjNlOWNlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bb8a9c448bf40229b820e89755b3608",
+      "statement": "agent-review.mjs runs claude with --bare and only Read, Grep and Glob tools, in a copy of the PR checkout with .claude, .github and .mcp.json removed; the review skill body from the trusted base checkout is written to a prompt file outside the working directory and passed with --append-system-prompt-file.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L46-L66",
+          "version": "repo-lines-v1:sha256:f2d177fa7c8ba52637490ba8489f4af90804fe7059350905b52011f76477f935:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTVmNTM0NDA4MmIzODhjMzg0NWY4NDY1OTAzNjQzMGViMWZmZTE0Mjg3MDU5ZWY0NGQxNmUwYWUwYWE1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMjk0MTM0ZjA1ZTQ2NDI1ZWVkNTc1ZDM2MDNjYjY4MDQ3YWI5M2I4YjNiYjE1OWRlMzAyMjgwNDVlZGY0NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjOTllYzE0ZjNmYzZhNjJlZGFiNDUzZGQyMDY4NjNiNDA1NDIwNTJmODNjMTIwMTRhNzllYjA2NzJjNjc0MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYTZlNjNlYjVjYzQ5OTYwNzNkZGQ1ZTM2ZDEzM2JhYzkwMTMwZTM0NmU3ZWE0ZGVhODZiMjg1MTg3ZTg0YjMifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L86-L99",
+          "version": "repo-lines-v1:sha256:4542f3e544fe064b853b46b100d33d8a27cfae24d7d54684014b26e699b787f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDgzMDY2M2IyN2YwNmRhYjY1ZDVhZDUzYmI5MTE5MDg5MTFhN2RjZGEyNjMxYjBkNWNmMjQxN2VmNjkwNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjZmOTE4NDlmMWU4YzVmMzQ5MGUzM2IwZDA1ODVlZTE2ZWYzNjExNGZlNDdkYjEwY2E5M2IxMDUzOTA4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkOTlkZDE3ODQ3OGM0ZTBmY2EwMDQ1ZDg4MmQ5YjAxMGRjYzgzYzVhYzU1YmJjMTEyODhkNTkzNjE0MWM5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMGI3OWUzZjVhMmJhODg2ZjljZDYxMGVlNGY5MTRlYTMwOGU1Y2Q2YTM0MWRjMDJlM2U1OGI2ZTcyYjAzNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e61e9b3c36346f2a4a56405f2286ec0",
+      "statement": "The sandbox writes a project .claude/settings.json with permissions.deny rules that block reads of /proc, /sys, /etc, SSH, AWS, Claude config, .npmrc, .gitconfig and .env files, block edits to .claude/**, and block reads of checkout directories given through GITHUB_WORKSPACE, TRUSTED_DIR and PR_DIR.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs#L14-L49",
+          "version": "repo-lines-v1:sha256:626f40c18a07e2119dd88e588179408feef90a0b65334c876b899164a47aa6e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NTViMDk1MTlmOGU5ZDIzZTgyYzVmMTc2NDIxNWEzYzVhZDQ0MzdhNDE5ZDNhOTJiY2JhM2E4ODE3ZDJkODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzYzN2RkODhmY2MzOGVlMWViN2VhMTc1NTgwNjM4OGI4YmQwMDViNWE1Yzc5YzA0NDcxYTVhODI5MzM3MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMDA2ODA0NjBlNTVlNTI1NzRhMDM1NTY2MmI3ZGM5Yjg1NzBhNTdjNDljNTI4YjNkOWY3NDJiN2IwOGU2MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69cf8353515a4405aa2f491273c06956",
+      "statement": "security-review.mjs copies each skill into a work directory, uses Read, Grep and Glob only, validates the structured verdict against security-verdict.json, and exits with status 1 when any skill returns block or error.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/security-verdict.json",
+          "version": "repo-file-v1:sha256:e73239870a4bfa301333584a566af68f823a6a860bf771c145d68e9d74981626"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_acfc498fd13b4505a8371b592eaf175c",
+      "statement": "run-eval.mjs stops starting new cases once the cumulative cost reaches EVAL_BUDGET_USD, which is checked before each case rather than before each call, so a case already in progress can exceed the total; it marks a case skill_not_invoked when the candidate's skillsInvoked lacks the skill name or a plugin:skill suffix match.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs#L225-L250",
+          "version": "repo-lines-v1:sha256:5e2b529eb34170e1ea094eee418bda0c5f09532b067149f204dbbb09931d05cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTYyMDFlYzRlYzQxYTI2ZTA2ODVjNzM1MjYwMWM4ZTIxMGJhYjU0OTM0YzQwNTFkOWZhMmU1OTdkYjM3NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjM4NTJhNWYwNjNlODRlM2ZjZjRhYjY1OWQ1NDNmY2NjZTg3ZGYxOGMxYzk4MjlmZGRiZDc3YjkxZjFmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYzliZjk5YmI2NGI1YWFkM2FkNWUxZjI5YTlkZTYwMmQ5YWM4N2QxODBmOThjMGYyY2U5ZDY1MDhkODQ5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYjA3YTk3ODhlZDUxY2VlYzU2OTM0YWJlOGJmYTYxOTRkOWExZWJlZWI1MDgxODFlMjc3ZGY1MTdlODk1M2UifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}

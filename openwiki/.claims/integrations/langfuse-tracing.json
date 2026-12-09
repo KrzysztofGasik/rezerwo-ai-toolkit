@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6f62d57b6c5064b69600af6062963528a4c2836a2a47e2df93fa04872b97e9f9",
+  "claims": [
+    {
+      "id": "claim_fea4a1b7477c496489ece8a1d3535140",
+      "statement": "to-langfuse.mjs sends nothing and exits successfully when LANGFUSE_PUBLIC_KEY or LANGFUSE_SECRET_KEY is missing, so Langfuse is optional for CI.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L19-L24",
+          "version": "repo-lines-v1:sha256:12337917542ba34e938a6fbc0a52f4789ca30d51f65536152351277b9e19a46b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3Y2NkY2NjNDU2MTBjYzdmZDU2MzAwYmFmNDVjODg1YWI0ZmViYzUyNjI1YTcyNDdhYzA4ZTA1ZGYxYjYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNkMzQxZjkyNTMyMjZlYzY2ZThhODY4ZDI4Yjg5NTAyZTUwODBlNjAzOGQxMGQwOGQ4YTFjMTRhODFlYjZiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFlMzc4ZjE1MDNmM2Q3ZmM5NTQ2YTQ4MjRiNjhlNTZkZDNjNTVjZjFkOTQ5MTU3NzJmZjc2NTVjMmU2ODU1YiJ9"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L36-L39",
+          "version": "repo-lines-v1:sha256:371dd2fe3f13ae232ac80a99f9e1114a7e8b39febf77ccf8f53ef99bb00b4393:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwM2NjNWE5ZGVlNmE2MWQ2YzQ1ZjE2MGMwMjkzY2VkODMxZDE4NDg2MzY0YzM5OWJjYjBhNjY1NWVlOTYzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhmMWMxMzExN2VkZDQ2ZDE2NjBlMzRiYTgzNzZkYzIwY2Y0Y2YzMWQ4ZGU2MWJkODY1ZTQyMzg4ZDAyZDQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM4Nzc5NjU3NGEwY2U4YjQ3ODFiNTc3M2Q1MWI2NTBjNTQ5NGFjODdmNjdjYmYxMDU3NGE4NGYyMWQ0ZDdhZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_565aaee7a6354aecbcabdc6c774b1736",
+      "statement": "In metrics mode, to-langfuse.mjs posts one OTLP/HTTP JSON trace per workflow run to /api/public/otel/v1/traces with header x-langfuse-ingestion-version 4, containing a root span named after the run kind and one generation child span per recorded model call.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L31-L40",
+          "version": "repo-lines-v1:sha256:c0fee11c9bf65c2ee0266cf3505de271dbb1115fd8e5f5aba8a5f6842d25020c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNzllOThmMGY2OTVhZWIyM2UzMjkxMGUwZWVkNzY1ZTExNzFiYzc0ZmE2NGVmNjY4OTU5MWE2MTQ0YmFmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZDE5YzRjYjAyMjFlZTNmNmFiY2VmOWIxNDBkOTJjN2QwMjI5YjYwNTljMjk0MjhkZDM4ZTRlMTYwODgzOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NzIyZWU4NjY2MTIzYmZiZmU2NGI2YjdhYzhmZGIwYTRhMzQ3NTk1OGIzNjNjOGNmYjEwZThlOTJkZTVhNTQifQ"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L79-L139",
+          "version": "repo-lines-v1:sha256:e08deb059befff5495dfd771af5435702483c8c0de7f800052bed434d677b5e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYTcwYmQwZWM3YTVjZjU1YjJjZDc5NTg2YTkwNWY3YWQ3ZjYyNjhlZmY4N2YxZGI5MWY0MmU0NmRiYWRiYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOGZjY2QzYmNiYTliYTIyNjgyZTg3ODQyOTcyMDAxZmVhZDNiODMxNzVkNWZiMTAxODdhZDIxNTA0M2VkYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNDM0ZDkwMzVmOTgzZTg5NTIxZjIzNTFjYjJlOGY5OThlNTE0ODMwYWY0OWEyMzQ4Y2JiNGUzYThlYTBjOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZjQ0Yzc5YWRiNTIzOGQyYmViMTJjOTk2MGUwZjk1MzU3M2FjYmQ5ZDRjNmQ4NDA0NDRkYmJjY2UzMjYzZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7e447c5385e4e3c9bbb53b25f6835c6",
+      "statement": "Model calls are collected from skill security checks, eval case candidate/reference variants, judge calls, and app-check plan and implementation reviews, each becoming a generation with model name, input/output token usage when present, and cost_details total.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L100-L113",
+          "version": "repo-lines-v1:sha256:a5eafda879f9a3bc832f5a73e48e37e3e6af1cfa8ad04c8dde035615a5e520d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYTQ4NDk5M2ZmODE2ZWU0YzcyZDEyMTEyNTJjMGNjMmM2ZDMyNTZhNmJiNTY1MTQ4MTgxNmQ4MTc5MDllYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MjViYjAxZjNkNDlmMWE2MjM2NTQwNDExYjc5ODZjODY1ZDRlM2NhMDQ3OGNhZjExNzFmNWU0MWU4ZTNhODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhYTJkM2FlNjNhMGFlYWJlN2NlYzBlMzI5ZWFhNGIzZjI5ZmQzMjQyNjMwNDIwMTQyYTNkNjIyMWRhOTg4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTVmYzk1NzYwZjRlYjY5MmE2YzhjN2ViMjcwMWNmMzNjZDQ5OTg4YTJiNDQyY2ZhYzg0NjZkZTJjNWYzN2QifQ"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L54-L77",
+          "version": "repo-lines-v1:sha256:edd68f0f02271d02d0eb331663ddb5ee6b71b099facdb19a282c254656dd3ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZGZlNDZmYWM5OTkzOTdkMGJiYWU1NDAxMjA1ZTdiZjhlZWE3YzZmY2E3Yjg4MjQwYzUxZDhhMTFlZThiZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODUyZTYxZWQyMGMzZWYzZWQ2NmUzMDAzNmY2MDg1OWIzMmZkZWExNGU1MTIyYzEyYmM0YTcyZTk1OTcxYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NmU2ZWI1OWEyYjMwNjQ0ZWI1MDY1N2YzMDA0MDAyMDM3MzZhMWFjZjIwMmVmOTQxMmQzOWMyMzNhZTc5MDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8a67592d854497f9fbc8662a6ff2526",
+      "statement": "The trace id is the first 32 hex characters of SHA-256 over repository, kind, run id and attempt (traceIdFor), so the same run always maps to the same trace; the root and generation span ids are derived from the trace id.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L28-L29",
+          "version": "repo-lines-v1:sha256:cfdb0272f55794d9cf170832b3355b68e5817ff79a362cbbb460f8ad46a658b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y5ZGIwYmE5ZDk2ZWIyODNjOGNhMjc3ZDRlMGZjYjIzM2YwYzVhNjU5ZWE5YzY4ZjhiZGI3MGEwNjI5YTdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg1MzM1NDgyMTg1M2RmZTlhOGFhY2U1MTZkNGIzMWI0OWUwZmY1MmRmYzc5ZTdlNDU1NjFmODk2ZjljNjQ5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlMzc4ZjE1MDNmM2Q3ZmM5NTQ2YTQ4MjRiNjhlNTZkZDNjNTVjZjFkOTQ5MTU3NzJmZjc2NTVjMmU2ODU1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIxMGY1NjgxMDgwNTYxMDNhOTViMWY3MWMyNTA4MGQ5YzRjOGE0MTJlM2VhN2NlZDc3ODg4YmI4Njc3ZTc3ZiJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L83-L84",
+          "version": "repo-lines-v1:sha256:2eead352495b71a7ad141e093cc92c4e823fb0a5862321c471a7ef0239a5406d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE1MzY5MGFhODMxMjY1NDUwODMxZWE5NGQyZDQ2YTU1MjU3OTVkMWRmNzU0YzQzY2QzNWZmNzg3YjA2YTAwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVkNDE2NDY1NjJhYTU0YzAwM2EyMjc4NWE0Y2I0NjE0NzhmYzRhNGRiYjYxOTE2Mzc1MDZjMWRlZjkyZWJiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY0NjRjNjhhM2M1OWUzOWJkNGJhY2IwMTI1ZDNlOTNhNzQ3ODQ3ZDVkMWIxNjBkOTBmNGQ4NzI1ZWQ2ZDIxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFjYTYwMWExNTQ0ZmU2Mzc5NmQ2ZmJlYWZkZGNkNzI1MjJiYjcxMTc5Y2Q2NmJmZjliNjRkYmQ1NmQ0NmZjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_222328fc69ff4377ab0d4b11124037e9",
+      "statement": "The root span output exposes only verdicts, gate results, eval scores, finding counts and total cost; review comment text is excluded from Langfuse payloads.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs#L40-L46",
+          "version": "repo-lines-v1:sha256:dc72854fa319bc26d35346f0831d12de41c8f17c505090c6bdd2e5e5d503b7b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyN2YzNjk2NzAxMDE3MmMzMjZmOTAxYjE1MDBhNTVhMzI1ZWZkMmY4YTU5YjFiOTg2ZDUzMmMxMDZmMWEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg4YTZkMDhkNTIyNDg2NmVkMWVmNzgyNGY5ZTEyZWM0ZTUxMjkzNDlhNmM4MWRkOGI3YjdhM2UyNDVlYjhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIwMWJjZmY4OTUwMTJlMmU2ZWFkZDhiMmNkYmNjY2VkN2IzYjA5NjA3NTIzZTUzYmVhM2I3OWJhNDk4OGFhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDliYjU0NzQ1NmQ5MmUwNGZlMTcyMzcwNGMwMmUzZDlkYWYxZmZhYTY4Mzc1MTJmMzhkMzNiNzY0ODliZTdiNSJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L115-L122",
+          "version": "repo-lines-v1:sha256:4a60903b7f367ec055bf956af68b359691d112b4c9306e67a43ea9c924512fb1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUxOTQxMTVkN2I2MTczNDAzMWVhN2NjOGU5ODk3ZmFhNzRiMGZlZjU4MTY1MGYyYWM1MGYzNjM3OTFkYzNkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRjZDYwNmRmZGM1NDFhN2MxMDdlMjA5NDg5YzUwYzkxYmM2NmYzOWQzYjM1NDIzMTY2OGU4ZDc0OGM4MWNlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI2ZDk3ZDIzMjIyNTg2NDE0ZmQzODQ2MTQzMGE4MmY0ODc0MDNkM2EyMDQ4NjA2MGNiM2M5OWU2YmQ4NmU4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI4NjkxNmM0YjA4ZGU0YjMzOWI3NmY0NjAwOWFlYzkyOGVlYTM0ZDA2YTk5ZDQ5YzYwZjY0MjI0NmJlOWU3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c77e1272b21e4369a82cc6710925ba7e",
+      "statement": "Trace-level attributes such as session id (repository#PR), user id, tags (run kind and pr-N), and metadata (PR, author, head SHA, run id, attempt, total cost) are copied onto every span of the trace.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L86-L99",
+          "version": "repo-lines-v1:sha256:a84f806106406c2b1778e841447fa87f2f5e29e6709eb96cc461ad52bd81ab42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MTU4N2YyZjgyZDUxYWE5YjA4MGQxNDAwMTFjZWM2NmRlYjZlYWI1ZGI4MmViNmUwZDFjY2EwMTkxMzE5ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjOGNiMzIxNmM2YjYzNjIxMWQ0Y2I0MmU1ODg2ZDM4ZDNjZmRlYTVkZTdkZmIxZjExNzY3ZGE0OTBjZjJiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhOTgzNzU2MTlhZjBlN2FmNTRkOTI3OGE3ZjI0OGZlNDI2MjJiMzA5NzJkYWZlMDFlZTc0ODI1NGRhMjllNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0OWMxN2E3N2MxNTFjZTYzOTY0YWYxZmVjNDI2YTYyNjZiMDcwOTJhODNkNjYyMDYzOWEzYzdiYTA4NmJhMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5c68307e20a48c0bbc576d4e592a173",
+      "statement": "Sending failures never block a PR: the top-level handler catches every error and prints a ::warning:: line instead of failing the process, and the skill-check send step is annotated as non-blocking.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L226-L233",
+          "version": "repo-lines-v1:sha256:456ab8756686d626b0de6197f38988fe85a26a164dc575043d8c6035117e479a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0NzI0ZWY0MWUwZDFkZDJhODY1MmYwZDdmZDQ2NGM4MTY5NmEwMjhkYTAyYmNiMjFiNzczNDNlZmQ2NDE2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJlNzg2NjcwZjM5ZmVmNDIwMDdkZmZlODE2YzQzMzMxOGNkN2RjYmU0M2E4Mjg1OTVkZWYyMjgxNDU5NDQwOSJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L169-L179",
+          "version": "repo-lines-v1:sha256:80fb13f5afdd0adcadc80c63ba47aeaa54d972a02792130ed2719eb6e35e69a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjAxNjJmZTBjY2UzNjgwYWRjOGM4ODc0ODllZjMxYjZmYzNlYTBmMTY5OTg3MGE1MjJhNTEwMjgxNjg1MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjQxZTU1MzNlNjI0NjcxNWVmOTQ2MGM5ZGM3MGFiMjhhOGQzMTRhNTc4ODNiMmNhODU4OTJkNjBjNjQ5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YTBkNDUzNGEyMWRhZjNjNjE1MWNjNjMwNjEwN2MwYTEzOGM2MzRhYmQ3MGUzYzhlMzhkNDliMjEzNGIxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abfc9dedc12947dd99e55c3957ce49fd",
+      "statement": "The CI send steps in skill-check and app-check run trusted/scripts/to-langfuse.mjs, the copy from the base commit, not a script from the PR branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L175-L179",
+          "version": "repo-lines-v1:sha256:69712b3f1ffbc68b73d0cc05dfea0de01329988e6813783d3af1892382413252:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJlZmQwY2M1ZjM4NmNhZmJjNjU4NGY4YWYwNzY5MzhhNGFlMDY2ZWFhZjlkZWFmZjNhM2MxNTI2ZDU2YTE4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L226-L233",
+          "version": "repo-lines-v1:sha256:456ab8756686d626b0de6197f38988fe85a26a164dc575043d8c6035117e479a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0NzI0ZWY0MWUwZDFkZDJhODY1MmYwZDdmZDQ2NGM4MTY5NmEwMjhkYTAyYmNiMjFiNzczNDNlZmQ2NDE2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJlNzg2NjcwZjM5ZmVmNDIwMDdkZmZlODE2YzQzMzMxOGNkN2RjYmU0M2E4Mjg1OTVkZWYyMjgxNDU5NDQwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eed5a8cc6d604bf9a067ea44f99e16ca",
+      "statement": "The langfuse-pr-closed workflow runs when a PR to main is closed, only for same-repository head branches, checks out the base SHA and runs to-langfuse.mjs --pr-closed with the PR number, head ref and merged flag.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml#L1-L37",
+          "version": "repo-lines-v1:sha256:53f76fc06a81dce02f919ffeaf55526a7e9f5519b992427e490e2894eaf468f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMzZlMmIxOWMxNWRjYzdiZjE3ZDBjYWNiYmQ1OTM4NjFkZmU1Nzc3OGEzZTg3Nzg3MmYxOWRiZGNhYTdkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYzQ3YTMzNjQ3YzdhNjAzMjhmNGFhODlkMjVkZTc2OWVkNTI1OTE4M2I2ZDA1YjQxYzBiMjc1OTE0MWY1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ce538511c5b401b848c2d2e91204644",
+      "statement": "Closed-PR scoring rediscovers CI traces without storing ids: it lists workflow runs for the head branch, keeps runs named skill-check or app-check that belong to the PR, and recomputes a trace id for every attempt up to run_attempt.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L143-L158",
+          "version": "repo-lines-v1:sha256:1d2873912ffcd0a5c479ff710a18b9acb16c459e53e616eafa227295173f7121:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjVlNzMwMjVmZDNkZWUyODAwYzk2OTA4ODZlZmM4YTVmMjU4MGVlNjZjYmVjNzE2NGExOTlmMTRlYTczMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZjQ0Yzc5YWRiNTIzOGQyYmViMTJjOTk2MGUwZjk1MzU3M2FjYmQ5ZDRjNmQ4NDA0NDRkYmJjY2UzMjYzZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOTNkMGIyNGI4ZThkMTM0OWYyNjI2YjA2YTk0M2I5MDAyMTgyZTBkYmVlOGFlNzNjZDY3Mjk5NzNiZTgzNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42b2e3969a3a484394511473da4e197b",
+      "statement": "Each rediscovered trace receives a BOOLEAN score named merged with value 1 for merged PRs and 0 otherwise; its score id is derived from traceId and 'merged', so re-closing the PR overwrites rather than duplicates the score.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L159-L166",
+          "version": "repo-lines-v1:sha256:b551849e4c0b465bf74b803b92d0b7ed1f2951f347172e6ac9c87cc36fb5ac87:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ5Zjc0ZTNmYjQyMTRkNjQ2NDM1NDZkNThiYmUyMmYzMGZhYWNlYmM4YjYwN2IyNTljMWRhMzk3MTUxMWIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc1NDQyODNlZTYzOTFiNTkwZDc3NTA4OTE4NGM2MzQ3MWVlZjBlYTJkMjExNTViNDdiNmQ5NTdlNGQ1YTc2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE0N2NlNmE3NTkwYjgzOTlmYWJkNzFkOTk5YzAxZWQyZDhjMzYwNzEwY2M5NDc0NGViZjY2ZTViOThlMDZmYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_047d974069a84793a735b3c10c00e9df",
+      "statement": "The merged score exists to compare the review and check cost of accepted PRs against rejected PRs, since the same trace carries total_cost_usd metadata.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml#L1-L3",
+          "version": "repo-lines-v1:sha256:6e62e69af4e2fa4864e3fd2ef3de8cd07e6d0b701eab796f571907556ada2da1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UzNmUyYjE5YzE1ZGNjN2JmMTdkMGNhY2JiZDU5Mzg2MWRmZTU3Nzc4YTNlODc3ODcyZjE5ZGJkY2FhN2Q2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFlNzVlN2Y4YjlkZmZkZjAzYjhhYmQzY2I5MGU5MDFmNGJkNGU2MGEwZTAyODdkNzExN2VmYTgyYmUzNzQyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkZWEzODhhYWNhNDg3M2NkM2Y1NzMzMzJiNTdmMzk2ZmJlYmZhMzRiZDNhMjNmYTU1MzIxZjBkYTBhMTE0ZSJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L93-L100",
+          "version": "repo-lines-v1:sha256:e7b65d3ea637bb8de13e2b1cf6962f827128e7134076d470b2941d5807ab294b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAzYzk5MDlmZGU2MDlkZjVmYzRmOGRkZGE3NTUyOTdiYzc3NjcxMGRkZjYyYjg2ZDk4ZGExYmQ4YTk3YTA3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBhNDg0OTkzZmY4MTZlZTRjNzJkMTIxMTI1MmMwY2MyYzZkMzI1NmE2YmI1NjUxNDgxODE2ZDgxNzkwOWVhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUzZTIwMGMwZmRlMzUwZWVmYjVhNTkxMzQ1MzM4YTY2Y2Y5MGRjYmU0MGUxMWY3ZjU4MWMyM2U3NWZkMDgwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIzMTg5NjM1Njg3ODU2NzQzNTE3MTVlMTRhZmJkZTJjM2M2YzIwYjgwNzAzOTM2OGJjYTMwMjA2NTY4ZDQ0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11be8602afd34f48b53a979fd7596c88",
+      "statement": "The OpenWiki generation step loads scripts/openwiki/langfuse-preload.mjs through NODE_OPTIONS --import, together with the Langfuse secrets and LANGFUSE_HOST, so OpenWiki's Node process is instrumented before the generator starts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:6aee6d2cfc96b101dd5a366c4b7599d9e840b9adabd87171c479a19ff046657e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2YzA4YjhlYTM2MzlkMmU1MTI0ZTcwODZkYTYzZDQzMDQ3NmJiNmYwNjc3YzI5NDc2MDNkNTc2NjUyMDA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEwNTM5NTc2NjRmM2ZlMjA0ZDVjMGRiMTEzNWUzYzMwMzBjZmQyMzYzOGRlOWVkMjQxZWFkYTg0YzE3MzE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdhZGIyYWEzOTQ3NDFjMTQzYTczN2VhZDdiYmYxMGY0MjcyN2RhMWU1M2QzNmU2M2RjZWVlMzY4NTA5NjgwOCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L44-L60",
+          "version": "repo-lines-v1:sha256:8e8d2867608c566b784e7cade0b1fee3c6b9881532ec65871d21f1e7cd5d8f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NTMwZjc1ZTljZjMyNmMzNTBhNzg1YmZlMjU3MmI2NjNiOGY2MTRjOGUzYTBhNDYwNjIxZTQ0NzUxOWFiYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YzRlOTAyMTE3ZmJiOTFiMGFlODEzY2FjMGEyNTAyMTc2MzI4MjkwNmIzOWIwNTFhMTkxMzlmZmZjMDM5NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6db8cab52264de697bec9b5b434082a",
+      "statement": "When both keys are set, the OpenWiki preload starts a NodeSDK with a LangfuseSpanProcessor that exports every span, and attaches a Langfuse CallbackHandler (tag openwiki, session openwiki-<run id>-<attempt>) to every LangChain CallbackManager by wrapping _configureSync; without keys it does nothing.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/openwiki/langfuse-preload.mjs#L8-L49",
+          "version": "repo-lines-v1:sha256:fdc10c2fe358a02431bcacee0e90b3e251bed8fb638170b5315048168493bfde:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMjJmZDRlNjY5YWUzYjkzMmJhNmU4ZTM4ZTRiOThlMWQyOWNiNmU2MjliZmM4N2U3YjM2NDdkMDVjNTM2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3N2U4NWUxZDI2MjU4NjZhOTk3NjhkYTdlMmUxZDc0MDhiOTlmNTQzYWYyNWE5MjE5YjAxN2ZkZjNlNDg3OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMDg2MWYxNTg2NjZlZjViNzYwYjkzNjk1MDAxZGE1ZDZjOTA0NGMyZjA5OTliNDc0NzlmNDIwOGIwYjAyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNDNhZjUyZjk4NzNhNTMwOTEzMGNlYmQ4YmQ1YTcwMTg2ZWY4MmY0ODQ1MDQ4YzY2ZTMzNTAyOWYwMTBkMzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1bafab7a36543128677354d31e68fae",
+      "statement": "The OpenWiki preload flushes the OpenTelemetry SDK once on process beforeExit, so spans are exported before the generation process ends.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/openwiki/langfuse-preload.mjs#L46-L51",
+          "version": "repo-lines-v1:sha256:93709bc048e366dddc77a462077094197f5854384d2bd8fda9cee024846abb71:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc4NGMwYTgzYzJiNzU3MTZkNDFiOTFkYjU5NWM2YzJhMjY5NzUzYjY4ODg4NGExNzlmZDc1NWIyMzQzMGNiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM5NjY5N2EwMDg5YzNiNGEwMmRlZDU2NTBhMDBiOTQxMTFiYzU4YTAwZjNjMjk4YWM4ODgzMDJiY2NmYTgzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_548ce3d2416d43ae8a16f87358e21367",
+      "statement": "The metrics input contract is schemaVersion 2 with required run, totals and per-record fields, and it deliberately carries no raw model responses.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/metrics.json#L1-L12",
+          "version": "repo-lines-v1:sha256:0a09b8a4c9cd0a382fe075ff2bcf5269a6c1d434b4b1f98352669ec73eb1881c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZDgzNWE0ZmEzZWU3NzA3MjVkM2M3MjIxNDhlN2RhOWM3NzczM2RmZmNlOTY0YWJjZjYyOWI0NzUyOWY1M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYzdmOWMzOTk1MWVhYWMyNmFjNWQ3NGQyMDkwYjA4NjVhNTUzY2NiNmFhZDE3ODZhZmNhNmM4MjcwNTg0NTkifQ"
+        },
+        {
+          "resource": "repo://schemas/metrics.json#L36-L40",
+          "version": "repo-lines-v1:sha256:2dbf985fbfc68dfb9c451513516fd37a41ebbfe906effaec157cf442bec82160:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQxYmQ5MGY0YzRjOTg1MzgzNjNjMjZkMDZmY2Y5OTE0MjdiZWJjNDlhOGY4ZDYzZGE3ZmY5ZjQwYmIyYTM2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJiZGE3MjcxZDEzNmE0Y2FkMjNjZWRjOWQwMjY2ZWEzZDNjYTIwMzUxOGYzNzI2ZjJiMTVhNGIzMWYyOWFmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU5Yzg0YmYyNThhNDM2ZDJkMjU5ZGZmYTliMWJhMGYyOGFjMTFiMDI0MDFmZWNiNjQxYWE3N2NmYWUxNzczMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJhMDQ5NTJhMzc2YmViZTBlYzU2NzJmZGU1ZmZhYWQ0MWQ4YTI3NTAyZWE2ZGQyMDcyZWRlZTQ0NmNkMmE3NyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-09T21:32:46.206Z"
+  }
+}
