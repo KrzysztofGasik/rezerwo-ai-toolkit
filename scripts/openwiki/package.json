@@ -1,0 +1,21 @@
+{
+  "name": "rezerwo-openwiki-ci",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@langfuse/langchain": "6.0.2",
+    "@langfuse/otel": "6.0.2",
+    "@opentelemetry/sdk-node": "0.203.0",
+    "openwiki": "0.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.203.0",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/core": "2.0.1",
+    "@opentelemetry/sdk-trace-base": "2.0.1",
+    "@opentelemetry/otlp-exporter-base": "0.203.0"
+  },
+  "overrides": {
+    "openwiki": {
+      "zod": "4.6.7"
+    }
+  }
+}

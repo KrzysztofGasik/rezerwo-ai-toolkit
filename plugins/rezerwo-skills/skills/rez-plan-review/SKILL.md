@@ -23,6 +23,7 @@ and to point out what to fix before any code is written.
 - Are the steps in a sensible order, and can each one be checked?
 - Do the files and functions it names exist?
 - Does the scope match the ticket without going beyond it?
+- Does every acceptance criterion from the ticket map to at least one step and one test?
 - Does the plan include tests?
 - Are risks listed?
 

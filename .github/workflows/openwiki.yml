@@ -1,6 +1,9 @@
 # Po merge'u do main: OpenWiki generuje dokumentację repozytorium (zakres w openwiki/INSTRUCTIONS.md)
 # i publikuje eksport wizualizatora na GitHub Pages. Wygenerowane strony nie są commitowane.
+# Wywołania modelu trafiają do Langfuse (scripts/openwiki/langfuse-preload.mjs, tag "openwiki").
 # Wymaga: sekret ANTHROPIC_API_KEY, Pages ze źródłem „GitHub Actions”.
+# Opcjonalnie: sekrety LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, zmienna LANGFUSE_HOST.
+# Uruchomienie ręczne z innej gałęzi generuje wiki i ślad, ale nie publikuje.
 name: openwiki
 
 on:
@@ -10,6 +13,7 @@ on:
       - "plugins/**"
       - "app/**"
       - "openwiki/INSTRUCTIONS.md"
+      - "scripts/openwiki/**"
   workflow_dispatch:
 
 permissions: {}
@@ -17,9 +21,6 @@ permissions: {}
 concurrency:
   group: openwiki
   cancel-in-progress: true
-
-env:
-  OPENWIKI_VERSION: "0.9.0"
 
 jobs:
   build:
@@ -34,20 +35,30 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: scripts/openwiki/package-lock.json
+      - name: Install OpenWiki
+        run: npm ci --prefix scripts/openwiki --no-audit --no-fund
       - name: Generate wiki
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENWIKI_PROVIDER: anthropic
           OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID || 'claude-haiku-5-5' }}
-        run: npx --yes "openwiki@${OPENWIKI_VERSION}" --init -p
+          OPENWIKI_TELEMETRY_DISABLED: "1"
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
+          NODE_OPTIONS: --import ${{ github.workspace }}/scripts/openwiki/langfuse-preload.mjs
+        run: scripts/openwiki/node_modules/.bin/openwiki --init -p
       - name: Export visualizer
-        run: npx --yes "openwiki@${OPENWIKI_VERSION}" visualize openwiki --export site
+        run: scripts/openwiki/node_modules/.bin/openwiki visualize openwiki --export site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
