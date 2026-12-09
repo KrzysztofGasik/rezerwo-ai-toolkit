@@ -1,9 +1,11 @@
-# Po merge'u do main: OpenWiki generuje dokumentację repozytorium (zakres w openwiki/INSTRUCTIONS.md)
-# i publikuje eksport wizualizatora na GitHub Pages. Wygenerowane strony nie są commitowane.
+# Po merge'u do main: OpenWiki aktualizuje dokumentację repozytorium (zakres w openwiki/INSTRUCTIONS.md),
+# commituje ją do main i publikuje eksport wizualizatora na GitHub Pages. Jak w yo:
+# --update przepisuje tylko strony, których źródła się zmieniły; --init tylko gdy wiki jeszcze nie ma
+# albo gdy wybierzesz mode=init przy ręcznym uruchomieniu.
 # Wywołania modelu trafiają do Langfuse (scripts/openwiki/langfuse-preload.mjs, tag "openwiki").
 # Wymaga: sekret ANTHROPIC_API_KEY, Pages ze źródłem „GitHub Actions”.
 # Opcjonalnie: sekrety LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, zmienna LANGFUSE_HOST.
-# Uruchomienie ręczne z innej gałęzi generuje wiki i ślad, ale nie publikuje.
+# Uruchomienie ręczne z innej gałęzi generuje wiki i ślad, ale nie commituje i nie publikuje.
 name: openwiki
 
 on:
@@ -15,22 +17,30 @@ on:
       - "openwiki/INSTRUCTIONS.md"
       - "scripts/openwiki/**"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "update: tylko zmienione strony; init: cała wiki od nowa"
+        type: choice
+        options: [update, init]
+        default: update
 
 permissions: {}
 
+# Przebiegi w kolejce, bez anulowania: przerwana generacja traci całą pracę.
 concurrency:
   group: openwiki
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -41,6 +51,7 @@ jobs:
         run: npm ci --prefix scripts/openwiki --no-audit --no-fund
       - name: Generate wiki
         env:
+          MODE_INPUT: ${{ inputs.mode }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENWIKI_PROVIDER: anthropic
           OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID || 'claude-haiku-5-5' }}
@@ -50,7 +61,29 @@ jobs:
           LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
           LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
           NODE_OPTIONS: --import ${{ github.workspace }}/scripts/openwiki/langfuse-preload.mjs
-        run: scripts/openwiki/node_modules/.bin/openwiki --init -p
+        run: |
+          mode=update
+          if [ "$MODE_INPUT" = init ] || [ ! -f openwiki/index.md ]; then mode=init; fi
+          echo "OpenWiki: --$mode"
+          scripts/openwiki/node_modules/.bin/openwiki "--$mode" -p
+          rm -f openwiki/.run.json
+      - name: Commit wiki to main
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- openwiki CLAUDE.md AGENTS.md
+          if git diff --cached --quiet; then echo "Wiki bez zmian – nie commituję."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "docs: deploy OpenWiki [skip ci]"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for _ in 1 2 3; do
+            git push "$remote" HEAD:main && exit 0
+            git fetch "$remote" main
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              rebase FETCH_HEAD
+          done
+          exit 1
       - name: Export visualizer
         run: scripts/openwiki/node_modules/.bin/openwiki visualize openwiki --export site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
