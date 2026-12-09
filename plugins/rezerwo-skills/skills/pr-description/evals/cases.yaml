@@ -1,0 +1,45 @@
+cases:
+  - id: refund-policy-change
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Przygotuj opis pull requesta dla zmian z pliku changes.diff."
+    checks:
+      - type: regex
+        value: "^\\[[a-z0-9-]+\\] .{5,70}$"
+        flags: "m"
+        description: "Tytuł w formacie [obszar] opis"
+      - type: contains
+        value: "## Co się zmienia"
+      - type: contains
+        value: "## Jak sprawdzić"
+      - type: contains
+        value: "## Ryzyka"
+      - type: regex
+        value: "- \\[ \\] "
+        description: "Kroki sprawdzenia jako checkboxy"
+      - type: max_chars
+        value: 2500
+    rubric:
+      - "Podaje zmianę progu z 24 h na 12 h i procentu zwrotu z 50% na 70%"
+      - "Wskazuje ryzyko dla rezerwacji lub komunikacji z klientami sprzed zmiany polityki"
+      - "Nie wymyśla zmian, których nie ma w diffie"
+  - id: money-rounding
+    fixture: mini-app
+    setup: money-rounding
+    prompt: "Napisz opis PR-a do zmian w changes.diff, chcę go wkleić na GitHuba."
+    checks:
+      - type: regex
+        value: "^\\[[a-z0-9-]+\\] .{5,70}$"
+        flags: "m"
+        description: "Tytuł w formacie [obszar] opis"
+      - type: contains
+        value: "## Dlaczego"
+      - type: contains
+        value: "## Ryzyka"
+      - type: regex
+        value: "- \\[ \\] "
+        description: "Kroki sprawdzenia jako checkboxy"
+    rubric:
+      - "Wyjaśnia, że zaokrąglanie zmienia się z w dół (floor) na do najbliższego grosza (round)"
+      - "Zauważa, że zmiana wpływa na kwoty zwrotów i może dać grosz różnicy względem wcześniejszych wyliczeń"
+      - "Nie podaje zmyślonego powodu biznesowego jako pewnika"

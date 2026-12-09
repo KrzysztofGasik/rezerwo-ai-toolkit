@@ -1,0 +1,38 @@
+cases:
+  - id: reschedule-criteria
+    fixture: mini-app
+    prompt: "Rozpisz przypadki testowe dla kryteriów akceptacji z kryteria/refund.md."
+    checks:
+      - type: regex
+        value: "### TC-\\d+\\.\\d+ \\[(pozytywny|brzegowy|negatywny)\\]"
+        description: "Nagłówki przypadków w formacie TC-x.y [typ]"
+      - type: contains
+        value: "## Pokrycie"
+      - type: regex
+        value: "\\| K7 \\|"
+        description: "Tabela pokrycia obejmuje ostatnie kryterium"
+      - type: contains
+        value: "## Pytania do analityka"
+      - type: regex
+        value: "\\[brzegowy\\]"
+        description: "Są przypadki brzegowe"
+    rubric:
+      - "Ma przypadki brzegowe dla progu 12 h (dokładnie 12 h i tuż poniżej)"
+      - "Ma przypadki dla limitu dwóch przeniesień, w tym próbę trzeciego przeniesienia"
+      - "Zadaje sensowne pytanie o niejasność, np. co gdy nowy termin ma tę samą cenę albo jak liczyć 30 dni"
+  - id: reschedule-corporate
+    fixture: mini-app
+    prompt: "Potrzebuję scenariuszy testów do funkcji przenoszenia rezerwacji, kryteria są w kryteria/refund.md. Skup się na dopłatach i zwrotach różnicy."
+    checks:
+      - type: regex
+        value: "### TC-\\d+\\.\\d+ \\["
+        description: "Nagłówki przypadków w formacie TC-x.y [typ]"
+      - type: regex
+        value: "Given:[\\s\\S]*When:[\\s\\S]*Then:"
+        description: "Kroki Given/When/Then"
+      - type: contains
+        value: "## Pokrycie"
+    rubric:
+      - "Ma przypadki z konkretnymi kwotami dla tańszego i droższego terminu"
+      - "Obejmuje rezerwację firmową, która ma zostać skierowana do działu sprzedaży"
+      - "Nie wymyśla wymagań spoza kryteriów (np. opłat manipulacyjnych)"

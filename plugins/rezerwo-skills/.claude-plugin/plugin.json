@@ -1,0 +1,8 @@
+{
+  "name": "rezerwo-skills",
+  "version": "0.1.0",
+  "description": "Skille do opisów PR-ów, przypadków testowych z kryteriów akceptacji i zapisów decyzji.",
+  "author": {
+    "name": "Brave"
+  }
+}

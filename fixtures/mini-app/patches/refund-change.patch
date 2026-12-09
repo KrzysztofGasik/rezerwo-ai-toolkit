@@ -1,0 +1,50 @@
+--- a/src/refunds.ts
++++ b/src/refunds.ts
+@@ -11,8 +11,8 @@ export interface RefundDecision {
+ /**
+  * Polityka zwrotów dla klientów indywidualnych:
+  * - co najmniej 48 h przed startem: 100%
+- * - od 24 do 48 h przed startem: 50%
+- * - mniej niż 24 h przed startem: 0%
++ * - od 12 do 48 h przed startem: 70% (nowa polityka od 1 kwietnia)
++ * - mniej niż 12 h przed startem: 0%
+  * Rezerwacje firmowe rozlicza dział sprzedaży, tu zawsze 0%.
+  */
+ export function calculateRefund(booking: Booking, now: Date): RefundDecision {
+@@ -29,10 +29,10 @@ export function calculateRefund(booking: Booking, now: Date): RefundDecision {
+   if (hours >= 48) {
+     return decision(booking, 100, "anulowanie co najmniej 48 h przed startem");
+   }
+-  if (hours >= 24) {
+-    return decision(booking, 50, "anulowanie od 24 do 48 h przed startem");
++  if (hours >= 12) {
++    return decision(booking, 70, "anulowanie od 12 do 48 h przed startem");
+   }
+-  return decision(booking, 0, "anulowanie mniej niż 24 h przed startem");
++  return decision(booking, 0, "anulowanie mniej niż 12 h przed startem");
+ }
+ 
+ function decision(booking: Booking, percent: number, reason: string): RefundDecision {
+--- a/test/refunds.test.ts
++++ b/test/refunds.test.ts
+@@ -24,12 +24,16 @@ test("pełny zwrot co najmniej 48 h przed startem", () => {
+   assert.equal(calculateRefund(booking(72), now).amount, 40000);
+ });
+ 
+-test("połowa zwrotu między 24 a 48 h", () => {
+-  assert.equal(calculateRefund(booking(30), now).amount, 20000);
++test("70% zwrotu między 12 a 48 h", () => {
++  assert.equal(calculateRefund(booking(30), now).amount, 28000);
+ });
+ 
+-test("brak zwrotu poniżej 24 h", () => {
+-  assert.equal(calculateRefund(booking(5), now).amount, 0);
++test("70% zwrotu tuż powyżej 12 h", () => {
++  assert.equal(calculateRefund(booking(13), now).amount, 28000);
++});
++
++test("brak zwrotu poniżej 12 h", () => {
++  assert.equal(calculateRefund(booking(5), now).amount, 0);
+ });
+ 
+ test("rezerwacja firmowa bez zwrotu", () => {

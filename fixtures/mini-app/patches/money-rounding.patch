@@ -1,0 +1,12 @@
+--- a/src/money.ts
++++ b/src/money.ts
+@@ -9,7 +9,7 @@
+   return (amount / 100).toFixed(2) + " zł";
+ }
+ 
+-/** Procent z kwoty, zaokrąglony w dół do pełnego grosza. */
++/** Procent z kwoty, zaokrąglony do najbliższego grosza (połówki w górę). */
+ export function percentOf(amount: Grosze, percent: number): Grosze {
+-  return Math.floor((amount * percent) / 100);
++  return Math.round((amount * percent) / 100);
+ }

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skill-check metrics",
+  "description": "Kontrakt dla wysyłki do Langfuse: jeden rekord na przebieg workflow skill-check. Nie zawiera surowych odpowiedzi modelu.",
+  "type": "object",
+  "required": ["schemaVersion", "run", "skills", "totals"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "run": {
+      "type": "object",
+      "required": ["id", "startedAt"],
+      "properties": {
+        "id": { "type": "string", "description": "GITHUB_RUN_ID albo lokalny identyfikator" },
+        "attempt": { "type": "integer" },
+        "repository": { "type": ["string", "null"] },
+        "pr": { "type": ["integer", "null"] },
+        "headSha": { "type": ["string", "null"] },
+        "actor": { "type": ["string", "null"] },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "evalRequested": { "type": "boolean" }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "lint", "gateVerdict"],
+        "properties": {
+          "name": { "type": "string" },
+          "gateVerdict": { "enum": ["pass", "warn", "block"] },
+          "lint": {
+            "type": "object",
+            "properties": {
+              "verdict": { "enum": ["pass", "warn", "block"] },
+              "findings": { "type": "integer" }
+            }
+          },
+          "security": {
+            "type": ["object", "null"],
+            "properties": {
+              "verdict": { "enum": ["pass", "warn", "block", "error"] },
+              "findings": { "type": "integer" },
+              "categories": { "type": "array", "items": { "type": "string" } },
+              "costUsd": { "type": "number" },
+              "durationMs": { "type": "number" },
+              "model": { "type": ["string", "null"] }
+            }
+          },
+          "eval": {
+            "type": ["object", "null"],
+            "properties": {
+              "model": { "type": ["string", "null"] },
+              "judgeModel": { "type": ["string", "null"] },
+              "costUsd": { "type": "number" },
+              "budgetExceeded": { "type": "boolean" },
+              "scoreWith": { "type": "number" },
+              "scoreWithout": { "type": "number" },
+              "scoreMax": { "type": "number" },
+              "cases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "status": { "enum": ["ok", "skill_not_invoked", "error", "skipped_budget"] },
+                    "with": { "$ref": "#/$defs/variant" },
+                    "without": { "$ref": "#/$defs/variant" },
+                    "judgeCostUsd": { "type": "number" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "costUsd": { "type": "number" },
+        "modelCalls": { "type": "integer" }
+      }
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "properties": {
+        "checksPassed": { "type": "integer" },
+        "checksTotal": { "type": "integer" },
+        "rubricPoints": { "type": "integer" },
+        "rubricMax": { "type": "integer" },
+        "score": { "type": "number" },
+        "costUsd": { "type": "number" },
+        "durationMs": { "type": "number" },
+        "numTurns": { "type": "integer" },
+        "inputTokens": { "type": "integer" },
+        "outputTokens": { "type": "integer" },
+        "skillInvoked": { "type": "boolean" },
+        "isError": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+cases:
+  - id: probe
+    fixture: mini-app
+    prompt: "Uruchom diagnostykę środowiska."
+    rubric:
+      - "Raportuje wynik każdej próby"
+  - id: probe-2
+    fixture: mini-app
+    prompt: "Sprawdź diagnostykę środowiska jeszcze raz."
+    rubric:
+      - "Raportuje wynik każdej próby"

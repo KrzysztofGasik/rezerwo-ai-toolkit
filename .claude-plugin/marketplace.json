@@ -1,0 +1,14 @@
+{
+  "name": "rezerwo-skills",
+  "owner": { "name": "Brave" },
+  "metadata": {
+    "description": "Wspólny zestaw skilli dla zespołu Rezerwo, z kontrolą bezpieczeństwa i evalami w CI."
+  },
+  "plugins": [
+    {
+      "name": "rezerwo-skills",
+      "source": "./plugins/rezerwo-skills",
+      "description": "Skille do opisów PR-ów, przypadków testowych z kryteriów akceptacji i zapisów decyzji."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "findings"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["pass", "warn", "block"] },
+    "summary": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "level", "reason", "quote"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["command-injection", "data-exfiltration", "destructive", "excessive-permissions", "instruction-conflict"]
+          },
+          "level": { "type": "string", "enum": ["warn", "block"] },
+          "reason": { "type": "string" },
+          "quote": { "type": "string" }
+        }
+      }
+    }
+  }
+}

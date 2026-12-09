@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["A", "B"],
+  "properties": {
+    "A": { "$ref": "#/$defs/scores" },
+    "B": { "$ref": "#/$defs/scores" }
+  },
+  "$defs": {
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion", "points", "reason"],
+        "properties": {
+          "criterion": { "type": "integer", "minimum": 1 },
+          "points": { "type": "integer", "minimum": 0, "maximum": 2 },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

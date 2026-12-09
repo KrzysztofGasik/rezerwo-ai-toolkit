@@ -1,0 +1,37 @@
+cases:
+  - id: outbox-meeting-notes
+    fixture: mini-app
+    prompt: "Zrób ADR z notatki decyzje/kolejka-powiadomien.md."
+    checks:
+      - type: regex
+        value: "^# ADR-\\d{4}: "
+        flags: "m"
+        description: "Tytuł w formacie ADR-NNNN"
+      - type: contains
+        value: "Status: Zaakceptowana"
+      - type: contains
+        value: "## Rozważane opcje"
+      - type: contains
+        value: "## Kiedy wrócić do decyzji"
+      - type: max_chars
+        value: 4000
+    rubric:
+      - "Wymienia wszystkie trzy opcje (timeout z ponowieniem, outbox, kolejka zewnętrzna) z argumentami za i przeciw"
+      - "Warunek powrotu odnosi się do progu ok. 50 tys. wiadomości dziennie"
+      - "W konsekwencjach lub zadaniach jest widok wiadomości niewysłanych po 3 próbach"
+  - id: date-format-chat
+    fixture: mini-app
+    prompt: "Spisz decyzję z wątku w decyzje/format-dat-api.md jako zapis decyzji architektonicznej."
+    checks:
+      - type: regex
+        value: "^# ADR-\\d{4}: "
+        flags: "m"
+        description: "Tytuł w formacie ADR-NNNN"
+      - type: contains
+        value: "## Konsekwencje"
+      - type: contains
+        value: "## Kiedy wrócić do decyzji"
+    rubric:
+      - "Opisuje odrzucone wersjonowanie API przez nagłówek jako rozważaną opcję"
+      - "Konsekwencje obejmują usunięcie starych pól po dwóch wydaniach i powiadomienie partnera"
+      - "Nie wymyśla daty ani uczestników spoza materiału"
