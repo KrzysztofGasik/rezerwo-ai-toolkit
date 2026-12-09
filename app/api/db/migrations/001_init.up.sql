@@ -1,0 +1,6 @@
+CREATE TABLE offices(id INTEGER PRIMARY KEY,code TEXT NOT NULL UNIQUE,name TEXT NOT NULL,time_zone TEXT NOT NULL,opens_at TEXT NOT NULL,closes_at TEXT NOT NULL);
+CREATE TABLE cost_centers(id INTEGER PRIMARY KEY,code TEXT NOT NULL UNIQUE,name TEXT NOT NULL);
+CREATE TABLE users(id INTEGER PRIMARY KEY,email TEXT NOT NULL,display_name TEXT NOT NULL,role TEXT NOT NULL,office_id INTEGER NOT NULL REFERENCES offices(id),cost_center_id INTEGER NOT NULL REFERENCES cost_centers(id),last_active_at TEXT NOT NULL,anonymized_at TEXT NULL);
+CREATE TABLE rooms(id INTEGER PRIMARY KEY,office_id INTEGER NOT NULL REFERENCES offices(id),name TEXT NOT NULL,capacity INTEGER NOT NULL,hourly_rate_minor INTEGER NOT NULL,equipment TEXT NULL,is_active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE bookings(id INTEGER PRIMARY KEY,room_id INTEGER NOT NULL REFERENCES rooms(id),organizer_id INTEGER NOT NULL REFERENCES users(id),cost_center_id INTEGER NOT NULL REFERENCES cost_centers(id),title TEXT NOT NULL,attendees_count INTEGER NOT NULL,starts_at_utc TEXT NOT NULL,ends_at_utc TEXT NOT NULL,status TEXT NOT NULL,cost_minor INTEGER NOT NULL,cancellation_fee_minor INTEGER NOT NULL DEFAULT 0,created_at_utc TEXT NOT NULL,cancelled_at_utc TEXT NULL);
+CREATE INDEX ix_bookings_room_time ON bookings(room_id,starts_at_utc,ends_at_utc);

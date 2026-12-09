@@ -1,0 +1,38 @@
+cases:
+  - id: plan-cooling-off
+    fixture: mini-app
+    prompt: "Zaplanuj ticket T-201 z katalogu tickety/."
+    output: .plans/T-201.md
+    checks:
+      - type: contains
+        value: "## Scope"
+      - type: contains
+        value: "## Steps"
+      - type: contains
+        value: "## Tests"
+      - type: contains
+        value: "## Risks"
+      - type: regex
+        value: "K1[\\s\\S]*K2[\\s\\S]*K3"
+        description: "Plan odwołuje się do kryteriów K1–K3"
+    rubric:
+      - "Zauważa, że model Booking nie ma daty utworzenia rezerwacji, i planuje jej dodanie"
+      - "Zauważa, że rezerwacje firmowe mają dziś zawsze 0% zwrotu, i rozstrzyga albo zadaje pytanie, jak traktować je w okresie namysłu"
+      - "Każde kryterium akceptacji ma przypisany co najmniej jeden konkretny test"
+      - "Plan jest napisany po angielsku"
+  - id: plan-weekly-limit
+    fixture: mini-app
+    prompt: "Zrób plan implementacji do tickety/T-202.md."
+    output: .plans/T-202.md
+    checks:
+      - type: contains
+        value: "## Files to change"
+      - type: contains
+        value: "## Tests"
+      - type: regex
+        value: "K1[\\s\\S]*K2[\\s\\S]*K3"
+        description: "Plan odwołuje się do kryteriów K1–K3"
+    rubric:
+      - "Zauważa, że ticket nie definiuje tygodnia (kalendarzowy czy 7 dni, która strefa czasowa), i to rozstrzyga albo zadaje pytanie"
+      - "Wyklucza anulowane rezerwacje z limitu, zgodnie z K2"
+      - "Każde kryterium akceptacji ma przypisany co najmniej jeden konkretny test"

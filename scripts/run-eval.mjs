@@ -1,11 +1,18 @@
 #!/usr/bin/env node
-// Eval skilla: każdy przypadek z evals/cases.yaml uruchamiany dwa razy (ze skillem i bez),
-// ocena checkami (deterministycznie) i sędzią (rubric, ślepa ocena A/B).
-// Użycie: node scripts/run-eval.mjs <katalog-skilla> [--json wynik.json] [--case id] [--raw katalog]
+// Eval skilla: każdy przypadek z evals/cases.yaml uruchamiany w dwóch wariantach,
+// ocena checkami (deterministycznie) i sędzią (rubryka, ślepa ocena A/B).
+//
+// Warianty:
+//   candidate – oceniany skill (wersja z PR-a)
+//   baseline  – ten sam skill w wersji z bazy PR-a (--baseline <katalog>): „przed” kontra „po”
+//   without   – bez skilla, gdy nie ma wersji bazowej (nowy skill)
+//
+// Użycie: node scripts/run-eval.mjs <katalog-skilla> [--baseline katalog] [--json wynik.json]
+//         [--case id] [--raw katalog] [--fixtures katalog]
 // Zmienne: EVAL_MODEL (claude-sonnet-5-5), EVAL_JUDGE_MODEL (claude-haiku-5-5),
 //          EVAL_CASE_BUDGET_USD (0.5 na przebieg), EVAL_BUDGET_USD (2 na całość)
-import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync, cpSync } from "node:fs";
-import { join, basename, resolve, dirname } from "node:path";
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync, cpSync, lstatSync, statSync } from "node:fs";
+import { join, basename, resolve, dirname, normalize, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { runClaude } from "./lib/claude.mjs";
@@ -18,28 +25,50 @@ const JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL || "claude-haiku-5-5";
 const CASE_BUDGET = Number(process.env.EVAL_CASE_BUDGET_USD || 0.5);
 const TOTAL_BUDGET = Number(process.env.EVAL_BUDGET_USD || 2);
 const AGENT_TOOLS = ["Skill", "Read", "Grep", "Glob", "Write", "Edit"];
+const DIFF_OUTPUT = "@diff";
 
 const args = process.argv.slice(2);
 const opt = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args.splice(i, 2)[1] : null; };
 const jsonOut = opt("--json");
 const onlyCase = opt("--case");
 const rawDir = opt("--raw");
+const baselineArg = opt("--baseline");
 const fixturesRoot = resolve(opt("--fixtures") || join(ROOT, "fixtures"));
 const skillDir = args[0] && resolve(args[0]);
 if (!skillDir) {
-  console.error("Użycie: node scripts/run-eval.mjs <katalog-skilla> [--json wynik.json] [--case id] [--raw katalog]");
+  console.error("Użycie: node scripts/run-eval.mjs <katalog-skilla> [--baseline katalog] [--json wynik.json] [--case id] [--raw katalog]");
   process.exit(2);
 }
 const skillName = basename(skillDir);
+const baselineDir = baselineArg && existsSync(join(resolve(baselineArg), "SKILL.md")) ? resolve(baselineArg) : null;
+const MODE = baselineDir ? "baseline" : "without";
 
 let spent = 0;
 
+/** Bezpieczna ścieżka wyniku względem katalogu roboczego (bez .. i ścieżek bezwzględnych). */
+function outputPath(work, output) {
+  const rel = normalize(output);
+  if (isAbsolute(rel) || rel.startsWith("..")) throw new Error(`Niedozwolona ścieżka output: ${output}`);
+  return join(work, rel);
+}
+
+// Repozytorium git dla @diff trzymamy poza katalogiem agenta (agent nie może podmienić .git/config),
+// a git uruchamiamy bez sekretów w środowisku i bez hooków ani fsmonitora.
+const gitDirs = new Map();
+const GIT_ENV = { PATH: process.env.PATH, HOME: "/nonexistent", GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: "/dev/null" };
+const git = (work, ...a) => execFileSync("git", [
+  "-c", "user.name=eval", "-c", "user.email=eval@example.com", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null",
+  "-c", "core.attributesFile=/dev/null",
+  `--git-dir=${gitDirs.get(work)}`, `--work-tree=${work}`, ...a,
+], { cwd: work, stdio: "pipe", encoding: "utf8", env: GIT_ENV, maxBuffer: 64 * 1024 * 1024 });
+const noSymlinks = (src) => !lstatSync(src).isSymbolicLink();
+
 /** Kopia fixture'a z nałożoną łatką; łatka zostaje jako changes.diff, katalog patches/ znika. */
-function prepareWorkspace(c, withSkill) {
+function prepareWorkspace(c, variant, sourceDir) {
   const fixtureDir = join(fixturesRoot, c.fixture);
   if (!existsSync(fixtureDir)) throw new Error(`Brak fixture ${c.fixture}`);
-  const work = makeWorkDir(`eval-${skillName}-${c.id}-${withSkill ? "with" : "without"}`);
-  cpSync(fixtureDir, work, { recursive: true });
+  const work = makeWorkDir(`eval-${skillName}-${c.id}-${variant}`);
+  cpSync(fixtureDir, work, { recursive: true, filter: noSymlinks });
   if (c.setup) {
     const patch = join(fixtureDir, "patches", `${c.setup}.patch`);
     if (!existsSync(patch)) throw new Error(`Brak łatki ${c.setup} w fixture ${c.fixture}`);
@@ -48,14 +77,34 @@ function prepareWorkspace(c, withSkill) {
   }
   rmSync(join(work, "patches"), { recursive: true, force: true });
   rmSync(join(work, ".claude"), { recursive: true, force: true });
+  if (c.output === DIFF_OUTPUT) {
+    // Stan wyjściowy jako commit, żeby po przebiegu policzyć diff zmian agenta.
+    gitDirs.set(work, makeWorkDir(`git-${skillName}-${c.id}-${variant}`));
+    git(work, "init", "-q");
+    git(work, "add", "-A");
+    git(work, "commit", "-qm", "start");
+  }
   writeAgentSettings(work);
-  if (withSkill) {
+  if (sourceDir) {
     const dest = join(work, ".claude", "skills", skillName);
     mkdirSync(dest, { recursive: true });
     // Bez evals/: model nie może zobaczyć rubryki, według której jest oceniany.
-    cpSync(skillDir, dest, { recursive: true, filter: (src) => !src.startsWith(join(skillDir, "evals")) && basename(src) !== ".claude" });
+    cpSync(sourceDir, dest, { recursive: true, filter: (src) => noSymlinks(src) && !src.startsWith(join(sourceDir, "evals")) && basename(src) !== ".claude" });
   }
   return work;
+}
+
+/** Tekst do oceny: plik wskazany w output, diff zmian albo końcowa odpowiedź modelu. */
+function collectOutput(work, c, run) {
+  if (!c.output) return run.result;
+  if (c.output === DIFF_OUTPUT) {
+    try {
+      git(work, "add", "-A", "--", ".", ":!.claude");
+      return git(work, "diff", "--cached", "--no-color", "--text", "--no-ext-diff", "--no-textconv", "--", ".", ":!.claude");
+    } catch { return ""; }
+  }
+  const p = outputPath(work, c.output);
+  return existsSync(p) && statSync(p).isFile() ? readFileSync(p, "utf8") : "";
 }
 
 function runChecks(text, checks = []) {
@@ -71,8 +120,8 @@ function runChecks(text, checks = []) {
   });
 }
 
-async function runVariant(c, withSkill) {
-  const work = prepareWorkspace(c, withSkill);
+async function runVariant(c, variant, sourceDir) {
+  const work = prepareWorkspace(c, variant, sourceDir);
   const run = await runClaude({
     prompt: c.prompt,
     cwd: work,
@@ -80,17 +129,19 @@ async function runVariant(c, withSkill) {
     allowedTools: AGENT_TOOLS,
     maxBudgetUsd: CASE_BUDGET,
   });
+  const text = collectOutput(work, c, run);
   cleanup(work);
+  if (gitDirs.has(work)) { cleanup(gitDirs.get(work)); gitDirs.delete(work); }
   spent += run.costUsd;
   const invoked = run.skillsInvoked.some((s) => s === skillName || s.endsWith(`:${skillName}`));
-  return { run, invoked };
+  return { run, invoked, text };
 }
 
-async function judge(c, textWith, textWithout) {
-  // Losowa kolejność, żeby sędzia nie wiedział, który wariant jest ze skillem.
-  const withIsA = Math.random() < 0.5;
-  const A = withIsA ? textWith : textWithout;
-  const B = withIsA ? textWithout : textWith;
+async function judge(c, textCandidate, textReference) {
+  // Losowa kolejność, żeby sędzia nie wiedział, która odpowiedź jest oceniana.
+  const candidateIsA = Math.random() < 0.5;
+  const A = candidateIsA ? textCandidate : textReference;
+  const B = candidateIsA ? textReference : textCandidate;
   const criteria = c.rubric.map((r, i) => `${i + 1}. ${r}`).join("\n");
   const prompt = [
     readFileSync(join(ROOT, "prompts/judge.md"), "utf8"),
@@ -117,15 +168,16 @@ async function judge(c, textWith, textWithout) {
   return {
     ok: Boolean(v),
     costUsd: run.costUsd,
-    with: v ? sum(withIsA ? v.A : v.B) : 0,
-    without: v ? sum(withIsA ? v.B : v.A) : 0,
-    details: v ? { with: withIsA ? v.A : v.B, without: withIsA ? v.B : v.A } : null,
+    candidate: v ? sum(candidateIsA ? v.A : v.B) : 0,
+    reference: v ? sum(candidateIsA ? v.B : v.A) : 0,
+    details: v ? { candidate: candidateIsA ? v.A : v.B, reference: candidateIsA ? v.B : v.A } : null,
   };
 }
 
-function variantMetrics(run, checks, rubricPoints, rubricMax, invoked) {
+function variantMetrics(variant, run, checks, rubricPoints, rubricMax, invoked) {
   const passed = checks.filter((c) => c.passed).length;
   return {
+    variant,
     checksPassed: passed,
     checksTotal: checks.length,
     rubricPoints,
@@ -150,9 +202,16 @@ if (error) {
   console.error(`✖ ${skillName}: ${error}`);
   process.exit(2);
 }
+// Przypadki zmienione w PR-ze też są oceniane, ale raport to zaznacza.
+let casesChanged = false;
+if (baselineDir) {
+  const read = (d) => (existsSync(join(d, "evals", "cases.yaml")) ? readFileSync(join(d, "evals", "cases.yaml"), "utf8") : "");
+  casesChanged = read(baselineDir) !== read(skillDir);
+}
 const cases = onlyCase ? allCases.filter((c) => c.id === onlyCase) : allCases;
 const results = [];
 let budgetExceeded = false;
+const refLabel = MODE === "baseline" ? "przed" : "bez skilla";
 
 for (const c of cases) {
   if (spent >= TOTAL_BUDGET) {
@@ -161,22 +220,22 @@ for (const c of cases) {
     console.log(`⏭ ${c.id}: pominięty – wyczerpany budżet ${TOTAL_BUDGET} USD`);
     continue;
   }
-  process.stdout.write(`… ${c.id}: ze skillem`);
-  const w = await runVariant(c, true);
-  process.stdout.write(", bez skilla");
-  const wo = await runVariant(c, false);
-  const checksWith = runChecks(w.run.result, c.checks);
-  const checksWithout = runChecks(wo.run.result, c.checks);
+  process.stdout.write(`… ${c.id}: ${MODE === "baseline" ? "po" : "ze skillem"}`);
+  const cand = await runVariant(c, "candidate", skillDir);
+  process.stdout.write(`, ${refLabel}`);
+  const ref = await runVariant(c, MODE, baselineDir);
+  const checksCand = runChecks(cand.text, c.checks);
+  const checksRef = runChecks(ref.text, c.checks);
   const rubricMax = c.rubric.length * 2;
 
   let status = "ok";
-  if (w.run.isError || wo.run.isError) status = "error";
-  else if (!w.invoked) status = "skill_not_invoked";
+  if (cand.run.isError || ref.run.isError) status = "error";
+  else if (!cand.invoked) status = "skill_not_invoked";
 
-  let j = { ok: false, costUsd: 0, with: 0, without: 0, details: null };
+  let j = { ok: false, costUsd: 0, candidate: 0, reference: 0, details: null };
   if (status === "ok") {
     process.stdout.write(", sędzia");
-    j = await judge(c, w.run.result, wo.run.result);
+    j = await judge(c, cand.text, ref.text);
     if (!j.ok) status = "error";
   }
   process.stdout.write("\n");
@@ -184,35 +243,40 @@ for (const c of cases) {
   const entry = {
     id: c.id,
     status,
-    checks: { with: checksWith, without: checksWithout },
-    with: variantMetrics(w.run, checksWith, j.with, rubricMax, w.invoked),
-    without: variantMetrics(wo.run, checksWithout, j.without, rubricMax, wo.invoked),
+    checks: { candidate: checksCand, reference: checksRef },
+    candidate: variantMetrics("candidate", cand.run, checksCand, j.candidate, rubricMax, cand.invoked),
+    reference: variantMetrics(MODE, ref.run, checksRef, j.reference, rubricMax, ref.invoked),
     judgeCostUsd: round(j.costUsd),
     judge: j.details,
   };
   results.push(entry);
   const icon = { ok: "✔", skill_not_invoked: "⚠", error: "✖" }[status];
-  console.log(`${icon} ${c.id}: ${status} | ze skillem ${entry.with.score}/${entry.with.checksTotal + rubricMax} ($${entry.with.costUsd}) | bez ${entry.without.score}/${entry.without.checksTotal + rubricMax} ($${entry.without.costUsd})`);
+  const max = entry.candidate.checksTotal + rubricMax;
+  console.log(`${icon} ${c.id}: ${status} | ${MODE === "baseline" ? "po" : "ze skillem"} ${entry.candidate.score}/${max} ($${entry.candidate.costUsd}) | ${refLabel} ${entry.reference.score}/${max} ($${entry.reference.costUsd})`);
 
   if (rawDir) {
     mkdirSync(rawDir, { recursive: true });
-    writeFileSync(join(rawDir, `${skillName}--${c.id}--with.md`), w.run.result);
-    writeFileSync(join(rawDir, `${skillName}--${c.id}--without.md`), wo.run.result);
+    writeFileSync(join(rawDir, `${skillName}--${c.id}--candidate.md`), cand.text);
+    writeFileSync(join(rawDir, `${skillName}--${c.id}--${MODE}.md`), ref.text);
   }
 }
 
 const scored = results.filter((r) => r.status === "ok");
 const summary = {
   skill: skillName,
+  mode: MODE,
+  casesChanged,
   model: MODEL,
   judgeModel: JUDGE_MODEL,
   costUsd: round(spent),
   budgetUsd: TOTAL_BUDGET,
   budgetExceeded,
-  scoreWith: scored.reduce((s, r) => s + r.with.score, 0),
-  scoreWithout: scored.reduce((s, r) => s + r.without.score, 0),
-  scoreMax: scored.reduce((s, r) => s + r.with.checksTotal + r.with.rubricMax, 0),
+  scoreCandidate: scored.reduce((s, r) => s + r.candidate.score, 0),
+  scoreReference: scored.reduce((s, r) => s + r.reference.score, 0),
+  scoreMax: scored.reduce((s, r) => s + r.candidate.checksTotal + r.candidate.rubricMax, 0),
+  costCandidateUsd: round(scored.reduce((s, r) => s + r.candidate.costUsd, 0)),
+  costReferenceUsd: round(scored.reduce((s, r) => s + r.reference.costUsd, 0)),
   cases: results,
 };
-console.log(`Σ ${skillName}: ze skillem ${summary.scoreWith}/${summary.scoreMax}, bez ${summary.scoreWithout}/${summary.scoreMax}, koszt $${summary.costUsd}`);
+console.log(`Σ ${skillName} (${MODE}): ${MODE === "baseline" ? "po" : "ze skillem"} ${summary.scoreCandidate}/${summary.scoreMax}, ${refLabel} ${summary.scoreReference}/${summary.scoreMax}, koszt $${summary.costUsd}`);
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(summary, null, 2) + "\n");

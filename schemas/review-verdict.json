@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "findings"],
+  "properties": {
+    "verdict": {
+      "enum": ["approve", "changes", "reject"],
+      "description": "approve = ready / approve, changes = changes needed, reject = reject"
+    },
+    "summary": { "type": "string", "description": "2–3 sentences in English" },
+    "findings": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "issue"],
+        "properties": {
+          "severity": { "enum": ["critical", "major", "minor"] },
+          "where": { "type": "string", "description": "file:line or plan section" },
+          "issue": { "type": "string", "description": "problem and suggested fix" }
+        }
+      }
+    }
+  }
+}

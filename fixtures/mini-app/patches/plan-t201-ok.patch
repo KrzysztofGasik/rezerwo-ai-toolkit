@@ -1,0 +1,39 @@
+diff --git a/.plans/T-201.md b/.plans/T-201.md
+new file mode 100644
+index 0000000..ce13338
+--- /dev/null
++++ b/.plans/T-201.md
+@@ -0,0 +1,33 @@
++# Plan: T-201 – Cooling-off period for cancellations
++
++## Scope
++Cancelling within 24 h of placing a booking gives a 100% refund. The cooling-off period takes
++precedence over the "less than 24 h before start" rule. Corporate bookings are unchanged:
++always 0%, also during the cooling-off period (confirmed with the sales team). No e-mails.
++
++## Files to change
++- `src/bookings.ts` – `createdAt: Date` field on `Booking`, `hoursSinceCreated` function
++- `src/refunds.ts` – cooling-off rule in `calculateRefund`
++- `test/refunds.test.ts` – new tests, `createdAt` in the `booking()` helper
++
++## Steps
++1. Add `createdAt: Date` to `Booking`.
++2. Add `hoursSinceCreated(booking, now)` in `src/bookings.ts` next to `hoursUntilStart`.
++3. In `calculateRefund`, **after** the corporate check: if `hoursSinceCreated < 24`, return 100%
++   with the reason "okres namysłu – anulowanie w ciągu 24 h od rezerwacji".
++4. In the tests, the `booking()` helper sets `createdAt` to 72 h before `now` by default.
++5. Add the tests from the table below.
++
++## Tests
++| Criterion | Test | Data | Expected |
++|---|---|---|---|
++| K1 | full refund in the cooling-off period | created 2 h ago, starts in 30 h | 100% |
++| K1 | cooling-off beats the < 24 h rule | created 1 h ago, starts in 5 h | 100% |
++| K2 | after cooling-off the old policy applies | created 25 h ago, starts in 30 h | 50% |
++| K3 | reason mentions the cooling-off period | created 2 h ago, starts in 72 h | `reason` contains "okres namysłu" |
++| – | corporate gets no refund in cooling-off | corporate, created 2 h ago | 0% |
++
++## Risks
++- Existing bookings have no `createdAt`. The migration sets it to the migration date minus 24 h,
++  so the cooling-off period does not open for old bookings.
++- Rounding stays unchanged (`percentOf`, rounds down).

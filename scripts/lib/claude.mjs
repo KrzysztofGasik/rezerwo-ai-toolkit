@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
  * Uruchamia `claude -p` i zbiera wynik ze strumienia stream-json.
  * Zwraca pola z końcowego zdarzenia `result` oraz listę wywołanych skilli.
  */
-export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, jsonSchema, timeoutMs = 300_000, env = {} }) {
+export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, jsonSchema, timeoutMs = 300_000, env = {}, bare = false, appendSystemPromptFile = null, settings = null }) {
   const args = [
     "-p", prompt,
     "--output-format", "stream-json",
@@ -13,6 +13,11 @@ export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, json
     "--no-session-persistence",
     "--disallowedTools", "Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent",
   ];
+  // --bare: bez hooków, pluginów, MCP i automatycznego CLAUDE.md – dla agenta na niezaufanym kodzie.
+  if (bare) args.push("--bare");
+  // Reguły deny podane wprost – nie zależą od tego, czy tryb wczyta ustawienia projektu.
+  if (settings) args.push("--settings", JSON.stringify(settings));
+  if (appendSystemPromptFile) args.push("--append-system-prompt-file", appendSystemPromptFile);
   if (allowedTools.length) args.push("--allowedTools", allowedTools.join(","));
   if (model) args.push("--model", model);
   if (maxBudgetUsd) args.push("--max-budget-usd", String(maxBudgetUsd));

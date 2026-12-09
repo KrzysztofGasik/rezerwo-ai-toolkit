@@ -1,7 +1,7 @@
 {
   "name": "rezerwo-skills",
-  "version": "0.1.0",
-  "description": "Skille do opisów PR-ów, przypadków testowych z kryteriów akceptacji i zapisów decyzji.",
+  "version": "0.2.0",
+  "description": "Zestaw skilli SDLC: plan, review planu, implementacja, review implementacji, oraz skille pomocnicze (opis PR-a, przypadki testowe, ADR).",
   "author": {
     "name": "Brave"
   }

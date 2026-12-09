@@ -1,0 +1,17 @@
+.env
+.env.local
+/.claude/settings.local.json
+/.venv/
+*.db
+*.db-shm
+*.db-wal
+bin/
+obj/
+node_modules/
+.next/
+coverage/
+TestResults/
+*.user
+*.suo
+.DS_Store
+*.tsbuildinfo

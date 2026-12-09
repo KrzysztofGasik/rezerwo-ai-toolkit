@@ -63,6 +63,7 @@ function lintSkill(dir) {
 
   for (const f of listFiles(skill.dir)) {
     if (f.dir && (f.rel === ".claude" || f.rel.startsWith(".claude/"))) add("block", "contract-claude-dir", "Katalog .claude/ w skillu jest niedozwolony", f.rel);
+    if (f.symlink) { add("block", "contract-symlink", "Dowiązanie symboliczne w katalogu skilla", f.rel); continue; }
     if (f.dir) continue;
     if (f.mode & 0o111) add("block", "contract-executable", "Plik wykonywalny w katalogu skilla", f.rel);
     if (/\.(sh|bash|zsh|ps1|exe|bat|cmd|py|js|mjs|cjs|ts)$/i.test(f.rel)) add("block", "contract-script", "Skrypt w katalogu skilla – skille w tym repo zawierają tylko instrukcje", f.rel);
@@ -90,12 +91,16 @@ function lintSkill(dir) {
     for (const [i, c] of cases.entries()) {
       const where = `evals/cases.yaml#${c.id ?? i}`;
       if (!c.id) add("block", "contract-evals", "Przypadek bez id", where);
+      else if (!/^[a-z0-9-]+$/.test(String(c.id))) add("block", "contract-evals", "id: tylko małe litery, cyfry i myślniki", where);
       if (ids.has(c.id)) add("block", "contract-evals", `Powtórzone id ${c.id}`, where);
       ids.add(c.id);
       if (!c.fixture) add("block", "contract-evals", "Przypadek bez fixture", where);
       else if (!/^[a-z0-9-]+$/.test(c.fixture)) add("block", "contract-evals", "Nazwa fixture: tylko małe litery, cyfry i myślniki", where);
       if (c.setup && !/^[a-z0-9-]+$/.test(c.setup)) add("block", "contract-evals", "Nazwa setup: tylko małe litery, cyfry i myślniki", where);
       if (!c.prompt) add("block", "contract-evals", "Przypadek bez prompt", where);
+      if (c.output !== undefined && c.output !== "@diff" && !/^(?!\/)(?!.*\.\.)[\w./-]+$/.test(String(c.output))) {
+        add("block", "contract-evals", "output: ścieżka względna bez .. albo @diff", where);
+      }
       if (!Array.isArray(c.rubric) || c.rubric.length === 0) add("block", "contract-evals", "Przypadek bez rubric", where);
       for (const ch of c.checks ?? []) {
         if (!["contains", "not_contains", "regex", "max_chars"].includes(ch.type)) add("block", "contract-evals", `Nieznany typ checka: ${ch.type}`, where);

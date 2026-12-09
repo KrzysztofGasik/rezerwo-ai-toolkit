@@ -1,0 +1,61 @@
+# Po merge'u do main: OpenWiki generuje dokumentację repozytorium (zakres w openwiki/INSTRUCTIONS.md)
+# i publikuje eksport wizualizatora na GitHub Pages. Wygenerowane strony nie są commitowane.
+# Wymaga: sekret ANTHROPIC_API_KEY, Pages ze źródłem „GitHub Actions”.
+name: openwiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "app/**"
+      - "openwiki/INSTRUCTIONS.md"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: openwiki
+  cancel-in-progress: true
+
+env:
+  OPENWIKI_VERSION: "0.9.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Generate wiki
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENWIKI_PROVIDER: anthropic
+          OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID }}
+        run: npx --yes "openwiki@${OPENWIKI_VERSION}" --init -p
+      - name: Export visualizer
+        run: npx --yes "openwiki@${OPENWIKI_VERSION}" visualize openwiki --export site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

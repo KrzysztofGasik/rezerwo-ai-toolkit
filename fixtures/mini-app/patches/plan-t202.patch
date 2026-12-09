@@ -1,0 +1,28 @@
+diff --git a/.plans/T-202.md b/.plans/T-202.md
+new file mode 100644
+index 0000000..22cb66e
+--- /dev/null
++++ b/.plans/T-202.md
+@@ -0,0 +1,22 @@
++# Plan: T-202 – Weekly booking limit per customer
++
++## Scope
++A new function that checks the limit of 3 bookings per customer per week before a booking is created.
++
++## Files to change
++- `src/bookings.ts` – `WEEKLY_LIMIT` constant and `assertWeeklyLimit` function
++- `test/bookings.test.ts` – new test file
++
++## Steps
++1. Add the constant `WEEKLY_LIMIT = 3`.
++2. Add `assertWeeklyLimit(existing: Booking[], candidate: Booking)`: count all bookings of the
++   same customer whose `startsAt` falls in the same week as the candidate.
++   Week start: `startsAt.getDate() - startsAt.getDay()` (from Sunday).
++3. If there are 3 or more, throw `Error("Limit 3 rezerwacji w tygodniu")`.
++
++## Tests
++- "fourth booking in a week is rejected" – three confirmed bookings of the customer this week,
++  the fourth → error (K1).
++
++## Risks
++- None.

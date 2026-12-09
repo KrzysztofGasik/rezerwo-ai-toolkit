@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6f99d37741d14654b83c39faf2ea2e23d6c0c8ce67fb4ca5eb261b2b2ca9bc08",
+  "claims": [
+    {
+      "id": "claim_8c222fb7054d455c911e6960a0dfeeba",
+      "statement": "The API entry point is api/src/Rezerwo.Api/Program.cs which registers feature services and controllers and performs SQLite migration + seeding at startup.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Program.cs#L9-L41",
+          "version": "repo-lines-v1:sha256:839856e84c778ac6eeced9942b589391d55c7e49b820a5e60946417b4fcac6c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MmYwZDNjZTMyNTJiYWRlODc3ZGNlNTllZWYzNWE2MjZjNjk1MWE4ODVkNmFhODc3YWQ0YmJiMjFiZmQ3MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOTdhMDFiOGM5YzdmNGE3MDQ0NzJmMGE5NTQxODgwZmQ1YjAzM2Y5ZDdmYWRhMGFmZDM5MTg0OTkxZmJmYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NDEyMmI5ZTU0M2NhMWFlMzZkNzNmOTM2YmJiM2Y0OWNjZDIxMGM4Njg1NWI1MTg0MDM3NjJhNWVmYjA1MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkZjY0ZDU5ODE0YmI0Yzk2ZGQyOWJjNWYxZTZlMzIzOGIxYWVmNGM0YTFmYmNkNTk1NmU2YmVhNjQzZDBmZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73f1fafb97314abba85031635dbe07fb",
+      "statement": "web/ is an npm workspace whose apps/booking and apps/admin consume the shared api-client package that selects live API calls or sample data based on NEXT_PUBLIC_API_MODE.",
+      "evidence": [
+        {
+          "resource": "repo://web/package.json#L4-L6",
+          "version": "repo-lines-v1:sha256:d28ac9a8ac93c80f4b2ec6bc0059725d8a3fe0cac18ed34f49869521c9b325a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRhZWViY2I3ZGEwOWIzYTdjOTU4YzE0OWMxNmJiYmY5MTYxMmVjNjFkNDQyN2IzZWUxZTYzMjJhOGYyYmEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzOWZkNjZkYjNiMDM1NjNlNjhhMjVmOTllYzdlMThlZTMxMjI0YWE4ZTM0NDQ5NzhmOWI1MjJmYmQ5OWI0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjllYWNlNTNiYjgwY2E2NWU5YWM3MzMzODg3MWUzMjYxMmU1ZWQxNjBjMjVlZjdjNDZkY2I3ZjNhNzI4N2I5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYwMmU0ZDA2NmM1MGJiOGRkMjZmMDk0MWI5ZWI1MWU5MzQ0ODdmZjc3ZTdiYjU4OGNlMjdmODI2N2MxYjY5NiJ9"
+        },
+        {
+          "resource": "repo://web/packages/api-client/src/index.ts#L30-L88",
+          "version": "repo-lines-v1:sha256:fdee7d517be65f902c1cc7dd0c5110e098cdb11ac73f63939c2b857441f661f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MWNhOGMzOGI0ZDQ4NWY2NzIyZjY1ZjBiYTY0NTVlNWQ2Yjc0ODVlYTRmNDU4MzllZjM0OTliNjRkZjZkMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNDE3ZTM5NjkyNGE2ODgxOTk5NDkwOWJjZDU1NTVhOGVkMzI3ODc2YzM2NDg0N2FlOGZiYTdmOWJjNzM4YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOWE4MTIwNTJjNzM2ODQ1NTRlZDVmNmNmMjI1OWY3YjM4ZjQxNmMzZGM1MDE1NDkwYWQzN2IzYTIzNjhhMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMDBhMmU2NWNhMDU0ZTI5MjRmZTdmODkyZmFkYzZjODU4OWNiOTczMGYxNjY4MmQ3YWFlMjJmMWY1NjM0MWMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T19:13:30.726Z"
+  }
+}

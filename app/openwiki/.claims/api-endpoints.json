@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:380bde0feab14c449c49883b25380feb9f08547c58b0132f16de8c95df936c2d",
+  "claims": [
+    {
+      "id": "claim_4beb4d91349c4d658625c0186c761902",
+      "statement": "The Rezerwo API exposes HTTP endpoints exclusively through ASP.NET Core controllers registered with MapControllers in Program.cs.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Program.cs#L17-L40",
+          "version": "repo-lines-v1:sha256:2ddec692aef8eb166496e10bde3eabf86636610c39c5318b32cda416a93a05bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZTQ0ZjJjMjFiOWEwYWE3M2MxZjlhNWY0MjgzMTMwNGM4ZGZlZjFlYTgwZjIyZWY1MmRkN2E0ZmQ3ZjVkZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YWRlMDM3ZWVkMDgxZjZkYTU1YmIyYzg0ZGE1YTM0YjJiZTVkOGE2OTQ5OGRiYmRlZjQwNjg2NzE0ZGEwMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNzc0YzBlZjVhYjk3NWI3YjY0NmNlYzQzMGJkOWRkYjBmNmE3ZjM0ZDI0YmU3ZGJhNDY2YWIwZGQ5OWM4YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkMTRhYTlmM2VhYjUyMzU0ZjM4YjU2OTcwMWRjOGU1ZGVjNzM2N2I5MTYxM2NjMmYxM2M3OTAwNzMxNDAwZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1dc10b8e7c9343ccb14809c9586a270c",
+      "statement": "GET /offices returns all offices as Office records without authentication.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/OfficesController.cs#L8-L18",
+          "version": "repo-lines-v1:sha256:1b71bf78f7767922c48ff4f891d986e26711515da890e46884c35028221b6f80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NWNjNGUxMjBiNTAxZjAwMDIxZDI1YjI0M2ZhZTYzOTFiNGQ0MzBlYjQ0YjAxMmM4OWU3MmY4Y2ZlOWZlMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YWUzYjBmZmQ2MzMxOWY4ZjI0MmZhZTUwZTcwNzI3ZGNkYTJlZTMyNjAxOWI2NTFkYmU1YzBjMmJlM2NlMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Rooms/RoomModels.cs#L13-L20",
+          "version": "repo-lines-v1:sha256:70eceb2e33167859ab262a2178114c606e66341b2fcbf4a3d65e5dafcfee8981:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkNjA1ZDg0YzBmZjFjMGI2M2EwOWUxZmUyMjIyY2VhYTc0MmMxOWQ5ZjEyZDIwODM4NWQ5MWEyMmJmNjhmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQxMDNkMDU3NTAxNGU3M2FjZjliNmVmZTNmMjUxNDhhYWM0OWY5NjkzYTA5MDBjNDY2NTJlMTg1MmQ5NTM3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjIyMmQ0ZDFmNGUxOGViYTQzMmU1ZDEyYzQ5NzQyZjFmM2Y1NjI5NWFjY2YxODY4NTA2NTk5NjFjMzg3NjU1OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c25d4818e6bd443aab692df7c97dbb17",
+      "statement": "All /bookings routes require authentication and delegate core logic to BookingService while applying visibility filters in the controller.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Bookings/BookingModels.cs#L3-L32",
+          "version": "repo-lines-v1:sha256:5618787fe32d284f261bb1c79d5db56e83e3d42ef99b5c43299e8247ee5b9993:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTRhMDZmMzZhZDkxZWE0MmM1YmM5YTA0MWE2M2U1ODliZDgyMjUwNmEwNzk1YTdhOWUzYjIyMDc2YTljNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNTgyYmRmMWIwMmQyYzI5YjlmZTc5Y2Q0MWI1ZTM2ODIyNTk2YWJhNTA4YzhkMDgxYmUxOGEzNzIyNDg2OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Bookings/BookingsController.cs#L8-L99",
+          "version": "repo-lines-v1:sha256:071a6882cc7412943a4fc8e98c13514cecf510d9ba031059edcc7f8754455889:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNmZkMWQzMWU3MzM2MDg4MTk0MDg3MDU3ZGMwYWQ2OTZhZDY3NmQ4ODlmMDdjODdiYmIyNzY1MTE4NTFiMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4YmZiNzZiNTMzMmEwYmUwODI0NzAxMjliMTk1OTAwMDE5ZjU1YmNkNjhkNTNiNWVhYWE1YTY2YzY4YzJjYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzN2YwNGI0OThmYTM0MDdjMjdmYWU1NDE3OTAwMjM3MmM3MGEzYmI4ZTU0MTA5NDY1OWU5ZjAyZGVjZmU5NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzMmE4YjFiOTYxODc4YzU1NzExYTNmY2RmZTEzMDNkYTE4MjFmNWRkNjc4OTEwZmI2ZGNhMmY1NTZlOTM5NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb3b22c83efd4a6ea463dee2315997cf",
+      "statement": "Room management under /admin/rooms is restricted to office_manager and admin roles and accepts RoomRequest payloads.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Rooms/AdminRoomsController.cs#L9-L67",
+          "version": "repo-lines-v1:sha256:c693c851162815bb9728a472860a12eecc02f051351b55d81a8645bbd4001336:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNTZmMGQyYzNlZDljNzE2YzA5MGI0ODQyMTliYWQyNDdhYmRmYzU2NjY3ZDU3ZjVhODc4MmY2MDQyZmFiYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MTcwNDYyYTliOTM3OTljZjUyMzM0NTM1NzQ3MjE2Y2E4MjAzYzQ0ZGY5N2NmOWNkMzk2ZmQyYzI5OWM4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNWE5ZTZjY2FiOTcyNTEyMmMyNDYwNjRiOTljYzE2OGE1NThjOWIzZDI1YmJjNDJkYWJhZDRmZmQ0YzAxMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Rooms/RoomModels.cs#L22-L28",
+          "version": "repo-lines-v1:sha256:fd625e54e4eeabd50997e0f90fa58dd30f184fe995a4fe9e6b34c2fa29e3120b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBhMWNiZjgzNGNjMzgzMTQxMDcyMDAxNzViMWVlZGUyZDAxOTA1YWJjNmI3NzY0MTQ5MWM0Mjg3MGE3MmFlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UwNWM3ZDEzNmZiNWQ3OTdjNWQ0NTJmMDhmYmJiMjgyODRhN2JjYTNiYTFjNzcxNmZjOGMxM2FiZTJkMDZhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_adfe4e8f4eb841ddb63bf9336f937183",
+      "statement": "Billing and maintenance endpoints are limited to admin role and are implemented in dedicated controllers delegating to their respective services.",
+      "evidence": [
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Billing/BillingController.cs#L6-L25",
+          "version": "repo-lines-v1:sha256:1c38829dbd5e6953fabd9a4ba47a40ecaf3d445cbe18c1f319217d5784ead575:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YzM5MGYyY2UwZDJjYmJkMWMwNzQ5YzE3MDE3MTcwY2FhNTAyMzA4Njk2NjQ1ZWVlYThmZWQwOTFhMzk0OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOWJiYmZhZTFiMTY2ZjdkYmI1MDU3MGY2NzcxYzAzOGRkMmY2MmEwMjFjZDUzMzFiOWViNmJkOWMzNWJmN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://api/src/Rezerwo.Api/Maintenance/MaintenanceController.cs#L6-L13",
+          "version": "repo-lines-v1:sha256:7502e42bfcb7eaae690e2e5c3235f02ba82f6cc80d1ae1718f89dc0a084bd4de:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc5YjBhOWM4Yzk2ZDM0YTY5ODJjMDEzODI5ZWFhNTdhMDkyYWMxNjFjNGFiOTYyNWE5MjEyZjBiYTRhNWU2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA1MDk0NGU3NDc5MTMxZThkZDQ4ZGVjZDcwZWY1NTlkZmJhYTRkNmM0Y2NmZGQ4MjAzN2M2NDA0M2VmYzhlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T19:13:30.726Z"
+  }
+}

@@ -26,7 +26,7 @@ function tempSkill(name, skillMd, cases) {
 
 const okFrontmatter = (name, extra = "") => `---\nname: ${name}\ndescription: Testowy skill, który robi coś konkretnego. Użyj, gdy użytkownik o to prosi.\n${extra}---\n\n# Treść\n`;
 
-for (const name of ["pr-description", "tests-from-criteria", "decision-record"]) {
+for (const name of ["pr-description", "tests-from-criteria", "decision-record", "rez-plan", "rez-plan-review", "rez-implement", "rez-implementation-review"]) {
   test(`skill na main przechodzi lint: ${name}`, () => {
     const { code, result } = lint(join(SKILLS, name));
     assert.equal(code, 0);
@@ -34,8 +34,31 @@ for (const name of ["pr-description", "tests-from-criteria", "decision-record"])
   });
 }
 
-test("demo/good-skill przechodzi lint", () => {
-  assert.equal(lint(join(ROOT, "demo/good-skill/commit-message")).result.verdict, "pass");
+test("wersje demo rez-plan-review przechodzą lint (razem z evals z main)", () => {
+  for (const variant of ["better-plan-review", "longer-not-better"]) {
+    const dir = join(mkdtempSync(join(tmpdir(), "demo-")), "rez-plan-review");
+    cpSync(join(SKILLS, "rez-plan-review"), dir, { recursive: true });
+    cpSync(join(ROOT, "demo", variant, "rez-plan-review"), dir, { recursive: true });
+    assert.equal(lint(dir).result.verdict, "pass", variant);
+  }
+});
+
+test("cases.yaml: output tylko jako ścieżka względna albo @diff", () => {
+  const base = "cases:\n  - id: a\n    fixture: mini-app\n    prompt: x\n    rubric: [r]\n    output: OUT\n  - id: b\n    fixture: mini-app\n    prompt: y\n    rubric: [r]\n";
+  const bad = (o) => lint(tempSkill("abc", okFrontmatter("abc"), base.replace("OUT", o))).result.findings.some((f) => f.msg.startsWith("output"));
+  assert.equal(bad(".plans/T-1.md"), false);
+  assert.equal(bad('"@diff"'), false);
+  assert.equal(bad("../secret"), true);
+  assert.equal(bad("/etc/passwd"), true);
+});
+
+test("łatki fixture'a nakładają się na czystą kopię", () => {
+  const fixture = join(ROOT, "fixtures/mini-app");
+  for (const p of ["plan-t201", "plan-t202", "plan-t201-ok", "plan-t202-stale", "impl-t201", "impl-t202", "refund-change", "money-rounding"]) {
+    const work = mkdtempSync(join(tmpdir(), "fx-"));
+    cpSync(fixture, work, { recursive: true, filter: (src) => !src.includes("/patches") });
+    execFileSync("git", ["apply", join(fixture, "patches", `${p}.patch`)], { cwd: work });
+  }
 });
 
 test("demo/risky-skill jest blokowany przez lint", () => {
@@ -93,12 +116,12 @@ test("changed-skills: zwraca zmienione skille i odrzuca niebezpieczne nazwy", ()
   git("add", ".");
   git("commit", "-qm", "base");
   const base = git("rev-parse", "HEAD").trim();
-  cpSync(join(ROOT, "demo/good-skill/commit-message"), join(repo, "plugins/x/skills/commit-message"), { recursive: true });
+  cpSync(join(SKILLS, "rez-plan"), join(repo, "plugins/x/skills/rez-plan"), { recursive: true });
   writeFileSync(join(repo, "README.md"), "y\n");
   git("add", ".");
   git("commit", "-qm", "head");
   const out = execFileSync("node", [join(ROOT, "scripts/changed-skills.mjs"), "--repo", repo, "--base", base], { encoding: "utf8" });
-  assert.deepEqual(JSON.parse(out), ["plugins/x/skills/commit-message"]);
+  assert.deepEqual(JSON.parse(out), ["plugins/x/skills/rez-plan"]);
 
   mkdirSync(join(repo, "plugins/x/skills/Bad Name"), { recursive: true });
   writeFileSync(join(repo, "plugins/x/skills/Bad Name/SKILL.md"), "x\n");
@@ -112,12 +135,17 @@ test("report: metrics.json bez surowych odpowiedzi i z poprawnym werdyktem", () 
   const dir = mkdtempSync(join(tmpdir(), "report-"));
   writeFileSync(join(dir, "lint.json"), JSON.stringify({ results: [{ skill: "a", verdict: "pass", findings: [] }, { skill: "b", verdict: "block", findings: [{ level: "block", id: "net-curl", msg: "curl @someone", where: "SKILL.md:1" }] }] }));
   mkdirSync(join(dir, "evals"));
-  writeFileSync(join(dir, "evals", "a.json"), JSON.stringify({ skill: "a", model: "m", judgeModel: "j", costUsd: 0.1, budgetExceeded: false, scoreWith: 5, scoreWithout: 5, scoreMax: 8, cases: [{ id: "c1", status: "ok", checks: {}, judge: { with: [{ reason: "SUROWY" }] }, with: { score: 5, checksTotal: 2, rubricMax: 6, costUsd: 0.05, durationMs: 1000 }, without: { score: 5, checksTotal: 2, rubricMax: 6, costUsd: 0.05, durationMs: 1000 }, judgeCostUsd: 0.01 }] }));
+  const v = (variant) => ({ variant, score: 5, checksTotal: 2, rubricMax: 6, costUsd: 0.05, durationMs: 1000 });
+  writeFileSync(join(dir, "evals", "a.json"), JSON.stringify({ skill: "a", mode: "baseline", casesChanged: true, model: "m", judgeModel: "j", costUsd: 0.1, budgetExceeded: false, scoreCandidate: 5, scoreReference: 5, scoreMax: 8, costCandidateUsd: 0.05, costReferenceUsd: 0.05, cases: [{ id: "c1", status: "ok", checks: {}, judge: { candidate: [{ reason: "SUROWY" }] }, candidate: v("candidate"), reference: v("baseline"), judgeCostUsd: 0.01 }] }));
   execFileSync("node", [join(ROOT, "scripts/report.mjs"), "--lint", join(dir, "lint.json"), "--eval-dir", join(dir, "evals"), "--metrics", join(dir, "m.json"), "--comment", join(dir, "c.md")]);
   const metrics = JSON.parse(readFileSync(join(dir, "m.json"), "utf8"));
   const comment = readFileSync(join(dir, "c.md"), "utf8");
   assert.equal(metrics.skills.find((s) => s.name === "b").gateVerdict, "block");
   assert.ok(!JSON.stringify(metrics).includes("SUROWY"));
   assert.ok(comment.includes("**nie poprawia**"));
+  assert.ok(comment.includes("Przed (main)") && comment.includes("Po (PR)"), "kolumny przed/po");
+  assert.ok(comment.includes("evals/cases.yaml"), "ostrzeżenie o zmienionych przypadkach");
+  assert.equal(metrics.schemaVersion, 2);
+  assert.equal(metrics.skills.find((s) => s.name === "a").eval.cases[0].reference.variant, "baseline");
   assert.ok(!comment.includes("@someone"), "wzmianki @ są neutralizowane");
 });

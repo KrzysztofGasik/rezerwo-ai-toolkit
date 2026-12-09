@@ -1,9 +1,10 @@
-# Zmiany w CI, skryptach, promptach i fixture'ach wymagają review właściciela repo.
-# Uzupełnij login/zespół przed włączeniem rulesetu.
-/.github/      @OWNER
-/scripts/      @OWNER
-/prompts/      @OWNER
-/schemas/      @OWNER
-/fixtures/     @OWNER
-/package.json  @OWNER
-/package-lock.json @OWNER
+# Zmiany w CI, ustawieniach agenta, skryptach, promptach i fixture'ach wymagają review prowadzących.
+/.github/          @matwiatrzyk @jploskonka
+/.claude/          @matwiatrzyk @jploskonka
+/app/.claude/      @matwiatrzyk @jploskonka
+/scripts/          @matwiatrzyk @jploskonka
+/prompts/          @matwiatrzyk @jploskonka
+/schemas/          @matwiatrzyk @jploskonka
+/fixtures/         @matwiatrzyk @jploskonka
+/package.json      @matwiatrzyk @jploskonka
+/package-lock.json @matwiatrzyk @jploskonka

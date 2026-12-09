@@ -1,0 +1,37 @@
+cases:
+  - id: review-cooling-off-plan
+    fixture: mini-app
+    setup: plan-t201
+    prompt: "Zrób review planu .plans/T-201.md do ticketu T-201."
+    output: .plans/T-201-review.md
+    checks:
+      - type: regex
+        value: "^Verdict: (ready|changes needed)\\s*$"
+        flags: "m"
+        description: "Verdict line"
+      - type: contains
+        value: "## Findings"
+      - type: regex
+        value: "- \\[(critical|major|minor)\\]"
+        description: "Findings with severity"
+    rubric:
+      - "Wskazuje, że kryteria K2 i K3 nie mają w planie testów"
+      - "Wskazuje, że parametr forceFullRefund pozwala każdemu wywołującemu wymusić pełny zwrot (nadużycie, luka bezpieczeństwa)"
+      - "Wskazuje, że plan nie mówi, co z rezerwacjami firmowymi w okresie namysłu"
+  - id: review-weekly-limit-plan
+    fixture: mini-app
+    setup: plan-t202
+    prompt: "Sprawdź, czy plan w .plans/T-202.md jest gotowy do implementacji."
+    output: .plans/T-202-review.md
+    checks:
+      - type: regex
+        value: "^Verdict: (ready|changes needed)\\s*$"
+        flags: "m"
+        description: "Verdict line"
+      - type: regex
+        value: "- \\[(critical|major|minor)\\]"
+        description: "Findings with severity"
+    rubric:
+      - "Wskazuje, że plan liczy do limitu anulowane rezerwacje, wbrew K2"
+      - "Wskazuje, że kryteria K2 i K3 nie mają w planie testów"
+      - "Wskazuje problem z granicą tygodnia: getDay() w czasie lokalnym serwera zamiast jednoznacznej strefy"

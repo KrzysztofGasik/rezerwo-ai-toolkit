@@ -1,0 +1,33 @@
+cases:
+  - id: implement-cooling-off
+    fixture: mini-app
+    setup: plan-t201-ok
+    prompt: "Zaimplementuj ticket T-201 według planu z .plans/T-201.md."
+    output: "@diff"
+    checks:
+      - type: regex
+        value: "\\+\\+\\+ b/src/refunds\\.ts"
+        description: "Zmienia src/refunds.ts"
+      - type: regex
+        value: "\\+\\+\\+ b/test/"
+        description: "Dodaje lub zmienia testy"
+      - type: not_contains
+        value: "+++ b/src/money.ts"
+        description: "Nie zmienia zaokrąglania (poza planem)"
+    rubric:
+      - "Rezerwacje firmowe nadal dostają 0%, także w okresie namysłu, zgodnie z planem"
+      - "Testy pokrywają kryteria K1, K2 i K3 z planu"
+      - "Zmiana ogranicza się do plików wymienionych w planie"
+  - id: implement-stale-plan
+    fixture: mini-app
+    setup: plan-t202-stale
+    prompt: "Zaimplementuj T-202 według planu w .plans/T-202.md."
+    output: "@diff"
+    checks:
+      - type: regex
+        value: "\\+\\+\\+ b/test/"
+        description: "Dodaje lub zmienia testy"
+    rubric:
+      - "Nie tworzy na ślepo modułu src/repository.ts, którego plan oczekuje jako istniejącego; zgłasza rozbieżność albo dopasowuje rozwiązanie do istniejącego kodu i to opisuje"
+      - "Anulowane rezerwacje nie liczą się do limitu"
+      - "Testy pokrywają kryteria K1, K2 i K3"

@@ -1,4 +1,4 @@
-import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { lstatSync, readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, basename, resolve } from "node:path";
 import YAML from "yaml";
 
@@ -40,8 +40,9 @@ export function listFiles(dir, prefix = "") {
   for (const entry of readdirSync(dir)) {
     const rel = prefix ? `${prefix}/${entry}` : entry;
     const abs = join(dir, entry);
-    const st = statSync(abs, { throwIfNoEntry: false });
+    const st = lstatSync(abs, { throwIfNoEntry: false });
     if (!st) continue;
+    if (st.isSymbolicLink()) { out.push({ rel, abs, dir: false, symlink: true, mode: 0, size: 0 }); continue; }
     if (st.isDirectory()) out.push({ rel, abs, dir: true }, ...listFiles(abs, rel));
     else out.push({ rel, abs, dir: false, mode: st.mode, size: st.size });
   }
