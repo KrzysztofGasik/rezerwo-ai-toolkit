@@ -1,0 +1,179 @@
+# Kontrola PR-ów z kodem aplikacji (app/) albo planami (.plans/):
+# build i testy → review planu agentem → review implementacji agentem → raport + Langfuse.
+# Skrypty, prompty i skille pochodzą z commita bazowego (trusted/). Kod z PR-a (pr/) jest budowany
+# w osobnym jobie bez sekretów, a agent tylko go czyta: claude -p --bare, Read/Grep/Glob, kopia z regułami deny.
+name: app-check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "app/**"
+      - ".plans/**"
+
+permissions: {}
+
+concurrency:
+  group: app-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  CLAUDE_CODE_VERSION: "2.1.340"
+  NODE_VERSION: "22"
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      app: ${{ steps.paths.outputs.app }}
+      plans: ${{ steps.paths.outputs.plans }}
+      same_repo: ${{ steps.paths.outputs.same_repo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Changed areas
+        id: paths
+        env:
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          files=$(git -C pr diff --name-only "$BASE_SHA...$HEAD_SHA")
+          if grep -q '^app/' <<<"$files"; then echo "app=true" >> "$GITHUB_OUTPUT"; else echo "app=false" >> "$GITHUB_OUTPUT"; fi
+          if grep -qE '^\.plans/[^/]+\.md$' <<<"$files"; then echo "plans=true" >> "$GITHUB_OUTPUT"; else echo "plans=false" >> "$GITHUB_OUTPUT"; fi
+          echo "same_repo=$SAME_REPO" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.app == 'true'
+    # Tylko Linux: macierz trzech systemów z repozytorium aplikacji zjada minuty.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.HEAD_SHA }}", persist-credentials: false }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.x"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Setup
+        run: bash app/setup.sh all
+      - name: Check
+        run: bash app/check.sh all
+
+  plan-review:
+    needs: detect
+    if: needs.detect.outputs.plans == 'true' && needs.detect.outputs.same_repo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install script dependencies and Claude Code
+        run: |
+          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Plan review (rez-plan-review from base)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRUSTED_DIR: ${{ github.workspace }}/trusted
+          PR_DIR: ${{ github.workspace }}/pr
+          REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
+        run: |
+          mkdir -p out
+          node trusted/scripts/agent-review.mjs --kind plan --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json out/plan.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: plan-review, path: out/plan.json, if-no-files-found: ignore, retention-days: 7 }
+
+  impl-review:
+    needs: detect
+    if: needs.detect.outputs.app == 'true' && needs.detect.outputs.same_repo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install script dependencies and Claude Code
+        run: |
+          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Implementation review (rez-implementation-review from base)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRUSTED_DIR: ${{ github.workspace }}/trusted
+          PR_DIR: ${{ github.workspace }}/pr
+          REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          mkdir -p out
+          node trusted/scripts/agent-review.mjs --kind impl --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json out/impl.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: impl-review, path: out/impl.json, if-no-files-found: ignore, retention-days: 7 }
+
+  report:
+    needs: [detect, build, plan-review, impl-review]
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.same_repo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: out
+      - name: Build report and comment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          RUN_STARTED_AT: ${{ github.event.pull_request.updated_at }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          node trusted/scripts/app-report.mjs --build "$BUILD_RESULT" \
+            --plan out/plan-review/plan.json --impl out/impl-review/impl.json \
+            --metrics metrics.json --comment comment.md --post
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: metrics, path: metrics.json, retention-days: 30 }
+      - name: Send metrics to Langfuse
+        env:
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
+        run: node trusted/scripts/to-langfuse.mjs metrics.json

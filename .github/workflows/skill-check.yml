@@ -1,4 +1,4 @@
-# Kontrola skilli w pull requestach: lint → bezpieczeństwo (model) → eval (model, na etykietę run-eval) → raport.
+# Kontrola skilli w pull requestach: lint → bezpieczeństwo (model) → eval przed/po (model, na etykietę run-eval) → raport.
 # Skrypty, prompty i fixture'y pochodzą z commita bazowego (trusted/). Z PR-a (pr/) czytamy tylko
 # katalogi zmienionych skilli – jako dane, nic z nich nie jest uruchamiane ani instalowane.
 # Jedyny check wymagany w rulesecie: `gate`.
@@ -156,7 +156,7 @@ jobs:
         run: |
           (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
           npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-      - name: Eval (with vs without skill)
+      - name: Eval (before vs after, or with vs without skill)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SKILLS: ${{ needs.detect.outputs.skills }}
@@ -168,7 +168,13 @@ jobs:
           mapfile -t skills < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log(s)')
           for s in "${skills[@]}"; do
             name=$(basename "$s")
-            node trusted/scripts/run-eval.mjs "pr/$s" --fixtures trusted/fixtures --json "out/evals/$name.json"
+            # Skill istnieje w bazie PR-a → porównanie „przed” (trusted) kontra „po” (pr).
+            # Nowy skill → porównanie ze skillem i bez niego.
+            baseline=()
+            if [ -f "trusted/$s/SKILL.md" ]; then baseline=(--baseline "trusted/$s"); fi
+            # Błąd jednego skilla nie przerywa evalu pozostałych.
+            node trusted/scripts/run-eval.mjs "pr/$s" "${baseline[@]}" --fixtures trusted/fixtures --json "out/evals/$name.json" \
+              || echo "::warning::Eval $name zakończył się błędem"
           done
       - name: Upload eval results
         if: always()
@@ -203,6 +209,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           EVAL_REQUESTED: ${{ needs.detect.outputs.run_eval }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           RUN_STARTED_AT: ${{ github.event.pull_request.updated_at }}
         run: |
           node trusted/scripts/report.mjs \
@@ -217,6 +224,13 @@ jobs:
           name: metrics
           path: metrics.json
           retention-days: 30
+      - name: Send metrics to Langfuse
+        env:
+          # Bez kluczy krok niczego nie wysyła; błąd wysyłki nie blokuje PR-a.
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
+        run: node trusted/scripts/to-langfuse.mjs metrics.json
       - name: Remove run-eval label
         if: needs.detect.outputs.run_eval == 'true'
         env:
