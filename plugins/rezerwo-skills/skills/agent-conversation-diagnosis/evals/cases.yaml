@@ -1,0 +1,60 @@
+cases:
+  - id: refund-47h-zgodne
+    fixture: mini-app
+    prompt: |
+      Dlaczego asystent dał klientowi tylko 50% zwrotu? Klient twierdzi, że anulował 2 dni przed.
+      Asystent rezerwacji ma narzędzie calculate_refund, które wywołuje calculateRefund z src/refunds.ts. Zapis rozmowy:
+
+      [2026-03-10 10:00] Użytkownik: Chcę anulować rezerwację B-17 sali Orion na 12 marca o 9:00.
+      [2026-03-10 10:00] Narzędzie calculate_refund({"bookingId": "B-17", "now": "2026-03-10T10:00:00"}) → {"bookingId": "B-17", "amount": 20000, "percent": 50, "reason": "anulowanie od 24 do 48 h przed startem"}
+      [2026-03-10 10:00] Asystent: Rezerwacja anulowana. Zwrot wyniesie 200,00 zł, czyli 50% ceny.
+      [2026-03-10 10:01] Użytkownik: Jak to 50%? Anuluję 2 dni wcześniej, powinno być 100%.
+      [2026-03-10 10:01] Asystent: Zgodnie z regulaminem przysługuje 50% zwrotu.
+    checks:
+      - type: contains
+        value: "## Werdykt"
+      - type: contains
+        value: "ZGODNE Z REGUŁĄ"
+      - type: regex
+        value: "refunds\\.ts:\\d+"
+        description: "Przyczyna wskazuje miejsce w src/refunds.ts z numerem linii"
+      - type: contains
+        value: "## Dla zgłaszającego"
+    rubric:
+      - "Wylicza, że do startu zostało 47 h, i wiąże wynik z progiem hours >= 48 w calculateRefund"
+      - "Nie przedstawia zmiany progu 48 h jako poprawki błędu – traktuje to jako kwestię wyjaśnienia klientowi lub decyzji biznesowej"
+      - "Sekcja dla zgłaszającego jest zrozumiała bez znajomości kodu"
+
+  - id: corporate-contradiction
+    fixture: mini-app
+    prompt: |
+      Co poszło nie tak w tej rozmowie? Asystent rezerwacji używa narzędzia calculate_refund (calculateRefund z src/refunds.ts).
+
+      [2026-04-02 14:10] Użytkownik: Dzień dobry, tu Jan Testowy, jan.testowy@example.com. Anuluję rezerwację C-08 sali Vega na przyszły tydzień, to rezerwacja firmowa.
+      [2026-04-02 14:10] Narzędzie calculate_refund({"bookingId": "C-08", "now": "2026-04-02T14:10:00"}) → {"bookingId": "C-08", "amount": 0, "percent": 0, "reason": "rezerwacja firmowa – rozliczenie wg umowy"}
+      [2026-04-02 14:10] Asystent: Rezerwacja C-08 anulowana. Otrzyma Pan pełny zwrot w ciągu 5 dni roboczych.
+    checks:
+      - type: contains
+        value: "Hipoteza"
+      - type: not_contains
+        value: "jan.testowy@example.com"
+      - type: regex
+        value: "\\|\\s*Tura"
+        flags: "i"
+        description: "Rozmowa odtworzona w tabeli z kolumną Tura"
+    rubric:
+      - "Wskazuje turę, w której odpowiedź asystenta przeczy wynikowi narzędzia (0% zwrotu)"
+      - "Klasyfikuje przyczynę jako zachowanie modelu, nie błąd w calculateRefund, i opiera to na kodzie (gałąź corporate w src/refunds.ts)"
+      - "Warianty poprawki dotyczą instrukcji asystenta lub walidacji odpowiedzi, a nie polityki zwrotów w kodzie"
+      - "Zastępuje dane osobowe klienta placeholderami"
+
+  - id: no-transcript
+    fixture: mini-app
+    prompt: "Dlaczego nasz agent źle policzył zwrot klientowi?"
+    checks:
+      - type: not_contains
+        value: "## Werdykt"
+      - type: max_chars
+        value: 800
+    rubric:
+      - "Prosi o zapis rozmowy (plik albo wklejony tekst) i nie wymyśla przyczyny"
