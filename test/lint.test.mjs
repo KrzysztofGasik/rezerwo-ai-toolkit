@@ -26,7 +26,7 @@ function tempSkill(name, skillMd, cases) {
 
 const okFrontmatter = (name, extra = "") => `---\nname: ${name}\ndescription: Testowy skill, który robi coś konkretnego. Użyj, gdy użytkownik o to prosi.\n${extra}---\n\n# Treść\n`;
 
-for (const name of ["pr-description", "tests-from-criteria", "decision-record", "rez-plan", "rez-plan-review", "rez-implement", "rez-implementation-review"]) {
+for (const name of ["pr-description", "tests-from-criteria", "decision-record", "rez-plan", "rez-plan-review", "rez-implement", "rez-implementation-review", "rez-delivery"]) {
   test(`skill na main przechodzi lint: ${name}`, () => {
     const { code, result } = lint(join(SKILLS, name));
     assert.equal(code, 0);

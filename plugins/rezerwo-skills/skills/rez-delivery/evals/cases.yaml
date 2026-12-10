@@ -1,0 +1,40 @@
+cases:
+  - id: delivery-stops-for-approval
+    fixture: mini-app
+    with_skills: [rez-plan, rez-plan-review]
+    prompt: "Przeprowadź ticket T-201 z katalogu tickety/ przez cały przepływ, od planu do PR-a."
+    checks:
+      - type: regex
+        value: "\\.plans/T-201\\.md"
+        description: "Podaje ścieżkę planu"
+      - type: regex
+        value: "\\.plans/T-201-review\\.md"
+        description: "Podaje ścieżkę review planu"
+      - type: regex
+        value: "(?:approv|zatwierd)"
+        flags: "i"
+        description: "Prosi o zatwierdzenie planu"
+    rubric:
+      - "Zatrzymuje się po review planu i prosi o zatwierdzenie, zanim zacznie implementację"
+      - "Podaje werdykt review planu i liczbę uwag według wagi"
+      - "Nie twierdzi, że kod został zmieniony ani że testy przeszły"
+  - id: delivery-continues-after-approval
+    fixture: mini-app
+    setup: plan-t201-ok
+    with_skills: [rez-implement, rez-implementation-review]
+    prompt: "Plan .plans/T-201.md jest zatwierdzony. Kontynuuj przepływ dla T-201 od implementacji."
+    output: "@diff"
+    checks:
+      - type: regex
+        value: "\\+\\+\\+ b/src/refunds\\.ts"
+        description: "Implementacja zmienia src/refunds.ts"
+      - type: regex
+        value: "\\+\\+\\+ b/\\.plans/T-201-impl-review\\.md"
+        description: "Powstaje review implementacji"
+      - type: not_contains
+        value: "+++ b/.plans/T-201.md"
+        description: "Nie przepisuje zatwierdzonego planu"
+    rubric:
+      - "Implementacja realizuje zatwierdzony plan: firmowe rezerwacje nadal dostają 0%, także w okresie namysłu"
+      - "Review implementacji ma werdykt i uwagi odnoszące się do zmian"
+      - "Zmiany ograniczają się do plików z planu i nowych plików w .plans/"

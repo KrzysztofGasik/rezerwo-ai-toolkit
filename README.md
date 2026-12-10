@@ -25,6 +25,7 @@ Przepływ SDLC:
 | [`rez-plan-review`](plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md) | plan + ticket → `.plans/<TICKET>-review.md`: werdykt i uwagi z wagą |
 | [`rez-implement`](plugins/rezerwo-skills/skills/rez-implement/SKILL.md) | plan → kod i testy, krok po kroku |
 | [`rez-implementation-review`](plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md) | diff + plan + ticket → `.plans/<TICKET>-impl-review.md`: werdykt i uwagi |
+| [`rez-delivery`](plugins/rezerwo-skills/skills/rez-delivery/SKILL.md) | ticket → cały przepływ: wywołuje po kolei cztery skille rez-* i `pr-description`, zatrzymuje się po review planu na decyzję człowieka |
 
 Pomocnicze:
 
@@ -59,6 +60,7 @@ Przygotowanie aplikacji: `cd app && ./setup.sh all` (Windows: `./setup.ps1 all`)
 
 W katalogu głównym repozytorium uruchom `claude` i przejdź przez przepływ:
 `rez-plan` → `rez-plan-review` → `rez-implement` → PR (opis: `pr-description`).
+Ten sam przepływ jedną komendą: `/rez-delivery REZ-101` (zatrzymuje się po review planu i czeka na zatwierdzenie).
 Plan i review planu trafiają do `.plans/` i są częścią PR-a. Funkcji nie testujemy w przeglądarce –
 patrzymy, co zrobi CI.
 

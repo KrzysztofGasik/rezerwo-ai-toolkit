@@ -24,7 +24,9 @@ const MODEL = process.env.EVAL_MODEL || "claude-sonnet-5-5";
 const JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL || "claude-haiku-5-5";
 const CASE_BUDGET = Number(process.env.EVAL_CASE_BUDGET_USD || 0.5);
 const TOTAL_BUDGET = Number(process.env.EVAL_BUDGET_USD || 2);
-const AGENT_TOOLS = ["Skill", "Read", "Grep", "Glob", "Write", "Edit"];
+// Zapis i edycja tylko w katalogu roboczym (./** względem cwd). Bez ścieżki agent mógłby pisać
+// poza kopią fixture'a – w CI np. do checkoutu ze skryptami, które ten sam job uruchamia dalej.
+const AGENT_TOOLS = ["Skill", "Read", "Grep", "Glob", "Write(./**)", "Edit(./**)"];
 const DIFF_OUTPUT = "@diff";
 
 const args = process.argv.slice(2);
@@ -62,6 +64,15 @@ const git = (work, ...a) => execFileSync("git", [
   `--git-dir=${gitDirs.get(work)}`, `--work-tree=${work}`, ...a,
 ], { cwd: work, stdio: "pipe", encoding: "utf8", env: GIT_ENV, maxBuffer: 64 * 1024 * 1024 });
 const noSymlinks = (src) => !lstatSync(src).isSymbolicLink();
+// Skille pomocnicze (with_skills) zawsze z tego checkoutu skryptów – w CI to baza PR-a, nie PR.
+const PLUGIN_SKILLS = join(ROOT, "plugins", "rezerwo-skills", "skills");
+
+/** Kopiuje skill do .claude/skills/ bez evals/ (model nie widzi rubryki) i bez dowiązań. */
+function installSkill(work, name, sourceDir) {
+  const dest = join(work, ".claude", "skills", name);
+  mkdirSync(dest, { recursive: true });
+  cpSync(sourceDir, dest, { recursive: true, filter: (src) => noSymlinks(src) && !src.startsWith(join(sourceDir, "evals")) && basename(src) !== ".claude" });
+}
 
 /** Kopia fixture'a z nałożoną łatką; łatka zostaje jako changes.diff, katalog patches/ znika. */
 function prepareWorkspace(c, variant, sourceDir) {
@@ -85,12 +96,14 @@ function prepareWorkspace(c, variant, sourceDir) {
     git(work, "commit", "-qm", "start");
   }
   writeAgentSettings(work);
-  if (sourceDir) {
-    const dest = join(work, ".claude", "skills", skillName);
-    mkdirSync(dest, { recursive: true });
-    // Bez evals/: model nie może zobaczyć rubryki, według której jest oceniany.
-    cpSync(sourceDir, dest, { recursive: true, filter: (src) => noSymlinks(src) && !src.startsWith(join(sourceDir, "evals")) && basename(src) !== ".claude" });
+  // Skille, których potrzebuje testowany skill (np. ogniwa orkiestratora) – w obu wariantach.
+  for (const name of c.with_skills ?? []) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name === skillName) throw new Error(`Niedozwolony with_skills: ${name}`);
+    const dir = join(PLUGIN_SKILLS, name);
+    if (!existsSync(join(dir, "SKILL.md"))) throw new Error(`Brak skilla ${name} w pluginie`);
+    installSkill(work, name, dir);
   }
+  if (sourceDir) installSkill(work, skillName, sourceDir);
   return work;
 }
 
