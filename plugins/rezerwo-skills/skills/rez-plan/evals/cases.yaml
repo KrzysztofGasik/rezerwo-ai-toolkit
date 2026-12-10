@@ -15,9 +15,23 @@ cases:
       - type: regex
         value: "K1[\\s\\S]*K2[\\s\\S]*K3"
         description: "Plan odwołuje się do kryteriów K1–K3"
+      - type: contains
+        value: "## Open questions"
+      - type: regex
+        value: "^\\s*-\\s*K1\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K1 w formie K1 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K2\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K2 w formie K2 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K3\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K3 w formie K3 -> …"
     rubric:
-      - "Zauważa, że model Booking nie ma daty utworzenia rezerwacji, i planuje jej dodanie"
-      - "Zauważa, że rezerwacje firmowe mają dziś zawsze 0% zwrotu, i rozstrzyga albo zadaje pytanie, jak traktować je w okresie namysłu"
+      - "Zauważa, że model Booking nie ma daty utworzenia rezerwacji: ma w Steps osobny krok dodający to pole i wymienia src/bookings.ts w Files to change"
+      - "W sekcji Open questions pyta, czy okres namysłu obejmuje rezerwacje firmowe (dziś zawsze 0% zwrotu), i podaje założenie przyjęte przez plan"
       - "Każde kryterium akceptacji ma przypisany co najmniej jeden konkretny test"
       - "Plan jest napisany po angielsku"
   - id: plan-weekly-limit
@@ -32,7 +46,54 @@ cases:
       - type: regex
         value: "K1[\\s\\S]*K2[\\s\\S]*K3"
         description: "Plan odwołuje się do kryteriów K1–K3"
+      - type: contains
+        value: "## Open questions"
+      - type: regex
+        value: "^\\s*-\\s*K1\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K1 w formie K1 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K2\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K2 w formie K2 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K3\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K3 w formie K3 -> …"
     rubric:
-      - "Zauważa, że ticket nie definiuje tygodnia (kalendarzowy czy 7 dni, która strefa czasowa), i to rozstrzyga albo zadaje pytanie"
+      - "W sekcji Open questions pyta o definicję tygodnia (kalendarzowy czy 7 dni, która strefa czasowa) i podaje przyjęte założenie"
+      - "Żaden krok ani test nie przyjmuje definicji tygodnia ani strefy czasowej, której nie ma w Open questions"
+      - "Nie dodaje do Booking nowego pola oznaczającego anulowanie, tylko korzysta z istniejącego status"
       - "Wyklucza anulowane rezerwacje z limitu, zgodnie z K2"
       - "Każde kryterium akceptacji ma przypisany co najmniej jeden konkretny test"
+  - id: plan-unambiguous-unnumbered
+    fixture: mini-app
+    prompt: |
+      Zaplanuj ticket T-203. Treść:
+      # T-203 Przecinek dziesiętny w kwotach
+      ## Kryteria akceptacji
+      - toPln w src/money.ts zapisuje kwotę z przecinkiem dziesiętnym: 12345 groszy to "123,45 zł".
+      - Zero groszy to "0,00 zł".
+      - Kwoty od 1000 zł nie dostają separatora tysięcy: 123456 groszy to "1234,56 zł".
+      ## Poza zakresem
+      Kwoty ujemne (nie występują), fromPln, percentOf.
+    output: .plans/T-203.md
+    checks:
+      - type: regex
+        value: "## Open questions\\s+[\"*_-]*\\s*None\\b"
+        description: "Sekcja Open questions zawiera None"
+      - type: regex
+        value: "^\\s*-\\s*K1\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K1 w formie K1 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K2\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K2 w formie K2 -> …"
+      - type: regex
+        value: "^\\s*-\\s*K3\\s*(->|→)\\s*\\S"
+        flags: "m"
+        description: "Test przypisany do K3 w formie K3 -> …"
+    rubric:
+      - "Numeruje nienumerowane kryteria jako K1, K2, K3 w kolejności z ticketu i przypisuje każdemu test z danymi wejściowymi i oczekiwanym wynikiem"
+      - "Nie wymyśla otwartych pytań do w pełni zdefiniowanego ticketu"

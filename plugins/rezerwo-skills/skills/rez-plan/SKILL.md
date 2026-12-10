@@ -17,7 +17,10 @@ without guessing what to do and where.
 2. Read the whole ticket.
 3. Read `AGENTS.md` or `README.md` of the directory the change touches.
 4. Find the places in the code that need to change. Read them before putting them in the plan.
-5. Write the plan and save it to `.plans/<ID>.md` in the repository root
+5. For each acceptance criterion, check that the data model has the fields it needs (for
+   example, a creation date for "within 24 h of booking"). If a field is missing, make it a
+   separate plan step and list its files in `## Files to change`.
+6. Write the plan and save it to `.plans/<ID>.md` in the repository root
    (create `.plans/` if it does not exist). Overwrite an existing file.
 
 ## File format
@@ -28,6 +31,10 @@ without guessing what to do and where.
 ## Scope
 2–4 sentences: what we change and what we deliberately leave out.
 
+## Open questions
+For each ambiguity in the ticket, write the question and the assumption this plan follows until
+it is answered. If there are no ambiguities, write "None".
+
 ## Files to change
 - `path/to/file` – what changes in it
 
@@ -36,7 +43,9 @@ without guessing what to do and where.
 2. ...
 
 ## Tests
-- test name – what it checks
+- K1 -> test name – input and expected result
+- Every acceptance criterion has at least one test. If the ticket does not number its criteria,
+  number them K1, K2… in ticket order.
 
 ## Risks
 - what can go wrong and how to limit it
@@ -47,8 +56,13 @@ without guessing what to do and where.
 - Use real paths of files that exist in the repository, and real function or class names.
 - One step is one change that can be checked. At most 10 steps.
 - Describe tests concretely: input data and expected result.
+- Treat an undefined term or boundary (for example, what a "week" means or which time zone
+  applies), or a conflict between the ticket and current code behavior, as an ambiguity.
+- Do not decide ambiguities silently. Record each one in `## Open questions` with the assumption
+  used by the steps and tests until it is answered.
 - Do not put more than a few lines of code in the plan.
 
 ## Output
 
-After saving the file, reply briefly: the file path and a three-sentence summary.
+After saving the file, reply briefly: the file path, the number of open questions, and a
+three-sentence summary.
