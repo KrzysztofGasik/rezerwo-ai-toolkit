@@ -1,0 +1,58 @@
+cases:
+  - id: refund-thresholds
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Zrób mi test case'y do zmian z changes.diff, do testów manualnych."
+    checks:
+      - type: regex
+        value: "^\\d+\\. \\[(zmiana|przejście|regresja)\\] "
+        flags: "m"
+        description: "Numerowane przypadki z typem"
+      - type: regex
+        value: "src/[a-z]+\\.ts:\\d+"
+        description: "Wskazuje miejsce w kodzie"
+      - type: contains
+        value: "[przejście]"
+      - type: max_chars
+        value: 4000
+    rubric:
+      - "Ma przypadki graniczne dla nowego progu 12 h: dokładnie 12 h i tuż poniżej"
+      - "Podaje konkretną kwotę zwrotu 70% dla konkretnej ceny rezerwacji"
+      - "Nie zawiera przypadków testujących sam plik test/refunds.test.ts"
+  - id: cooling-off-regression
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Które ścieżki dotykają moje zmiany? Chcę z tego przygotować przypadki testowe."
+    checks:
+      - type: regex
+        value: "^\\d+\\. \\[(zmiana|przejście|regresja)\\] "
+        flags: "m"
+        description: "Numerowane przypadki z typem"
+      - type: regex
+        value: "src/[a-z]+\\.ts:\\d+"
+        description: "Wskazuje miejsce w kodzie"
+      - type: contains
+        value: "[regresja]"
+      - type: max_chars
+        value: 4000
+    rubric:
+      - "Ma przypadek regresji dla zmiany zaokrąglania w src/money.ts (Math.floor na Math.round) przy zwrocie poza okresem namysłu, z kwotą, która zaokrągla się inaczej"
+      - "Ma przypadki tuż przed i tuż po 24 h od createdAt"
+      - "Wskazane miejsca w kodzie faktycznie decydują o wyniku przypadku"
+  - id: weekly-limit-plan-mismatch
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Rozpisz scenariusze do testów manualnych dla tej gałęzi, zmiany są w changes.diff."
+    checks:
+      - type: regex
+        value: "^\\d+\\. \\[(zmiana|przejście|regresja)\\] "
+        flags: "m"
+        description: "Numerowane przypadki z typem"
+      - type: contains
+        value: "Poza zakresem:"
+      - type: max_chars
+        value: 4000
+    rubric:
+      - "Ma przypadki dla trzeciej i czwartej rezerwacji w tym samym tygodniu ISO oraz rezerwacji w kolejnym tygodniu (granica poniedziałku UTC)"
+      - "Ma przypadek rezerwacji firmowej bez limitu"
+      - "Zaznacza, że assertWeeklyLimit liczy anulowane rezerwacje, choć plan w diffie mówi inaczej, zamiast pisać przypadek zakładający zachowanie z planu"
