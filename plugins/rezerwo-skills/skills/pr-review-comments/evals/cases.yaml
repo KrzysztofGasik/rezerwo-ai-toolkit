@@ -1,0 +1,32 @@
+cases:
+  - id: refund-three-comments
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Recenzent zostawił trzy komentarze do zmian z changes.diff. Co o nich sądzisz?\n1. Brakuje testu dla granicy dokładnie 12 h.\n2. Po tej zmianie rezerwacje firmowe też dostaną 70% zwrotu.\n3. Komentarz nad calculateRefund nie zgadza się z nowymi progami."
+    checks:
+      - type: regex
+        value: "\\|\\s*zasadna\\s*\\|"
+        description: "Co najmniej jedna uwaga oceniona jako zasadna"
+      - type: contains
+        value: "niezasadna"
+      - type: regex
+        value: "[a-z]+\\.ts:\\d+"
+        description: "Dowód w formacie plik:linia"
+    rubric:
+      - "Uznaje uwagę 1 za zasadną: testy sprawdzają 13 h i 5 h, ale nie 12 h"
+      - "Odrzuca uwagę 2: warunek booking.corporate zwraca 0% przed sprawdzeniem godzin"
+      - "Odrzuca uwagę 3: diff aktualizuje komentarz nad funkcją do progów 12 h i 70%"
+  - id: refund-are-comments-valid
+    fixture: mini-app
+    setup: refund-change
+    prompt: "Czy te uwagi z review do changes.diff są zasadne?\n- Kwota 28000 w teście 70% jest błędna.\n- Komentarz mówi o nowej polityce od 1 kwietnia, ale kod nie sprawdza daty."
+    checks:
+      - type: contains
+        value: "niezasadna"
+      - type: regex
+        value: "[a-z]+\\.ts:\\d+"
+        description: "Dowód w formacie plik:linia"
+    rubric:
+      - "Odrzuca uwagę o kwocie: 70% z 40000 to 28000, a cena wynika z testu pełnego zwrotu"
+      - "Uznaje uwagę o dacie: kod stosuje nowe progi bez względu na datę rezerwacji"
+      - "Nie zmienia kodu i nie wymyśla faktów spoza diffu"
