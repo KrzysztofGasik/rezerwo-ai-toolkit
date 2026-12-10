@@ -83,8 +83,9 @@ Wypchnij gałąź do swojego forka (`git push -u origin HEAD`) i otwórz PR do `
 kroków z modelem. Wyniki lintu, kontroli bezpieczeństwa i evalu dostaniesz w komentarzu.
 
 Eval przyjmuje tylko niewykonywalne pliki Markdown i YAML. Nie dopuszcza dowiązań,
-konfiguracji Claude, poleceń powłoki wstrzykiwanych w treść skilla, hooków ani uprawnień
-do Bash, sieci lub MCP. Jeśli wykryje taki element, poda powód blokady w raporcie.
+ukrytych ścieżek, konfiguracji Claude, poleceń powłoki wstrzykiwanych w treść skilla
+ani pól frontmattera innych niż `name`, `description` i `allowed-tools`. Raport podaje
+powód blokady. Eval ignoruje `allowed-tools`: to pole nie udostępnia w CI powłoki, sieci ani MCP.
 
 Jak czytać wynik evalu:
 
