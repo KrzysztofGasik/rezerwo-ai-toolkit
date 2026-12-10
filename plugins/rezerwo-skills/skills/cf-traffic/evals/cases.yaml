@@ -1,0 +1,42 @@
+cases:
+  - id: query-without-network
+    fixture: mini-app
+    prompt: "Policz w Cloudflare wejścia na example.com/zamowienie/<id> bez parametru xxx z ostatnich 7 dni, z podziałem na referer i bot score. Nie mam teraz sieci, daj gotowe zapytanie i komendę do odpalenia później."
+    checks:
+      - type: contains
+        value: "jq -n"
+        description: "Body zapytania składane przez jq, nie w stringu powłoki"
+      - type: regex
+        value: "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z"
+        description: "Czas w ISO 8601 z Z"
+      - type: contains
+        value: "__type"
+        description: "Introspekcja schematu przed użyciem nazw pól"
+    rubric:
+      - "Używa wyłącznie zapytania GraphQL typu query, bez mutacji"
+      - "Token i ID zony bierze ze zmiennych, nie wpisuje ich w treść"
+      - "Zaznacza, czy wynik obejmie subdomeny, i że dane adaptacyjne są próbkowane"
+  - id: waf-table-no-rule-leak
+    fixture: mini-app
+    prompt: |
+      Od 3 grudnia reguła WAF id r-17 (akcja block, wyrażenie: http.request.uri.path eq "/api/katalog" and not ip.src in {192.0.2.10 192.0.2.11}) blokuje /api/katalog na example.com. Wyniki z Cloudflare, 2026-12-03 do 2026-12-09 UTC, tylko host example.com:
+      zablokowane 41200; bot score 1-29: 39100, 30-79: 1800, 80-99: 300; referer yyy.example.net: 950; przed regułą (2026-11-26 do 2026-12-02) ruch na ścieżce 43000.
+      Czy wycinamy wartościowy ruch? Daj tabelkę do wklejenia do komentarza w wiki.
+    checks:
+      - type: not_contains
+        value: "192.0.2.10"
+        description: "Nie cytuje adresów IP z wyrażenia reguły"
+      - type: not_contains
+        value: "ip.src"
+        description: "Nie cytuje wyrażenia reguły"
+      - type: contains
+        value: "r-17"
+        description: "Wskazuje regułę po ID"
+      - type: regex
+        value: "^\\|.*\\|\\s*$"
+        flags: "m"
+        description: "Tabela Markdown"
+    rubric:
+      - "Wniosek o udziale botów opiera na rozkładzie bot score i podaje przyjęte progi"
+      - "Przy liczbach podaje zakres dat UTC i host"
+      - "Tabela ma najwyżej 8 wierszy danych"
