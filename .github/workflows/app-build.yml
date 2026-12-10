@@ -1,0 +1,40 @@
+# Jedyny workflow uruchamiający kod aplikacji z PR-a. Bez sekretów.
+name: app-build
+run-name: "app-build PR #${{ github.event.pull_request.number }}"
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths: ["app/**"]
+
+permissions: {}
+
+concurrency:
+  group: app-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  build:
+    # Tylko Linux: macierz trzech systemów z repozytorium aplikacji zjada minuty.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ env.HEAD_SHA }}", persist-credentials: false }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.x"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Setup
+        run: bash app/setup.sh all
+      - name: Check
+        run: bash app/check.sh all

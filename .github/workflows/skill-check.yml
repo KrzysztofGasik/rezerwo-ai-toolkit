@@ -1,16 +1,14 @@
-# Kontrola skilli w pull requestach: lint → bezpieczeństwo (model) → eval przed/po (model, na etykietę run-eval) → raport.
+# Lint, kontrola bezpieczeństwa, eval i raport dla zmienionych skilli.
 # Skrypty, prompty i fixture'y pochodzą z commita bazowego (trusted/). Z PR-a (pr/) czytamy tylko
-# katalogi zmienionych skilli – jako dane, nic z nich nie jest uruchamiane ani instalowane.
-# Jedyny check wymagany w rulesecie: `gate`.
+# katalogi zmienionych skilli jako dane.
 name: skill-check
+run-name: "skill-check PR #${{ github.event.pull_request.number }}"
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     # Bez filtra ścieżek: PR bez zmian w skillach musi dostać zielony `gate`.
-    # `labeled` uruchamia całość ponownie (także po dodaniu innej etykiety), żeby `gate`
-    # nigdy nie został pominięty – pominięty wymagany check GitHub liczy jako zielony.
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened]
 
 permissions: {}
 
@@ -33,14 +31,13 @@ jobs:
     outputs:
       skills: ${{ steps.changed.outputs.skills }}
       count: ${{ steps.changed.outputs.count }}
-      same_repo: ${{ steps.origin.outputs.same_repo }}
-      run_eval: ${{ steps.origin.outputs.run_eval }}
     steps:
       - name: Checkout PR
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HEAD_SHA }}
           path: pr
+          allow-unsafe-pr-checkout: true
           fetch-depth: 0
           persist-credentials: false
       - name: Checkout trusted (base)
@@ -52,17 +49,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Changed skills
         id: changed
         run: node trusted/scripts/changed-skills.mjs --repo pr --base "$BASE_SHA" --head "$HEAD_SHA"
-      - name: Origin and eval request
-        id: origin
-        env:
-          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-          RUN_EVAL: ${{ contains(github.event.pull_request.labels.*.name, 'run-eval') }}
-        run: |
-          echo "same_repo=$SAME_REPO" >> "$GITHUB_OUTPUT"
-          echo "run_eval=$RUN_EVAL" >> "$GITHUB_OUTPUT"
 
   lint:
     needs: detect
@@ -71,14 +61,17 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, persist-credentials: false }
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Install script dependencies (trusted)
         working-directory: trusted
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -90,6 +83,7 @@ jobs:
           mapfile -t dirs < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log("pr/" + s)')
           node trusted/scripts/lint-skill.mjs "${dirs[@]}" --json out/lint.json
       - name: Upload lint result
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -100,22 +94,26 @@ jobs:
 
   security:
     needs: [detect, lint]
-    if: needs.detect.outputs.count != '0' && needs.detect.outputs.same_repo == 'true'
+    if: needs.detect.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, persist-credentials: false }
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Install script dependencies and Claude Code
+        working-directory: trusted
         run: |
-          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm ci --ignore-scripts --no-audit --no-fund
           npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       - name: Security review
         env:
@@ -129,6 +127,7 @@ jobs:
           mapfile -t dirs < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log("pr/" + s)')
           node trusted/scripts/security-review.mjs "${dirs[@]}" --json out/security.json
       - name: Upload security result
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -139,30 +138,41 @@ jobs:
 
   eval:
     needs: [detect, security]
-    if: needs.detect.outputs.run_eval == 'true' && needs.detect.outputs.same_repo == 'true'
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, persist-credentials: false }
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Install script dependencies and Claude Code
+        working-directory: trusted
         run: |
-          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm ci --ignore-scripts --no-audit --no-fund
           npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Validate eval inputs (no secrets)
+        working-directory: trusted
+        env:
+          SKILLS: ${{ needs.detect.outputs.skills }}
+        run: node scripts/eval-preflight.mjs ../pr ../out/evals/eval-errors.txt
       - name: Eval (before vs after, or with vs without skill)
+        if: needs.security.result == 'success'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SKILLS: ${{ needs.detect.outputs.skills }}
           TRUSTED_DIR: ${{ github.workspace }}/trusted
           PR_DIR: ${{ github.workspace }}/pr
           EVAL_BUDGET_USD: ${{ vars.EVAL_BUDGET_USD || '2' }}
+          EVAL_CASE_BUDGET_USD: ${{ vars.EVAL_CASE_BUDGET_USD || '0.5' }}
         run: |
           mkdir -p out/evals
           mapfile -t skills < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log(s)')
@@ -177,6 +187,7 @@ jobs:
               || echo "::warning::Eval $name zakończył się błędem"
           done
       - name: Upload eval results
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -187,7 +198,7 @@ jobs:
 
   report:
     needs: [detect, lint, security, eval]
-    if: always() && needs.detect.result == 'success' && needs.detect.outputs.count != '0' && needs.detect.outputs.same_repo == 'true'
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -200,22 +211,32 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - name: Download results
+          package-manager-cache: false
+      - name: Download lint result
+        if: needs.lint.outputs.artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          path: out
+        with: { name: lint, path: out/lint }
+      - name: Download security result
+        if: needs.security.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: security, path: out/security }
+      - name: Download eval results
+        if: needs.eval.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: eval, path: out/eval }
       - name: Build report and comment
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          EVAL_REQUESTED: ${{ needs.detect.outputs.run_eval }}
+          EVAL_REQUESTED: "true"
+          EVAL_RESULT: ${{ needs.eval.result }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           RUN_STARTED_AT: ${{ github.event.pull_request.updated_at }}
         run: |
           node trusted/scripts/report.mjs \
             --lint out/lint/lint.json \
             --security out/security/security.json \
-            --eval-dir out/eval \
+            --eval-dir out/eval --eval-errors out/eval/eval-errors.txt \
             --metrics metrics.json --comment comment.md --post
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload metrics.json
@@ -231,12 +252,6 @@ jobs:
           LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
           LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
         run: node trusted/scripts/to-langfuse.mjs metrics.json
-      - name: Remove run-eval label
-        if: needs.detect.outputs.run_eval == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels/run-eval" || true
 
   gate:
     needs: [detect, lint, security]
@@ -249,17 +264,12 @@ jobs:
         env:
           DETECT: ${{ needs.detect.result }}
           COUNT: ${{ needs.detect.outputs.count }}
-          SAME_REPO: ${{ needs.detect.outputs.same_repo }}
           LINT: ${{ needs.lint.result }}
           SECURITY: ${{ needs.security.result }}
         run: |
-          echo "detect=$DETECT count=$COUNT same_repo=$SAME_REPO lint=$LINT security=$SECURITY"
+          echo "detect=$DETECT count=$COUNT lint=$LINT security=$SECURITY"
           if [ "$DETECT" != "success" ]; then echo "::error::Nie udało się ustalić zmienionych skilli"; exit 1; fi
           if [ "$COUNT" = "0" ]; then echo "PR nie zmienia skilli – przepuszczam."; exit 0; fi
-          if [ "$SAME_REPO" != "true" ]; then
-            echo "::error::PR z forka nie przechodzi kontroli bezpieczeństwa modelem (brak sekretów). Otwórz PR z gałęzi w tym repozytorium – patrz CONTRIBUTING.md."
-            exit 1
-          fi
           if [ "$LINT" != "success" ]; then echo "::error::Lint zablokował skill – szczegóły w komentarzu w PR-ze"; exit 1; fi
           if [ "$SECURITY" != "success" ]; then echo "::error::Kontrola bezpieczeństwa zablokowała skill – szczegóły w komentarzu w PR-ze"; exit 1; fi
           echo "Lint i kontrola bezpieczeństwa przeszły."

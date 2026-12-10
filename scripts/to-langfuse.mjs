@@ -148,14 +148,15 @@ async function scoreClosedPr() {
   const merged = opt("--merged") === "true";
   if (!pr || !headRef) throw new Error("--pr-closed wymaga --pr i --head-ref");
   const traceIds = [];
-  for (let page = 1; page <= 5; page++) {
-    const { workflow_runs: runs } = await github(`/actions/runs?event=pull_request&branch=${encodeURIComponent(headRef)}&per_page=100&page=${page}`);
-    for (const r of runs) {
-      if (!WORKFLOWS.includes(r.name)) continue;
-      if (r.pull_requests?.length && !r.pull_requests.some((p) => p.number === pr)) continue;
-      for (let a = 1; a <= (r.run_attempt || 1); a++) traceIds.push(traceIdFor(env.GITHUB_REPOSITORY, r.name, String(r.id), a));
+  for (const workflow of WORKFLOWS) {
+    for (let page = 1; page <= 5; page++) {
+      const { workflow_runs: runs } = await github(`/actions/workflows/${workflow}.yml/runs?event=pull_request_target&branch=${encodeURIComponent(headRef)}&per_page=100&page=${page}`);
+      for (const r of runs) {
+        if (r.display_title !== `${workflow} PR #${pr}`) continue;
+        for (let a = 1; a <= (r.run_attempt || 1); a++) traceIds.push(traceIdFor(env.GITHUB_REPOSITORY, workflow, String(r.id), a));
+      }
+      if (runs.length < 100) break;
     }
-    if (runs.length < 100) break;
   }
   if (!traceIds.length) { console.log(`Langfuse: brak przebiegów CI dla PR #${pr}.`); return; }
   const now = new Date().toISOString();

@@ -1,9 +1,10 @@
 # Po zamknięciu PR-a dopisuje do jego śladów w Langfuse ocenę `merged` (1 = przyjęty, 0 = odrzucony).
 # Daje to porównanie kosztu review PR-ów przyjętych i odrzuconych. Skrypt z gałęzi bazowej.
 name: langfuse-pr-closed
+run-name: "langfuse-pr-closed PR #${{ github.event.pull_request.number }}"
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     types: [closed]
 
@@ -11,7 +12,6 @@ permissions: {}
 
 jobs:
   score:
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -21,10 +21,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
+          package-manager-cache: false
       - name: Score traces
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -34,4 +36,4 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           MERGED: ${{ github.event.pull_request.merged }}
-        run: node scripts/to-langfuse.mjs --pr-closed --pr "$PR_NUMBER" --head-ref "$HEAD_REF" --merged "$MERGED"
+        run: node trusted/scripts/to-langfuse.mjs --pr-closed --pr "$PR_NUMBER" --head-ref "$HEAD_REF" --merged "$MERGED"

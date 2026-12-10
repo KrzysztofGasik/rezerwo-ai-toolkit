@@ -6,11 +6,13 @@ import { spawn } from "node:child_process";
  */
 export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, jsonSchema, timeoutMs = 300_000, env = {}, bare = false, appendSystemPromptFile = null, settings = null }) {
   const args = [
-    "-p", prompt,
+    "-p",
     "--output-format", "stream-json",
     "--verbose",
-    "--setting-sources", "project",
+    "--setting-sources", bare ? "" : "project",
     "--no-session-persistence",
+    "--strict-mcp-config",
+    "--tools", allowedTools.map((tool) => tool.split("(", 1)[0]).join(","),
     "--disallowedTools", "Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent",
   ];
   // --bare: bez hooków, pluginów, MCP i automatycznego CLAUDE.md – dla agenta na niezaufanym kodzie.
@@ -23,6 +25,7 @@ export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, json
   if (maxBudgetUsd) args.push("--max-budget-usd", String(maxBudgetUsd));
   if (jsonSchema) args.push("--json-schema", JSON.stringify(jsonSchema));
 
+  args.push("--", prompt);
   const bin = process.env.CLAUDE_BIN || "claude";
   return new Promise((resolve) => {
     const child = spawn(bin, args, {

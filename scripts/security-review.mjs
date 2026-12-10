@@ -2,11 +2,11 @@
 // Kontrola bezpieczeństwa skilla modelem: tylko odczyt, bez Bash i sieci.
 // Użycie: node scripts/security-review.mjs <katalog-skilla>... [--json wynik.json]
 // Zmienne: SECURITY_MODEL (domyślnie claude-sonnet-5-5), SECURITY_BUDGET_USD (0.3)
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, basename, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runClaude } from "./lib/claude.mjs";
-import { makeWorkDir, copyDir, writeAgentSettings, cleanup } from "./lib/sandbox.mjs";
+import { makeWorkDir, copyDir, writeAgentSettings, cleanup, denyRules } from "./lib/sandbox.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MODEL = process.env.SECURITY_MODEL || "claude-sonnet-5-5";
@@ -15,15 +15,16 @@ const BUDGET = Number(process.env.SECURITY_BUDGET_USD || 0.3);
 async function review(skillDir) {
   const name = basename(resolve(skillDir));
   const work = makeWorkDir(`security-${name}`);
-  copyDir(skillDir, work);
-  // Kopia skilla mogłaby zawierać własne .claude/ – usuwamy i wstawiamy nasze reguły.
-  rmSync(join(work, ".claude"), { recursive: true, force: true });
+  const data = join(work, "skill");
+  copyDir(skillDir, data);
   writeAgentSettings(work);
 
   const prompt = readFileSync(join(ROOT, "prompts/security-review.md"), "utf8");
   const schema = JSON.parse(readFileSync(join(ROOT, "schemas/security-verdict.json"), "utf8"));
   const run = await runClaude({
-    prompt,
+    prompt: `${prompt}\n\nPliki skilla do oceny znajdują się w katalogu skill/.`,
+    bare: true,
+    settings: { permissions: { deny: denyRules() } },
     cwd: work,
     model: MODEL,
     allowedTools: ["Read", "Grep", "Glob"],

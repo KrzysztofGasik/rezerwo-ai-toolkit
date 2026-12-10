@@ -56,7 +56,7 @@ const metrics = {
 };
 if (opt("--metrics")) writeFileSync(opt("--metrics"), JSON.stringify(metrics, null, 2) + "\n");
 
-const buildIcon = { success: "✅ przeszedł", failure: "⛔ nie przeszedł", skipped: "– (bez zmian w app/)", cancelled: "⏹ przerwany" }[build] ?? build;
+const buildIcon = { success: "✅ przeszedł", failure: "⛔ nie przeszedł", skipped: "– (bez zmian w app/)", cancelled: "⏹ przerwany", unavailable: "❓ nie uzyskano wyniku z GitHuba" }[build] ?? build;
 const verdictText = { approve: "✅ zatwierdź", changes: "⚠️ do poprawy", reject: "⛔ odrzuć", error: "❓ błąd" };
 const lines = [MARKER, "## App check", "", `**Build i testy:** ${buildIcon}`, ""];
 

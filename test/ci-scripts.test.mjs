@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
@@ -19,6 +19,47 @@ function run(script, args, env = {}) {
     child.on("close", (code) => (code === 0 ? res(out) : rej(new Error(`${script} exit ${code}: ${out}`))));
   });
 }
+
+test("eval-preflight: dopuszcza dane i blokuje konfigurację oraz uruchamianie poleceń", (t) => {
+  const tmp = mkdtempSync(join(tmpdir(), "eval-preflight-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const path = "plugins/demo/skills/sample";
+  const skill = join(tmp, path);
+  const out = join(tmp, "errors.txt");
+  mkdirSync(skill, { recursive: true });
+  const check = () => execFileSync("node", [join(ROOT, "scripts/eval-preflight.mjs"), tmp, out], {
+    env: { ...process.env, SKILLS: JSON.stringify([path]) },
+    stdio: "pipe",
+  });
+  const setSkill = (field, body = "Instrukcja.") =>
+    writeFileSync(join(skill, "SKILL.md"), `---\nname: sample\ndescription: opis\n${field}\n---\n${body}\n`);
+  setSkill("allowed-tools: [Read, Grep]");
+  check();
+  for (const [field, body, expected] of [
+    ["hooks: {}", undefined, /frontmattera/],
+    ["context: fork", undefined, /frontmattera/],
+    ["allowed-tools: Read", "Dane !`tekst`", /polecenie dynamiczne/],
+    ["allowed-tools: Read", "```!\ntekst\n```", /polecenie dynamiczne/],
+  ]) {
+    setSkill(field, body);
+    assert.throws(check, { status: 1 });
+    assert.match(JSON.parse(readFileSync(out, "utf8"))[0], expected);
+  }
+  setSkill("allowed-tools: Read");
+  writeFileSync(join(skill, "settings.json"), "{}");
+  assert.throws(check, { status: 1 });
+  assert.match(JSON.parse(readFileSync(out, "utf8"))[0], /settings\.json/);
+});
+
+test("eval-preflight: przyjmuje rez-delivery z ograniczonymi regułami Bash", (t) => {
+  const tmp = mkdtempSync(join(tmpdir(), "eval-preflight-rez-delivery-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const skill = "plugins/rezerwo-skills/skills/rez-delivery";
+  execFileSync("node", [join(ROOT, "scripts/eval-preflight.mjs"), ROOT, join(tmp, "errors.txt")], {
+    env: { ...process.env, SKILLS: JSON.stringify([skill]) },
+    stdio: "pipe",
+  });
+});
 
 test("app-report: komentarz z werdyktem i metrics bez treści uwag", () => {
   const dir = mkdtempSync(join(tmpdir(), "app-report-"));
@@ -107,8 +148,8 @@ console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_
   assert.ok(call.args.includes("--bare"));
   assert.ok(call.args.includes("--append-system-prompt-file"));
   assert.equal(call.args[call.args.indexOf("--allowedTools") + 1], "Read,Grep,Glob");
-  assert.ok(call.args[1].includes("app/tickets/REZ-101.md"), "ścieżka ticketu w prompcie");
-  assert.ok(!call.settings.includes("hooks") && call.settings.includes("deny"), "ustawienia z PR-a zastąpione regułami deny");
+  assert.ok(call.args.at(-1).includes("app/tickets/REZ-101.md"), "ścieżka ticketu w prompcie");
+  assert.ok(!JSON.parse(call.settings).hooks && JSON.parse(call.settings).disableAllHooks && JSON.parse(call.settings).permissions.deny.length > 0, "ustawienia z PR-a zastąpione regułami deny");
   assert.ok(call.hasPlan);
 });
 
@@ -118,7 +159,7 @@ test("run-eval: tryb przed/po, output @diff, .git poza katalogiem agenta, bez se
   const cases = "cases:\n  - id: diff-case\n    fixture: mini-app\n    with_skills: [rez-plan]\n    prompt: zmień kod\n    output: \"@diff\"\n    checks:\n      - type: contains\n        value: \"+++ b/src/added.ts\"\n    rubric: [r]\n  - id: second\n    fixture: mini-app\n    prompt: druga\n    rubric: [r]\n";
   for (const v of ["base", "cand"]) {
     mkdirSync(join(tmp, v, "demo-skill", "evals"), { recursive: true });
-    writeFileSync(join(tmp, v, "demo-skill", "SKILL.md"), `---\nname: demo-skill\ndescription: x\n---\n${v}\n`);
+    writeFileSync(join(tmp, v, "demo-skill", "SKILL.md"), `---\nname: demo-skill\ndescription: x\nallowed-tools: Bash(dotnet test:*), Bash(npm test:*), Bash(git diff:*), Bash(git status:*)\n---\n${v}\n`);
     writeFileSync(join(tmp, v, "demo-skill", "evals", "cases.yaml"), cases);
   }
   const bin = join(tmp, "claude");
@@ -130,7 +171,8 @@ if (args.includes("--json-schema")) {
   const crit = [{ criterion: 1, points: 2, reason: "ok" }];
   console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_cost_usd: 0.01, structured_output: { A: crit, B: crit } }));
 } else {
-  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), skill: fs.existsSync(".claude/skills/demo-skill/SKILL.md") && fs.readFileSync(".claude/skills/demo-skill/SKILL.md", "utf8").trim().split("\\n").pop(), helper: fs.existsSync(".claude/skills/rez-plan/SKILL.md"), helperEvals: fs.existsSync(".claude/skills/rez-plan/evals") }) + "\\n");
+  const dir = ".claude/skills/demo-skill";
+  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), adapter: fs.readFileSync(dir + "/SKILL.md", "utf8"), skill: fs.readFileSync(dir + "/.eval-instructions.md", "utf8").trim(), helper: fs.existsSync(".claude/skills/rez-plan/SKILL.md"), helperEvals: fs.existsSync(".claude/skills/rez-plan/evals") }) + "\\n");
   fs.writeFileSync("src/added.ts", "export const x = 1;\\n");
   console.log(JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Skill", input: { skill: "demo-skill" } }] } }));
   console.log(JSON.stringify({ type: "result", result: "gotowe", is_error: false, total_cost_usd: 0.02, usage: { input_tokens: 1, output_tokens: 1 } }));
@@ -139,7 +181,7 @@ if (args.includes("--json-schema")) {
   chmodSync(bin, 0o755);
   const out = join(tmp, "out.json");
   execFileSync("node", [join(ROOT, "scripts/run-eval.mjs"), join(tmp, "cand", "demo-skill"), "--baseline", join(tmp, "base", "demo-skill"), "--case", "diff-case", "--json", out],
-    { env: { ...process.env, CLAUDE_BIN: bin, RUNNER_TEMP: tmp }, encoding: "utf8" });
+    { env: { ...process.env, CLAUDE_BIN: bin, RUNNER_TEMP: tmp, PR_DIR: join(tmp, "cand") }, encoding: "utf8" });
   const r = JSON.parse(readFileSync(out, "utf8"));
   assert.equal(r.mode, "baseline");
   assert.equal(r.cases[0].status, "ok");
@@ -147,6 +189,7 @@ if (args.includes("--json-schema")) {
   assert.equal(r.cases[0].checks.candidate[0].passed, true, "diff zawiera nowy plik");
   const calls = readFileSync(log, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   assert.deepEqual(calls.map((c) => c.skill), ["cand", "base"], "kandydat z PR-a, baseline z bazy");
+  for (const { adapter } of calls) assert.doesNotMatch(adapter, /^allowed-tools:/m);
   assert.ok(calls.every((c) => !c.gitInWork), ".git nie leży w katalogu agenta");
   assert.ok(calls.every((c) => c.helper && !c.helperEvals), "with_skills instaluje rez-plan bez evals/ w obu wariantach");
 });
