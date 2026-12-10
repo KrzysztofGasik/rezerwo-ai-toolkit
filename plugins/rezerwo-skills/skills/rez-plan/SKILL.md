@@ -49,6 +49,9 @@ it is answered. If there are no ambiguities, write "None".
 
 ## Risks
 - what can go wrong and how to limit it
+
+## Open questions
+- Q: what the ticket does not define – Assumption: what the plan does until answered
 ```
 
 ## Rules
