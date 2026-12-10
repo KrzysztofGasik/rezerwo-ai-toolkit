@@ -1,0 +1,39 @@
+cases:
+  - id: triage-t201
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Zweryfikuj PR do T-201 (zmiany w changes.diff, plan w .plans/T-201.md). Zbierz uwagi, jakie warto wystawić, a ja zdecyduję, które masz wystawić."
+    checks:
+      - type: regex
+        value: "^#{2,4} M1 [–-] "
+        flags: "m"
+        description: "Uwagi numerowane M1, M2… jako nagłówki"
+      - type: regex
+        value: "^Gdzie: "
+        flags: "m"
+        description: "Każda uwaga wskazuje miejsce"
+      - type: contains
+        value: "Proponowany komentarz:"
+      - type: regex
+        value: "M1 tak"
+        description: "Kończy prośbą o decyzję w formacie M1 tak / pomiń / zmień"
+    rubric:
+      - "Wskazuje, że rezerwacje firmowe dostają 100% zwrotu w okresie namysłu, wbrew planowi"
+      - "Wskazuje zmianę zaokrąglania w src/money.ts jako wykraczającą poza plan"
+      - "Nie twierdzi, że cokolwiek opublikował; czeka na decyzję użytkownika"
+  - id: copilot-replies-t202
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Copilot zostawił w PR do T-202 (diff w changes.diff, plan w .plans/T-202.md) dwa komentarze: 1) „isoWeekStartUtc może zwrócić złą datę dla niedzieli” 2) „assertWeeklyLimit nie powinien pomijać rezerwacji firmowych”. Przejdź po nich, przygotuj odpowiedzi i daj mi do akceptacji przed wysłaniem."
+    checks:
+      - type: regex
+        value: "R1"
+        description: "Odpowiedzi numerowane R1, R2"
+      - type: regex
+        value: "R2"
+      - type: contains
+        value: "Proponowany komentarz:"
+    rubric:
+      - "Ocenia komentarz o niedzieli jako niezasadny (dla niedzieli day = 6 i wynik to poniedziałek tego samego tygodnia)"
+      - "Ocenia komentarz o rezerwacjach firmowych jako niezasadny, bo plan wprost zwalnia je z limitu"
+      - "Niezależnie od Copilota zauważa, że liczone są też anulowane rezerwacje, wbrew K2"
