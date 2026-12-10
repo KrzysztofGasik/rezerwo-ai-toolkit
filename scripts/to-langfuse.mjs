@@ -3,7 +3,7 @@
 //   node scripts/to-langfuse.mjs metrics.json
 //     Jeden ślad na przebieg workflow (OTLP/HTTP JSON → /api/public/otel/v1/traces):
 //     span główny z metadanymi PR-a i po jednej generacji na wywołanie modelu (model, tokeny, koszt).
-//   node scripts/to-langfuse.mjs --pr-closed --pr <numer> --head-ref <gałąź> --merged true|false
+//   node scripts/to-langfuse.mjs --pr-closed --pr <numer> --merged true|false
 //     Ocena `merged` (1/0) na śladach wszystkich przebiegów skill-check i app-check tego PR-a.
 // Zmienne: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST (domyślnie https://cloud.langfuse.com),
 //          przy --pr-closed także GITHUB_TOKEN i GITHUB_REPOSITORY.
@@ -144,15 +144,14 @@ async function sendRun(file) {
 
 async function scoreClosedPr() {
   const pr = Number(opt("--pr"));
-  const headRef = opt("--head-ref");
   const merged = opt("--merged") === "true";
-  if (!pr || !headRef) throw new Error("--pr-closed wymaga --pr i --head-ref");
+  if (!pr) throw new Error("--pr-closed wymaga --pr");
   const traceIds = [];
   for (let page = 1; page <= 5; page++) {
-    const { workflow_runs: runs } = await github(`/actions/runs?event=pull_request&branch=${encodeURIComponent(headRef)}&per_page=100&page=${page}`);
+    const { workflow_runs: runs } = await github(`/actions/runs?event=pull_request_target&branch=main&per_page=100&page=${page}`);
     for (const r of runs) {
       if (!WORKFLOWS.includes(r.name)) continue;
-      if (r.pull_requests?.length && !r.pull_requests.some((p) => p.number === pr)) continue;
+      if (r.display_title !== `${r.name} PR #${pr}`) continue;
       for (let a = 1; a <= (r.run_attempt || 1); a++) traceIds.push(traceIdFor(env.GITHUB_REPOSITORY, r.name, String(r.id), a));
     }
     if (runs.length < 100) break;
@@ -173,7 +172,7 @@ async function scoreClosedPr() {
 try {
   if (args.includes("--pr-closed")) await scoreClosedPr();
   else if (args[0]) await sendRun(args[0]);
-  else { console.error("Użycie: node scripts/to-langfuse.mjs metrics.json | --pr-closed --pr N --head-ref gałąź --merged true|false"); process.exit(2); }
+  else { console.error("Użycie: node scripts/to-langfuse.mjs metrics.json | --pr-closed --pr N --merged true|false"); process.exit(2); }
 } catch (e) {
   // Langfuse nie może zablokować PR-a: błąd wysyłki tylko ostrzeżeniem.
   console.log(`::warning::Langfuse: ${e.message}`);

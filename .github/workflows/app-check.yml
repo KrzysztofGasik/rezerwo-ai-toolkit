@@ -1,11 +1,12 @@
 # Kontrola PR-ów z kodem aplikacji (app/) albo planami (.plans/):
-# build i testy → review planu agentem → review implementacji agentem → raport + Langfuse.
+# Review planu i implementacji agentem, wynik app-build z API, raport i Langfuse.
 # Skrypty, prompty i skille pochodzą z commita bazowego (trusted/). Kod z PR-a (pr/) jest budowany
-# w osobnym jobie bez sekretów, a agent tylko go czyta: claude -p --bare, Read/Grep/Glob, kopia z regułami deny.
+# w osobnym workflow bez sekretów. Agent tylko czyta kopię z regułami deny.
 name: app-check
+run-name: "app-check PR #${{ github.event.pull_request.number }}"
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened]
     paths:
@@ -33,49 +34,24 @@ jobs:
     outputs:
       app: ${{ steps.paths.outputs.app }}
       plans: ${{ steps.paths.outputs.plans }}
-      same_repo: ${{ steps.paths.outputs.same_repo }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.HEAD_SHA }}
           path: pr
+          allow-unsafe-pr-checkout: true
           fetch-depth: 0
           persist-credentials: false
       - name: Changed areas
         id: paths
-        env:
-          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           files=$(git -C pr diff --name-only "$BASE_SHA...$HEAD_SHA")
           if grep -q '^app/' <<<"$files"; then echo "app=true" >> "$GITHUB_OUTPUT"; else echo "app=false" >> "$GITHUB_OUTPUT"; fi
           if grep -qE '^\.plans/[^/]+\.md$' <<<"$files"; then echo "plans=true" >> "$GITHUB_OUTPUT"; else echo "plans=false" >> "$GITHUB_OUTPUT"; fi
-          echo "same_repo=$SAME_REPO" >> "$GITHUB_OUTPUT"
-
-  build:
-    needs: detect
-    if: needs.detect.outputs.app == 'true'
-    # Tylko Linux: macierz trzech systemów z repozytorium aplikacji zjada minuty.
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", persist-credentials: false }
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: "10.x"
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-      - name: Setup
-        run: bash app/setup.sh all
-      - name: Check
-        run: bash app/check.sh all
 
   plan-review:
     needs: detect
-    if: needs.detect.outputs.plans == 'true' && needs.detect.outputs.same_repo == 'true'
+    if: needs.detect.outputs.plans == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -84,13 +60,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, fetch-depth: 0, persist-credentials: false }
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Install script dependencies and Claude Code
+        working-directory: trusted
         run: |
-          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm ci --ignore-scripts --no-audit --no-fund
           npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       - name: Plan review (rez-plan-review from base)
         env:
@@ -107,7 +85,7 @@ jobs:
 
   impl-review:
     needs: detect
-    if: needs.detect.outputs.app == 'true' && needs.detect.outputs.same_repo == 'true'
+    if: needs.detect.outputs.app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -116,13 +94,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, fetch-depth: 0, persist-credentials: false }
+        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - name: Install script dependencies and Claude Code
+        working-directory: trusted
         run: |
-          (cd trusted && npm ci --ignore-scripts --no-audit --no-fund)
+          npm ci --ignore-scripts --no-audit --no-fund
           npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
       - name: Implementation review (rez-implementation-review from base)
         env:
@@ -140,12 +120,13 @@ jobs:
         with: { name: impl-review, path: out/impl.json, if-no-files-found: ignore, retention-days: 7 }
 
   report:
-    needs: [detect, build, plan-review, impl-review]
-    if: always() && needs.detect.result == 'success' && needs.detect.outputs.same_repo == 'true'
+    needs: [detect, plan-review, impl-review]
+    if: always() && needs.detect.result == 'success' && (needs.detect.outputs.app == 'true' || needs.detect.outputs.plans == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 24
     permissions:
       contents: read
+      actions: read
       pull-requests: write
       issues: write
     steps:
@@ -154,16 +135,36 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: out
+      - name: Read build result
+        id: build
+        if: needs.detect.outputs.app == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REPO_ID: ${{ github.event.pull_request.head.repo.id }}
+        run: |
+          for ((i=0; i<125; i++)); do
+            if result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/app-build.yml/runs?event=pull_request&head_sha=$HEAD_SHA" \
+              --jq ".workflow_runs | map(select(.head_repository.id == $HEAD_REPO_ID and .display_title == \"app-build PR #$PR_NUMBER\")) | first | .conclusion // empty"); then
+              case "$result" in
+                success|failure|cancelled|skipped|timed_out|action_required|neutral|stale)
+                  echo "result=$result" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              esac
+            fi
+            sleep 10
+          done
+          echo "result=unavailable" >> "$GITHUB_OUTPUT"
       - name: Build report and comment
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           RUN_STARTED_AT: ${{ github.event.pull_request.updated_at }}
-          BUILD_RESULT: ${{ needs.build.result }}
+          BUILD_RESULT: ${{ steps.build.outputs.result || 'skipped' }}
         run: |
           node trusted/scripts/app-report.mjs --build "$BUILD_RESULT" \
             --plan out/plan-review/plan.json --impl out/impl-review/impl.json \

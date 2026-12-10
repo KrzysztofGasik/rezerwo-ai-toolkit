@@ -3,11 +3,10 @@
 // Użycie:
 //   node scripts/report.mjs --lint lint.json [--security security.json] [--eval-dir katalog]
 //        --metrics metrics.json --comment comment.md [--post]
-//   node scripts/report.mjs --fork --comment comment.md [--post]
 // --post publikuje lub aktualizuje komentarz (GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER).
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { findComment as findCommentBy, upsertComment, safe } from "./lib/github.mjs";
+import { upsertComment, safe } from "./lib/github.mjs";
 
 const MARKER = "<!-- skill-check-report -->";
 const EVAL_START = "<!-- skill-check-eval-start -->";
@@ -25,20 +24,12 @@ const shortSha = headSha ? headSha.slice(0, 7) : "lokalnie";
 const usd = (n) => `$${(n ?? 0).toFixed(3)}`;
 const sec = (ms) => `${((ms ?? 0) / 1000).toFixed(0)} s`;
 
-const findComment = () => findCommentBy(pr, MARKER);
 const upsert = (body) => upsertComment(pr, MARKER, body);
-
-// --- PR z forka ---
-if (has("--fork")) {
-  const body = `${MARKER}\n## Skill check\n\nTen pull request pochodzi z forka, więc nie dostaje sekretów i kroki z modelem (kontrola bezpieczeństwa, eval) zostały pominięte. Na warsztacie otwieraj PR-y z gałęzi w tym repozytorium – instrukcja w CONTRIBUTING.md.\n`;
-  writeFileSync(opt("--comment"), body);
-  if (has("--post")) await upsert(body);
-  process.exit(0);
-}
 
 const lint = readJson(opt("--lint"))?.results ?? [];
 const security = readJson(opt("--security"))?.results ?? [];
 const evalDir = opt("--eval-dir");
+const evalErrors = readJson(opt("--eval-errors")) ?? [];
 const evals = evalDir && existsSync(evalDir)
   ? readdirSync(evalDir).filter((f) => f.endsWith(".json")).map((f) => readJson(join(evalDir, f)))
   : [];
@@ -130,7 +121,7 @@ if (!skills.length) {
   }
 }
 
-// Sekcja evalu: nowa albo przeniesiona z poprzedniego komentarza.
+// Sekcja evalu dla tego commita.
 let evalSection = null;
 const withEval = skills.filter((s) => s.eval);
 if (withEval.length) {
@@ -170,17 +161,16 @@ if (withEval.length) {
   evalSection = e.join("\n");
 }
 
-let previousEval = null;
-if (!evalSection && has("--post") && pr) {
-  const existing = await findComment();
-  const m = existing?.body?.match(new RegExp(`${EVAL_START}[\\s\\S]*?${EVAL_END}`));
-  if (m) previousEval = m[0];
-}
-
 lines.push("");
-if (evalSection) lines.push(evalSection);
-else if (previousEval) lines.push(previousEval.replace("### Eval (commit", "### Eval z wcześniejszego commita (commit"));
-else if (skills.some((s) => s.gateVerdict !== "block")) lines.push("Eval nie był uruchamiany. Dodaj etykietę **`run-eval`**, żeby porównać nową wersję skilla z wersją z `main` (albo, dla nowego skilla, wynik ze skillem i bez niego).");
+if (evalErrors.length) {
+  lines.push("### Eval zablokowany przed wywołaniem modelu", "", ...evalErrors.map((reason) => `- ${safe(reason)}`));
+} else if (evalSection) {
+  lines.push(evalSection);
+} else if (env.EVAL_RESULT === "failure") {
+  lines.push("Eval zakończył się błędem. Szczegóły w przebiegu CI.");
+} else if (skills.some((s) => s.gateVerdict === "block")) {
+  lines.push("Eval pominięty: lint lub kontrola bezpieczeństwa nie przeszły.");
+}
 
 lines.push("", `<sub>Koszt modelu w tym przebiegu: ${usd(totalCost)} · commit \`${shortSha}\`${env.GITHUB_RUN_ID ? ` · [przebieg](${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})` : ""}</sub>`);
 

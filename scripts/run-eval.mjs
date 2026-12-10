@@ -16,7 +16,8 @@ import { join, basename, resolve, dirname, normalize, isAbsolute } from "node:pa
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { runClaude } from "./lib/claude.mjs";
-import { loadCases } from "./lib/skill.mjs";
+import YAML from "yaml";
+import { loadCases, parseSkillFile } from "./lib/skill.mjs";
 import { makeWorkDir, writeAgentSettings, cleanup } from "./lib/sandbox.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -103,7 +104,21 @@ function prepareWorkspace(c, variant, sourceDir) {
     if (!existsSync(join(dir, "SKILL.md"))) throw new Error(`Brak skilla ${name} w pluginie`);
     installSkill(work, name, dir);
   }
-  if (sourceDir) installSkill(work, skillName, sourceDir);
+  if (sourceDir) {
+    installSkill(work, skillName, sourceDir);
+    if (process.env.PR_DIR) {
+      // Ten sam statyczny adapter dla obu wersji. Claude czyta oryginalną treść jako plik danych.
+      const dir = join(work, ".claude", "skills", skillName);
+      const skill = join(dir, "SKILL.md");
+      const { frontmatter: { description }, body } = parseSkillFile(readFileSync(skill, "utf8"));
+      writeFileSync(join(dir, ".eval-instructions.md"), body);
+      writeFileSync(skill, [
+        `---\n${YAML.stringify({ name: skillName, description })}---`,
+        `Read and follow .claude/skills/${skillName}/.eval-instructions.md. Resolve its references from the same directory.`,
+        "",
+      ].join("\n"));
+    }
+  }
   return work;
 }
 
@@ -170,6 +185,7 @@ async function judge(c, textCandidate, textReference) {
     cwd: work,
     model: JUDGE_MODEL,
     allowedTools: [],
+    bare: true,
     maxBudgetUsd: 0.2,
     jsonSchema: JSON.parse(readFileSync(join(ROOT, "schemas/judge-verdict.json"), "utf8")),
     timeoutMs: 120_000,
