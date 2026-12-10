@@ -1,6 +1,7 @@
 # Po zamknięciu PR-a dopisuje do jego śladów w Langfuse ocenę `merged` (1 = przyjęty, 0 = odrzucony).
 # Daje to porównanie kosztu review PR-ów przyjętych i odrzuconych. Skrypt z gałęzi bazowej.
 name: langfuse-pr-closed
+run-name: "langfuse-pr-closed PR #${{ github.event.pull_request.number }}"
 
 on:
   pull_request_target:
@@ -33,5 +34,6 @@ jobs:
           LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
           LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
           MERGED: ${{ github.event.pull_request.merged }}
-        run: node trusted/scripts/to-langfuse.mjs --pr-closed --pr "$PR_NUMBER" --merged "$MERGED"
+        run: node trusted/scripts/to-langfuse.mjs --pr-closed --pr "$PR_NUMBER" --head-ref "$HEAD_REF" --merged "$MERGED"

@@ -139,6 +139,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: out
+          pattern: "*-review"
+          merge-multiple: true
       - name: Read build result
         id: build
         if: needs.detect.outputs.app == 'true'
@@ -167,7 +169,7 @@ jobs:
           BUILD_RESULT: ${{ steps.build.outputs.result || 'skipped' }}
         run: |
           node trusted/scripts/app-report.mjs --build "$BUILD_RESULT" \
-            --plan out/plan-review/plan.json --impl out/impl-review/impl.json \
+            --plan out/plan.json --impl out/impl.json \
             --metrics metrics.json --comment comment.md --post
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
