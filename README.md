@@ -33,6 +33,7 @@ Pomocnicze:
 | Skill | Do czego |
 |---|---|
 | [`pr-description`](plugins/rezerwo-skills/skills/pr-description/SKILL.md) | Opis pull requesta w formacie zespołu na podstawie diffu |
+| [`commit-message`](plugins/rezerwo-skills/skills/commit-message/SKILL.md) | Wiadomość commita w formacie Conventional Commits na podstawie diffu |
 | [`tests-from-criteria`](plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) | Przypadki testowe Given/When/Then z kryteriów akceptacji |
 | [`decision-record`](plugins/rezerwo-skills/skills/decision-record/SKILL.md) | Zapis decyzji architektonicznej (ADR) z notatki lub wątku |
 

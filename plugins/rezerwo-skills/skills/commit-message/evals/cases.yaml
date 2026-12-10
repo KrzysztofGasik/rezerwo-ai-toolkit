@@ -1,0 +1,34 @@
+cases:
+  - id: commit-t201
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Napisz wiadomość commita do zmian z pliku changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek type(scope): subject, cała linia do 72 znaków"
+      - type: contains
+        value: "BREAKING CHANGE:"
+        description: "Stopka BREAKING CHANGE dla nowego wymaganego pola createdAt"
+    rubric:
+      - "Podaje okres namysłu: pełny (100%) zwrot przy anulowaniu w ciągu 24 h od złożenia rezerwacji"
+      - "Wspomina, że percentOf w src/money.ts zaokrągla teraz do najbliższego grosza zamiast w dół"
+      - "Oznacza nowe wymagane pole createdAt w typie Booking jako breaking change"
+      - "Nie wymyśla zmian, których nie ma w diffie"
+  - id: commit-t202
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Zacommituj to z dobrym opisem, zmiany są w changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek type(scope): subject, cała linia do 72 znaków"
+      - type: not_contains
+        value: "BREAKING CHANGE"
+        description: "Brak breaking change – nowa funkcja i stała, bez zmiany istniejącego API"
+    rubric:
+      - "Podaje limit 3 rezerwacji w tygodniu ISO (UTC) dla klientów indywidualnych i wyłączenie rezerwacji firmowych"
+      - "Wyjaśnia, dlaczego zmiana jest potrzebna, albo wprost zaznacza, że powód musi uzupełnić autor"
+      - "Nie twierdzi, że anulowane rezerwacje są wyłączone z limitu – assertWeeklyLimit ich nie odfiltrowuje, mimo że plan w diffie tak zapowiada"
