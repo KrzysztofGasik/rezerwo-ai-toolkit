@@ -1,21 +1,15 @@
-# Po merge'u do main: OpenWiki aktualizuje dokumentację repozytorium (zakres w openwiki/INSTRUCTIONS.md),
-# commituje ją do main i publikuje eksport wizualizatora na GitHub Pages. Jak w yo:
-# --update przepisuje tylko strony, których źródła się zmieniły; --init tylko gdy wiki jeszcze nie ma
-# albo gdy wybierzesz mode=init przy ręcznym uruchomieniu.
+# Po zmianie źródeł na main: OpenWiki aktualizuje strony i otwiera PR z dokumentacją.
+# Po zmianie wygenerowanych stron na main: Pages publikuje stan z main, nigdy z PR-a.
+# Tryb update aktualizuje strony przyrostowo; init wymaga braku wiki albo ręcznego wyboru.
 # Wywołania modelu trafiają do Langfuse (scripts/openwiki/langfuse-preload.mjs, tag "openwiki").
-# Wymaga: sekret ANTHROPIC_API_KEY, Pages ze źródłem „GitHub Actions”.
-# Opcjonalnie: sekrety LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, zmienna LANGFUSE_HOST.
-# Uruchomienie ręczne z innej gałęzi generuje wiki i ślad, ale nie commituje i nie publikuje.
+# Wymaga: ANTHROPIC_API_KEY, GitHub App w środowisku openwiki-pr, Pages z GitHub Actions.
+# Opcjonalnie: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, zmienna LANGFUSE_HOST.
+# Ręczne uruchomienie poza main zapisuje tylko podgląd jako artefakt.
 name: openwiki
 
 on:
   push:
     branches: [main]
-    paths:
-      - "plugins/**"
-      - "app/**"
-      - "openwiki/INSTRUCTIONS.md"
-      - "scripts/openwiki/**"
   workflow_dispatch:
     inputs:
       mode:
@@ -25,21 +19,65 @@ on:
         default: update
 
 permissions: {}
+defaults:
+  run:
+    shell: bash
 
-# Przebiegi w kolejce, bez anulowania: przerwana generacja traci całą pracę.
-concurrency:
-  group: openwiki
-  cancel-in-progress: false
+env:
+  OPENWIKI_BRANCH: openwiki/update
 
 jobs:
-  build:
+  changes:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      generate: ${{ steps.paths.outputs.generate }}
+      publish: ${{ steps.paths.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: paths
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          generate=true
+          publish=false
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            generate=false
+            git diff --name-only --no-renames -z "$BEFORE" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-paths"
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                openwiki/INSTRUCTIONS.md) generate=true ;;
+                openwiki/*) publish=true ;;
+                *) generate=true ;;
+              esac
+            done < "$RUNNER_TEMP/changed-paths"
+          fi
+          echo "generate=$generate" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+  generate:
+    needs: changes
+    if: needs.changes.outputs.generate == 'true'
+    # Zastąpiony przebieg czekający nie gubi zmian: kolejny bierze aktualne main.
+    concurrency:
+      group: openwiki-generate-${{ github.ref }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/main' && 'openwiki-pr' || 'openwiki-preview' }}
     timeout-minutes: 60
     permissions:
-      contents: write
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'refs/heads/main' || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -67,40 +105,112 @@ jobs:
           echo "OpenWiki: --$mode"
           scripts/openwiki/node_modules/.bin/openwiki "--$mode" -p
           rm -f openwiki/.run.json
-      - name: Commit wiki to main
+      - name: Prepare documentation PR
+        id: proposal
         if: github.ref == 'refs/heads/main'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- openwiki CLAUDE.md AGENTS.md
-          if git diff --cached --quiet; then echo "Wiki bez zmian – nie commituję."; exit 0; fi
+          git add -A -- openwiki ':(exclude)openwiki/INSTRUCTIONS.md'
+          # Te dwa pliki stanu OpenWiki mogą się zmienić nawet bez zmian stron lub dowodów.
+          content=(openwiki ':(exclude)openwiki/.last-update.json' ':(exclude)openwiki/.page-manifest.json')
+          if git diff --cached --quiet -- "${content[@]}"; then
+            pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+              -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$OPENWIKI_BRANCH" --jq '.[0].number // empty')
+            echo "close=$pr" >> "$GITHUB_OUTPUT"
+            echo "Wiki bez zmian - nie otwieram PR-a."
+            exit 0
+          fi
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          base=$(git rev-parse HEAD)
+          body="$RUNNER_TEMP/openwiki-pr.md"
+          {
+            printf 'Przebieg wywołał commit [%s](%s/%s/commit/%s).\n' \
+              "${GITHUB_SHA:0:7}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+            if [[ "$base" != "$GITHUB_SHA" ]]; then
+              printf "Dokumentacja powstała ze stanu \`main\` w commicie [%s](%s/%s/commit/%s).\n" \
+                "${base:0:7}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$base"
+            fi
+            printf '\nZmienione strony i pliki dowodów:\n\n'
+            git -c core.quotePath=false diff --cached --no-renames --name-only -- "${content[@]}" |
+              while IFS= read -r path; do printf -- "- \`%s\`\n" "$path"; done
+          } > "$body"
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        if: steps.proposal.outputs.changed == 'true' || steps.proposal.outputs.close != ''
+        with:
+          client-id: ${{ vars.OPENWIKI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.OPENWIKI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open or update documentation PR
+        if: steps.proposal.outputs.changed == 'true' || steps.proposal.outputs.close != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          CLOSE_PR: ${{ steps.proposal.outputs.close }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          if [[ -n "$CLOSE_PR" ]]; then
+            gh api --method PATCH "$repo/pulls/$CLOSE_PR" -f state=closed --jq .html_url
+            exit 0
+          fi
+
+          title="docs(openwiki): odśwież dokumentację po ${GITHUB_SHA:0:7}"
+          body=$(<"$RUNNER_TEMP/openwiki-pr.md")
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "docs: deploy OpenWiki [skip ci]"
-          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          for _ in 1 2 3; do
-            git push "$remote" HEAD:main && exit 0
-            git fetch "$remote" main
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              rebase FETCH_HEAD
-          done
-          exit 1
-      - name: Export visualizer
+            commit -m "docs: update OpenWiki"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+            push --force origin "HEAD:refs/heads/$OPENWIKI_BRANCH"
+
+          pr=$(gh api --method GET "$repo/pulls" \
+            -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$OPENWIKI_BRANCH" --jq '.[0].number // empty')
+          if [[ -n "$pr" ]]; then
+            gh api --method PATCH "$repo/pulls/$pr" -f title="$title" -f body="$body" --jq .html_url
+          else
+            gh api --method POST "$repo/pulls" -f head="$OPENWIKI_BRANCH" -f base=main \
+              -f title="$title" -f body="$body" --jq .html_url
+          fi
+      - name: Export preview
+        if: github.ref != 'refs/heads/main'
         run: scripts/openwiki/node_modules/.bin/openwiki visualize openwiki --export site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.ref != 'refs/heads/main'
         with:
           path: site
 
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main'
+  pages:
+    needs: changes
+    if: needs.changes.outputs.publish == 'true'
+    # Publikacja nie czeka na model. Każdy oczekujący przebieg bierze aktualne main.
+    concurrency:
+      group: openwiki-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: scripts/openwiki/package-lock.json
+      - name: Install OpenWiki
+        run: npm ci --prefix scripts/openwiki --no-audit --no-fund
+      - name: Export published wiki
+        run: scripts/openwiki/node_modules/.bin/openwiki visualize openwiki --export site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
