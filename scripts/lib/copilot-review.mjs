@@ -34,8 +34,8 @@ export async function runCopilot({ token, prompt, instructions, cwd, model, json
         "-p", `${instructions}\n\n${prompt}\nReturn only JSON matching this schema:\n${JSON.stringify(jsonSchema)}`,
         "--silent", "--model", model, "--mode", "interactive", "--no-ask-user", "--stream", "off",
         "--trust-folder", "--no-custom-instructions", "--disable-builtin-mcps", "--no-auto-update",
-        "--disallow-temp-dir", "--sync-session=off", "--available-tools=view,grep,glob", "--allow-tool=read",
-        "--deny-tool=shell,write", "--deny-url=*", "--max-ai-credits", String(maxCredits), "--usage-output-file", usageFile,
+        "--disallow-temp-dir", "--sync-session=off", "--available-tools", "view", "grep", "glob", "--allow-tool=read",
+        "--deny-tool", "shell", "write", "--deny-url=*", "--max-ai-credits", String(maxCredits), "--usage-output-file", usageFile,
       ], { cwd, timeout: timeoutMs, killSignal: "SIGKILL", maxBuffer: 1024 * 1024,
         env: { PATH: process.env.PATH, HOME: home, COPILOT_HOME: home, COPILOT_GITHUB_TOKEN: token,
           COPILOT_ALLOW_PROCESS_SPAWN: "0", COPILOT_DISABLE_LOGIN_SHELL_ENV: "1", CI: "true" } });
