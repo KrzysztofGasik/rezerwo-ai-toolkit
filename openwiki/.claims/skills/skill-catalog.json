@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:75715cf92e6406241537219d314d2835a331d9a236208b362ec64d61c6de0e2a",
+  "pageVersion": "sha256:86758ca38032ea620922945287a26c09a9417ac41009c08efca8aab7c68a51bf",
   "claims": [
     {
       "id": "claim_3be4315d56f149dcb669d46917945e58",
@@ -63,7 +63,7 @@
           "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
         },
         {
-          "resource": "repo://README.md#L132-L154",
+          "resource": "repo://README.md#L147-L169",
           "version": "repo-lines-v1:sha256:6f43d0cb4e73dea0f2ae688a63a2d705cec3e3112002ca38c0a57c60e140df6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYzNhYWJjMTM2YWI0MzY5ZjRkNmRhOGMxODlmOGMwNDYyZDdhMmFiYjhlMmEzZDM2Njk5YjVkNzgzZmFhYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZWQ1MTcyZTAxOTM5ZGViZjg0NGYxNmY1ZTU3N2UzYmMxNmVmYzAwYzUwYzU1NmQ0Yzc2ODQzOTYwNWUxNTUifQ"
         }
       ]
@@ -179,7 +179,7 @@
           "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
         },
         {
-          "resource": "repo://README.md#L132-L159",
+          "resource": "repo://README.md#L147-L174",
           "version": "repo-lines-v1:sha256:35306b468cf2229cdf268a85c0ee147e0aebfc6845234be44e8bb2671abfce4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZDg4YjNhODViZGI2OWVmMGIzZmY1Yzc2MzEwODRhNjU5YjQ0YTY2YTQyYjVkYzMwNTNmYjhlMjZiYjc4ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -196,19 +196,23 @@
     },
     {
       "id": "claim_1470e2c3843542428bfb2b2d729b68d0",
-      "statement": "skill-check lints only skills changed in a pull request, detected under plugins/<plugin>/skills/<skill>/ paths, and CI review agents load the skill instructions from the base branch rather than from the pull request.",
+      "statement": "The app-check workflow runs the plan review only for changed .plans/<ID>.md files and the implementation review only when app/ changes; both invoke scripts/agent-review.mjs from the base-branch checkout (trusted/), and that script loads rez-plan-review or rez-implementation-review from its own checkout rather than from the pull request, so a pull request cannot change the instructions that review it.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L85-L100",
-          "version": "repo-lines-v1:sha256:e0b3738cc2db5dbad5d00cf4a691065d63f3c3452ec959838946ba9246df79cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzY2Y4MTNmNGI1ZmY4MGM1M2YyODQ3NjcxMDU1ZGUwNmUwOTkxYWM0NjhmY2NhNTliZGUyMmZiMDg4NDI2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMzk0ZGM1ZDRhYTUyMjllMzFlNzY1Y2E1MTA0NTNkNTFjMzZhNTc0Nzg4MmM2YTZjY2FmODFhZWVjNjYyYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZjE5MDE5ZWE0ZjI3NGZiZTgyMmI4ZDUxZmU1NDExNzMzMDdkOTA5ZjUzOTBmZTY2MGY4MGRmMTljNjYwOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZTUwZjc0MWY0ZjczYmY1NmFlNjQ3NGI0ZjI2OWEwNDBiMDczNmFmZDNkODg0ZjVmM2I3OWZmYTU4NzdkZjEifQ"
+          "resource": "repo://.github/workflows/app-check.yml#L10-L16",
+          "version": "repo-lines-v1:sha256:311bf2e7cdd0b08b34a4fc0366a6dfdea1bd7b45aef68421d83d3b26ad6e38b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxOGZiYzc4YjI2OTQyNTRjMzA2ZGM3ZDdlMTI1OTNmYjYxNzUwYzljNDRhOTAxNzRjMDAwYTlhYmYxMjk2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY5ODM2ODY3NzcyZmM3MDNlY2IwNTkxMDY0ZjUxOGNjOWIxMGZmNTE1NTZmMjM2ODk0ZGFjODkwZDgwZDAwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlMGUxZDk5ZmNhODEwODJkOTZiOTdmN2QwNzVhZTZhZDU3MTcwZDUzYzc2ZGQxYWM5NzBiYmQ0NjFmZmY1NSJ9"
         },
         {
-          "resource": "repo://scripts/agent-review.mjs#L1-L10",
-          "version": "repo-lines-v1:sha256:7f1a6ae05d30c24add2ca959dbf9a5fd0b7d828b810f1efa1ee1c4d41eed5f1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNWFhMjg3OWVhZDE5YzZhMzMwZmRjZDJjZGEyNzZlZDMwZjFjNmVlNzA0NTYzYmE0YTA0OWMyOGExZDg2NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMmFjZDg0ZTEzNzczYWUxN2Q3NTQ1YjkyZmQ3ZDhhM2MxYjNiNTEwNDdmYjMwZjQ1OTg5ZmFlMzhmYjhiMDYifQ"
+          "resource": "repo://.github/workflows/app-check.yml#L108-L120",
+          "version": "repo-lines-v1:sha256:571efe4a43e3bcb8ae26c657d19c272696ade7a1eb609fdcdb58d1416c020ee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTVlN2JjZDc3OTNmMTYxMmQwNDgyN2QzMzBlM2JjY2MwMTk4OTI2NzAxYjZkMGNlN2JkZGFlMjM3ZDQ3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMDg2NGE0MjM4OGI0NmM4N2Q5ZjJhYzIxNWU0NWEyNTViNDM1YzQwMTMxMDJmZjU5NDNlZGE4ZmZkZWE4NGYifQ"
         },
         {
-          "resource": "repo://scripts/changed-skills.mjs",
-          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+          "resource": "repo://.github/workflows/app-check.yml#L74-L86",
+          "version": "repo-lines-v1:sha256:d359783382a5373e13eb8325a17715baf8d22075f68c2779b04e040f349de28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzNkMmY5NzJiYWIyZDI4OGFhMjI0MjI2OGY2YTRiZWEyYWY1MDg2MzkwZDI5YTlkYmQzZDNjZDA3MzlmYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3OTM4YTUzYzRjNWViMjQ4MzU5MmYxODkzY2YzMDBlNjI1NjU4OTUyY2Q0MzlhNzdmOWJlZTIzMzQ0ZGNjM2YifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
         }
       ]
     },
@@ -249,10 +253,46 @@
           "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
         }
       ]
+    },
+    {
+      "id": "claim_e0e5da09eaa94fe8bbbd657041b25eea",
+      "statement": "The skill-check workflow lints and security-reviews only the skill directories changed in a pull request: changed-skills.mjs maps changed paths under plugins/<plugin>/skills/<skill>/ to skill directories, and the lint job passes only those directories to lint-skill.mjs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L57-L59",
+          "version": "repo-lines-v1:sha256:64c5221bdceb1c9e7cc3ed9177e402ad5abc199a033c1dd2e511a699268d2609:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzOGY3NWY4OTFkMTdkODdiY2JjZDlmYWVmYjNkYzZiZDhjMWI5Nzg5ODhhMWYzMDZiNzkwNTIzOGViZTkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L82-L90",
+          "version": "repo-lines-v1:sha256:bca8d8a3542147cc41c64f9cdff1bbf40f1c8054688576c9198eef42a88738a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkNTk1MTZkMTM0MWIxNDY0YWNiMmMyOWI1OGMxYWQ5ZjM2ZDVhYjlmMjc2ZmM5MzQ3NWQ5ZDQ3YzRhNzRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYzMWFjOGU1NjA5ZDIzNGM2NGRiYmNiYmUzNTQzYjBhZjBkYzRjMTcyYzZkYjIzOWYzZjZkMjIxZjcxZGE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmMyM2EyYzQ3NjQ0YWNhYjE1NWVlNzMyYjNiYjkyZTMzYzViMjkzYWQ3M2U0ZTNmMGJlNDczZTc2MGM3OWQxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIwZGUzZWJkMmMzYmY0ODkwOGFjMTVhM2U5NWU4ZTZjOWZiZWYzMGViMDI4N2M4NGRhNTM3NDUzMjQ0ZjI2NSJ9"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_64f0f63b4a3d4e6fa32c83d6e611a8d7",
+      "statement": "Each of the eight skill directories under plugins/rezerwo-skills/skills/ carries an evals/cases.yaml next to its SKILL.md, and lint-skill.mjs blocks a skill whose cases file does not contain 2 to 3 cases.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:f308547d5160f74c1985ed3650e71000a04dfa7611a929b0bd1837a22fb990a0"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

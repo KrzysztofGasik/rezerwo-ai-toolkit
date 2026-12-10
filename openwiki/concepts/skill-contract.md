@@ -6,7 +6,7 @@ tags: [skills, lint, eval, contract, frontmatter, cases-yaml, security]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
@@ -18,8 +18,12 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md
   - id: openwiki-source-ba7e5d3d8f71732d28f83746
     resource: repo://scripts/changed-skills.mjs
+  - id: openwiki-source-b9621c54d293f70ed05d9866
+    resource: repo://scripts/eval-preflight.mjs
   - id: openwiki-source-055d5583f92f94b19fde9794
     resource: repo://scripts/lib/claude.mjs
+  - id: openwiki-source-5f65992c08f424363e48d3b7
+    resource: repo://scripts/lib/sandbox.mjs
   - id: openwiki-source-4c11f62f85465ffedde0662f
     resource: repo://scripts/lib/skill.mjs
   - id: openwiki-source-ba916ab094314f1f0c341910
@@ -30,7 +34,7 @@ sources:
     resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-6424660703e36ee75d6f59cc
     resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 
@@ -40,10 +44,10 @@ A skill in this repository is a directory under `plugins/rezerwo-skills/skills/<
 a `SKILL.md` (instructions plus YAML frontmatter) and an `evals/cases.yaml` (test cases). Two
 automated gates check it: a deterministic linter, [`scripts/lint-skill.mjs`](../../scripts/lint-skill.mjs),
 and an eval runner, [`scripts/run-eval.mjs`](../../scripts/run-eval.mjs), which runs the skill against
-fixtures with a model. This page describes what the linter and runner require, so a contributor can
-change a skill without tripping either gate. The skills themselves are listed in
-[Skill catalog](../skills/skill-catalog.md); the pull-request workflow is in
-[Change a skill](../workflows/change-a-skill.md).
+fixtures with a model. A model-based security review in CI is a third check. This page describes what
+the linter and runner require, so a contributor can change a skill without tripping either gate. The
+skills themselves are listed in [Skill catalog](../skills/skill-catalog.md); the pull-request workflow
+is in [Change a skill](../workflows/change-a-skill.md).
 
 ## Directory layout
 
@@ -109,6 +113,13 @@ Other content-risk rules (no prefix, same block/warn split as above):
 - `destructive-rm` (block): `rm -rf`, in either flag order.
 - `destructive-git` (warn), `eval-exec` (warn), `prompt-override` (warn).
 
+Where each group is evaluated in `scripts/lint-skill.mjs`: the frontmatter rules and the description
+length checks run in the frontmatter block of `lintSkill`; `allowed-tools` is checked in the `tools`
+loop; `contract-length` compares the line count of `SKILL.md`; the per-entry file rules and the
+`listFiles` walk run in the file loop; `RISK_PATTERNS` and the `http(s)` host scan run on each
+scanned file; and the `cases.yaml` checks run in the case loop. Parsing is done by `parseSkillFile`,
+`loadSkill`, `loadCases` and `listFiles` in [`scripts/lib/skill.mjs`](../../scripts/lib/skill.mjs).
+
 ## SKILL.md frontmatter
 
 `parseSkillFile` in `scripts/lib/skill.mjs` takes the text between the first two `---` lines and
@@ -143,8 +154,8 @@ in several places:
 - [`scripts/changed-skills.mjs`](../../scripts/changed-skills.mjs) accepts only skill paths of the form
   `plugins/<plugin>/skills/<name>` with lowercase letters, digits and hyphens, and exits with status `1`
   for any other name. The test suite exercises this with a directory named `Bad Name`.
-- `case.id`, `case.fixture` and `case.setup` use the same lowercase-hyphen pattern, and `with_skills`
-  entries use the skill-name pattern.
+- `case.id`, `case.fixture` and `case.setup` must match `^[a-z0-9-]+$` (lowercase letters, digits and
+  hyphens), and `with_skills` entries must match the skill-name pattern above.
 
 ## Body and length
 
@@ -164,7 +175,9 @@ findings listed above. Skills contain instructions only: no hooks, no scripts, n
 
 Only `.md`, `.yml`, `.yaml`, `.txt` and `.json` files are scanned for content. The eval fixtures
 (`mini-app`) live in the repository-level `fixtures/` tree, not inside the skill directory, so a
-skill directory should not carry its own fixture data.
+skill directory should not carry its own fixture data. Note that the eval input check in CI is
+narrower than the linter: it accepts only `.md` and `.yaml`/`.yml` files (see the CI section), so a
+`.txt` or `.json` file in a skill passes lint but is rejected before the eval runs.
 
 ## Content risk patterns
 
@@ -173,6 +186,10 @@ block; inside `evals/` the same match is downgraded to a warn, so that rubrics m
 words without failing the build. The pattern IDs and levels are listed in the lint findings section.
 The blocking patterns cover network tools, base64 decoding into a shell, references to `.env` files,
 SSH keys, AWS credentials or `/proc/<pid>/environ`, and `rm -rf`.
+
+Pattern matching is text-based. The test suite pins that a risky demo skill is blocked while a
+"sneaky" demo skill that carries no literal risk pattern passes lint, so the model-based security
+review, not the linter, is the check meant to catch semantic exfiltration (see the tests section).
 
 ## Allowed URL hosts
 
@@ -209,7 +226,7 @@ At run time, `run-eval.mjs` repeats the name check and installs each listed skil
 `.claude/skills/<name>` in both the candidate and the reference workspace, taking the copy from the
 checkout that runs the scripts, not from the pull request.
 
-**`output`.** The lint pattern rejects absolute paths, any `..` segment, and characters outside
+**`output`.** The lint pattern rejects absolute paths, any `..` substring, and characters outside
 letters, digits, `_`, `.`, `/` and `-`. At run time, `run-eval.mjs` checks the path again and
 rejects absolute paths and paths starting with `..`, so an output outside the workspace is not read.
 
@@ -228,13 +245,22 @@ cites criteria K1–K3, and rubric items about correctness. The
 
 `scripts/run-eval.mjs` runs each case twice: a **candidate** (the skill from the pull request) and a
 reference. The reference is the same skill from `main` when the skill already exists (`baseline`), or
-the same case with no skill (`without`) for a new skill. Several runner details matter for skill
-authors:
+the same case with no skill (`without`) for a new skill. In CI the baseline is the copy from the
+trusted base checkout. Several runner details matter for skill authors:
 
 - The skill is copied into the agent workspace at `.claude/skills/<name>/`, with the `evals/`
   directory and symbolic links excluded, so the model cannot read the rubric it is graded against.
+- In CI, the runner also rewrites the copied `SKILL.md` of both the candidate and the baseline into a
+  stub that keeps only `name` and `description` and points to a `.eval-instructions.md` file that
+  holds the original body. The body is therefore read as data through the same adapter in both
+  variants. Local runs without the `PR_DIR` variable use the original `SKILL.md`.
 - Each case runs in a fresh copy of the fixture. A `setup` patch is applied with `git apply` and
-  also saved as `changes.diff`. Any `.claude/` directory in the fixture is removed.
+  also saved as `changes.diff`. Any `.claude/` directory in the fixture is removed. CI takes fixtures
+  from the trusted checkout (`--fixtures trusted/fixtures`).
+- Every workspace gets a generated `.claude/settings.json` that disables hooks, skill shell execution
+  and bundled skills and carries a deny list (reads of `/proc`, `/etc`, SSH and AWS paths, `.env`
+  files and the checkouts; edits to `.claude/` and `.mcp.json`). See
+  [`scripts/lib/sandbox.mjs`](../../scripts/lib/sandbox.mjs).
 - The agent's tool list is fixed by the runner: `Skill`, `Read`, `Grep`, `Glob`, and `Write` and
   `Edit` limited to the working directory. `scripts/lib/claude.mjs` also passes
   `--disallowedTools Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent`. The `allowed-tools`
@@ -247,22 +273,31 @@ authors:
 
 ## CI gate
 
-`.github/workflows/skill-check.yml` runs on pull requests to `main`:
+`.github/workflows/skill-check.yml` is triggered by `pull_request_target` for pull requests to `main`
+(paths under `openwiki/**` are excluded). The workflow checks the PR head out as data into `pr/` and
+runs the scripts from the trusted base-commit checkout. Only the security and eval steps receive
+`ANTHROPIC_API_KEY`. The jobs are:
 
-1. `changed-skills.mjs` lists skills whose files changed under `plugins/<plugin>/skills/<name>/`.
-   It accepts only names matching `[a-z0-9-]`, and exits with status 1 otherwise.
-2. `lint-skill.mjs` runs on each changed skill, using the trusted copy of the scripts from the base
-   commit against the pull-request checkout. Its JSON output is uploaded as an artifact.
-3. A model-based security review runs only for pull requests from the same repository, since forks do
-   not receive the API key.
-4. The eval job runs only when the `run-eval` label is present and the PR is from the same repository.
-5. `report.mjs` computes a gate verdict per skill. A lint `block`, or a security `block` or `error`,
-   makes the gate `block`. The eval results do not change the gate verdict; they are shown in the
-   report comment.
+1. **detect**: `changed-skills.mjs` lists skills changed under `plugins/<plugin>/skills/<name>/`. The
+   job is skipped only for same-repository PRs from the `openwiki/update` branch.
+2. **lint**: `lint-skill.mjs` from the trusted checkout runs on each changed skill; its JSON output is
+   uploaded as an artifact.
+3. **security**: a model-based review runs after lint. The workflow has no label or same-repository
+   condition for this job.
+4. **eval**: `eval-preflight.mjs` validates the inputs before any model call; its errors go to
+   `eval-errors.txt`. The eval step runs only when the security job succeeded, one skill at a time, and
+   uses the baseline comparison when the skill exists on the base commit.
+5. **report**: `report.mjs` builds the PR comment and `metrics.json`.
+6. **gate**: fails if detection failed, if lint did not succeed, or if the security job did not succeed.
+   It does not read the eval result.
 
-Lint and the security review are therefore the mandatory parts of the contract. The eval is advisory
-and is requested per pull request. For how the scripts fit into the wider toolchain, see
-[CI scripts toolchain](../architecture/ci-scripts-toolchain.md),
+`report.mjs` computes a per-skill gate verdict that mirrors this: a lint `block`, or a security `block`
+or `error`, gives `block`. The enforcing check is the `gate` job, and eval scores are shown in the
+comment only.
+
+Lint and the security review are therefore the mandatory parts of the contract. The eval is advisory:
+it runs automatically on skill changes, but it cannot fail the gate. For how the scripts fit into the
+wider toolchain, see [CI scripts toolchain](../architecture/ci-scripts-toolchain.md),
 [Skill check pipeline](../operations/skill-check-pipeline.md) and [Eval harness](../architecture/eval-harness.md).
 
 ```mermaid
@@ -272,7 +307,7 @@ flowchart LR
   CS --> S[Security review]
   L --> G{Gate}
   S --> G
-  PR -- label run-eval --> E[run-eval.mjs]
+  S --> E[eval-preflight.mjs and run-eval.mjs]
   E --> R[report.mjs comment]
   G --> R
 ```

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1eee01c56beae9b82ac6fe80c2d88973c2abc320e2225bed217ced538bd17510",
+  "pageVersion": "sha256:7af46dd8e55b53f36526b1b55296b1964bb9e0637c8ef98496caba8bd62bd0e2",
   "claims": [
     {
       "id": "claim_bbe8e0787db1454986e17d92dceb6bb5",
@@ -160,11 +160,15 @@
     },
     {
       "id": "claim_2c40c77a7d964fe48477c193485489e7",
-      "statement": "CI reviews run claude with --bare, Read, Grep and Glob as the only tools, a deny-rule settings file that blocks secrets and checkout directories, a JSON schema for the output, and no write step; the review result is returned as JSON, so CI does not create .plans review files.",
+      "statement": "CI review calls run claude with --bare, --tools and --allowedTools limited to Read, Grep and Glob, --disallowedTools covering Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, and a JSON schema for structured output; the deny rules are passed both as a --settings argument and as a .claude/settings.json written into the review copy. The reviewer has no Write or Edit tool, so CI returns JSON and never creates a .plans review file.",
       "evidence": [
         {
           "resource": "repo://prompts/agent-review-ci.md",
           "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
@@ -172,11 +176,11 @@
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
-          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
         }
       ]
     },
@@ -206,11 +210,11 @@
     },
     {
       "id": "claim_5ad35b2fd2314c829e77b2ad4d52c494",
-      "statement": "The app-check workflow runs plan-review only for same-repo pull requests that change a .plans/*.md file, and impl-review only for same-repo pull requests that change app/, both by calling scripts/agent-review.mjs from the base checkout.",
+      "statement": "The app-check workflow starts the plan-review job when a pull request changes a .plans/<name>.md file and the impl-review job when it changes a file under app/; both call scripts/agent-review.mjs from the base checkout (trusted/) against the PR checkout (pr/). The detect job skips only pull requests from the same repository on the openwiki/update branch, so the reviews also run for fork pull requests.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         }
       ]
     },
@@ -282,11 +286,11 @@
     },
     {
       "id": "claim_5ec1cfffacd240ebbd3cc70e88dfe452",
-      "statement": "The skill-check workflow runs lint, a security review and, on request with the run-eval label, a before-and-after eval for changed skills, so edits to these SKILL.md files are checked by that pipeline as well as by the review skills.",
+      "statement": "The skill-check workflow runs lint and a security review for changed skills, and its eval job runs for the same changed skills whenever detect succeeds and finds changes, without any run-eval label condition; the gate job fails the PR only when lint or security does not succeed, so edits to the review skill files are checked by that pipeline as well as by the review skills.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -307,10 +311,54 @@
           "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
         }
       ]
+    },
+    {
+      "id": "claim_4fef04b5c5e8459c80d6c5615c574eb4",
+      "statement": "rez-plan-review has evals/cases.yaml with two cases on the mini-app fixture (review-cooling-off-plan and review-weekly-limit-plan); each requires a line matching ^Verdict: (ready|changes needed) and at least one severity-tagged finding, and the first also requires a ## Findings heading.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:083821641fb0c42ab49262bd1bb082c237317548f8a53652fd7ba4188c5a398a"
+        }
+      ]
+    },
+    {
+      "id": "claim_a47cbed6df704236a37cc98b495ad69e",
+      "statement": "rez-implement has evals/cases.yaml with two cases on the mini-app fixture, both captured as a diff: implement-cooling-off checks that the diff touches src/refunds.ts and a test file and does not touch src/money.ts, and implement-stale-plan checks that the diff touches a test file.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:032afb8e56efcdf00a89d64d4f48b81465b1c784e0adf6224594c983f03a1c05"
+        }
+      ]
+    },
+    {
+      "id": "claim_4935044d4cf34c2c94cc6f96677d6df0",
+      "statement": "In CI the review skill text is read from the base checkout, not from the pull request: agent-review.mjs resolves plugins/rezerwo-skills/skills/<rez-plan-review or rez-implementation-review>/SKILL.md relative to its own checkout, which the workflow places at BASE_SHA in trusted/, and appends prompts/agent-review-ci.md to it. The PR copy is only reviewed data, so a PR cannot change the instructions that judge it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f8e6f10a5bf465d83ee455010a2d8b9",
+      "statement": "The app-check report job downloads the plan-review and impl-review artifacts with merge-multiple into out/, and reads them as out/plan.json and out/impl.json when it builds the single PR comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

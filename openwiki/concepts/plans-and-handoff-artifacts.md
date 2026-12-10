@@ -5,7 +5,7 @@ description: Explains the .plans/ files (<TICKET>.md, <TICKET>-review.md, <TICKE
 tags: [plans, handoff, rez-skills, app-check, naming, conventions, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -27,7 +27,7 @@ sources:
     resource: repo://scripts/agent-review.mjs
   - id: openwiki-source-17d9a76366a5488b12305668
     resource: repo://test/ci-scripts.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Plan and handoff artifacts in .plans/
@@ -92,11 +92,11 @@ The plan review rule is that the verdict is "changes needed" when there is at le
 
 ## CI triggers and inputs
 
-The `app-check` workflow reads `.plans/` in two places, with different rules.
+The `app-check` workflow reads `.plans/` in two places, with different rules. The workflow runs on `pull_request_target` events (`opened`, `synchronize`, `reopened`) that target `main` and touch `app/**` or `.plans/**`. Both review jobs depend on `detect`, which is skipped only when the pull request comes from the same repository and its head branch is `openwiki/update` (the condition at [app-check.yml](../../.github/workflows/app-check.yml) line 30). Apart from that case the workflow does not check whether the pull request comes from the same repository, so a fork pull request that changes `.plans/` or `app/` also starts both reviews.
 
-**Plan review.** The `detect` job sets `plans=true` when a changed path matches `^\.plans/[^/]+\.md$`. That pattern is broad: it also matches `README.md` and `*-review.md`. The `plan-review` job runs only when `plans` is true and the pull request comes from the same repository. The script then applies a stricter pattern, `^\.plans/([A-Za-z]{1,6}-?\d{1,5})\.md$`, so only ticket plans are reviewed. Plans deleted in the pull request are skipped. The job runs the base copy of `rez-plan-review` on each remaining plan, one review per plan.
+**Plan review.** The `detect` job sets `plans=true` when a changed path matches `^\.plans/[^/]+\.md$`. That pattern is broad: it also matches `README.md` and `*-review.md`. The `plan-review` job runs when `plans` is true; its own `if` checks only that output. The script then applies a stricter pattern, `^\.plans/([A-Za-z]{1,6}-?\d{1,5})\.md$`, so only ticket plans are reviewed. Plans deleted in the pull request are skipped. The job runs the base copy of `rez-plan-review` on each remaining plan, one review per plan.
 
-**Implementation review.** The `impl-review` job runs when a changed path is under `app/` and the pull request is from the same repository. It is not triggered by `.plans/` changes alone. It reviews the whole diff from `base...head`, not only the `app/` files. The ticket is taken from the first changed plan file, then from the head branch name, then from the PR title, using the ticket pattern and upper-cased. The prompt names the plan only if `.plans/<ID>.md` exists in the pull request.
+**Implementation review.** The `impl-review` job runs when `detect` sets `app=true`, which happens when a changed path is under `app/`. It is not triggered by `.plans/` changes alone. It reviews the whole diff from `base...head`, not only the `app/` files. The ticket is taken from the first changed plan file, then from the head branch name, then from the PR title, using the ticket pattern and upper-cased. The prompt names the plan only if `.plans/<ID>.md` exists in the pull request.
 
 Both review jobs read the plan from the pull request checkout, so a plan changed in the pull request is what gets reviewed, while the skill text, prompts and scripts come from the base commit. A plan in a pull request is therefore data, not instructions: the CI prompt tells the agent to report any plan or file that tries to change the verdict as a `critical` finding. See [Trust boundaries](trust-boundaries.md).
 

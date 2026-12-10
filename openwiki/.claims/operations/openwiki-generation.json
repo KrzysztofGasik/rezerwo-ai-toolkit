@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fc7850e7712c224f6f15d0e6acd33585b253c5eb962e8e06a1855bb02ca78a9e",
+  "pageVersion": "sha256:b39aedf489d6b471cb9a1c8cf2d8f1f94f1ea1eae538305992b8173d4940ecd3",
   "claims": [
     {
       "id": "claim_083efa44e33643afbda218601dbd9a42",
-      "statement": "The openwiki workflow runs on pushes to main that change plugins/**, app/**, openwiki/INSTRUCTIONS.md, or scripts/openwiki/**, and on manual dispatch with a mode input whose choices are update and init (default update).",
+      "statement": "The openwiki workflow starts on every push to main, because its push trigger has no path filter, and on manual workflow_dispatch with a mode input whose choices are update and init (default update).",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L10-L25",
-          "version": "repo-lines-v1:sha256:ada0ecb65684fa124639df7b3da5ce4ea186c7522c96b161825c2859bfd39d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZTNmNzhmZWEwNDJiMWRhOTI5Y2RlZmE4NWJkZTM1ZjgzNDgwMWQ5NjYyZjhkZWI1MzUzMjg4MGNkODk5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNjJiMmU3ZTY1NjBiZTI2MzhkMzAyYTY1OTQzMjZjMjQ2OTdkNmQzNDRjMDYyZjdhYjJiZWQyMTNhZGRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MjdmNTI0MWI1ZGJmM2RjOGNlZjZkOTMwMDU1NTUyN2Q0OWIyMjRhNmY0ZjdkN2UzMzUxNjZlNDBlOGFkMjcifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L10-L19",
+          "version": "repo-lines-v1:sha256:f8a34fcddd5ad22b019bf5fd6cb2c0211443184ff5fb619d0d57ec9bf65b79fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZTNmNzhmZWEwNDJiMWRhOTI5Y2RlZmE4NWJkZTM1ZjgzNDgwMWQ5NjYyZjhkZWI1MzUzMjg4MGNkODk5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYjExNzUyNGU3NTFhZjE4ZmE3M2ZlN2YwNGRkMTNhODJhNjdkYTc1N2NmMDRhYThhOWYyZTE3MWJkMzE3MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMzFmMzk0OTgwMGI3ZjVmYTI2OTdmMjgzN2FjOTQ0NjhjNTYwM2U0Y2VjZTNkMzVjMzg5ZGYyNWIyMGVkNzEifQ"
         }
       ]
     },
@@ -17,62 +17,68 @@
       "statement": "In the openwiki workflow the generation mode is update unless the manual mode input is init or openwiki/index.md does not exist, in which case OpenWiki runs in init mode, which regenerates the whole wiki.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L54-L71",
-          "version": "repo-lines-v1:sha256:1b9170b8cd7fe50326ccdecbb8a10c0540115284a68c5ed5de890e82f515c26c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZWE5MWI3ZjkyOTZlMzUyNGZmMmJhMWNlYjlkZGU5YjM4ZTc3OTEwNmU1MTNhMjhhMGY5MjA4YjJiODU2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjAyNTBhMzM3N2FjMTM2N2ZmODU0NTVjYzk2MzhlYTQ5NWYxZjZmMDNhODBkNTBlMDEzYmFjNjhhOGE2MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NDM2ZDI3NWZmZTliZDA5ZGYzYTc2OWMyNGFlMDM4MjNmZDlmZjJlNWI3ZGNlOTNkN2U1MTZmZDcyOTk5NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMTI1NzFlOWM1N2EwNDVlNGE5MDNmN2ZmMTFjYmNmMzEwZDJmNDE2OTJlNzdiNWJiY2NiOGY1ZmY0YjE0NmIifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L98-L103",
+          "version": "repo-lines-v1:sha256:e2747a480d6d9d07a01e27d32b54daea4193c302762a151bd64e58a25eed15a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM3MWNiN2NlYTk3NTEyMTQ5NGU3Yjg1ZGE3ZTFkMWQzMDgxNTg5MzViY2M5ZDM4MTMwYjU3ZDQzYWM0NmQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdjNGU5MDIxMTdmYmI5MWIwYWU4MTNjYWMwYTI1MDIxNzYzMjgyOTA2YjM5YjA1MWExOTEzOWZmZmMwMzk1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlY2EzZThlYTI5MzU1NTJkNTljYjgwNDFmMTFhODYwY2YxYmNkN2M0MGEzZTJhMTUzZGUyMjE3NGY4OGU2ZSJ9"
         }
       ]
     },
     {
       "id": "claim_c09301105ed1492795f4264b6d7b5e95",
-      "statement": "A manual openwiki run started from a branch other than main still generates the wiki and exports the visualizer, but it commits nothing and deploys nothing, because the commit step and the deploy job are both gated on the ref being refs/heads/main.",
+      "statement": "A run started from a ref other than main still generates the wiki and uploads an exported visualizer preview artifact, but it opens no pull request and triggers no Pages deployment, because the pull request step is gated on refs/heads/main and the pages job runs only for push events that change openwiki/ files other than INSTRUCTIONS.md.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
-        }
-      ]
-    },
-    {
-      "id": "claim_1eabcc0a12714028af8049ac17ff1920",
-      "statement": "The openwiki commit step stages only openwiki/, CLAUDE.md, and AGENTS.md, skips committing when nothing changed, commits as github-actions[bot] with the message 'docs: deploy OpenWiki [skip ci]', and retries the push up to three times, fetching and rebasing on main between attempts.",
-      "evidence": [
+          "resource": "repo://.github/workflows/openwiki.yml#L104-L105",
+          "version": "repo-lines-v1:sha256:e6dece61f28411d4bdc7633fc540bf9fb7e184caf52e0de54959fd8dd1b29152:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI4OTBjZTQ1ODYyNmM4ZjA0ZTY2ZDA5YjRjY2ZkMWI2OTcyNGRhMWU2OTM2YTcwNTE0MzJhMzZlY2IzZGI0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmMDI1MGEzMzc3YWMxMzY3ZmY4NTQ1NWNjOTYzOGVhNDk1ZjFmNmYwM2E4MGQ1MGUwMTNiYWM2OGE4YTYyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTcyNGNiYmVmNGJlMGQ5MWYxYWMwZjVhMzEwMmNhMzZmNWRjMDY4ZTVhZjUwYmUxYzc4MmI5YTEyYTMzNmYwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVjY2FiM2UwNjM1YmE2ODAzNjQ1OTBmMzAyZjBlM2I4MWE2N2YyNzA5YWJjYmUyYjJmZjIyZTJkMjk5YmE4YyJ9"
+        },
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L72-L87",
-          "version": "repo-lines-v1:sha256:27126ef49fc9f3185742d7bdc5c329139c5a5f35c7e3d3e588b025e0029b25db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDc4NDhhNDM2NjY1NmIyYmE2MTk3YmUwMmI5MjA4MTQ1NDZmOWQ5YWQwYjUzMzllNGMyNmEyYzk0NjUxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDk3Y2JkNWZjZDUxMzQ4MWJlMjA0NzZkYzhjZTJkYzljYWQ4MjNhYjNmMzA5ZGMxZThiZTQ4MDE4MTAzYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYjk5MWUwNmUwMThmZDAzNjAzNjhmOTM2Y2M0NWI2YmRkNjIyMDNlNGY2YWUxMmMxNTMyNjgyY2I0MDljZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMTgwNDAzMzUxNWJlNzVkNTk4NWQzOTM2YmY5MmE4MWIzYjYzZmIyZjc3ZWE3OTRhODZhYjhhNGQ1NTVmZDcifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L154-L158",
+          "version": "repo-lines-v1:sha256:83f14303f59e40fd97719118abbe6f197739a152817fbfb88c73ac756d8ceb82:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUwN2NjMmJlZDkwNTk1NjJiMTFjOTMyMWZkMWM1YjkwMTc2YTQ3M2U1ZGE2ZGRkNjlhNTM2ZWIzODMzNWE1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYzMDFiZWMxY2Q4ODRjZDJhY2I2MjA5YzNmNGMyMzA2Mjg3Mzc0NTc4NmEyYmUzZWM1ZDI2YjRlODNmYzZmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU1MWU4YTg2MzFiZGNhOTlmNzIzODhhNzA5ZjNjNjhlMjJjOTAyYjVjOWVkZmFkNmMzMTk0NjdiN2U1YjUzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ3NjNiNTZiMTgyNDY3NThmYTI5NTQyNDcyNjhmODNlZmEwMDhkYmZmYTc1MGY1MzM2ZjJjZjU1NTNhMTUyNyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L164-L164",
+          "version": "repo-lines-v1:sha256:c1fb503f87d0fcf0970fa0c0dd7d68b4b269d6eea736044a8c8ed9be14a28f13:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFmYjUwM2Y4N2QwZmNmMDk3MGZhMGMwZGQ3ZDY4YjRiMjY5ZDZlZWE3MzYwNDRhOGM4ZWQ5YmUxNGEyOGYxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFmYjUwM2Y4N2QwZmNmMDk3MGZhMGMwZGQ3ZDY4YjRiMjY5ZDZlZWE3MzYwNDRhOGM4ZWQ5YmUxNGEyOGYxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA0OWU1NzgzODJmOGE5YzlhZmIyNDMyNmQ1MDUyYWFmYjk1OTkwOTM5MjQzN2JhM2VhM2MyYTQ2ZmFiYjk2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWIxNTVjNTljYzEwYmQ2OWE4N2I1Mjk0Y2U5ODg5ZTQ3ZGVkZmFjNTEwZDgzNjhlMDMzZjA4MWVmN2E5MzNkMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L45-L46",
+          "version": "repo-lines-v1:sha256:6a1e65a12b34b8157934c917d0a2d6048e5ae435834b47d06b91c3ef3a0fd2b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM5OGEyNzk3ZDA4YmQ4NDMzODk2NzE3Yzg3ODAyOWZmMGJlNDQyYmMwMDQ5Njc3NGE4YWE2NGNlZjFmZDhiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QxZmNiODI2NjI2Mzc4YWM1Mjc3ZTFlYWYzYTY1ZDFjM2M1ZmY0NzFhMDE4ZmZlOTUyNzNiNThkMGFkYzcxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQxMmVhYmRiNzNiNTFlYWY2NDRmYjJkNTI0NTczN2Y3YWM1YzdiMGMzNWMyOGQ5OWNlMzEzYmMxYmU1OWIyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQwOTRmNzZlMzIyZGM4YjM2Njk2ZTQ2NWJlMTdkZjM3YzhmM2U5OGYxMGIzYWY0ZDNjNGI4MWQwNTAzOTFiZSJ9"
         }
       ]
     },
     {
       "id": "claim_a4986f8f741345d0a18d6f69d6aa8a09",
-      "statement": "Publication is a separate deploy job that runs only after a successful build on main; the build exports the visualizer to a site directory and uploads it as a Pages artifact, and the deploy job publishes it to GitHub Pages, which requires the Pages source to be set to GitHub Actions.",
+      "statement": "Publication is a separate pages job that runs only when the change classification sets publish, does not wait for generation, checks out refs/heads/main, exports the visualizer to a site directory, uploads it as a Pages artifact, and deploys it through actions/deploy-pages in the github-pages environment; the Pages source must be set to GitHub Actions.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L1-L8",
-          "version": "repo-lines-v1:sha256:9731d8ba5991c676bbe72235b1274c3d4cd95f596d36313422f094dd379552ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2YzA4YjhlYTM2MzlkMmU1MTI0ZTcwODZkYTYzZDQzMDQ3NmJiNmYwNjc3YzI5NDc2MDNkNTc2NjUyMDA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg0MzliZDk5NGEwMTg3ODYwNTc5NmQ3NTU5NzlhMWUzMzE2YjJhZDhiM2YwZTI1OGM4NTZiODQwNjQ2Nzc1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc4MDJjMzg5MjI3MzdlODI2ODQ3ZmMxMWUwZDQ1MzNhZDU3NjI1YmFmM2I1YmY1MDQ4M2RkMTNiMTJmNGY1MSJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L7",
+          "version": "repo-lines-v1:sha256:0573ba1118da73c0474eace0480ba94c78c764d3f2eb8989748716b61bca474a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MTE5ZDEzMDhjNTJiYWEzNTY5Y2IxODJhZDIyY2ZjMjhiOTI0ZWViMzM0YzZhMWQ3NGExODA2YWE5OTJlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVjNjVjZGEwMTcwMWY1OTZhMzIwY2I0ZDA2MzY1NTVkZmMxNmMyN2M5YjBiNDhkYmE2N2I5ZWViOTZlOTMwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc4MDJjMzg5MjI3MzdlODI2ODQ3ZmMxMWUwZDQ1MzNhZDU3NjI1YmFmM2I1YmY1MDQ4M2RkMTNiMTJmNGY1MSJ9"
         },
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L88-L106",
-          "version": "repo-lines-v1:sha256:98bb53b12fd49b4de9769487d1dcf740dc0468363f8cc034c5e0bb74daf46e08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNDM3Y2Q1MGFjNzY2ZTk3ZTc3YTU3ZmU2ODc4NDU1ZmFiZmE2ZTk0MjI0M2IyYTdjM2UwZjJjODBkZmEzNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZWQ3NDA5N2Y5NTE5YTVhN2ZiYTRmYjYwYjkxYWM2NmU5ZTYwN2JjNWE4NjExZDhiMDEzMDk4ZDRjMjA4YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzZWNmZjI4ZjRkYjE3YWVmNWE0MDA1NDYyZmQ0ZjI1YWUwMWQ1MTRhOWIzN2E0MzA5OTBlM2RjODYwOTg4MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L162-L196",
+          "version": "repo-lines-v1:sha256:b80024eace4616147997581313be460ec157a3345d13ac52ce6890adbf8e99e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzkwMmIxODViMDdmNDgwYzEwZGVmMzY2Yzg0ODI3ZTM1M2VjYjEzYTU0MmI3YTA3YTY4YTI3MDk1ZWMxOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZWQ3NDA5N2Y5NTE5YTVhN2ZiYTRmYjYwYjkxYWM2NmU5ZTYwN2JjNWE4NjExZDhiMDEzMDk4ZDRjMjA4YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NzYzYjU2YjE4MjQ2NzU4ZmEyOTU0MjQ3MjY4ZjgzZWZhMDA4ZGJmZmE3NTBmNTMzNmYyY2Y1NTUzYTE1MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_b86715e68c024025bbcb9d2c23e5d412",
-      "statement": "The openwiki workflow uses the concurrency group openwiki with cancel-in-progress set to false, so a newer run waits in the queue instead of cancelling a running generation.",
+      "statement": "The openwiki workflow serializes generation runs per ref with the concurrency group openwiki-generate-<ref> and serializes publication runs with the group openwiki-pages, both with cancel-in-progress set to false, so a newer run waits in the queue instead of cancelling a running job.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L29-L34",
-          "version": "repo-lines-v1:sha256:263c7abbfd81f204a6f6b264128e9990871aade3a10e8e56ce1bc6eecbb31abf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmYzJiMGIzYzc3Y2NiOTlkMjg2OTYxZjY0ZGFiNTRlZWNhNjBhNmY1YTAwNzdhNTg5MTVmMDYwMzUwODY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkyZTVjODYzMzViYTk0NGY0MmIwNmM3MmMyMzNiMzU2OGVlMTYyNmU3MzdmMzA2Mzg2ZmZjYWUzMmZjM2IyNSJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L166-L168",
+          "version": "repo-lines-v1:sha256:24fee1da9f8a597adbabcfcdcdcd99ee970a9c54e074ee6db70117543d30eaec:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyNTM1NGUxYTM0MDU1MTM1N2Q5MTA0ZDNmMzU2YTcwMWViYjI5ZmFiM2NlODFjYzNiMmUwZTFmYjU5N2MyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlhYjc4MmJhNTZhMzRjMjVjZTEyNWI3OGJjOGM3ZjQyZDE0YjBkMTViYzEyMzcxZjVhMWFlMWU0N2ZiMzBiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWJmN2QxZTBjMWVmMDVlZWM2Mzg3ZDdjMzM2YzJlNzgyNGE0YWRlOWQzZjRlYTAwMDAxMzMzOTFkNWRhNTJkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L64-L67",
+          "version": "repo-lines-v1:sha256:9a2a759fc6ac749821b60ed7e5c99816dc5b8966620df51447030674cfe08fd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAzNTIxZjIyNjE3Mjc5NTdhYjYwYzhhNWMyZjcxOGNiNjRiYzBmMjA5NDA2ZDgzZTRiYTViZmY2NTRhYjVlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlhYjc4MmJhNTZhMzRjMjVjZTEyNWI3OGJjOGM3ZjQyZDE0YjBkMTViYzEyMzcxZjVhMWFlMWU0N2ZiMzBiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY1ZmFmODk5NGM5MzRlOWMwNWY0NDRiN2M0OGQwY2YzMWYwNmU4NzVmZGFlM2NiMmI3MWYxOGQ1NzYwYWQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDY0ZmQ3NDBiNjM5MGJiMjNjYTA2NTgyMmJiODkxODI5NWUwZjAwMzJiZjJjZDI3ZWQyZDU2ZDM2ZDljY2E0NCJ9"
         }
       ]
     },
     {
       "id": "claim_9c9a5b91cd7d4ac5a8d09f718bcd1779",
-      "statement": "Because the openwiki commit step runs only when the generation succeeded (it has no always() condition), the partial output of a failed push-triggered run is never committed; the next run starts again from the last committed wiki state.",
+      "statement": "The documentation pull request step has no always() condition and runs only after a successful generation on main, so a failed generation leaves any open openwiki/update pull request unchanged and commits nothing; the next run starts again from the last committed wiki state on main.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L72-L87",
-          "version": "repo-lines-v1:sha256:27126ef49fc9f3185742d7bdc5c329139c5a5f35c7e3d3e588b025e0029b25db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDc4NDhhNDM2NjY1NmIyYmE2MTk3YmUwMmI5MjA4MTQ1NDZmOWQ5YWQwYjUzMzllNGMyNmEyYzk0NjUxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDk3Y2JkNWZjZDUxMzQ4MWJlMjA0NzZkYzhjZTJkYzljYWQ4MjNhYjNmMzA5ZGMxZThiZTQ4MDE4MTAzYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYjk5MWUwNmUwMThmZDAzNjAzNjhmOTM2Y2M0NWI2YmRkNjIyMDNlNGY2YWUxMmMxNTMyNjgyY2I0MDljZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMTgwNDAzMzUxNWJlNzVkNTk4NWQzOTM2YmY5MmE4MWIzYjYzZmIyZjc3ZWE3OTRhODZhYjhhNGQ1NTVmZDcifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L86-L107",
+          "version": "repo-lines-v1:sha256:daac17d4376d4a80ca4fb7525415833f02046aca19a5033c3d2c008642f97cfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzVhZTQ1YzI4YjYwMjI4ZTlhOWJiNGUyYjkwMTAyNTdiZjI2NGRhNWI1ZThjODk5ZjIxMTY3ZDU3YTNkMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDI5Y2I4ZjcxMDk0MDAyY2QzNTlkOWJkNzcxOTFhOGJhMzRiZTEzODJiOWI2MDJkYzMxNDIzNzgxYjUxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMWZiMTk0NTFhMmFlMmEyOWY1ZjlhYjJiMGE0ZTY1YjRjNzVkMDQ0OGQxM2E4YzM0MzAxMGE4NDVkNTNiYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyYWUwMGFhNzRkZDFiZTZmZDcyZDBiNWJjMDMwNTBlM2RiOTNiNDgyMTgwOGJiZWIyNTIwZGY2MTE2NmFhYzgifQ"
         }
       ]
     },
@@ -88,11 +94,15 @@
     },
     {
       "id": "claim_f9ec46da88c54171a5a0b526d382d8da",
-      "statement": "The openwiki workflow deletes the transient run state openwiki/.run.json after generation, so it is never committed; its commit step stages openwiki/, which carries the committed update baseline files (.last-update.json and .page-manifest.json) to the next run.",
+      "statement": "The openwiki workflow deletes the transient run state openwiki/.run.json after generation, before staging, so it is never proposed; the staging step adds everything under openwiki/ except INSTRUCTIONS.md, so the committed update baseline files .last-update.json and .page-manifest.json travel with the pull request and become the next run's baseline once merged.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L70-L87",
-          "version": "repo-lines-v1:sha256:da801bf9781868d7c9272f537ed10165b77995e5a17352b3e492a27d590579a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZjg2ZTA5NGE1YTQxNDM5MTgzYzEyMzgwOWY2YWIyZjZlZThlODc0ZjI5OTVjZTk3NTljNTc2YTQ5OTdhNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDk3Y2JkNWZjZDUxMzQ4MWJlMjA0NzZkYzhjZTJkYzljYWQ4MjNhYjNmMzA5ZGMxZThiZTQ4MDE4MTAzYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MjRjYmJlZjRiZTBkOTFmMWFjMGY1YTMxMDJjYTM2ZjVkYzA2OGU1YWY1MGJlMWM3ODJiOWExMmEzMzZmMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMTgwNDAzMzUxNWJlNzVkNTk4NWQzOTM2YmY5MmE4MWIzYjYzZmIyZjc3ZWE3OTRhODZhYjhhNGQ1NTVmZDcifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L103-L103",
+          "version": "repo-lines-v1:sha256:0c71cb7cea975121494e7b85da7e1d1d308158935bcc9d38130b57d43ac46d19:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM3MWNiN2NlYTk3NTEyMTQ5NGU3Yjg1ZGE3ZTFkMWQzMDgxNTg5MzViY2M5ZDM4MTMwYjU3ZDQzYWM0NmQxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM3MWNiN2NlYTk3NTEyMTQ5NGU3Yjg1ZGE3ZTFkMWQzMDgxNTg5MzViY2M5ZDM4MTMwYjU3ZDQzYWM0NmQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBlYTZjMzQzYjU5MzY3MzIyYWRhZWJiZGQ3OTZiMjRhNGZlMDJiNTc0ZDEyZTQ2YWFmN2Y4ZTQ5YzY4Y2VlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlY2EzZThlYTI5MzU1NTJkNTljYjgwNDFmMTFhODYwY2YxYmNkN2M0MGEzZTJhMTUzZGUyMjE3NGY4OGU2ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L116-L118",
+          "version": "repo-lines-v1:sha256:c120251a856667e6e467b352ab0ee929f049a4181df594e46cc8207bf4743b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE1MzljZGMzYTA1OTNiYzYxMjg0OTZmZjI3NTBkYzk0OThjNzg4N2JkMWMzNzlkYTQ5ZmVlZmRjYWE5MmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQyNzQxNjJjYWQzOWQ5NDQ5ZDdmMjMyZjVjNzVmZWY3ODJjZjkyMzZkNWQ2YzE1MjEzZWVhYjQ4N2Q2ZTExYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc2Njk4MDI4MzgwYmZiODlkZTBiNzYzY2QzMzM5MTYxMjgyOTc5NTFmMGNjZjk4YWE0ZDMzMGJmOTJmZjQ1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNDBlMjA4NTFjOWM2YTk3MDQ3OTg2YzU1MGUyOGVhODY2ODRkY2JiZWRmMzBkZmE3ZWYxN2FkYjNiZTM2ZSJ9"
         }
       ]
     },
@@ -101,8 +111,8 @@
       "statement": "The openwiki workflow's generation step passes ANTHROPIC_API_KEY as a secret, fixes OPENWIKI_PROVIDER to anthropic, and reads OPENWIKI_MODEL_ID from a repository variable with default claude-haiku-5-5.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L56-L59",
-          "version": "repo-lines-v1:sha256:595898c54fe001f4f4977372133c5f7d945139a2e059689a97d424768740fe5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0Y2Y2NWMzNDQ2MWVkYzJhNDc2ZjJmMmZlN2M5ODgyNTVkNDAxMDlkYmNmYzA3Mjg1NzBhY2VhMGE4YTMyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg3YmM0NGUzYWRlOTJkNjBmOWQ2MDgyYzIzMTgxNjU3MDc5MTNmMjA1ZGM2MjM4NzgzYjlmMDI4NWQ0NmViOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzOWIzMTAwNDY3MDdkMDFlZDYyMjIxNDYyZGI1Yzg1YzQyMjY5NzdjYmE5YWEwYmZmZmQ0NDY1ODk1ZWViNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFmYTc2NzY5MDY2OTVkZjVjYzUyODg1NWMwYjc5NmNiZDc4NDgwZTg4MjE0ZmJmNjgzZmQ2ZDRhMTY2ZjI4YyJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L89-L91",
+          "version": "repo-lines-v1:sha256:78a4d244d079904e2fa3e511cd8c1fab1106e4b5aa4c88f479e0a48e8df357f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2NzA0NzkyNjc2MTU2NjdmMmVlOWUyOTM5ODY2YzFlNDlkYWRiMDk3ZWJmMTMyMjkzNTQyYWU2NGUyZTVjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFhOTc1MmVlZjQ1NGU1MDU0YzdhMTg0MWM5NWY1MThjY2ZmYzY0OTViMDNhZmM3NzQ5MjgyYWY4NWQ2OTZiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU5NmUzZjQzYjZlNmU2MWM5MjhiNGQzMWE3YzZkNzg5NGMyYjdlMWQ0NWFhNTE5NGQxNjk1ZDY2MjI0NTRmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFlZjNkNmQ3MWJhZTJhMjgwZmE4ZjBmOTFlY2NjN2UxNjM3NDFhZmEyMDZhYjRmZDJkMjZlYzc2ZmI1NzRiZCJ9"
         }
       ]
     },
@@ -111,8 +121,8 @@
       "statement": "The openwiki workflow's generation step sets OPENWIKI_PAGE_CONCURRENCY to 8 and OPENWIKI_TELEMETRY_DISABLED to 1.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L58-L61",
-          "version": "repo-lines-v1:sha256:c8f5b49c463e5087b36b0c86da21dfb24d986c29e0022dfe79d98877d2cded32:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI4N2E4YmFkOWI1OGIyMGY3ZDA0ODU0MGE5YmUzMTRjMTM1OTRiZjEyYjkwMTI2YmUyNjBlZGZiNDMyMTAwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJhNjZmMzc3OGE1MDkxMjBmMzMxYzFiMWQ3YzM1MDMxZDljN2Y0ZDRmYjQyZTA1NDcyMDBiZjZkNzRiNDUzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhhNGQyNDRkMDc5OTA0ZTJmYTNlNTExY2Q4YzFmYWIxMTA2ZTRiNWFhNGM4OGY0NzllMGE0OGU4ZGYzNTdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY5MTVmYzJhY2Q5MzJlNGI5YzZhNTNkNGM3ZTc2YmYwNWIxOGUwM2YwZTBiZDkyYjRiZTM4ZjI2OTNkMDQ1NiJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L92-L93",
+          "version": "repo-lines-v1:sha256:dd53f11f716621d9e6e42b0a04defc6b00394e590b05c74832f2e1b7ca11b28c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI4N2E4YmFkOWI1OGIyMGY3ZDA0ODU0MGE5YmUzMTRjMTM1OTRiZjEyYjkwMTI2YmUyNjBlZGZiNDMyMTAwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg3YmM0NGUzYWRlOTJkNjBmOWQ2MDgyYzIzMTgxNjU3MDc5MTNmMjA1ZGM2MjM4NzgzYjlmMDI4NWQ0NmViOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzhhNGQyNDRkMDc5OTA0ZTJmYTNlNTExY2Q4YzFmYWIxMTA2ZTRiNWFhNGM4OGY0NzllMGE0OGU4ZGYzNTdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFmYTc2NzY5MDY2OTVkZjVjYzUyODg1NWMwYjc5NmNiZDc4NDgwZTg4MjE0ZmJmNjgzZmQ2ZDRhMTY2ZjI4YyJ9"
         }
       ]
     },
@@ -138,11 +148,11 @@
     },
     {
       "id": "claim_183f10698fc54403b908d4372667e743",
-      "statement": "The repository has no scheduled OpenWiki job: the openwiki workflow declares only a push trigger on main with the plugins/**, app/**, openwiki/INSTRUCTIONS.md, and scripts/openwiki/** path filters, plus a manual workflow_dispatch, and no openwiki-update workflow exists in .github/workflows.",
+      "statement": "The repository has no scheduled OpenWiki job: the openwiki workflow's only triggers are a push to main and a manual workflow_dispatch, and no other workflow in .github/workflows runs OpenWiki generation.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L10-L25",
-          "version": "repo-lines-v1:sha256:ada0ecb65684fa124639df7b3da5ce4ea186c7522c96b161825c2859bfd39d75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZTNmNzhmZWEwNDJiMWRhOTI5Y2RlZmE4NWJkZTM1ZjgzNDgwMWQ5NjYyZjhkZWI1MzUzMjg4MGNkODk5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNjJiMmU3ZTY1NjBiZTI2MzhkMzAyYTY1OTQzMjZjMjQ2OTdkNmQzNDRjMDYyZjdhYjJiZWQyMTNhZGRmYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MjdmNTI0MWI1ZGJmM2RjOGNlZjZkOTMwMDU1NTUyN2Q0OWIyMjRhNmY0ZjdkN2UzMzUxNjZlNDBlOGFkMjcifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L10-L19",
+          "version": "repo-lines-v1:sha256:f8a34fcddd5ad22b019bf5fd6cb2c0211443184ff5fb619d0d57ec9bf65b79fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZTNmNzhmZWEwNDJiMWRhOTI5Y2RlZmE4NWJkZTM1ZjgzNDgwMWQ5NjYyZjhkZWI1MzUzMjg4MGNkODk5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYjExNzUyNGU3NTFhZjE4ZmE3M2ZlN2YwNGRkMTNhODJhNjdkYTc1N2NmMDRhYThhOWYyZTE3MWJkMzE3MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMzFmMzk0OTgwMGI3ZjVmYTI2OTdmMjgzN2FjOTQ0NjhjNTYwM2U0Y2VjZTNkMzVjMzg5ZGYyNWIyMGVkNzEifQ"
         }
       ]
     },
@@ -151,8 +161,8 @@
       "statement": "The directory index.md files in the wiki are generated deterministically by the openwiki generator after a run and are not planned pages; the mode rule checks only whether openwiki/index.md exists.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L54-L71",
-          "version": "repo-lines-v1:sha256:1b9170b8cd7fe50326ccdecbb8a10c0540115284a68c5ed5de890e82f515c26c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZWE5MWI3ZjkyOTZlMzUyNGZmMmJhMWNlYjlkZGU5YjM4ZTc3OTEwNmU1MTNhMjhhMGY5MjA4YjJiODU2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjAyNTBhMzM3N2FjMTM2N2ZmODU0NTVjYzk2MzhlYTQ5NWYxZjZmMDNhODBkNTBlMDEzYmFjNjhhOGE2MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NDM2ZDI3NWZmZTliZDA5ZGYzYTc2OWMyNGFlMDM4MjNmZDlmZjJlNWI3ZGNlOTNkN2U1MTZmZDcyOTk5NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMTI1NzFlOWM1N2EwNDVlNGE5MDNmN2ZmMTFjYmNmMzEwZDJmNDE2OTJlNzdiNWJiY2NiOGY1ZmY0YjE0NmIifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L98-L103",
+          "version": "repo-lines-v1:sha256:e2747a480d6d9d07a01e27d32b54daea4193c302762a151bd64e58a25eed15a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM3MWNiN2NlYTk3NTEyMTQ5NGU3Yjg1ZGE3ZTFkMWQzMDgxNTg5MzViY2M5ZDM4MTMwYjU3ZDQzYWM0NmQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdjNGU5MDIxMTdmYmI5MWIwYWU4MTNjYWMwYTI1MDIxNzYzMjgyOTA2YjM5YjA1MWExOTEzOWZmZmMwMzk1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlY2EzZThlYTI5MzU1NTJkNTljYjgwNDFmMTFhODYwY2YxYmNkN2M0MGEzZTJhMTUzZGUyMjE3NGY4OGU2ZSJ9"
         },
         {
           "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/agent/prompts/code.js#L30-L30",
@@ -165,14 +175,94 @@
       "statement": "Only the openwiki workflow loads the Langfuse preload, through NODE_OPTIONS with --import of scripts/openwiki/langfuse-preload.mjs; no other workflow in the repository sets up Langfuse tracing for OpenWiki.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L65-L66",
-          "version": "repo-lines-v1:sha256:ea8f85a509d3083da08bb795f0ef36dbdacb7b3ac11121065e65626b52286eea:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU5M2NjYWNhZDE3NDE4YjNkOWRjMzk0NTEzMmI1NWZmZDlmYWI0YTliODM4YTMwNzJlMzExYzcxNDZiN2YxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmN2UxNjg4MDk2ODA1YzdlZThlZTdjZTY4ZjIzMTM5Nzc0YzQyZmVmZmUxYWRjZWQ3YzdlNWE4ZGIxNDQ0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY5MTVmYzJhY2Q5MzJlNGI5YzZhNTNkNGM3ZTc2YmYwNWIxOGUwM2YwZTBiZDkyYjRiZTM4ZjI2OTNkMDQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcyNGNiYmVmNGJlMGQ5MWYxYWMwZjVhMzEwMmNhMzZmNWRjMDY4ZTVhZjUwYmUxYzc4MmI5YTEyYTMzNmYwMSJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L95-L97",
+          "version": "repo-lines-v1:sha256:a7c4e902117fbb91b0ae813cac0a25021763282906b39b051a19139fffc03952:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJhNjZmMzc3OGE1MDkxMjBmMzMxYzFiMWQ3YzM1MDMxZDljN2Y0ZDRmYjQyZTA1NDcyMDBiZjZkNzRiNDUzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjkyNjBjYzNlOTUxODJkMzU1YjliMjc4NzRhZjMyNDIyNjE1OWE2YWI2ZGQ2MDI4NzliZDk4MTE4ZmViMGUxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFlZjNkNmQ3MWJhZTJhMjgwZmE4ZjBmOTFlY2NjN2UxNjM3NDFhZmEyMDZhYjRmZDJkMjZlYzc2ZmI1NzRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmViMGRjNjNkYTg3YTUzMzIzODg0Njc0NWZhOThkYjBhMzI2NTg3NGZmOTY1MzY1MGE1NTc1ZDFmMGUxOWRjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_142be64b1b524970a7ea6080d9ffba9e",
+      "statement": "The change classification in the openwiki changes job sends a push to the generate job when any changed path is outside openwiki/ or is openwiki/INSTRUCTIONS.md, and sends it to the pages job when a changed path is another openwiki/ file; a push can trigger both jobs, and a manual dispatch triggers only generation.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L41-L58",
+          "version": "repo-lines-v1:sha256:a9297b3cbe7556dc0124cfff618a8b7c65518181671e395ba20f9d1e577e443a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTY5OTJkYTJiMGJhMTE0ZGZiMDQyY2E1Mzg0MGIyMDJkOTdmMzg0NmU2NjEzOGM5YTczM2FiNWRlYzNjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOWViNGI0OWY0ZjgwZDU3NzAzZDc4MGUzYzQ3NDQ0NGQ0NmU4ZTlmZWNhMGQxNGI0ZGIxMTBjMGNjYmNlMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZjUzY2IwMmQ1YjVkODRhMTk4OGQ2YjZiMWRjNmJkMDJkZDBiODU5ODc2NDM0Zjg4NjgxZWMxYjk2MjFlNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MTUzMzBjNmZmOTY3MDc4NDkzN2JlNjRhNzA5YTg2ZDU2ZmRlNzQ5NWY4MmJjNWZhNzk1YTA3ODJiNTg4ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7f1cce461e0486f9cbff6a6605a584b",
+      "statement": "On main the documentation step stages openwiki/ except openwiki/INSTRUCTIONS.md, so root AGENTS.md and CLAUDE.md are not part of the pull request, and when the staged content (ignoring .last-update.json and .page-manifest.json) matches HEAD it closes any open openwiki/update pull request and opens none.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L116-L124",
+          "version": "repo-lines-v1:sha256:0d772fe7d9eb789ffd469429de5a80e373f286621c43d30da5af42da42621b0c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE1MzljZGMzYTA1OTNiYzYxMjg0OTZmZjI3NTBkYzk0OThjNzg4N2JkMWMzNzlkYTQ5ZmVlZmRjYWE5MmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY1NzFjMGIyYmIyMDFmZThkMGQ0ZjI4ZmRlNzgwNjdmMGVjZDM0ZDYwYjA1YTNmOTMzN2M2MjFmMzExYjE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc2Njk4MDI4MzgwYmZiODlkZTBiNzYzY2QzMzM5MTYxMjgyOTc5NTFmMGNjZjk4YWE0ZDMzMGJmOTJmZjQ1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk4ZWM4OGY2ZWFlYWMwNjBhZTA0NDcyNjYwY2JhZGQxYTYyZjNlMzAyMTZmYjYyNWI0N2UyNzliMjhiZDgxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5940041649bf445697e627bdc1c68a44",
+      "statement": "When the staged wiki content differs from main, the workflow commits the change as github-actions[bot] with the message docs: update OpenWiki, force-pushes it to refs/heads/openwiki/update, and then updates or creates the pull request from openwiki/update to main; the workflow never pushes to main itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L141-L152",
+          "version": "repo-lines-v1:sha256:35e5ea9f0234372b1f9a361524316fedb187f9e429b7419b34536cb839618690:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzRkNmNjYzlhZjcxODkwYTlmMzM3ODYyZGU2OTc5ZWYyZTY3NGNhNTVmZjQ5MTkyNDYyYTY5OTgyYTBjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2M2E5YmQ1NGMzNmRmMjE5MWJmOGI0MGMzMWFkMDgyM2Y0NGQzN2RmM2RlOGVhYWE0ZmRhZmI2MDQ5ZjZhNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNTIyYmNmNGVkNzQ2ZDhjZTQ5YWUxMzI5N2E4ODBmMTRiZmRlNWYzM2NiZWEzYmRjNTFiYjc5NDIzYjQwOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NGQzZTY2ODZmZjBiZTZiN2ZjMzQwNDZkMWNkYjFhNmQ4MGNhODlmODE1NWFmODFlZjY2NzZlNzM1MmFmZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a84748b78fc4d7c88d89f97e64baff7",
+      "statement": "The app-check, skill-check, and langfuse-pr-closed workflows skip their jobs for same-repository pull requests whose head branch is openwiki/update, so the generated documentation pull request runs no skill or application checks.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L30-L30",
+          "version": "repo-lines-v1:sha256:bddd2d44df9f9e39bb8cef7eb6f19f07ea0c7753674c0db3afa822de8d39925b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5OWE2YmVhNzMzNjBkMGYzNjJjOGY2ZGEzNmQzMTdkMDgyYjk1NjE3MWI3ZTBjOTU5OTBlODFiNzQ0OThmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml#L19-L19",
+          "version": "repo-lines-v1:sha256:bddd2d44df9f9e39bb8cef7eb6f19f07ea0c7753674c0db3afa822de8d39925b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJkYTM5MDU4YjEyNmNjZjhmMDQ3NGRmYmFiMjNlNzRlMWM3NWJkYzI0NjM3YTQ1YjA1ZjQyMTllNGQxM2E1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L30-L30",
+          "version": "repo-lines-v1:sha256:bddd2d44df9f9e39bb8cef7eb6f19f07ea0c7753674c0db3afa822de8d39925b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5OWE2YmVhNzMzNjBkMGYzNjJjOGY2ZGEzNmQzMTdkMDgyYjk1NjE3MWI3ZTBjOTU5OTBlODFiNzQ0OThmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04f92b8990534deea21dc8932d6d5b11",
+      "statement": "Merging the openwiki/update pull request into main is a push that changes only generated openwiki/ files, so it publishes the merged wiki to GitHub Pages through the pages job without starting another generation.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L162-L164",
+          "version": "repo-lines-v1:sha256:8186e26815c4e29f22d6179f63f35057fbf5c3a2df46da0fd3d88dc9e302281e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMzOTAyYjE4NWIwN2Y0ODBjMTBkZWYzNjZjODQ4MjdlMzUzZWNiMTNhNTQyYjdhMDdhNjhhMjcwOTVlYzE5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFmYjUwM2Y4N2QwZmNmMDk3MGZhMGMwZGQ3ZDY4YjRiMjY5ZDZlZWE3MzYwNDRhOGM4ZWQ5YmUxNGEyOGYxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ3NjNiNTZiMTgyNDY3NThmYTI5NTQyNDcyNjhmODNlZmEwMDhkYmZmYTc1MGY1MzM2ZjJjZjU1NTNhMTUyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWIxNTVjNTljYzEwYmQ2OWE4N2I1Mjk0Y2U5ODg5ZTQ3ZGVkZmFjNTEwZDgzNjhlMDMzZjA4MWVmN2E5MzNkMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L41-L58",
+          "version": "repo-lines-v1:sha256:a9297b3cbe7556dc0124cfff618a8b7c65518181671e395ba20f9d1e577e443a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTY5OTJkYTJiMGJhMTE0ZGZiMDQyY2E1Mzg0MGIyMDJkOTdmMzg0NmU2NjEzOGM5YTczM2FiNWRlYzNjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOWViNGI0OWY0ZjgwZDU3NzAzZDc4MGUzYzQ3NDQ0NGQ0NmU4ZTlmZWNhMGQxNGI0ZGIxMTBjMGNjYmNlMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZjUzY2IwMmQ1YjVkODRhMTk4OGQ2YjZiMWRjNmJkMDJkZDBiODU5ODc2NDM0Zjg4NjgxZWMxYjk2MjFlNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MTUzMzBjNmZmOTY3MDc4NDkzN2JlNjRhNzA5YTg2ZDU2ZmRlNzQ5NWY4MmJjNWZhNzk1YTA3ODJiNTg4ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5daff45cc30d4459813a1c7ed1de9988",
+      "statement": "The openwiki workflow sets an empty top-level permissions block; its generate job has contents write and pull-requests write, while its pages job has pages write and id-token write with read-only contents.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L170-L174",
+          "version": "repo-lines-v1:sha256:752b4a3e0e6b4773a99ab1626f9beea55124abb63873c800fb1817a67601f05b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE2NGM0MzY2YTZmN2Q0YTM2NzFjNzE5MzQwNzI5MDgzMGU2MTIxYzM3NjFhNWE3YTQwNTQ1NDQ4ZTBlMjg4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFhYzE5ZTRkMDQ3YjY0MzQ3YWYyYzg4ZmViZmMxNDc2MmU3NzRkODFlMjE2MzBlOTAwY2FjZWY3MjE0NDJmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZjNmNkMWU2Yzc3NGViNzkzMGRkMjc3ODUwNmVkYjk0ZDM1MWIzOWMxNmVlZjA5YTM4ZGM1YzAxOTEwNDk1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE5YWE1YjE2ZDhjOTM3Y2IxMTZhNDczZGVkNGM1Mzk4MjBmOTI2NzA3YWRiNGY1NmMzZjQ0M2YzOGU2OWQwOSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L21-L21",
+          "version": "repo-lines-v1:sha256:5629f156f5635c371e73ac1c18f7804cd023259a1b3d04504725e220b4d8b026:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI1N2Y2NjFiZjQzNTc3MTA4MmQyYzg2YTE3MjcwMDcxYjdlNTJlODFhYTY2ODI2ZTQxYTkzMDhmZGZlYjRhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI4MDQ3ZjY2Mzg5OTM5NThjMWY0N2RjMmY4ODBjY2ZmYjI3MzE3NzBkNjgyMjJmYTYwNTQwYzUyYTcxZWM4ZCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L69-L71",
+          "version": "repo-lines-v1:sha256:b6bc0829566291b0d42e35c364f085640b534b125537dbf9f82f1517b9d698a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EyYzg4ZmU0OTNjNTdhNzJlNzUyODlkZWM1OTUxNzMwZDU4MzQzM2MzOTc3OTIwNDJmZDMxMGM1MGE5MTkzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlNzhlNTkxYTc3NTAwMjA1ODZjODA4ODc3OTMzYjNhMjljNTJlYWUzOGJkODg4ODkzZWFiNmU1YmIxNjdhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU0MzJiNWU1ODE5NzIyNTFmMDA2NzUyM2MyMjQ2YTJlZDllM2Q1NDM3ODJiN2Q2NGQ5ZWI3M2JmOTQ3MzVlYyJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

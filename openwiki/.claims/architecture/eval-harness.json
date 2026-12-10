@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e0eff236e179bad3d2e3a10c477d5fef1736b948ca18b178b914dd1705564d77",
+  "pageVersion": "sha256:c484380af9f8943e7a235e0d52785e98aa498a71c9ae41455575142918bf8c92",
   "claims": [
     {
       "id": "claim_7323666e4ebf4ee2946f092bd9dfc36f",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -38,11 +38,11 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
-          "version": "repo-lines-v1:sha256:0482f91adc1e5e665faeb143d8cb132d7f1ce714b58c026803d65647aebeaf32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
         }
       ]
     },
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -66,7 +66,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -104,11 +104,11 @@
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -118,53 +118,53 @@
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
     {
       "id": "claim_ec39310856a649d092eeb78098d80805",
-      "statement": "Each workspace receives a .claude/settings.json with deny rules that block reads of /proc, /sys, /etc, user credential and config files, .env files, and (when set in CI) the checkout directories, and block Edit of .claude/**; the rules contain no Write rule for .claude/**, so they do not by themselves prevent the agent from rewriting its settings with Write.",
+      "statement": "Each agent workspace gets a .claude/settings.json (written by writeAgentSettings in sandbox.mjs) that sets disableAllHooks, disableSkillShellExecution and disableBundledSkills to true, denies Read of /proc, /sys, /dev, /etc, user SSH, AWS, config, Claude, npm and git files, .env and .env.* files, and the CI checkout directories when set, and denies both Edit and Write of .claude/** and .mcp.json; the scripts do not verify how the Claude CLI applies these rules.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
-          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
     {
       "id": "claim_3d2bd491edba45ff9b1a8edbd8760f38",
-      "statement": "The eval job in skill-check runs only for same-repository PRs with the run-eval label after the security job, uses scripts and fixtures from the trusted base checkout, passes --baseline when the base contains the skill, and turns a failing skill eval into a workflow warning.",
+      "statement": "The skill-check eval job has no run-eval label or same-repository condition: it needs detect and security, runs the preflight before the model step, runs the model step only when security succeeded, uses scripts and fixtures from the trusted base checkout and the PR skill from the PR checkout, selects baseline mode when trusted/<skill>/SKILL.md exists and without mode otherwise, and a failing skill only emits a warning so other skills still run.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
     {
       "id": "claim_340eb209a5aa46c9b4a1415c1bc1c2a0",
-      "statement": "The report job posts eval results from the summary JSON, removes the run-eval label after the run, and reuses the previous eval section when no eval was requested; the eval is information for authors and reviewers and not a merge condition, since the required gate check covers lint and security only.",
+      "statement": "The report job runs with always() after lint, security and eval, builds one PR comment from the lint, security and eval JSON files and upserts it by a hidden marker, replacing the previous bot comment body so an earlier eval section is not kept; the gate job requires only lint and security to succeed.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
         },
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -174,25 +174,25 @@
       "evidence": [
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
     {
       "id": "claim_a4eb4df68d274cb0bd4fdf9a48c85a54",
-      "statement": "Harness testing is split: test/ci-scripts.test.mjs exercises baseline mode, the @diff output, with_skills installation in both variants, and the absence of .git inside the agent workspace with a fake claude binary, and runs in npm test (node --test test/*.test.mjs); test/leak-probe.mjs checks isolation with a real model and is excluded from npm test because it costs money and its name does not match the test glob.",
+      "statement": "Harness testing is split: test/ci-scripts.test.mjs exercises baseline mode, the @diff output, with_skills installation in both variants, and the absence of .git inside the agent workspace with a fake claude binary, and runs in npm test (node --test test/*.test.mjs); test/leak-probe.mjs checks isolation with a real model, is run with npm run test:leak, and is excluded from npm test because it costs money and its name does not match the test glob.",
       "evidence": [
         {
           "resource": "repo://package.json",
           "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
-          "version": "repo-lines-v1:sha256:0482f91adc1e5e665faeb143d8cb132d7f1ce714b58c026803d65647aebeaf32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
         },
         {
           "resource": "repo://test/leak-probe.mjs",
@@ -210,17 +210,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
-        }
-      ]
-    },
-    {
-      "id": "claim_8b9846889990497992319c8ab8784833",
-      "statement": "The CI eval job runs only when the PR carries the run-eval label and comes from the same repository, after the security job; it uses the base checkout's scripts and fixtures, grades the PR's skill, selects baseline mode when trusted/<skill>/SKILL.md exists and without mode otherwise, and a failing skill only emits a warning so other skills still run.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -230,17 +220,101 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ff7c01ff15f4c8c99b4f6cccd5f4003",
+      "statement": "The harness does not read a skill's allowed-tools frontmatter: the agent's tool list is the fixed AGENT_TOOLS set passed to claude -p, and in CI the PR_DIR adapter removes allowed-tools from the installed SKILL.md, so the declaration cannot reach the agent through the skill copy; outside CI the field is copied unchanged but is still not translated into --allowedTools.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_662b7eeeab1f45ffa0630791dddf1cac",
+      "statement": "When the PR_DIR environment variable is set (CI), the installed candidate or baseline SKILL.md is rewritten to a frontmatter holding only name and description plus an instruction to read .eval-instructions.md, which holds the original body, so both variants are presented in the same form.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_377350a2eed343c4900a88df5f6b5555",
+      "statement": "In the CI eval job, scripts/eval-preflight.mjs runs from the trusted checkout before any model step and rejects skill directories with symbolic links, hidden paths, executables, non-Markdown/YAML files, Claude configuration files, dynamic shell syntax, or SKILL.md frontmatter fields other than name, description and allowed-tools; its failure stops the later eval step.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs",
+          "version": "repo-file-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dc2290606cd4a438eb4d2b1eec67a52",
+      "statement": "The judge call runs with --bare and an empty allowedTools list, so it loads no project settings, hooks, plugins, MCP servers or CLAUDE.md, is granted no tools, and the settings file written into its workspace is not read.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e7ff0c47fd74c3ea7a20e9549276869",
+      "statement": "A variant counts as having invoked the skill when one of its Skill tool calls names the evaluated skill, matching the directory name or a plugin-namespaced name ending in :<name>; only the candidate's invocation decides whether the case status is skill_not_invoked.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3f2d68e66984990a1a25fe0541abe75",
+      "statement": "Each agent and judge workspace, and the private git directory used for @diff, is deleted after its text is collected unless KEEP_RUNS is set; the work directories live under RUNNER_TEMP/skill-runs in CI or the system temp directory locally.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

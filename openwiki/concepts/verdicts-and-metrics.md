@@ -5,10 +5,12 @@ description: Glossary of the verdict values produced by lint, security review, a
 tags: [verdicts, severity, metrics, lint, security-review, agent-review, eval, judge, langfuse, ci-reporting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
+  - id: openwiki-source-18652bc88a7327118ebe199f
+    resource: repo://.github/workflows/langfuse-pr-closed.yml
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
   - id: openwiki-source-306a3ef85e8c3b370cab15b5
@@ -31,6 +33,8 @@ sources:
     resource: repo://scripts/agent-review.mjs
   - id: openwiki-source-42e6e72db2edf0e7ba9927f2
     resource: repo://scripts/app-report.mjs
+  - id: openwiki-source-b9621c54d293f70ed05d9866
+    resource: repo://scripts/eval-preflight.mjs
   - id: openwiki-source-ba916ab094314f1f0c341910
     resource: repo://scripts/lint-skill.mjs
   - id: openwiki-source-0cb0d19b03b774eb62ef10f7
@@ -41,7 +45,7 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Verdicts, Severity Levels, and Metrics
@@ -66,7 +70,7 @@ Two rules hold across the whole vocabulary:
 | Security finding category | Security schema | `command-injection`, `data-exfiltration`, `destructive`, `excessive-permissions`, `instruction-conflict` | `skills[].security.categories` |
 | Eval case status | `scripts/run-eval.mjs` | `ok`, `skill_not_invoked`, `error`, `skipped_budget` | `eval.cases[].status` |
 | Eval mode | `scripts/run-eval.mjs` | `baseline`, `without` | `eval.mode` |
-| Build result | CI job result passed to `app-report.mjs` | `success`, `failure`, `skipped`, `cancelled` | `build.result` |
+| Build result | `Read build result` step in `app-check.yml`, passed to `app-report.mjs` | Workflow conclusion of the `app-build` run; `success`, `failure`, `skipped`, `cancelled`, or `unavailable` in the common path (see below) | `build.result` |
 
 Two concepts are easy to confuse and should not be merged:
 
@@ -77,11 +81,11 @@ Two concepts are easy to confuse and should not be merged:
 
 `scripts/lint-skill.mjs` is a static check with no model, network, or secrets. Each finding has a level of `warn` or `block`. The skill's verdict is `block` if any finding is `block`, `warn` if there are findings but none is `block`, and `pass` otherwise. The CLI exits with status 1 when any skill is `block`, so the lint job fails on a block. Blocking rules cover the contract (missing or invalid `SKILL.md` fields, `hooks`, `.claude/` directories, executables and scripts inside a skill, symlinks, length over 500 lines, eval case counts outside 2–3, and unknown check types), plus risk patterns such as `curl`, `wget`, `rm -rf`, `| sh`, `.env`, SSH and AWS key references, and URLs outside an allow-list. Matches inside `evals/` are downgraded to `warn`. An unrestricted `Bash` in `allowed-tools` is a block; `WebFetch` or `WebSearch` is a warning.
 
-`scripts/security-review.mjs` asks a model to review the skill read-only (`Read`, `Grep`, `Glob`) against `prompts/security-review.md`. The schema (`schemas/security-verdict.json`) allows `pass`, `warn`, and `block`. Each finding carries one of five categories (`command-injection`, `data-exfiltration`, `destructive`, `excessive-permissions`, `instruction-conflict`), a level (`warn` or `block`), a reason, and a quote. The schema has no `error` value. The script substitutes `error` when the model returns no structured verdict, and it exits 1 on `block` or `error`, so an unevaluated skill cannot pass the security job.
+`scripts/security-review.mjs` asks a model to review the skill read-only (`Read`, `Grep`, `Glob`) against `prompts/security-review.md`, with a budget of `SECURITY_BUDGET_USD` (default 0.3) and a 180-second timeout. The schema (`schemas/security-verdict.json`) allows `pass`, `warn`, and `block`. Each finding carries one of five categories (`command-injection`, `data-exfiltration`, `destructive`, `excessive-permissions`, `instruction-conflict`), a level (`warn` or `block`), a reason, and a quote. The schema has no `error` value. The script substitutes `error` when the model returns no structured verdict (its summary then names the run subtype), and it exits 1 on `block` or `error`, so an unevaluated skill cannot pass the security job.
 
 ## Gate verdict and the skill-check gate rules
 
-`report.mjs` computes `gateVerdict` per skill from the lint and security results. A security result missing for a skill (for example, when the security step was skipped) is ignored in the calculation. Eval results never influence the gate.
+`report.mjs` computes `gateVerdict` per skill from the lint and security results. A security result missing for a skill (for example, when the security step produced no artifact) is ignored in the calculation. Eval results never influence the gate.
 
 ```mermaid
 flowchart TD
@@ -92,51 +96,56 @@ flowchart TD
   G -->|"otherwise"| P["pass"]
 ```
 
-The `gate` job in `.github/workflows/skill-check.yml` enforces the rule from job results rather than from the JSON. It is the only required check in the ruleset. Its rules, in evaluation order:
+The `gate` job in `.github/workflows/skill-check.yml` enforces the rule from job results rather than from the JSON. Its `needs` are `detect`, `lint`, and `security`. Its `Decide` step applies these rules in order:
 
 | Condition in `gate` job | Result |
 |---|---|
 | `detect` job did not succeed | fails (skills could not be determined) |
 | no changed skills (`count` is `0`) | passes |
-| PR comes from a fork (`same_repo` is not `true`) | fails; forks get no secrets for the model steps |
 | `lint` job is not `success` | fails (lint blocked a skill) |
 | `security` job is not `success` | fails (security blocked or could not evaluate a skill) |
 | otherwise | passes |
 
-The `eval` job is not in the gate's `needs`, so eval never blocks a PR. A `warn` never fails a job. The `lint` and `security` jobs run with `needs` on `detect`, and `security` is skipped for forks, which is why the fork rule is checked before the job results. In practice the two views agree, because `lint-skill.mjs` and `security-review.mjs` both exit non-zero on the blocking values.
+The job's `if` skips it only for a same-repository PR from the `openwiki/update` branch. The `Decide` step has no fork-specific rule. The `eval` job is not in the gate's `needs`, so eval never blocks a PR. A `warn` never fails a job. The `security` job's `if` tests only the detect count, so it is not skipped when lint fails; the gate still fails because the lint result is not `success`. In practice the JSON view and the job view agree, because `lint-skill.mjs` and `security-review.mjs` both exit non-zero on the blocking values.
 
 In the PR comment, the table shows the lint verdict, the security verdict (or "– (pominięte)" when security did not run, meaning "skipped"), and the gate as `zablokowany` (blocked) or `przepuszczony` (passed).
 
 ## Review verdicts (app-check)
 
-`scripts/agent-review.mjs` runs one review per changed plan (`--kind plan`, skill `rez-plan-review`) or one review of the diff (`--kind impl`, skill `rez-implementation-review`). The model's structured output must match `schemas/review-verdict.json`:
+`scripts/agent-review.mjs` runs one review per changed plan (`--kind plan`, skill `rez-plan-review`, for each changed `.plans/<ID>.md` file that matches the ticket pattern) or one review of the diff (`--kind impl`, skill `rez-implementation-review`). The model's structured output must match `schemas/review-verdict.json`:
 
 - `verdict` is `approve`, `changes`, or `reject`. The schema describes `approve` as ready, `changes` as changes needed, and `reject` as reject.
 - `findings` holds up to 15 items, each with `severity` (`critical`, `major`, or `minor`), an optional `where` (file and line, or a plan section), and an `issue` that combines the problem and the suggested fix.
 
 The script adds `error` when the model returns no structured verdict, and it computes `findingsBySeverity` from the findings. The skill files use a different vocabulary in the Markdown they write to `.plans/`. `rez-plan-review` writes `Verdict: ready | changes needed`, and `rez-implementation-review` writes `Verdict: approve | changes needed | reject`. Those strings belong to the human-facing review file. The CI record uses the schema values above, so `ready` maps to `approve` and `changes needed` maps to `changes`. The plan skill defines the rule: the verdict is "changes needed" when there is at least one `critical` or `major` finding.
 
-`app-report.mjs` renders these verdicts in Polish (`zatwierdź`, `do poprawy`, `odrzuć`, `błąd`). Reviews never gate app-check. The app-check workflow has no gate job; its `report` job posts the comment and the metrics regardless of the verdicts, and the build result is shown alongside them. Treat a `changes` or `reject` as advice to the author and a signal for human review, not as a merge block.
+`app-report.mjs` renders these verdicts in Polish (`zatwierdź`, `do poprawy`, `odrzuć`, `błąd`). Reviews never gate app-check. The app-check workflow has no gate job. Its `report` job runs when `detect` succeeded and either `app/` or `.plans/` changed, and it posts the comment and the metrics regardless of the verdicts. The build result is shown next to the reviews and never fails the workflow. Treat a `changes` or `reject` as advice to the author and a signal for human review, not as a merge block.
+
+The two review artifacts are optional inputs to `app-report.mjs`. `app-check.yml` passes `--plan out/plan.json` and `--impl out/impl.json`, and the script reads each file only if it exists. A missing artifact contributes no reviews. A plan artifact can hold several results, one per changed plan file, and each becomes its own entry in both the comment and `reviews[]`. If neither artifact yields a result, the comment says that no agent review ran. Reviews from the two artifacts are merged into one list, and `totals.modelCalls` equals the number of reviews.
+
+The build result is read by polling the `app-build` run for the head SHA. The `Read build result` step checks up to 125 times at 10-second intervals and writes the first conclusion it recognizes. If none appears, it writes `unavailable`. When `app/` did not change, the build step does not run and the report uses `skipped`. `app-report.mjs` labels `success`, `failure`, `skipped`, `cancelled`, and `unavailable`; other conclusions are printed raw. The `build.result` enum in `schemas/metrics.json` lists only `success`, `failure`, `skipped`, and `cancelled`, so the schema does not describe every value the script can write.
 
 ## Judge verdict and eval scoring
 
 Eval (`scripts/run-eval.mjs`, described in [Eval harness](../architecture/eval-harness.md)) runs each case from `evals/cases.yaml` twice: once as `candidate` (the PR's version of the skill) and once as the reference. The reference is `baseline` (the version on the PR's base branch) when the skill already exists, and `without` (no skill at all) for a new skill. Each variant gets a deterministic checks score and a rubric score:
 
 - **Checks:** each check in the case (`contains`, `not_contains`, `regex`, `max_chars`) passes or fails. `checksPassed` counts the passes out of `checksTotal`.
-- **Rubric:** the judge (`prompts/judge.md`, model `EVAL_JUDGE_MODEL`, default `claude-haiku-5-5`) scores each rubric criterion from 0 to 2 for each answer. The answers are presented as A and B in random order, so the judge does not know which one is the candidate. The output conforms to `schemas/judge-verdict.json`: arrays `A` and `B`, each item with a `criterion` number, `points` from 0 to 2, and a short `reason`. The script clamps each point value to the 0–2 range and sums them into `rubricPoints`. `rubricMax` is twice the number of criteria.
+- **Rubric:** the judge (`prompts/judge.md`, model `EVAL_JUDGE_MODEL`, default `claude-haiku-5-5`) scores each rubric criterion from 0 to 2 for each answer. The answers are presented as A and B in random order, so the judge does not know which one is the candidate. The output conforms to `schemas/judge-verdict.json`: arrays `A` and `B`, each item with a `criterion` number, `points` from 0 to 2, and a short `reason`. The script clamps each point value to the 0–2 range and sums them into `rubricPoints`. `rubricMax` is twice the number of criteria. A judge call that returns no structured output marks the case `error`.
 - **Variant score:** `score = checksPassed + rubricPoints`. The maximum per case is `checksTotal + rubricMax`.
 
 Only cases with status `ok` enter the totals. A candidate that did not invoke the skill is `skill_not_invoked`, which is excluded from the totals and flagged in the comment. An `error` case or a `skipped_budget` case is also excluded. The summary sums the scores over the `ok` cases, giving `scoreCandidate`, `scoreReference`, and `scoreMax`. The comment compares the two: a positive difference is reported as an improvement, zero as no change, and a negative difference as a regression. The comment also notes that differences of one or two points may be noise, because each variant runs once.
 
 Eval has its own cost controls. `EVAL_CASE_BUDGET_USD` (default 0.5) caps each variant run, `EVAL_BUDGET_USD` (default 2) caps the whole eval, and the judge is capped at 0.2 per call. Cases that start after the total budget is spent are marked `skipped_budget`, and `budgetExceeded` is set.
 
+In skill-check, the eval job is triggered without a label condition: it runs for every PR with changed skills once `detect` succeeded, and its model step runs only when `security` succeeded. Before that step, `scripts/eval-preflight.mjs` validates each changed skill without calling a model. When it rejects a skill, it writes the reasons as a JSON array. `report.mjs` then shows those reasons in place of the eval section ("Eval zablokowany przed wywołaniem modelu"). The eval section of the PR comment is built from the eval summaries only when preflight accepted the skills.
+
 ## metrics.json (schemaVersion 2)
 
 `schemas/metrics.json` is the contract for one record per workflow run. It is written by `report.mjs` (kind `skill-check`) or `app-report.mjs` (kind `app-check`) and is consumed by `to-langfuse.mjs`. Its shape:
 
 - `schemaVersion` is the constant `2`.
-- `run` holds `id` (the `GITHUB_RUN_ID`, or a `local-` identifier), `kind` (`skill-check` or `app-check`), `attempt`, `repository`, `pr`, `headSha`, `actor`, `author`, `startedAt`, and, for skill-check, `evalRequested`.
-- `skills` (skill-check only) lists each skill with `name`, `gateVerdict`, `lint` (`verdict` and finding count), `security` (verdict, finding count, distinct categories, `costUsd`, `durationMs`, `model`), and `eval` (mode, `casesChanged`, models, cost, budget flag, the three score fields, per-variant costs, and per-case results without check details or judge reasons).
+- `run` holds `id` (the `GITHUB_RUN_ID`, or a `local-` identifier), `kind` (`skill-check` or `app-check`), `attempt`, `repository`, `pr`, `headSha`, `actor`, `author`, `startedAt`, and, for skill-check, `evalRequested`. The skill-check workflow sets `EVAL_REQUESTED` to `"true"` in its report step, so `evalRequested` is always `true` in CI, whatever the eval outcome.
+- `skills` (skill-check only) lists each skill with `name`, `gateVerdict`, `lint` (`verdict` and finding count), `security` (verdict, finding count, distinct categories, `costUsd`, `durationMs`, `model`), and `eval` (mode, `casesChanged`, models, cost, budget flag, the three score fields, per-variant costs, and per-case results without check details or judge reasons). A skill without a security result has `security: null`.
 - `reviews` (app-check only) lists each review with `kind`, `skill`, `ticket`, `verdict`, finding count, `findingsBySeverity`, model, cost, duration, turns, and token counts.
 - `build` (app-check only) records `result`.
 - `totals` holds `costUsd` (rounded to four decimals) and `modelCalls`.
@@ -145,9 +154,22 @@ Eval has its own cost controls. `EVAL_CASE_BUDGET_USD` (default 0.5) caps each v
 
 Privacy is part of the contract. `app-report.mjs` deliberately omits review summaries and finding text (`where` and `issue`) from `metrics.json`, keeping only counts, severity counts, and the verdict, because findings can quote PR code. `report.mjs` removes check details and judge reasons from eval cases, keeps only category names for security findings, and keeps only counts for lint findings. Adding a new free-text field to either report therefore changes what leaves the CI run and needs the same review.
 
+The metrics file is not validated against its schema by the scripts. The schema is a contract for readers and for the Langfuse sender, so a new value (for example a new build conclusion) must be added to the schema deliberately.
+
 ## How the record reaches Langfuse
 
-`to-langfuse.mjs` converts one metrics file into one OTLP trace. The root span's `output` contains the build result, each skill's gate and eval scores, each review's verdict and finding count, and the total cost. Each model call becomes a generation observation with its model, token usage, and cost. The trace ID is a deterministic hash of the repository, kind, run ID, and attempt, so the same run always maps to the same trace. When a PR closes, `--pr-closed` writes a `merged` boolean score onto every trace for that PR's runs. The score ID is also deterministic, so re-scoring overwrites rather than duplicates. Without `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` the script does nothing and exits successfully, and any send error becomes a workflow warning rather than a failure. See [Langfuse tracing](../integrations/langfuse-tracing.md) for the integration.
+`to-langfuse.mjs` converts one metrics file into one OTLP trace per run attempt. The root span's `output` contains the build result, each skill's gate and eval scores, each review's verdict and finding count, and the total cost. Each model call becomes a generation observation:
+
+- one generation per skill security run, with the verdict in its metadata;
+- one generation per eval variant (candidate and reference) of each case, with the variant, score, and case status in its metadata, and token usage when it was recorded;
+- one generation per judge call, when the case recorded a judge cost;
+- one generation per review, named after its kind and ticket, with its verdict and finding count.
+
+Cases with status `skipped_budget` produce no generations. The trace ID is a deterministic hash of the repository, kind, run ID, and attempt, so the same run attempt always maps to the same trace and a re-run attempt gets its own trace.
+
+When a PR closes, `langfuse-pr-closed.yml` runs `--pr-closed`. The script lists the `skill-check` and `app-check` runs on the PR's head branch through the GitHub API, matching each run's display title to `<workflow> PR #<number>`, and it reads at most five pages of 100 runs per workflow. For every attempt of every matched run it writes a `merged` score (`1` or `0`, typed as a boolean) onto that trace. The score ID is also deterministic, so re-scoring overwrites rather than duplicates.
+
+Without `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` the script does nothing and exits successfully, and any send error becomes a workflow warning rather than a failure. See [Langfuse tracing](../integrations/langfuse-tracing.md) for the integration.
 
 ## Invariants and failure modes
 
@@ -156,6 +178,7 @@ Privacy is part of the contract. `app-report.mjs` deliberately omits review summ
 - An eval case whose candidate did not invoke the skill is excluded from the score totals. A low `scoreCandidate` can therefore come from a case that ran and failed, not from an excluded case.
 - Eval scores are not comparable across runs with different `scoreMax`, because `scoreMax` depends on the number and shape of `ok` cases.
 - Verdicts are produced by models for security and review, so the deterministic lint verdict is the only one that should be treated as reproducible.
+- Each eval process has its own spend counter, so a PR with several changed skills can spend up to `EVAL_BUDGET_USD` for each of them.
 
 ## Related pages
 

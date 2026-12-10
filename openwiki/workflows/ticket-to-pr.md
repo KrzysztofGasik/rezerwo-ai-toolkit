@@ -1,22 +1,22 @@
 ---
 type: workflow
 title: From ticket to pull request
-description: Step-by-step workflow for taking a Rezerwo ticket (for example REZ-101) to a pull request, either by running the rez-* skills by hand or with the rez-delivery shortcut - plan, plan review, approval, implementation, implementation review, PR description - plus the files that land in .plans/ and the app-check CI checks that run on the PR.
+description: Step-by-step workflow for taking a Rezerwo ticket (for example REZ-101) to a pull request, either by running the rez-* skills by hand or with the rez-delivery shortcut - plan, plan review, approval, implementation, implementation review, PR description - plus the app-build and app-check CI checks on the PR and the Langfuse merged score written when the PR closes.
 tags: [workflow, ticket, pull-request, planning, code-review, skills, rez-delivery, app-check, rezerwo]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
+  - id: openwiki-source-cb46ab4a7a2273b5647010de
+    resource: repo://.github/workflows/app-build.yml
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
+  - id: openwiki-source-18652bc88a7327118ebe199f
+    resource: repo://.github/workflows/langfuse-pr-closed.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-566e993351b4fc9de152907f
     resource: repo://app/AGENTS.md
-  - id: openwiki-source-eee47cdf9bce3fa9e032215a
-    resource: repo://app/check.sh
-  - id: openwiki-source-2283ee02a968fecedf8ca3cf
-    resource: repo://app/setup.sh
   - id: openwiki-source-f99e676a5ff30c409d787cc6
     resource: repo://app/tickets/REZ-101.md
   - id: openwiki-source-d1c4b6ce804ad3297f49c1aa
@@ -35,6 +35,8 @@ sources:
     resource: repo://prompts/agent-review-ci.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-1a872303f53ca78be688cd17
+    resource: repo://schemas/review-verdict.json
   - id: openwiki-source-dc1e0c2496af73906d0b3e46
     resource: repo://scripts/agent-review.mjs
   - id: openwiki-source-42e6e72db2edf0e7ba9927f2
@@ -43,26 +45,27 @@ sources:
     resource: repo://scripts/lib/claude.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+  - id: openwiki-source-4ed0041efde0dbb9c8e4d560
+    resource: repo://scripts/to-langfuse.mjs
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # From ticket to pull request
 
-This page describes the workflow a team member or a workshop student follows to move a ticket from `app/tickets/` to an open pull request. There are two routes to the same result:
+This page describes the workflow a team member or a workshop student follows to move a ticket from `app/tickets/` to an open pull request, and then to a closed pull request with a Langfuse score. There are two routes to the same result:
 
 - **Manual route**: run `rez-plan`, `rez-plan-review`, `rez-implement`, `rez-implementation-review` and `pr-description` one by one from the repository root.
 - **Shortcut route**: run `/rez-delivery <ID>`, which calls the same skills in order and stops for your approval after the plan review. See [rez-delivery](../skills/rez-delivery.md).
 
-Both routes keep the plan and the reviews as files in `.plans/`. Once the branch is pushed and a pull request to `main` is open, the `app-check` GitHub Actions workflow runs its build and agent reviews. The skills themselves are described in [Planning and review skills](../skills/planning-and-review-skills.md) and [Helper skills](../skills/helper-skills.md). The README skill table lists the four `rez-*` flow skills, `rez-delivery`, and the helper skills `pr-description`, `tests-from-criteria` and `decision-record`; the last two are not part of this ticket flow. This page focuses on the order of steps, the artifacts they leave behind, and where the automated checks fit. For the artifact contract itself see [Plan and handoff artifacts](../concepts/plans-and-handoff-artifacts.md).
+Both routes keep the plan and the reviews as files in `.plans/`. Once the branch is pushed and a pull request to `main` is open, two GitHub Actions workflows run on it: `app-build`, which builds and tests the application, and `app-check`, which runs the agent reviews and posts one report comment. The skills themselves are described in [Planning and review skills](../skills/planning-and-review-skills.md) and [Helper skills](../skills/helper-skills.md). The README skill table lists the four `rez-*` flow skills, `rez-delivery`, and the helper skills `pr-description`, `tests-from-criteria` and `decision-record`; the last two are not part of this ticket flow. This page focuses on the order of steps, the artifacts they leave behind, and where the automated checks fit. For the artifact contract itself see [Plan and handoff artifacts](../concepts/plans-and-handoff-artifacts.md).
 
-The workshop ticket is `app/tickets/REZ-101.md`: the API should return, for each room, the number of reservations in the current week. Cancelled reservations are not counted, and a room with no reservations stays in the list with the value `0`. The ticket asks for tests and explicitly excludes the office manager panel, charts, export, and other weeks.
+The workshop ticket is `app/tickets/REZ-101.md`: the API should return, for each room, the number of reservations in the current week. Cancelled reservations are not counted, and a room with no reservations stays in the list with the value `0`. The ticket asks for tests and explicitly excludes the office manager panel, charts, export, and other weeks. The application itself is described in [Rezerwo application](../app/rezerwo-app.md).
 
 ## Overview
 
 ```mermaid
 sequenceDiagram
     actor Dev as Developer
-    participant TK as Ticket REZ-101
     participant RP as rez-plan
     participant PL as .plans folder
     participant PRV as rez-plan-review
@@ -71,20 +74,19 @@ sequenceDiagram
     participant IR as rez-implementation-review
     participant PD as pr-description
     participant PRX as Pull request
+    participant AB as app-build
     participant AC as app-check
+    participant LF as Langfuse
     Dev->>RP: run rez-plan for REZ-101
-    RP->>TK: read whole ticket and AGENTS.md
-    RP->>CT: read files the change touches
     RP->>PL: write REZ-101.md plan
     Dev->>PRV: run rez-plan-review
-    PRV->>PL: read plan
-    PRV->>TK: check acceptance criteria
+    PRV->>PL: read plan and ticket
     PRV->>PL: write REZ-101-review.md with verdict
     alt verdict is changes needed
-        Dev->>RP: fix plan and rerun review
+        Dev->>RP: fix plan then rerun plan review
     else verdict is ready
-        Note over Dev,PRV: approval point - the developer approves the plan
-        Dev->>RI: run rez-implement
+        Note over Dev,PRV: approval point - the developer decides to approve the plan
+        Dev->>RI: approve and run rez-implement
     end
     RI->>PL: read plan steps in order
     RI->>CT: edit files and write planned tests
@@ -95,14 +97,18 @@ sequenceDiagram
     PD->>CT: read git diff main...HEAD
     PD-->>Dev: title and four sections
     Dev->>PRX: open pull request with .plans files
-    PRX->>AC: pull_request event for app or .plans changes
-    AC->>CT: build and test app
-    AC->>PL: agent plan review
-    AC->>CT: agent implementation review of the PR diff
+    PRX->>AB: pull_request event for app changes
+    AB->>CT: setup.sh all then check.sh all
+    PRX->>AC: pull_request_target event for app or .plans changes
+    AC->>PL: agent plan review of changed plan files
+    AC->>CT: agent implementation review of PR diff when app changed
     AC-->>PRX: one report comment with verdicts and cost
+    AC->>LF: one trace per run with model calls
+    Dev->>PRX: merge or close
+    PRX->>LF: closed event adds merged score
 ```
 
-Caption: the developer drives five local steps (plan, plan review, implement, implementation review, PR description). The approval point sits between a ready plan review and implementation; with `rez-delivery` the skill stops there and waits for the answer. The pull request then triggers `app-check`, which repeats the build and both reviews in CI. The loop back to planning happens only when the local plan review returns "changes needed".
+Caption: the developer drives five local steps (plan, plan review, implement, implementation review, PR description). The approval point sits between a ready plan review and implementation; with `rez-delivery` the skill stops there and waits for the answer. The pull request then triggers `app-build` and `app-check`, whose agent reviews and report are advisory and do not gate the merge. Closing the PR writes the `merged` score to the Langfuse traces. The loop back to planning happens only when the local plan review returns "changes needed".
 
 ## Step 1: Plan the ticket (`rez-plan`)
 
@@ -150,20 +156,29 @@ The format is fixed:
 
 The description is limited to 2500 characters. The skill's output is only the description itself, so it can be pasted into the PR body.
 
-## Step 6: Open the pull request and run app-check
+## Step 6: Open the pull request and let CI check it
 
 Push the branch and open a pull request to `main`. Commit the plan and review files in `.plans/` with the PR, because the workshop rules say that plans and reviews are part of the pull request. Keep commit messages short and in English, as the root `AGENTS.md` asks. Nothing in the skills commits, pushes or opens the PR; those steps are yours.
 
-The `app-check` workflow ([`app-check.yml`](../../.github/workflows/app-check.yml)) starts on `opened`, `synchronize`, and `reopened` events for PRs to `main` that touch `app/**` or `.plans/**`. A newer push to the same PR cancels the run that is still in progress. Its jobs and their limits are described in [Pipeline app-check w GitHub Actions](../operations/app-check-pipeline.md); the points that matter for this workflow are:
+Two workflows react to the PR. They are separate, and only `app-check` posts the report comment.
 
-- `build` runs when the PR changes anything under `app/`. It runs `bash app/setup.sh all` and then `bash app/check.sh all` on Linux. The Windows variant is `app/setup.ps1` and `app/check.ps1`. `setup.sh` restores and builds the API solution, validates configuration with the DbAdmin tool, initializes the local `dev.db` and `prod.db` files, and runs `npm ci` in `web/`. `check.sh` builds and tests the API solution with `dotnet`, then runs `npm run check` in `web/`. The local setup and checks are described in [Rezerwo application](../app/rezerwo-app.md).
-- `plan-review` runs when the PR changes a top-level `.plans/<name>.md` file and the PR comes from the same repository. The trigger is broad, but the script reviews only plans whose names look like a ticket ID (`.plans/REZ-101.md`, `.plans/T-201.md`, `.plans/Z01.md`); files such as `README.md` or `REZ-101-review.md` produce no model call. It runs the base copy of `rez-plan-review` on each changed plan.
-- `impl-review` runs when `app/` changes and the PR comes from the same repository. It reviews the whole PR diff, including `.plans/` files, against the plan and ticket, using the base copy of `rez-implementation-review`.
-- `report` posts one comment on the PR with the build result, each review verdict, the number of findings by severity, the model, and the cost. It also uploads `metrics.json` and sends the trace to Langfuse. It runs only for same-repository PRs.
+- **`app-build`** ([`app-build.yml`](../../.github/workflows/app-build.yml)) runs on `pull_request` events (`opened`, `synchronize`, `reopened`) to `main` that touch `app/**`. On an Ubuntu runner with .NET `10.x` and Node 22 it runs `bash app/setup.sh all` and then `bash app/check.sh all`. Its permissions are read-only and it passes no secrets, because it executes code from the PR. It has no fork condition, so it also runs for fork PRs. The application's own setup and checks are described in [Rezerwo application](../app/rezerwo-app.md).
+- **`app-check`** ([`app-check.yml`](../../.github/workflows/app-check.yml)) runs on `pull_request_target` events of the same types for PRs to `main` that touch `app/**` or `.plans/**`. Its `detect` job lists the changed files and sets an `app` output (any file under `app/`) and a `plans` output (any top-level `.plans/<name>.md`). It is skipped for a same-repository PR from the `openwiki/update` branch. The jobs that follow are:
+  - `plan-review` runs when `plans` is true. It runs the base copy of `rez-plan-review` on each changed plan whose name looks like a ticket ID (`.plans/REZ-101.md`, `.plans/T-201.md`, `.plans/Z01.md`). Other top-level `.plans` files, such as `README.md` or `REZ-101-review.md`, start the job but produce no model call.
+  - `impl-review` runs only when `app` is true, so a PR that changes only plans gets no implementation review. It reviews the whole base-to-head PR diff, including `.plans/` files, against the plan and ticket, using the base copy of `rez-implementation-review`.
+  - `report` waits for the `app-build` conclusion through the GitHub API (up to 125 polls about 10 seconds apart; if no result arrives it reports `unavailable`), then posts or updates one PR comment, uploads `metrics.json` as an artifact kept for 30 days, and sends it to Langfuse.
 
-The agent reviews in CI are read-only. They run `claude -p --bare` with `Read`, `Grep`, and `Glob` only, in a copy of the PR checkout that has `.claude`, `.github`, and `.mcp.json` removed and that carries deny rules for secrets and host paths. They return JSON that matches a schema instead of writing `.plans/` files, so the verdicts appear in the PR comment and the `plan-review` and `impl-review` artifacts rather than as new review files. The skills and scripts come from the base commit, and the PR code is treated as data that cannot change the verdict. Each review call has a budget of `REVIEW_BUDGET_USD` (default 0.5 USD) and a 10-minute timeout. The trust model is described in [Trust boundaries](../concepts/trust-boundaries.md).
+Both workflows cancel an in-progress run for the same PR number when a newer commit is pushed, so only the latest head is checked. The agent reviews in CI are read-only. They run `claude -p --bare` with `Read`, `Grep`, and `Glob` only, in a copy of the PR checkout that has `.claude`, `.github`, and `.mcp.json` removed and that carries deny rules for secrets and host paths. They return JSON that matches a schema instead of writing `.plans/` files, so the verdicts appear in the PR comment and the `plan-review` and `impl-review` artifacts rather than as new review files. The skills and scripts come from the base commit, and the PR code is treated as data that cannot change the verdict. Each review call has a budget of `REVIEW_BUDGET_USD` (default 0.5 USD) and a 10-minute timeout. The trust model is described in [Trust boundaries](../concepts/trust-boundaries.md).
 
-No CI result blocks merge by itself: the workflow defines no required gate job. A developer should treat a red `build` as a stop sign, and read the review comment before asking for a human review. Pull requests from forks skip both agent reviews and the report (`same_repo` is false), but the build still runs for them.
+The report comment is the place to read the outcome. It lists the build result, and for each review its verdict, model, cost and duration, followed by every finding with its severity, location and issue text. Only the counts go into `metrics.json`, so finding text does not reach the metrics artifact or Langfuse.
+
+Nothing in these workflows blocks merge by itself: neither workflow defines a required gate job. A developer should treat a failed `app-build` as a stop sign and read the review comment before asking for a human review.
+
+Fork PRs need one caveat. The review and report jobs of `app-check` have no same-repository condition, and the workflow passes `ANTHROPIC_API_KEY` and the Langfuse keys to them under `pull_request_target`. A fork PR that touches `app/` or `.plans/` therefore also gets agent reviews and the report comment. Treat changes to these conditions as a trust-boundary change.
+
+## Step 7: Close the PR and score it in Langfuse
+
+When the PR is closed, whether merged or not, [`langfuse-pr-closed.yml`](../../.github/workflows/langfuse-pr-closed.yml) runs the base branch's `scripts/to-langfuse.mjs` with `--pr-closed`. The script finds the `skill-check` and `app-check` runs whose display title matches the PR number and whose branch matches the PR head, and writes a `merged` score of `1` for a merged PR or `0` otherwise to each of their traces. The score id is derived from the trace, so closing the PR again overwrites the score instead of adding another. Without Langfuse keys nothing is sent, and a send error becomes a workflow warning instead of a failure. The metrics this score sits next to are described in [Verdicts and metrics](../concepts/verdicts-and-metrics.md).
 
 ## Shortcut: `rez-delivery`
 
@@ -192,12 +207,19 @@ Because the local implementation review reads uncommitted changes and the CI rev
 | Implementation review | `rez-implementation-review` (or `rez-delivery`) | `.plans/<ID>-impl-review.md` | Yes |
 | PR description | `pr-description` | PR body (text output) | No, pasted in |
 | CI review verdicts | `app-check` agent reviews | PR comment, `plan-review` and `impl-review` artifacts (7 days) | No |
+| CI metrics | `app-check` report | `metrics` artifact (30 days) | No |
+| Langfuse traces and `merged` score | `app-check`, `skill-check`, `langfuse-pr-closed` | Langfuse | No |
 
 Keep the ticket file in its original language. Plans and reviews are in English, as the root `AGENTS.md` and `app/AGENTS.md` require. The ticket identifier in the plan and review file names must match the ticket file name, because `agent-review.mjs` uses the same identifier to locate the ticket.
 
 ## How CI finds the ticket
 
-For implementation review, the CI script looks for a ticket identifier in this order: the name of a changed plan file, the head branch name, and the PR title. It matches the pattern for identifiers such as `REZ-101` or `Z01`. If it finds no ticket file, the review still runs and says so. The plan review works the same way: it runs without the ticket when the ticket file is missing and reports that in the review.
+The two agent reviews find the ticket in different ways, and both report the result in the comment.
+
+- **Plan review** uses the ID from the plan file name. Only ticket-shaped names are reviewed, so `.plans/REZ-101.md` gives `REZ-101`.
+- **Implementation review** takes the ID from the first changed ticket-shaped plan file, then from the head branch name, then from the PR title. The pattern matches identifiers such as `REZ-101` or `Z01`.
+
+The script then searches the PR copy for `<ID>.md`, skipping `.plans/`. If it finds no ticket file, the review still runs without the ticket, and the report marks the review with "nie znaleziono ticketu".
 
 This means the branch name and PR title should contain the ticket identifier. A missing identifier does not stop the review, but it weakens the check that each acceptance criterion has a step and a test.
 
@@ -205,12 +227,15 @@ This means the branch name and PR title should contain the ticket identifier. A 
 
 - **Acceptance criterion without a step or test.** The `rez-plan-review` checklist asks for this mapping; a missing mapping is a finding to fix before implementing.
 - **Implementation diverges from the plan.** `rez-implementation-review` reads the diff together with `.plans/<ID>.md` and the ticket; the skill's rules ask `rez-implement` itself to change only files the plan needs.
-- **Build fails in CI.** `app-check` reports `failure` in the comment; the build uses `setup.sh all` before `check.sh all`, so a missing .NET 10 SDK or Node 22 shows up as a setup error with the install link printed by the script.
+- **Build fails in CI.** `app-build` fails and the report shows the build as failed. Because CI pins .NET `10.x` and Node 22, a local environment with other versions can pass or fail differently from CI.
+- **Build result not available.** If `app-build` has no conclusion after the report's polling window, the comment shows the build as unavailable. Check the `app-build` run directly.
 - **Review returns no verdict.** The CI script records `error` as the verdict and includes the run subtype in the summary; the report still posts.
 - **Review script fails before writing its result.** The review artifact is uploaded with `if-no-files-found: ignore`, so the comment silently omits that review. Check the Actions job status when a review section is missing.
-- **Very large diff.** The CI script truncates the diff at 150,000 characters and marks the review as truncated.
-- **Ticket file not found.** The review continues and names the missing ticket in the comment.
+- **Very large diff.** The CI script truncates the diff at 150,000 characters and tells the reviewer in the prompt that only the visible part is available.
+- **Ticket file not found.** The review continues without the ticket and the comment says the ticket was not found.
+- **Plan-only PR.** Only `plan-review` runs; there is no implementation review for a PR that changes no `app/` file.
 - **Budget limit.** Each agent review has a budget (`REVIEW_BUDGET_USD`, default 0.5) and a 10-minute timeout. Costs are reported per review in the comment and in the metrics.
+- **Fork PR.** Agent reviews and the report run for fork PRs as well; see the caveat in Step 6.
 
 ## Workshop checklist
 
@@ -221,6 +246,6 @@ This means the branch name and PR title should contain the ticket identifier. A 
 5. Run `rez-implementation-review` and fix `critical` and `major` findings.
 6. Keep `.plans/<ID>.md` consistent with what was implemented before the PR is opened.
 7. Run `pr-description` and paste the result into the PR body.
-8. Open the PR, wait for `app-check`, and read the comment before asking for review.
+8. Open the PR, wait for `app-build` and `app-check`, and read the report comment before asking for review.
 
 The local `./check.sh all` run uses the same scripts as the CI build (`setup.sh all` then `check.sh all`), so a green local run is a good predictor of a green build on Linux. Do not run the agent reviews or the skill security and eval workflows locally unless needed: each run costs model budget.

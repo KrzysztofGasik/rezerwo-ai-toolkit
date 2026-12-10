@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad4b3e0e504925db483d4357681196c65e1cf6141ee5803ced1a2391fa9033d2",
+  "pageVersion": "sha256:20e53cd28dbfcfbb534fcf0376f363bd35b27a373f1f24bb677d9b8720b7aa15",
   "claims": [
     {
       "id": "claim_57efdb44859245e59235cfb6b158301e",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -22,21 +22,25 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
     {
       "id": "claim_47855a642e2541f589d79855523a13ed",
-      "statement": "Each eval agent run (candidate and reference) receives the per-case budget EVAL_CASE_BUDGET_USD (default 0.5 USD) as --max-budget-usd, and the eval judge call is capped at 0.2 USD with a 120 s timeout.",
+      "statement": "Each eval agent run (candidate and reference) receives the per-case budget EVAL_CASE_BUDGET_USD (default 0.5 USD, set from vars.EVAL_CASE_BUDGET_USD in the skill-check eval step) as --max-budget-usd, and the eval judge call is capped at 0.2 USD with a 120 s timeout.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -46,11 +50,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -60,7 +64,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
@@ -74,35 +78,39 @@
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
     {
       "id": "claim_e2c2d49be367445f9a2313df82d0897e",
-      "statement": "Skill-check job timeouts are detect 5 min, lint 5 min, security 10 min, eval 30 min, report 5 min and gate 2 min; app-check job timeouts are detect 5 min, build 20 min, plan-review 15 min, impl-review 15 min and report 5 min.",
+      "statement": "Skill-check job timeouts are detect 5 min, lint 5 min, security 10 min, eval 30 min, report 5 min and gate 2 min; app-check job timeouts are detect 5 min, plan-review 15 min, impl-review 15 min and report 24 min; the separate app-build workflow's build job has a 20 min timeout.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
     {
       "id": "claim_4ebe21ea12544d5eb6385310e742297c",
-      "statement": "The OpenWiki build job in openwiki.yml has a 60 minute timeout and its deploy job 5 minutes; the openwiki workflow queues runs in a single concurrency group named openwiki without cancelling in-progress generations. The current workflow directory contains no openwiki-update.yml, so no separate update workflow with its own limits exists.",
+      "statement": "In openwiki.yml the changes job has a 5 minute timeout, the generate job 60 minutes and the pages job 10 minutes; generate runs queue in concurrency group openwiki-generate-<ref> and pages runs in group openwiki-pages, both with cancel-in-progress false. The workflow directory contains no openwiki-update.yml, so no separate update workflow with its own limits exists.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
         }
       ]
     },
@@ -150,7 +158,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
@@ -158,11 +166,11 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -172,11 +180,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -186,7 +194,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
         },
         {
           "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js#L76-L84",
@@ -200,11 +208,11 @@
     },
     {
       "id": "claim_941b44cf29f74d6683e31f8a48e480ab",
-      "statement": "Skill-check eval only runs when the PR has the run-eval label from a same-repo PR, eval failures emit warnings rather than failing the gate, and the report job removes the run-eval label after the run so evals must be requested again.",
+      "statement": "The skill-check eval job has no run-eval label or same-repository condition: it runs after the security job for any PR with changed skills, its model step runs only when security succeeded, eval step failures emit warnings rather than failing the gate, and no workflow step removes a label.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -220,17 +228,65 @@
     },
     {
       "id": "claim_c36dff9c3ade407588a4e40120bfffcf",
-      "statement": "In openwiki.yml the commit-to-main and visualizer-export steps have no if override and no continue-on-error is set anywhere in the workflows, so a failed generation step prevents the commit and Pages export, leaving main and the published site unchanged.",
+      "statement": "In openwiki.yml the commit step and the preview-export step are gated only by ref expressions, which still imply success() because they contain no status function, and no workflow in the tree sets continue-on-error; a failed generate job therefore prevents the commit and preview export, leaving main and the published Pages site unchanged.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_5872501de07d4f9aa8b5790e855e47d1",
+      "statement": "The app-build workflow runs on pull requests that change app/**, its build job has a 20 minute limit and uses no secrets; the app-check report job polls the app-build run conclusion for the PR head SHA up to 125 times, 10 seconds apart (about 21 minutes), and records result=unavailable if none appears.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fb4eaa9117e4dc587c6570dd4ae79dd",
+      "statement": "In openwiki.yml the changes job starts the paid generate job on pushes that change any path outside openwiki/ or openwiki/INSTRUCTIONS.md and on manual workflow_dispatch; pushes that touch only other openwiki/ files skip generation and only publish the Pages site.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4d8cdbcac1e4a18946d635a8887f263",
+      "statement": "OpenWiki generation runs in init mode, which rebuilds the whole wiki, when the workflow_dispatch mode input is init or openwiki/index.md does not exist, and in update mode otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9875acc345844faa35bf7fa49664054",
+      "statement": "The skill-check and app-check workflows share one concurrency group per PR with cancel-in-progress true, so a newer push cancels an in-flight run including its paid steps; skill-check is triggered only by opened, synchronize and reopened events, so adding a label does not re-run it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

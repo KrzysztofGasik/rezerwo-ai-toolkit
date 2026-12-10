@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:268bdf0ba6471a4e9c74c813ba6b50d74611c489cb2676ea28bcb696e13e0d5c",
+  "pageVersion": "sha256:594b1ad03987933009596e3a2e5bda139ad80a98e6f2ce2ca9c4f4f137937ac1",
   "claims": [
     {
       "id": "claim_e6061beb385249b8b26e53bc15e64f37",
-      "statement": "The repository is the rezerwo-skills workshop set: it contains seven skills under plugins/rezerwo-skills/skills/ (rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record) plus CI scripts, prompts, schemas, plans, and the practice app in app/.",
+      "statement": "The repository is the rezerwo-skills workshop set: it contains eight skills under plugins/rezerwo-skills/skills/ (rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record) plus CI scripts, prompts, schemas, plans, and the practice app in app/.",
       "evidence": [
         {
-          "resource": "repo://README.md#L1-L20",
-          "version": "repo-lines-v1:sha256:cd7232afe586aa2ea969b18de1398bebce1ca6b14d9f8589f23f988f28abb59c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YTE1NjM0ZTAwOTcyZmZlNzYyNDgxYjdjOTg4MTU2OWZhOGIzNWEzNzhkYjI0M2YyMzE5NmFiNjMxNzA1NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YTZhYWMzYmYwNzI1NzQ4NGE1YWM0ZGJhOWNjNjUzNGJiOWUyNjcyZDg2OTg0OWRlNjc3MGVhMTI4YmJjM2QifQ"
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
         },
         {
           "resource": "repo://package.json",
@@ -17,6 +17,10 @@
         {
           "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
           "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
         },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
@@ -44,15 +48,11 @@
     },
     {
       "id": "claim_3534fa4138fe422c8f4fa60e4f9fce60",
-      "statement": "The skill-check workflow runs on pull requests to main and chains detect, lint, security, eval (only with the run-eval label), report, and gate; the gate fails for pull requests from forks because they have no secrets for the model-based security review.",
+      "statement": "The skill-check workflow runs on pull_request_target for pull requests to main (opened, synchronize, reopened) and chains detect, lint, security, eval, and report, followed by gate. gate fails when detect, lint, or security did not succeed and passes without checks when no skill changed; eval and report results do not fail gate, and the workflow contains no fork-specific condition.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L1-L30",
-          "version": "repo-lines-v1:sha256:7e10e5ec990fb9fd71cd70c1cb416080d197bf3d066a0cbe69a3bda19a18e7a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYWM2NjUyNzM3NTI0MTY3Y2JlYTI4NzIyNTI2Y2RkNzg4NThlMmEyNzc4MTY3ZjE4NzRmZTE4YjQxNmJhOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjNjOGU5NzIxYTc0MGU4YThmZWIwMmU1N2VkYTQ5NTE4YzEwZDYyOTNlZmIxYWRkYzQ3MGE4NzE1YTI4OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YmY4YWIyNmRkNmI2ZDNiMTkwZGJiNjFkYzA0OTVlYTY2Y2M2MTExNmRjYjQzZDIzM2FiMTZhZWEyMGJiOGMifQ"
-        },
-        {
-          "resource": "repo://.github/workflows/skill-check.yml#L230-L265",
-          "version": "repo-lines-v1:sha256:58207de06952853e6e910888de42bd3c99b931e766034626b68ab5c5a53c962d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOThjMTIyMjljMTQ0ZTkyMDM2N2Y1NWRhMDhkOWM3NDNiMDIyMGEwMmQ1YWJiNDI2ODIxNGNkYWMxNmQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -61,12 +61,12 @@
       "statement": "CI takes scripts, prompts, and skills from the base commit of the pull request (checked out as trusted/), and reads the pull request head only as data (checked out as pr/), so a pull request cannot change the scripts that review it.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L1-L12",
-          "version": "repo-lines-v1:sha256:4302df352b4041cc7abc820607a096754316f87468ff86295de5ae7a88ccefcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4M2RhNTQ1YTZhYzZhZWQ1ZGU3YzIyZWZkNThkMzZkOWM1ZWYzMmMwNGMyNDBiN2QyNDgwMDFkZmJiZDNmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzN2IzY2I4ZDk4NmFiMTUzYjNjYTRiZTFmNDlmMjFkODA3ZDY2NGI0MTExZWMzNmVlM2JmMGQ1OGIyZDBiZWUifQ"
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L1-L12",
-          "version": "repo-lines-v1:sha256:6e6d6d161f576fdb4b9c08c7e79e16904d974f659fbf7fdaabb831fc356de128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYWM2NjUyNzM3NTI0MTY3Y2JlYTI4NzIyNTI2Y2RkNzg4NThlMmEyNzc4MTY3ZjE4NzRmZTE4YjQxNmJhOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OTNiYWUxNzUzNzg4ODlmYjc2NjM2MjYyNzg5ZTBhMzU5ZGQyZjYwYTY5YzYwNjNlNjRiMTMyNzkxYzQxNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4ZDhkOWE5Mzk2NDNmNTg0MWNhOWIwMTBkYzZjNDY2ODYzMjg3ZmFhMjJkZWJjOWM3OTEyZTk4ODE2OWI0YjMifQ"
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/changed-skills.mjs",
@@ -76,29 +76,25 @@
     },
     {
       "id": "claim_637a80a954274b35a67610128bb6bed6",
-      "statement": "The app-check workflow runs only on pull requests that change app/** or .plans/**; it builds and checks app/, runs an agent plan review and an agent implementation review, and posts one report comment.",
+      "statement": "The app-check workflow runs only on pull requests to main that change app/** or .plans/**. Its detect job sets an app flag (any file under app/) and a plans flag (a top-level .plans/*.md file); the implementation review runs on the app flag and the plan review on the plans flag, both through agent-review.mjs with read-only tools. app-check does not build app/ itself: it waits for the app-build result and posts one report comment.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L1-L30",
-          "version": "repo-lines-v1:sha256:ba068a0db106e773b387e0971a59b813779d0aaec766dc87cd8db7bd9da26791:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjNjOGU5NzIxYTc0MGU4YThmZWIwMmU1N2VkYTQ5NTE4YzEwZDYyOTNlZmIxYWRkYzQ3MGE4NzE1YTI4OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5YmY4YWIyNmRkNmI2ZDNiMTkwZGJiNjFkYzA0OTVlYTY2Y2M2MTExNmRjYjQzZDIzM2FiMTZhZWEyMGJiOGMifQ"
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
-          "resource": "repo://.github/workflows/app-check.yml#L60-L120",
-          "version": "repo-lines-v1:sha256:ff9d82a5444e7db308fa6b3ce33941073c80749d866831afcf2d6451a481cb49:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTc0ZmQyNTVjZTU2NzBiNDc4YWYwNDZjZDQzYzY3MzRmMjA2NTljZDExMjM4NWY3NTMzMDc1ODNiZmNkZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNGIwNzQyYTFhMGU0NWMwODkyZTRhY2NiMzdhMjBhZTk4MTlmODUxOWUxZTA5YTk0NTBiNTdmNzNhYzZiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YzMyNWJiZWM3MTZmYzgwMDNhNWQwZGZhZGQwNGI4NmM5Y2FkOWE5MTllY2RmMzViOGNhYjhhM2FmOTM2MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzY2QzNzc3NmU1NWUzMTk4NWEwZjJjNzUwOTVjYjBlNTdjYzZjZjU2MjVjOWM4OTY4YTI3OTE2MTIwNTg4ZjUifQ"
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
         }
       ]
     },
     {
       "id": "claim_5d38504d0daa43078d3dea91fa7566af",
-      "statement": "The single OpenWiki workflow, .github/workflows/openwiki.yml, runs on pushes to main that change plugins/**, app/**, openwiki/INSTRUCTIONS.md, or scripts/openwiki/**, and on manual dispatch; it runs in update mode, or init mode when openwiki/index.md is missing or init is chosen, commits the regenerated wiki to main, and deploys the visualizer export to GitHub Pages. The repository has no scheduled OpenWiki workflow.",
+      "statement": "The single OpenWiki workflow, .github/workflows/openwiki.yml, runs on every push to main (it has no path filter) and on manual dispatch. A push that changes any path outside openwiki/, or openwiki/INSTRUCTIONS.md, regenerates the wiki in update mode, or init mode when openwiki/index.md is missing or init is chosen by hand. Generation does not commit to main: it force-pushes branch openwiki/update and opens or updates a pull request into main, closing it when the wiki has no changes. A push that changes files under openwiki/ redeploys GitHub Pages from main. The repository has no scheduled OpenWiki workflow.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L1-L30",
-          "version": "repo-lines-v1:sha256:0d97031b894c95d511968821fe0f411d25899c8d1fa70aacdb2dad15430edcac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNmMwOGI4ZWEzNjM5ZDJlNTEyNGU3MDg2ZGE2M2Q0MzA0NzZiYjZmMDY3N2MyOTQ3NjAzZDU3NjY1MjAwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWZlMjRkYWYzNGQxYjVjZjgzZmNhYTNmNTZhYTRjMTA3YzA1ODAzOWM4NTdiY2I2ZDUxNmQ2MjE5NDdmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZmExMzU0ZTUwYTBlMjY5ZTBhZDMwNTQyYWMxZDFkMGFjMTJkZWU1OTA1ZDJlYmIyNjhkOTQyNTk4MDljOWIifQ"
-        },
-        {
-          "resource": "repo://.github/workflows/openwiki.yml#L60-L90",
-          "version": "repo-lines-v1:sha256:eef7ddcd7b5c1f5cf9125763de737e6b3a84d981792ff9cda8ec82f1c09c5b85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlM2Q0YWNlOTAyMDQ1NDc3M2E4OTNkYzFkMjg4NzJlNWE1OTY4YmJkMGQ4YWRiYzkxNWYyYzM4YjEwYzk5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNGIxOTdlOGRmNjIzZjUzNzgxYzUxNWZlOTdiYjcyYjA5OWQ4ZTQ1YzEzYjdmZTNlMWY0YWU5NzUxOGRkMTIifQ"
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
         }
       ]
     },
@@ -131,16 +127,16 @@
       "statement": "The security review, eval, and agent review scripts call Claude models and are budget-limited, so they need Claude Code or ANTHROPIC_API_KEY and cost money when run locally.",
       "evidence": [
         {
-          "resource": "repo://README.md#L122-L142",
-          "version": "repo-lines-v1:sha256:38af75b57aefbac893182a6d7173aba5284ced53b0bbd760b87b4a6f933af88f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2NlNjc3ZWIxYjk1MzExNzg3ZjkxNjE5NzIxNzBkOTJhODA3MjEzYTVmY2EzZjFlMDg5NjI0NTZlM2Y0ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDM3OGZhZjg0ZDNhMDEzOWE3NGI3ZjBmMjU5N2NmYjNkYmUyNzcyOWRmNjFhN2U4NzU0MzVjMzcxN2IzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNGRlMTkzNTI0MmNhYTI1ZjkwNDk0OGYyNGY2ZGNlMzY0NTllM2RiM2E4YWRlZjAyYTU0ZGMwNWMwMzY2NzEifQ"
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
         },
         {
-          "resource": "repo://scripts/agent-review.mjs#L1-L12",
-          "version": "repo-lines-v1:sha256:146e7b1016f20c71cd53ff6c6443ef42f855558a57d3678758db9c695baedbe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYWNiYWZiNzg3NGMzNDllMTRlYzg2NDk3YjIzZDJmOTU3ZTNlZDYxZmMzNWQ0ZDZmYWExNzM5MzAxYWQyYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMjZiYTM0N2Q4ZGQ1ZmQ5NTE5ZDhjNDYxYzAxN2RmYjEyYjBiMWFiYTRjZjAxNTk4YzBmYTYxOGZiMjBmNTYifQ"
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L1-L8",
-          "version": "repo-lines-v1:sha256:de1a43b4522d5abf46321db729d08fc4fc9be1d654e852ac69769f5afd9b20df:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNkM2RiNmJlNTJmNjBjOWYxMThjZDNhZTdhZmNmNDE0N2VlMGI5YzdlNjIzMmUyODllNTBiOWVkMDVlODZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I1OGNkZjFjYWEzYzE1ZjM1YzQ2OTczOGEwZmE4NDljMTU5YzBmNWI3MWEzODk2ZGY2MjEwNWI2OWM1ZGEzNSJ9"
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -174,21 +170,51 @@
     },
     {
       "id": "claim_8cd49864f04f4cd3a6390a749f021a38",
-      "statement": "Ticket hand-off files live in .plans/ in English under fixed names: <TICKET>.md for the plan, <TICKET>-review.md for the plan review and <TICKET>-impl-review.md for the implementation review; app-check is triggered by changes to .plans/ and detects top-level .plans/*.md files to run the plan and implementation reviews.",
+      "statement": "Ticket hand-off files live in .plans/ in English under fixed names: <TICKET>.md for the plan, <TICKET>-review.md for the plan review and <TICKET>-impl-review.md for the implementation review. app-check is triggered by changes under .plans/**, and its detect job flags top-level .plans/*.md files, which run the plan review; the implementation review is triggered by changes under app/.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L1-L60",
-          "version": "repo-lines-v1:sha256:cc0eabdb2f62b55fadf018fc608d8d0e2452fdaa52915fb81805cc401768cf11:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTc0ZmQyNTVjZTU2NzBiNDc4YWYwNDZjZDQzYzY3MzRmMjA2NTljZDExMjM4NWY3NTMzMDc1ODNiZmNkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZjE5MDE5ZWE0ZjI3NGZiZTgyMmI4ZDUxZmU1NDExNzMzMDdkOTA5ZjUzOTBmZTY2MGY4MGRmMTljNjYwOTcifQ"
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
-          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md#L1-L51",
-          "version": "repo-lines-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDljOTNhOWJkNmMwMjg5Y2E4N2JmMTIzNDQ4YmVkNDEyM2UzZDcxZDc5MmQ0ZWM3NzA1OTI2YzRiNmM2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_25fddd6972fc4c2eb7eeb9969d4a0778",
+      "statement": "The skill-check eval step is not gated by a label: it runs whenever detect found changed skills, no workflow reads or removes the run-eval label, and the eval outcome never affects gate.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_2904d2e021504294b558af8119d9049f",
+      "statement": "The app-build workflow runs on pull requests that change app/**, without secrets and with read-only permissions; it sets up .NET 10 and Node 22 and runs bash app/setup.sh all and bash app/check.sh all on ubuntu-latest, and it is the only workflow that builds pull request application code.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_6779e8e9f405423881b801aed25249a6",
+      "statement": "The toolkit-check workflow runs npm ci, npm run lint, and npm test on pull requests to main that change .github/workflows/**, scripts/**, test/**, or package*.json; it makes no model calls and uses no secrets.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

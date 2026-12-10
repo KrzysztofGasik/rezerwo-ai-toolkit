@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8eb4eb0a7feb9d5e3b7be01e98cee5c8540025fc3f6da4b3997ebcca3b3ee9fb",
+  "pageVersion": "sha256:e8baf5d140fa1b5b1fc1fd7b90e50fba087160c95e69067cb8856b07de427d8a",
   "claims": [
     {
       "id": "claim_f3d430632aec41be922e1afe7622ce8c",
-      "statement": "The skill-check workflow triggers on pull_request events opened, synchronize, reopened and labeled targeting main, with no path filter, so a PR that changes no skills still produces a gate result.",
+      "statement": "The skill-check workflow is triggered by pull_request_target for opened, synchronize and reopened events on pull requests targeting main, with a paths filter of **, !openwiki/** and openwiki/INSTRUCTIONS.md; a PR that changes no skills still produces a gate result, and a PR that touches only openwiki/ files other than openwiki/INSTRUCTIONS.md starts no run.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L5-L13",
-          "version": "repo-lines-v1:sha256:6311c08d068cb98e04dcec9651a28ff832c9ffb3382e593fbdc1ceb9edd9e579:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQyYTgyMjM1MzI5MDEwZDE2YmJiNTMzMDc2NjJkZjdlZDI3Nzk3ZWYwMzczNWZjMmRlNjA4ZDBiNjUzMTQ4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlMzM2ZmVjMDg4M2YwZTY4NGU5MmYwMjRjNDNiMWEzZmMyNWE0MjlkMGVlYWExNzBmMzI2ZjAxZTNjZTc0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwNTMxZDM0MjBmZTVkZTI2YmYyNGYzMjJjMzIwMzE1MjE2ZjcxNTBiNmY2MTA0MmZmYThmYTBjODk1NWY0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L7-L14",
+          "version": "repo-lines-v1:sha256:71bc0919ff16e8626451a1adb683192172d019a308f89d695789df89cc68c800:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMwZmQxY2U1M2M4MWY3NDg2NzU3ODcxNzM2ODY4MzhhMWYwYmNiZTUyNTlhNjQ4MDdlNGQwODk3YWUxNmUzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIxYWUwN2VmNjM3ZjFjZTQwYzM2ZTQ1ZDNmY2UxODgzODg3NGFlNjlmYTdmNzVmYmI0NzU0YzYxMDkwNzRiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyJ9"
         }
       ]
     },
     {
       "id": "claim_a96ff44c4e5a4a90bdcb1ea44e7c5905",
-      "statement": "Skill-check concurrency is grouped per PR number with cancel-in-progress true, so any new run event for the same PR, including a labeled event, cancels the run in progress, including an eval run.",
+      "statement": "Skill-check concurrency is grouped per PR number with cancel-in-progress true, so any new pull_request_target event for the same PR cancels the run in progress, including an eval run.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L17-L19",
+          "resource": "repo://.github/workflows/skill-check.yml#L18-L20",
           "version": "repo-lines-v1:sha256:3c9013983a4d049e839a6b338bf961bdd04ce0378f92ef4d02d7aff8c53d0e8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhZmUyNGRhZjM0ZDFiNWNmODNmY2FhM2Y1NmFhNGMxMDdjMDU4MDM5Yzg1N2JjYjZkNTE2ZDYyMTk0N2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y2NjhmYjMxMGJkNDNmZmI5ODY2NTVjOTQ4MDE5NWU2MWZjMWY2MWVmZjljZWQ4ZmIyNzQ1MzExYThiMTJkOCJ9"
         }
       ]
@@ -27,20 +27,32 @@
       "statement": "Skill-check sets top-level permissions to empty, grants read-only contents to detect, lint, security and eval, grants pull-requests and issues write only to report, and gives gate empty permissions.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L15-L15",
-          "version": "repo-lines-v1:sha256:5629f156f5635c371e73ac1c18f7804cd023259a1b3d04504725e220b4d8b026:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMzZTY1MGM2OWEyNGRiY2JmYzNmMzI0ODQ4NmIyN2U1YTllZjE3YjdjYTVjMzQ0ZWU1ZDk4ZWUyNTUyNmVjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiZjJiNDAxN2NmNThlOTYxYWZhMGQ3YjEwMTI5MGI4M2I2MTNmZjhjZmE3N2U3ZGUyNmNhZGM4YWQ5ZmVmNSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L104-L106",
+          "version": "repo-lines-v1:sha256:c9bf8ab26dd6b6d3b190dbb61dc0495ea66cc61116dcb43d233ab16aea20bb8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM0ZDliODI0YmYzMjUxM2MxMzE3YTcwNjRlZTNiZDg1YWMzNTYyMmUzZDEwMWQ4NWY5YzRlNTM3ZjM3MmFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZmNWMzMWUwOTU3MDJlYjdmMDZhM2Y5ZTNlOTdlYzQwYzE1MTkyNjBjMDM2MWM5YTZlZmNjY2IyMzY1YjVhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhMjgxYmYwOGVmN2U5ODk4ZjYwNTNjYjg4OTFkODIwNGJmODQyM2ZkMzVkODk2NDUxN2EwNzg0NWRmODI1NyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L193-L196",
-          "version": "repo-lines-v1:sha256:dd841135f0eab51ec727ed3c8c712bca6a32a592028017925ca029bf0eed09bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUxNzc0NmZiNWM1YTdiZWUxZWY3ODA3MzYyMzYwODFkNDk2OTczMWY0Mzc5NGZjYTdlMjU2ZjViZWY0ZDI2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk4YzU4NWYxMTkzYWEyM2JmMjRlNmMzODNhYjE1ZjRhNjk4MDFmYzRhMGE4MzhiYjhiNjBmN2Q2NDM3Yzg0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk2YjNlMGMxZWUyNmJiYTIyMmI4ZjI3YmU1OTlkNjc0MDk0MTljM2FkM2MwZjQ1MzkzMjdmMTUxODc4YzcxOSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L148-L150",
+          "version": "repo-lines-v1:sha256:c9bf8ab26dd6b6d3b190dbb61dc0495ea66cc61116dcb43d233ab16aea20bb8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM0ZDliODI0YmYzMjUxM2MxMzE3YTcwNjRlZTNiZDg1YWMzNTYyMmUzZDEwMWQ4NWY5YzRlNTM3ZjM3MmFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVjYzMwNDQzN2MzZmI2MjMzM2I5YzFiMWRjNzRjYmQxODdiZDcyMGIzYjE2ZGJhY2U0NGQ4ZDIzNDM5OGNlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhMjgxYmYwOGVmN2U5ODk4ZjYwNTNjYjg4OTFkODIwNGJmODQyM2ZkMzVkODk2NDUxN2EwNzg0NWRmODI1NyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L246-L246",
-          "version": "repo-lines-v1:sha256:b29725731bf45f08e79517f96f387c7290e50b82e29fb504f3beafc77d38022a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NzI1NzMxYmY0NWYwOGU3OTUxN2Y5NmYzODdjNzI5MGU1MGI4MmUyOWZiNTA0ZjNiZWFmYzc3ZDM4MDIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NzI1NzMxYmY0NWYwOGU3OTUxN2Y5NmYzODdjNzI5MGU1MGI4MmUyOWZiNTA0ZjNiZWFmYzc3ZDM4MDIyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYxY2NlMzlkZGQzNTIzYzM1NmMyMGZlOTljYTc0YThhMGU5YjMwNzM4YTJhYjJkM2M5M2Y0ZDg4NzBmMzBiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjMTcxZDQ1M2E2OTJjMDdlNzYzYmU3ZjVjNTllZTc3MjhhNWQzNTA5Mjg2ZTQwMGMwNjAyNzIzNzYwMDJhYSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L16-L16",
+          "version": "repo-lines-v1:sha256:5629f156f5635c371e73ac1c18f7804cd023259a1b3d04504725e220b4d8b026:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVhNzI0ZjAyMmM4NzNjZTNlMDIwMjNkYTVkNDRjNjU2NjI3ZWE2ZDk3OWZlYWQ5OWZhMDRmZjk1MDRiOGJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNiZjJiNDAxN2NmNThlOTYxYWZhMGQ3YjEwMTI5MGI4M2I2MTNmZjhjZmE3N2U3ZGUyNmNhZGM4YWQ5ZmVmNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L30-L32",
-          "version": "repo-lines-v1:sha256:1366d8af00ce7088ee7017381489e72b38842ad2fe7c0c48b2ad28ceadba1a1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIyZTViNzliMmE1ZTIxMDViYTc1ZDZkOWZjZWVjMGU0MDc5ZmE3ZTlmY2U5NzJhYjNjMzE0ZTFkNTUwY2I1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JkODE2YjJhN2ZiYzIyOWQyZDMwZWRhMDU5ZGMwYmY0NzhiZjZjYmY5MWFlMDVjZTU2OTRkYTAxZjYyZWI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQxMTRjZDg5YTNjMjlmYWUwNThhZmMzMDcwODdlOWU5ZmM1ZWQ0M2ZkMDhmMzM1MTQ4ZTUxMzUyZjMwM2M5MiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L208-L212",
+          "version": "repo-lines-v1:sha256:0c422d0172449c549bf3a2c39adce2adb82d14d01ede63636776dc452a36de9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWZkMDc5ZWVhZjVlYmE2MGQ0MDAxMWQwODI3NWUwNzk4NzE0YzhkYzE5MTZiOThkMWZkMjlhMjY0MzU0YTJlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBjZTRlZmY3N2EzZWE0ZDUzMzE1Y2I0NWUxYzIzZGI1Y2IxMmMyMTgyMjc4ZGYwNjdkMTIzZjEwMmQzNDNiMCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L265-L265",
+          "version": "repo-lines-v1:sha256:b29725731bf45f08e79517f96f387c7290e50b82e29fb504f3beafc77d38022a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NzI1NzMxYmY0NWYwOGU3OTUxN2Y5NmYzODdjNzI5MGU1MGI4MmUyOWZiNTA0ZjNiZWFmYzc3ZDM4MDIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI5NzI1NzMxYmY0NWYwOGU3OTUxN2Y5NmYzODdjNzI5MGU1MGI4MmUyOWZiNTA0ZjNiZWFmYzc3ZDM4MDIyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU2ZTUyNDNlMzY4OGQ1ZTExODYxMWVjYzhlNzY5YTcyYzAyYzExNzM5MDFmZmExYTA4Mjg1MmZiNWViMDY2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjMTcxZDQ1M2E2OTJjMDdlNzYzYmU3ZjVjNTllZTc3MjhhNWQzNTA5Mjg2ZTQwMGMwNjAyNzIzNzYwMDJhYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L33-L35",
+          "version": "repo-lines-v1:sha256:c9bf8ab26dd6b6d3b190dbb61dc0495ea66cc61116dcb43d233ab16aea20bb8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM0ZDliODI0YmYzMjUxM2MxMzE3YTcwNjRlZTNiZDg1YWMzNTYyMmUzZDEwMWQ4NWY5YzRlNTM3ZjM3MmFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNhYWEzYTkwNmYzMDRlMTFjY2M3NzE0N2YwNmMwZTc0Mjc4ZjNkNTk0M2I3ZDE5MzM4OWJjYzliMTg4OTk0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAxZTRiZjU4NmY1OGQzOWU0ODU2ODAyZTI3MmVhYmNjYmQ1ZTk4MTg2NDQ3OTU0NzJjYzZkY2YyZmI5MGY4YyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L66-L68",
+          "version": "repo-lines-v1:sha256:c9bf8ab26dd6b6d3b190dbb61dc0495ea66cc61116dcb43d233ab16aea20bb8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxNzRmZDI1NWNlNTY3MGI0NzhhZjA0NmNkNDNjNjczNGYyMDY1OWNkMTEyMzg1Zjc1MzMwNzU4M2JmY2RlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM0ZDliODI0YmYzMjUxM2MxMzE3YTcwNjRlZTNiZDg1YWMzNTYyMmUzZDEwMWQ4NWY5YzRlNTM3ZjM3MmFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM4YzhjN2NkZjdiYTYyYmE1ZDU4NTIyMDY3ZjIxMDE2MTQ3NzMwZDQyZGM2MjAzYWE5MzIzZDJmNWQxYmYwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhMjgxYmYwOGVmN2U5ODk4ZjYwNTNjYjg4OTFkODIwNGJmODQyM2ZkMzVkODk2NDUxN2EwNzg0NWRmODI1NyJ9"
         }
       ]
     },
@@ -49,28 +61,28 @@
       "statement": "Skill-check job timeouts are detect 5 minutes, lint 5, security 10, eval 30, report 5 and gate 2 minutes.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L105-L105",
-          "version": "repo-lines-v1:sha256:da64c4366a6f7d4a3671c7193407290830e6121c3761a5a7a40545448e0e2883:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE2NGM0MzY2YTZmN2Q0YTM2NzFjNzE5MzQwNzI5MDgzMGU2MTIxYzM3NjFhNWE3YTQwNTQ1NDQ4ZTBlMjg4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE2NGM0MzY2YTZmN2Q0YTM2NzFjNzE5MzQwNzI5MDgzMGU2MTIxYzM3NjFhNWE3YTQwNTQ1NDQ4ZTBlMjg4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgzZjJjZTUyYjEyMTU3YmMzNjE2YWYxZThiOTAwZmUwZTBhN2MwMWJjOGQ1MWRmYmM1NjhhZjgxMWIwY2M0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyZTIzOTMzYjhhNjA0M2Y4NWMwYWQwZmQ5ZWQyNjk4MTUzMmM4NzcwNjRhNGFiMjA0ZjE3OTU3YWMyOWNjMiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L103-L103",
+          "version": "repo-lines-v1:sha256:da64c4366a6f7d4a3671c7193407290830e6121c3761a5a7a40545448e0e2883:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE2NGM0MzY2YTZmN2Q0YTM2NzFjNzE5MzQwNzI5MDgzMGU2MTIxYzM3NjFhNWE3YTQwNTQ1NDQ4ZTBlMjg4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE2NGM0MzY2YTZmN2Q0YTM2NzFjNzE5MzQwNzI5MDgzMGU2MTIxYzM3NjFhNWE3YTQwNTQ1NDQ4ZTBlMjg4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlNWUxYTA2MDE1MTIxYzhhMzNjYzU2ZWIzOTM3MzYzMzMzZTAwYjkyNmVkOTBmZGU3MDhiZGYwMWRlOTNlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L144-L144",
-          "version": "repo-lines-v1:sha256:31f4ff5fdff8008254a89e7c395f1a456900b07e47d0169321455a35bd963055:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFmNGZmNWZkZmY4MDA4MjU0YTg5ZTdjMzk1ZjFhNDU2OTAwYjA3ZTQ3ZDAxNjkzMjE0NTVhMzViZDk2MzA1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFmNGZmNWZkZmY4MDA4MjU0YTg5ZTdjMzk1ZjFhNDU2OTAwYjA3ZTQ3ZDAxNjkzMjE0NTVhMzViZDk2MzA1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIzMGEzMjE1ZDNmYjcwOTcyNGE3ODU5ZGNmMTg4YjllNTAyN2Y2MWJiOWRmYzJiN2RlOTFiNDk1YTA2ZGEwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyZTIzOTMzYjhhNjA0M2Y4NWMwYWQwZmQ5ZWQyNjk4MTUzMmM4NzcwNjRhNGFiMjA0ZjE3OTU3YWMyOWNjMiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L147-L147",
+          "version": "repo-lines-v1:sha256:31f4ff5fdff8008254a89e7c395f1a456900b07e47d0169321455a35bd963055:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFmNGZmNWZkZmY4MDA4MjU0YTg5ZTdjMzk1ZjFhNDU2OTAwYjA3ZTQ3ZDAxNjkzMjE0NTVhMzViZDk2MzA1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFmNGZmNWZkZmY4MDA4MjU0YTg5ZTdjMzk1ZjFhNDU2OTAwYjA3ZTQ3ZDAxNjkzMjE0NTVhMzViZDk2MzA1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzlmYTc5OGM1NmUxYzE3MTYyYTM4N2I3YmViZDY1YTgxZTQ1NDFjZjBmNjAzODA4ZDE2MTlmMWEwNmZmN2I4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L192-L192",
-          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUwNzgyNjlmYzViM2U5MWU0ZmEyNzhhZDIxYTgyMmFiM2JkY2U5NzQzMTQ3ODQ3YzU1YTE0YzAxMTFlYjVkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZhMjVlMWZkNDU0NmE0ODZkM2E3MTMxZTU5ODU1M2QyMGFlZWVmYWJmZTJhMzMyYmM3N2EyY2NlYmY4YWYyYiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L207-L207",
+          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI3YWQ5ZjgxYjRkOWU3ZjcxZmMxZmFkYjE5OWFjMjFhM2M0Y2FhOTg2YmQ5ZjM1NmI5NWQwMWE2Y2NlMjBmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZhMjVlMWZkNDU0NmE0ODZkM2E3MTMxZTU5ODU1M2QyMGFlZWVmYWJmZTJhMzMyYmM3N2EyY2NlYmY4YWYyYiJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L245-L245",
-          "version": "repo-lines-v1:sha256:dd7aa6213417cd25a9baa9bb5ef44d6c0c5d8101158f798730e8951c4e0f58d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3YWE2MjEzNDE3Y2QyNWE5YmFhOWJiNWVmNDRkNmMwYzVkODEwMTE1OGY3OTg3MzBlODk1MWM0ZTBmNThkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3YWE2MjEzNDE3Y2QyNWE5YmFhOWJiNWVmNDRkNmMwYzVkODEwMTE1OGY3OTg3MzBlODk1MWM0ZTBmNThkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdiODZlMzA5MGE3NTQ4NzBhMTgwMGNjY2IxNjQ0NTQwOTc4YjNlNzFkNGQ0ZjBjZmJlODAxYmM2YzQzZWRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE1ZDgzNTFkNGIzZTVlZDhiNGZhNTM4MmY0MjE5ODcxMjllNmJlMmE3YjRjYTkxN2E5NzczNzlmYzQ0NzI2MyJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L264-L264",
+          "version": "repo-lines-v1:sha256:dd7aa6213417cd25a9baa9bb5ef44d6c0c5d8101158f798730e8951c4e0f58d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3YWE2MjEzNDE3Y2QyNWE5YmFhOWJiNWVmNDRkNmMwYzVkODEwMTE1OGY3OTg3MzBlODk1MWM0ZTBmNThkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ3YWE2MjEzNDE3Y2QyNWE5YmFhOWJiNWVmNDRkNmMwYzVkODEwMTE1OGY3OTg3MzBlODk1MWM0ZTBmNThkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBjMzBjN2FmZDcxYWE5YjVmNmRlMzMwNjc2OTc0NDZiODQ0YjhkMzg5MzM0NWZhNzBiODJhNDhjMzNlOWJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE1ZDgzNTFkNGIzZTVlZDhiNGZhNTM4MmY0MjE5ODcxMjllNmJlMmE3YjRjYTkxN2E5NzczNzlmYzQ0NzI2MyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L30-L30",
-          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JkODE2YjJhN2ZiYzIyOWQyZDMwZWRhMDU5ZGMwYmY0NzhiZjZjYmY5MWFlMDVjZTU2OTRkYTAxZjYyZWI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L32-L32",
+          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE2YmI0ZWVmZDYyYzE5Y2FjZDhjMDYzY2ZjMzkyMjcwYTVhOWU5ZGRjYjkzNWEzYmJiZmI5YjM0MDgzMmRjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L71-L71",
-          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMzY2YxZjBlMDAwODEwYTY0ZDQwOTk1MWFjM2VkNGE0ZmMyOGViODk4OGRjYjA1MmFjODUzOTM1ZWEwODJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyZTIzOTMzYjhhNjA0M2Y4NWMwYWQwZmQ5ZWQyNjk4MTUzMmM4NzcwNjRhNGFiMjA0ZjE3OTU3YWMyOWNjMiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L65-L65",
+          "version": "repo-lines-v1:sha256:8923c8e9721a740e8a8feb02e57eda49518c10d6293efb1addc470a8715a288b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyM2M4ZTk3MjFhNzQwZThhOGZlYjAyZTU3ZWRhNDk1MThjMTBkNjI5M2VmYjFhZGRjNDcwYTg3MTVhMjg4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMzY2YxZjBlMDAwODEwYTY0ZDQwOTk1MWFjM2VkNGE0ZmMyOGViODk4OGRjYjA1MmFjODUzOTM1ZWEwODJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyJ9"
         }
       ]
     },
@@ -79,24 +91,24 @@
       "statement": "The skill-check job graph is detect feeding lint, lint and detect feeding security, security feeding eval, all four feeding report under always(), and detect, lint and security feeding gate under always(); eval is not a dependency of gate.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L102-L103",
-          "version": "repo-lines-v1:sha256:f9bab46f143fff8c4865fa0c1cb7cc60740e7384da92956645d3757496893337:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4YzkzYmJmNDg5ZTg2ZjI1MGQ5OTBlMzhhZWI0YmJhNTdmMDJhM2QyYmMwY2JiNzhlN2UyZmZmODNkMWFiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdlN2U5NjM1MjliNjQ1ZDVlMzJkYjUyYzk3NzYyMTljM2VkYjBlMWZjYzEyOTc0MjFjOGNhYjA3MTdhYWU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhYjg3ZTBjNWFiNzI1MTVjYzIxNWFhZDVmOWM5NGQ3NWNmMjQ4ODgzOTBjZGJhMTE3OTliNmE3MmJjMDQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L100-L101",
+          "version": "repo-lines-v1:sha256:93557352fd78a3908ca48aae12143acab8d719aceca1105dfbfca52170d7bcd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4YzkzYmJmNDg5ZTg2ZjI1MGQ5OTBlMzhhZWI0YmJhNTdmMDJhM2QyYmMwY2JiNzhlN2UyZmZmODNkMWFiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhYjg3ZTBjNWFiNzI1MTVjYzIxNWFhZDVmOWM5NGQ3NWNmMjQ4ODgzOTBjZGJhMTE3OTliNmE3MmJjMDQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L141-L142",
-          "version": "repo-lines-v1:sha256:4a7f7af04121dd333fe61124708684a654ffcdba64866de1354521dda36bfccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhM2Y5ZDNkMmI5YzM1MmYyNTliNDJhODZiMTkxNDIwYzQyODA3NTc3ZWRmYzA5ZWQzOTNmMGUyZDdlYTI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L144-L145",
+          "version": "repo-lines-v1:sha256:d98a6feae1ca0f85d9c83c2a3185b2eddff0265d8f1e1a6cb6dc54e55eadad81:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L189-L190",
-          "version": "repo-lines-v1:sha256:e5f81eb8fe4666f2784c46091ebfef5e5a20fbd0bb87c6b349fb25ea81c374ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJjZDFkMzMzOTgwZDNkODEzYzE3OTI2MWI4ZTMyYzViYmU2NmJjY2I0YjU3N2IxZDJjNjZjYTZjOGQ4OWE2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L204-L205",
+          "version": "repo-lines-v1:sha256:52a24b3a77f3925660ad4dd0eefa7a14a6f8eb3ba3331b33867ab0e2117bf820:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L242-L243",
-          "version": "repo-lines-v1:sha256:a9def1bd97ffac1ff444600d72f45c18a7959c78a052eda1e8471f26a727e3ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEwMWE0NzRhNGVmM2U3MmFmZWJlZTg1MDcxMDU5M2JiOGY4NGVhMWU3NzhhODVkMjdlY2ZkNDNkZjVhZDhmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y3Mzc3YjQ5ZGY0ZDFiM2QzYzYxMTYxNDA3MGI5YWM4ZGRiNDlhM2MyNmNkMTUyOWUwZmNkZTc3NGM5MzhkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyZDkzMmM5ZjRlZDJlNGQzNDlkMTQxMGEyZjhmYWU0NGY2YzQ2MjhhNjM4YmZkMzI2NTZlZWY2MmI0YjMyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzVlYzJkY2FiOTVmY2ZkY2UxZmVkYThiOTk0MTFiNzFlNDA4NjgxOWVjOGQyOGEwYjg5NTEyYzU3OTJlOWU2YiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L261-L262",
+          "version": "repo-lines-v1:sha256:3dabde39e3d8bab585d9232a43f89f28a56ec3aa9c8aeab55da64c3d6c24d489:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEwMWE0NzRhNGVmM2U3MmFmZWJlZTg1MDcxMDU5M2JiOGY4NGVhMWU3NzhhODVkMjdlY2ZkNDNkZjVhZDhmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiYWJiZjY5YjQ3MTQ1ZTA0OGM0Yjk3YjBjZmViMTBjYTZjMTQ2OTAwNzA0YmQ2NGIxYmIzMmUxMGE4OTlhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNhYmIyZDEyYjEwZmE1ZTQwMmIwYWNlMTIyYTcyMGU3YzRiMjExOTA3NmM2MzQzYTY1OWNjOTQ2YThhNTA2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzVlYzJkY2FiOTVmY2ZkY2UxZmVkYThiOTk0MTFiNzFlNDA4NjgxOWVjOGQyOGEwYjg5NTEyYzU3OTJlOWU2YiJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L68-L69",
-          "version": "repo-lines-v1:sha256:483d57fac4e9dd2fbafc8426e453943bfea43747dda671a60f1eae54229d5e78:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY1ZmViM2VmN2M2NzFkNTY4NzhlOTUwNDZkMTgwOGM4NjFhYmI4MjY4YmRmNjM0OTFmMTc4YmEwY2RkMjMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5N2Y2OWViOWY2NDk5NWFmNTI1OGE1NjlkZjUxMDkwZThhOTkxNWQ2ZmNiZGQxNTZiMTliMWNiYTBjZTVjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L62-L63",
+          "version": "repo-lines-v1:sha256:483d57fac4e9dd2fbafc8426e453943bfea43747dda671a60f1eae54229d5e78:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY1ZmViM2VmN2M2NzFkNTY4NzhlOTUwNDZkMTgwOGM4NjFhYmI4MjY4YmRmNjM0OTFmMTc4YmEwY2RkMjMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM5NWRhY2JmYmU1NWYzNThkZjExNjYwYTgzOGUzOTRlZWI1NDBhODkzMDMwM2EwNTlkZmJjNzk5NTMwMmFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
         }
       ]
     },
@@ -106,15 +118,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml#L1-L3",
-          "version": "repo-lines-v1:sha256:a948ec29d6c7570ca5780888e483bc00912ad1c6e4f9b09bc60b17ba68d0b929:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBhYzY2NTI3Mzc1MjQxNjdjYmVhMjg3MjI1MjZjZGQ3ODg1OGUyYTI3NzgxNjdmMTg3NGZlMThiNDE2YmE5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE3OTk4ZWY4ODAzZGM2MmM5OTQ5MTdmM2JlYWFhMTBkNTYxYWY4ZjU2OWZlNDgyMzFiMWYzMWY3ZjVmMWNhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJlMmRkMTY3NzM3MjgyMTJiZjYyM2ZjYzcyZGQxNDY2ZjNkMzUxN2IyYmVmODYzZmQ3NWVlYzlkOWIxZjU1YyJ9"
+          "version": "repo-lines-v1:sha256:eab9e03c0c9a86a7d97fe6e0a9a9c81c5c016ef69404e95770b6903a405445a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwN2IzNGU3NjA3ZTY0NTFiYzYxZDM5ZjgwNWNhZDcxMTI2ZmY4YjBiMGMwOGI2NWM3ZjlmOWFkMGU4ZjkxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI1NTVmYjk4ZjE4ZjE2MjEwM2U2YjcwNmVjM2E5MjZiMDNiMTUwYmM0ZGVjZjEzNDIyNDYyNzVlNDY0NmI4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjIxYWUwN2VmNjM3ZjFjZTQwYzM2ZTQ1ZDNmY2UxODgzODg3NGFlNjlmYTdmNzVmYmI0NzU0YzYxMDkwNzRiMSJ9"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml#L39-L51",
-          "version": "repo-lines-v1:sha256:267857c78666d9b95ed2106aa4a5fa80dfd2ec1bdfc04a9afaaaf5b194f12687:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjZjYjIzNmE4MTIzMjgwN2JjYjUyNzMwN2FkZDQwOGNmZTg0NDhkNzVkM2U4NzQyMGJjZWQwNzlhMmY1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMTZlMWMxOWM4MjYxOTJlZTMxYzU2MzM0OTBiMmM5OTA0YmFmOGRhY2EwN2E2NzkzYmRkZTFhOTU3N2MyYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYzg2NzAxM2EyNWYwY2RkYjljMjIyN2NiOWUzMmQzMjIwZTMwNGFjMGVhZmIyOTgzMzc2MmEyOTNiOWQwYjUifQ"
+          "version": "repo-lines-v1:sha256:1d713cb4292a38f9a8c6917f35dc7f8e627b6940e3169c38cbf47c5418f26d6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjZjYjIzNmE4MTIzMjgwN2JjYjUyNzMwN2FkZDQwOGNmZTg0NDhkNzVkM2U4NzQyMGJjZWQwNzlhMmY1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YzU2ZDk0NjIwN2ZjMzA3ZmU5YzhlMWQ2NTU0NzExNjQzNzQzN2NhZmI4MzljMzk0MDE5OGM1NWRhMmExODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMWU0YmY1ODZmNThkMzllNDg1NjgwMmUyNzJlYWJjY2JkNWU5ODE4NjQ0Nzk1NDcyY2M2ZGNmMmZiOTBmOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmODgwMDMxNmVmYjYwMjg2YWFhODllYjQwZWVhYWI2ZWM0ZGRkMzFhYmEwNTM3YzdmYTU0YTAxZjQ4Y2MxMDAifQ"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L57-L57",
-          "version": "repo-lines-v1:sha256:5f039b53923ce9eb91a8928dc64f1f8ec70a17c5905ed43f1ac514f90a6d26b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMxMTE0MmNkOTliOTU4OWYwYjA5NDZhMTBkZmU3OWQ3NDEwZGM4ZWE5ZGIxMDAyMjA1M2YwZjc1YmIxMjBjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTEyNDE2Y2Q5N2VlMGU2ZmFmMTFmMTI2MTllMmIzZWE0OTBlYzQ3NzcyNDMxYTQzMmMyMGYzMWU5NTgyOTUzNiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L59-L59",
+          "version": "repo-lines-v1:sha256:5f039b53923ce9eb91a8928dc64f1f8ec70a17c5905ed43f1ac514f90a6d26b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJlOGI5MGU5YmU5MjZjOTVhYjU4MjI0YzAwMjk4ZDNjMGUwN2M0ZTVlMWZhNjBlZTRhZTYwMjZjNWEwZjA1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
         }
       ]
     },
@@ -123,8 +135,8 @@
       "statement": "The detect job computes the changed skills by running changed-skills.mjs from the trusted checkout against the PR checkout, diffing base...head and keeping only plugins/<plugin>/skills/<skill> directories that still exist at head, including directories that lack SKILL.md so lint can block them.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L55-L57",
-          "version": "repo-lines-v1:sha256:64c5221bdceb1c9e7cc3ed9177e402ad5abc199a033c1dd2e511a699268d2609:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzOGY3NWY4OTFkMTdkODdiY2JjZDlmYWVmYjNkYzZiZDhjMWI5Nzg5ODhhMWYzMDZiNzkwNTIzOGViZTkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRjODY3MDEzYTI1ZjBjZGRiOWMyMjI3Y2I5ZTMyZDMyMjBlMzA0YWMwZWFmYjI5ODMzNzYyYTI5M2I5ZDBiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTEyNDE2Y2Q5N2VlMGU2ZmFmMTFmMTI2MTllMmIzZWE0OTBlYzQ3NzcyNDMxYTQzMmMyMGYzMWU5NTgyOTUzNiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L57-L59",
+          "version": "repo-lines-v1:sha256:64c5221bdceb1c9e7cc3ed9177e402ad5abc199a033c1dd2e511a699268d2609:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzOGY3NWY4OTFkMTdkODdiY2JjZDlmYWVmYjNkYzZiZDhjMWI5Nzg5ODhhMWYzMDZiNzkwNTIzOGViZTkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
         },
         {
           "resource": "repo://scripts/changed-skills.mjs#L18-L27",
@@ -134,11 +146,15 @@
     },
     {
       "id": "claim_50de2ad747f94033a67b01ccc5970381",
-      "statement": "changed-skills.mjs rejects any skill path whose name contains characters other than lowercase letters, digits and hyphens by exiting with code 1, which makes the detect job fail and causes gate to fail.",
+      "statement": "changed-skills.mjs rejects any skill path whose name contains characters other than lowercase letters, digits and hyphens by exiting with code 1; detect then fails, so gate fails and the lint, security, eval and report jobs are skipped.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L239-L252",
-          "version": "repo-lines-v1:sha256:98d6a329f1fc3d53c14892cd0e075e06328cc47bac3205d291751c22c0bc4245:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNjIwNGVhYjI4YTQ1ZDExMWRlZDg0NDhhN2U0MjU0Y2Y0NmJjY2I1NjI4ZjJjZjIwZWZiOWQ4NTk3M2JjZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZDM5YmYwYmY5ZDg2YzI3YTE1YjkwNTBiY2Q2YTFmNjJmZTkzMjc1ZDM5ZjdlZDNlM2MyZWU0OThmYTczYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNTA1ZDExNDljYzdlZjg1ZjA0MTFhMzhhNzI2OTlkMTNhMjVmYmVhZjg4NzliYWVjNmM0MmQ1MjcwYWUyZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYTBkMDhhODEwZTY5M2Q5ZmI0NWY1NTc4YTFlYzc4MjQxZDNhY2ExNjRhMTBjYWNkODRmM2FiOGE2M2E2ZmYifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L267-L279",
+          "version": "repo-lines-v1:sha256:07828441705ed69b89ed85d59d369163b51a922f0becaae80787f50e1ae459e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjY2M2RjMjA2Mjk0NTcxNGQyM2I5ZThlODg3OWM3OWY1ZTg3Y2UwZjU4OTJkOGY4ZjUzZWZhYzM5NjMwYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOWE0ZDE3NDFmNTgzY2Y5YzY4M2VmOTkxYzM3ZDVhMTUxMjM2ZTIxYmU2Zjk4NDNhNjMzNjc3ZDVmN2Q2NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L57-L59",
+          "version": "repo-lines-v1:sha256:64c5221bdceb1c9e7cc3ed9177e402ad5abc199a033c1dd2e511a699268d2609:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzOGY3NWY4OTFkMTdkODdiY2JjZDlmYWVmYjNkYzZiZDhjMWI5Nzg5ODhhMWYzMDZiNzkwNTIzOGViZTkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
         },
         {
           "resource": "repo://scripts/changed-skills.mjs#L29-L34",
@@ -148,25 +164,41 @@
     },
     {
       "id": "claim_bb9743bf33ab49109afb6cc08903e639",
-      "statement": "The detect job exposes skills, count, same_repo and run_eval outputs, where same_repo is true when the PR head repository equals the base repository and run_eval is true when the PR has the run-eval label; later jobs gate on count being nonzero, same_repo and run_eval.",
+      "statement": "The detect job exposes skills and count outputs, where count is the number of changed skills; lint, security, eval and report gate on count being nonzero, and no job reads same_repo or run_eval outputs.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L33-L37",
-          "version": "repo-lines-v1:sha256:57509f97877af1e022634b73583eee1d4310693acefa307ab6ee9ce6b0f564de:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM0ZDliODI0YmYzMjUxM2MxMzE3YTcwNjRlZTNiZDg1YWMzNTYyMmUzZDEwMWQ4NWY5YzRlNTM3ZjM3MmFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRjZGQ1ZDJhNWM4M2U1ZTc1MjI2NDdhYTE4ZjA3MTNjNGVhNzFiNGY5NTg5ODE3YzFmNmZjNDc3ZmZiMGFkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM2NmQ4YWYwMGNlNzA4OGVlNzAxNzM4MTQ4OWU3MmIzODg0MmFkMmZlN2MwYzQ4YjJhZDI4Y2VhZGJhMWExYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzYTM4OGIyNmMzYzI2OTAyZWUzNjc5MzJjYTRiYmFiOWZiNjMxMjI2MjZkZTg1OTljNGE1ZGY4NTk1ODdjNSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L100-L101",
+          "version": "repo-lines-v1:sha256:93557352fd78a3908ca48aae12143acab8d719aceca1105dfbfca52170d7bcd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4YzkzYmJmNDg5ZTg2ZjI1MGQ5OTBlMzhhZWI0YmJhNTdmMDJhM2QyYmMwY2JiNzhlN2UyZmZmODNkMWFiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhYjg3ZTBjNWFiNzI1MTVjYzIxNWFhZDVmOWM5NGQ3NWNmMjQ4ODgzOTBjZGJhMTE3OTliNmE3MmJjMDQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L58-L65",
-          "version": "repo-lines-v1:sha256:689315e147c0c00c36adf8c6ce96a168ebeb8a58c44ee57aeb02871291a9c651:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI3YmQ2ODg4MzY4NTRhZDNmZmNkYTM0YWNjNzVhYTM3MmNiMmQ1NDFlY2QzNDdjODRjM2Q3MDUzODNjMGYzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIwNjJkYmI0NGViMGZkMDg4OGVkMDc0NTQ3MzAyYjdhNjUxM2Y2MDhlODE1MTFlNTc2Yzc4NTJiYTYwZDBmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRjNTIyMWJkY2ViMWM5ZTdjYzNlZDkxNzdlNDAyYWQ1YWJjMTk5YTAzM2MxZGQyZTUxMWE2OTkyNjhkMjYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L144-L145",
+          "version": "repo-lines-v1:sha256:d98a6feae1ca0f85d9c83c2a3185b2eddff0265d8f1e1a6cb6dc54e55eadad81:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L204-L205",
+          "version": "repo-lines-v1:sha256:52a24b3a77f3925660ad4dd0eefa7a14a6f8eb3ba3331b33867ab0e2117bf820:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L36-L38",
+          "version": "repo-lines-v1:sha256:d01e4bf586f58d39e4856802e272eabccbd5e9818644795472cc6dcf2fb90f8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZkYzk1YmM3MzU4YmEyMjRiNjVjNzZiOGNiY2RmNDViZmQ5YzU4NTI3NmFjYTVkOWU4ODRkMzdlNDFiNGNkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzliZjhhYjI2ZGQ2YjZkM2IxOTBkYmI2MWRjMDQ5NWVhNjZjYzYxMTE2ZGNiNDNkMjMzYWIxNmFlYTIwYmI4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdiZTg0MWM3NTZlY2IzNTc1ODY4ODdhN2NlNThhZDQ0M2E0NTIzMGRjOWY1ZjY5YzllM2RhN2E2MjY3YTQ1NyJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L62-L63",
+          "version": "repo-lines-v1:sha256:483d57fac4e9dd2fbafc8426e453943bfea43747dda671a60f1eae54229d5e78:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY1ZmViM2VmN2M2NzFkNTY4NzhlOTUwNDZkMTgwOGM4NjFhYmI4MjY4YmRmNjM0OTFmMTc4YmEwY2RkMjMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM5NWRhY2JmYmU1NWYzNThkZjExNjYwYTgzOGUzOTRlZWI1NDBhODkzMDMwM2EwNTlkZmJjNzk5NTMwMmFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
         }
       ]
     },
     {
       "id": "claim_1bb92ad57fe049feb2b18a28c932c376",
-      "statement": "The lint job runs only when count is nonzero and does not require same_repo, so it also runs for fork PRs; it runs lint-skill.mjs on each changed skill and uploads the lint artifact with if always.",
+      "statement": "The lint job runs only when count is nonzero and has no same-repository condition, so it also runs for fork PRs; it runs lint-skill.mjs on each changed skill and uploads the lint artifact with if always.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L67-L97",
-          "version": "repo-lines-v1:sha256:30707c19dd1811de5e6dd6306745a546f5ef0370d1553a109bf1eff0f4170720:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmI3Mjc3ZmRkMjBkMmY4NDY2ZmM3M2I1ZTQyNzA0Nzg5YjA5OTkxNjYyODlkY2IxOTM1YzAwNDg1MTZlZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTlhMWVlZDQxNWMxNzVhNTE5NjNhODgzODJhMjJkZDdkZGY4MDQzOTc4ZDc3N2I1Yzc4ZWQ5ZjI1YzhiMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiODU2MzVjMjhmNzJhN2IyZGJjMDYwNDRlMzczYzBjNzA4NWJjMWI5NjlkYjJhNzg3ODUwNDYyMGFiMDcxYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMzEyNGEyYWEyOTQxMDA1YWMzMTBmMTllMDhhMmFhNTZkMGRlMDBlNjcwOGIyMzkzYWJjMzJiZmY5ZjEzMmYifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L61-L63",
+          "version": "repo-lines-v1:sha256:4e619240407f7b2a192d1df6e0cfb3071e67bbcc6d10d3a0c7e35d1621752480:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhmYjcyNzdmZGQyMGQyZjg0NjZmYzczYjVlNDI3MDQ3ODliMDk5OTE2NjI4OWRjYjE5MzVjMDA0ODUxNmVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE1MTgwNWQ0YTFhNWY2Y2EyMTY0ZTlkYjRmMmE3M2Y2NDA2ZWY3ZGJiNjk1Njc1Zjg2ZGExNTViMGRlNDg2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L82-L97",
+          "version": "repo-lines-v1:sha256:77704133fb35f19855321c4ea8b58b5333da8bbd8ad6f46b528f1d5a8b62b037:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDU5NTE2ZDEzNDFiMTQ2NGFjYjJjMjliNThjMWFkOWYzNmQ1YWI5ZjI3NmZjOTM0NzVkOWQ0N2M0YTc0ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMjNhMmM0NzY0NGFjYWIxNTVlZTczMmIzYmI5MmUzM2M1YjI5M2FkNzNlNGUzZjBiZTQ3M2U3NjBjNzlkMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NGNkMmY0NWQyNDkxOTUyOWRiYTJlYTgwNzEyYjFjM2Q1ZjU4ZWE1MmZkNzBmZDc3NTkwMjg4ODk2MWQ2NjAifQ"
         }
       ]
     },
@@ -190,15 +222,15 @@
     },
     {
       "id": "claim_34a6843a0afb460a9029d6e1608487d0",
-      "statement": "The security job runs only when count is nonzero and same_repo is true and after lint succeeds; ANTHROPIC_API_KEY is set only in the security-review step's environment, not at job level.",
+      "statement": "The security job runs only when count is nonzero and lint succeeded, with no same-repository condition; ANTHROPIC_API_KEY is set only in the security-review step's environment, not at job level.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L102-L103",
-          "version": "repo-lines-v1:sha256:f9bab46f143fff8c4865fa0c1cb7cc60740e7384da92956645d3757496893337:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4YzkzYmJmNDg5ZTg2ZjI1MGQ5OTBlMzhhZWI0YmJhNTdmMDJhM2QyYmMwY2JiNzhlN2UyZmZmODNkMWFiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdlN2U5NjM1MjliNjQ1ZDVlMzJkYjUyYzk3NzYyMTljM2VkYjBlMWZjYzEyOTc0MjFjOGNhYjA3MTdhYWU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhYjg3ZTBjNWFiNzI1MTVjYzIxNWFhZDVmOWM5NGQ3NWNmMjQ4ODgzOTBjZGJhMTE3OTliNmE3MmJjMDQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L100-L101",
+          "version": "repo-lines-v1:sha256:93557352fd78a3908ca48aae12143acab8d719aceca1105dfbfca52170d7bcd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ4YzkzYmJmNDg5ZTg2ZjI1MGQ5OTBlMzhhZWI0YmJhNTdmMDJhM2QyYmMwY2JiNzhlN2UyZmZmODNkMWFiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRhYjg3ZTBjNWFiNzI1MTVjYzIxNWFhZDVmOWM5NGQ3NWNmMjQ4ODgzOTBjZGJhMTE3OTliNmE3MmJjMDQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L116-L126",
-          "version": "repo-lines-v1:sha256:ab41468eb832028e91c35c7ad6f92397895a8e708725c08570134a975ca87bf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOThiNmUxYjZhNjUwZGE4N2E1YThjMWZiNTk1MDhkZTAxYWUxN2Q0YTBiZmNkN2FkZjRkMjcwOGQzZmZhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiODFiYTMwYzY0ZDBiOTJlMmE1OWMwMDQ4Njk3OGZkZTMxZjBhODIxNWE2ODJlMTU5OWMyNmI2ZDMxYzBlZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYzg2NzAxM2EyNWYwY2RkYjljMjIyN2NiOWUzMmQzMjIwZTMwNGFjMGVhZmIyOTgzMzc2MmEyOTNiOWQwYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZDM4Nzk0Y2NmNmY5NGYzYjEyMWI5ZWM3ZjMxYmQ5NTNiYjc5NGYzZWI4YjljYTVkNzMwMDU5NmI5OTYxNzkifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L123-L129",
+          "version": "repo-lines-v1:sha256:e11c2b9ad1ca2a39ff9f0b16c7906e3fb5127b5e866949489c05c2ba671bcafe:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNhYjE4YzBiMjk0OTgyZDRhMTQxMGY1ZWMwNTgzNTMxOWIyZTQ1YzA4MjQ5ZGQwZTAwZWRjY2M4NzJjN2NiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU5ZTY5OTc1ZTE3ODQ4MjhmYTk4NzdjNTEyYTc4YzdlNGNiZDBjZTllNmM3YmFlYWUxODYxMDUzNzU2Y2VmZSJ9"
         }
       ]
     },
@@ -208,33 +240,37 @@
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs#L4-L20",
-          "version": "repo-lines-v1:sha256:8853052eb09c6f0290df36b4fb6a3feb365b7397099fb6457e3ae612ff537837:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWZhYThjMGNjNjk4YWYzOTgzNDZhMjBiYTM5NjhmYmYzOWRkN2NmYmM3NjU5YzFmOWYyYzdkODZhYWQ4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNzQ4OGU4YjEwODNhOTJmZjczY2UyYzk3MTEyYzc4NmUxZmUxOTFkZmQwYTM3ZDJmM2M5MTFmMDRjYWZkZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOTJmYjk2NGJkMDllZTk4Y2ZjMWU3YjYyZGNiNjQwOTM0MWE0ZDU3NWI4YmEzNzQwOTBhY2Y0MmJmMWZmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YmVlYTU0OTA2ZmQ1ZTE3N2UzN2JiNDBhZTYwYmY1OWI2M2I3YWI5NGVjODY4NTg2NjVlNzVhNzc2ZmU1NzEifQ"
+          "version": "repo-lines-v1:sha256:4396b44ebbf22b461be346f5605880a9179bcff01206b049a760a83b578cc267:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWZhYThjMGNjNjk4YWYzOTgzNDZhMjBiYTM5NjhmYmYzOWRkN2NmYmM3NjU5YzFmOWYyYzdkODZhYWQ4MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3N2RmMTZjYTgyMTAyN2ZjOGJiMDk3MzQwN2QzYjRlNmU5ODNjYWU3NzBkZDI2YzY4NjM4MzcyNzMzNGE2Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOTJmYjk2NGJkMDllZTk4Y2ZjMWU3YjYyZGNiNjQwOTM0MWE0ZDU3NWI4YmEzNzQwOTBhY2Y0MmJmMWZmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzYTBjYTZmOGQyYTVmY2E3ODgxYzJmNzUxMzQwMDhkOWE0ZGE2NzBhM2Y3YzhkOTUzMmIzNWViN2I4MWY2ZjkifQ"
         },
         {
-          "resource": "repo://scripts/lib/sandbox.mjs#L14-L45",
-          "version": "repo-lines-v1:sha256:013cf5b0bf0fc2d2dd5643bd5b59a4a133e3d5268f6c3448e7aa180731b8d7a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NTViMDk1MTlmOGU5ZDIzZTgyYzVmMTc2NDIxNWEzYzVhZDQ0MzdhNDE5ZDNhOTJiY2JhM2E4ODE3ZDJkODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlN2I1NzJjMDE3YWI2NDgyZmFkYmUxZWQ2NjU0Zjg4NjYzOWJmOTQyZGI0YjY0ZWUyYmQyYmVkZjVhYjA1ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMDA2ODA0NjBlNTVlNTI1NzRhMDM1NTY2MmI3ZGM5Yjg1NzBhNTdjNDljNTI4YjNkOWY3NDJiN2IwOGU2MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NzM2NmQ2ZWNkOWFhYjU0MzVlN2UwZWIxYmI1Y2UxOGZkMmFjZTQzMDJlZGU0MDI4ZDczMTk0MzE4NDM4MDUifQ"
+          "resource": "repo://scripts/lib/sandbox.mjs#L5-L45",
+          "version": "repo-lines-v1:sha256:bb72a05d38390b22f48e735bbc978b95f8d1a010e93cb0316893ac800c8e870d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNjU2MTE4OTk4YWIxZTVhZGViYjY0YWNlM2M2YjM4MDNlZWJiNThhZmFhMTQ1N2RmYWZiMjRjYzc3NDA5ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMTU2NmI1MTczZjIxZjFmMTEzNjczNjdkZGNmMmY4YjY3NzcwMjEyOTI4MDc5ODdiYWQ5ZjJlYmZiODVkZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOTQyYmUzYTU1OWM5MjgxMWEwN2EzMDEyMDAxNWQwN2I0NWY4MjJjMGI5NmVlZmFiNWNkZWNlMGYzMTA1MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5OWFiYTlmZGU2MTEyZWVhNDA5NWNiMzk2YzM1OGNjOGZlZmQ2YjQxMzMyYTdkNmI0OWM1ZWY2MmU1YzFmNzMifQ"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L16-L43",
-          "version": "repo-lines-v1:sha256:ad740887f74c12fe7066e73cc24aae86b19e150c60a111efe6804b78e3f49271:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNTk4MzdmODY2MmMwMWFiM2ZiZDM2ODQwYWE0ZjIwZDNiNjY1MWQxODY5YjMxZTEzMWZmNmNlZWI0MjYzZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2N2NhZGU5ODVhZWM5ZTNlNWY2ZjE4ZmFmM2U2NzQ0MDE4OTNlNmI1NGM0MGFhZmZiNGM1NjRjYTZiZTMxOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1YjZkNTJjMjNkYjZiMjcyMWFjNWY4NmFiZWIzMzk0MmE2MTQzNjk2ZThhZDRlZmU1MGRkYjE0NDliZjBmODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNDRiZDBkNGEzNjJiNjhkZjIyNzg3MDkyZWI5NDgzNzVjYjMwZWI2OTZiM2JmMTZiN2Q1MjJhMmZhZWQyZjcifQ"
+          "resource": "repo://scripts/security-review.mjs#L15-L49",
+          "version": "repo-lines-v1:sha256:1cd85be69cf7a7e315a97010229271d8854741f880f8e1025bf5a54635b48e04:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZTBkYjMxMzE4YWM4YTA4YjU5NjIzZjM4OWNmZjZjOWU3MmNhNWNmNmUzZTBmMzdlMDAyNDRlNGQxNzYyNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMmRiZDc5NmRhNGI0YWFkODEwZmExNGNkZGZiYTc1OTRiYzY4MTQ0NTM2NTUxZjFmYTg0MWE3Y2ZlOGUzZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYTM5NjAwODY1Y2U4NWI3Y2NiODI3NThiNjk4M2Y5Nzg0Y2Y0OGY5ZmIzYzgzMDNlZjcxOTVkMTJmMzc2NjMifQ"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L68-L68",
-          "version": "repo-lines-v1:sha256:fb727f1304c57b76a3937ea6979eba32b599f96dce8ef83c2e8432dfe47fa00e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwNzEyN2ExODU4MDA2NGU4NTA1OGQwYmRjNGRjOTRlZGUyY2E3YmEwZGU0YjFmMzAwNjViOWFjNDA1ZTA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://scripts/security-review.mjs#L68-L69",
+          "version": "repo-lines-v1:sha256:98d1ab6df6a60bd248e0c3f8947cf1577d9d30f9686288943f2236fb64da978f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFjNTk5Zjk3YTQwMjVhNzEyYjFkMWY5YTJhNWEyMTlkMTI5NTYyNDNlYWVhYjU2YmQ2ZjBhNGViYjI4N2I5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJlZGJiZmI1YjJhMGZhYTY0NWMyMzIwMzkxNDM5YTNmNzBmNzI4YzQ4M2RkMzM4YzdhMjY4NzBiNmQ2NmMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
       "id": "claim_b2e7af56fc064607aa965e33a0dba01f",
-      "statement": "The eval job runs only when run_eval is true, same_repo is true and security succeeded, and it invokes run-eval.mjs once per changed skill in a loop, passing the trusted base copy as --baseline when the skill already exists in the base and omitting it for new skills.",
+      "statement": "The eval job starts whenever detect succeeded and count is nonzero, regardless of lint or security results, a label, or same-repository status; inside it, the preflight step runs first, and the run-eval step runs only when security succeeded, invoking run-eval.mjs once per changed skill with --baseline trusted/<skill> when the skill exists at base and without a baseline for new skills.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L141-L142",
-          "version": "repo-lines-v1:sha256:4a7f7af04121dd333fe61124708684a654ffcdba64866de1354521dda36bfccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhM2Y5ZDNkMmI5YzM1MmYyNTliNDJhODZiMTkxNDIwYzQyODA3NTc3ZWRmYzA5ZWQzOTNmMGUyZDdlYTI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L144-L145",
+          "version": "repo-lines-v1:sha256:d98a6feae1ca0f85d9c83c2a3185b2eddff0265d8f1e1a6cb6dc54e55eadad81:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L158-L171",
-          "version": "repo-lines-v1:sha256:2f1923320ce1553183ffac1dae5d604e4a676bd071ed7e79809a398cf6920bfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTRjZGI2OTcxZDE3YTM5MjNhMGUzYzVhMThiOTNlYjE2NTEyYzMwOTE0OGM2ZWI1NmU4MWZhZTM4Y2FiYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMGM1NTExMTU3Mzc0ZmQxZmM0YTU2MDdkZWYyZWZlZjBmMWNmNWFkMGFjNWNkOWY5NDhiODcxMTkyN2U0NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkM2Y4YzY5NzVhNzNjMmMyZDY0MjliZDJlZGVkZGQxYmYyY2U3MTMyMjg4MjkxMjBmOGRkMjhjYTgwZjc0ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZjEyMTJiZGI3ODA5ZGIzYWQyNzQ0MDY0OWM1MjZmMDc4YzBmZGNjMTgzMmUwODNjMjA1YjVlOTdlZDI1NTAifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L166-L172",
+          "version": "repo-lines-v1:sha256:e95d95b189fa14f339c29a46fbe694aa46407a2fa483d244786055a3d3055487:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQxY2Y2YzVjNGExM2QwMjY4MGMxNGU0OGQzZTAwNjI4MDdiZWZmMTQ5YWE1Njc3NzljYjEyNmY4OTQ0NDkyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZlYTVmOTM4ZWRiZWZiYjE5NjI1ZjNkMTU2Y2E0OTA1ODUwZmRiNWJjNzlhYmE2MjUxNzYwMDk2MmQzOWQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdhZjY0NjUzNzUzMDY5YmJjN2QwODQwMDhlNDI4OGRiODUyNThlMmNmYjg5MDNiYWI3Zjc5YmJkNDA4NmQ5OSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L180-L192",
+          "version": "repo-lines-v1:sha256:43ed1b600d120407e279d6541a0f7f6d5a3c6ad59082dab7b124ce4dcb7ea0c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZThiODJlMzgwNWEzYTE4MDAzZjJmZTQ1ZDRmNWRiYjQ3YWZkZThjMmRkZjU1OWNlZDJiNGZkYzRmNDA2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNzRjZmQxZWQ1MTY5NmFiNDliZTgzNzAwZmMyNWM4YzgyMTIwMTM1YzZkYjdjZmVhNjE3ZjhiNzZkNWI1MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ODk2ZWRhMWVhNWQyNjFiM2RhNDVlMjA5NmZhOTAxZTZmYjI4YzU0NWJkNWVkNjZkNTJjNjZiMWE5OTZjMGYifQ"
         }
       ]
     },
@@ -243,8 +279,8 @@
       "statement": "A failure of run-eval.mjs for one skill prints a ::warning:: and the eval loop continues with the remaining skills, so one skill's eval failure does not stop the others.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L166-L171",
-          "version": "repo-lines-v1:sha256:75c734fccb31c12a70210e062b0cef664a5b03688264504d376806f20cce54b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwYzU1MTExNTczNzRmZDFmYzRhNTYwN2RlZjJlZmVmMGYxY2Y1YWQwYWM1Y2Q5Zjk0OGI4NzExOTI3ZTQ3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVmNzg3ZjkzMmJlODE0NGRiMDZjZjlmZDliM2E4MzUyOTg2YjljN2VjY2ZkNWIxNzVhNjliZjk5ZDEzY2ZhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRmMTIxMmJkYjc4MDlkYjNhZDI3NDQwNjQ5YzUyNmYwNzhjMGZkY2MxODMyZTA4M2MyMDViNWU5N2VkMjU1MCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L180-L192",
+          "version": "repo-lines-v1:sha256:43ed1b600d120407e279d6541a0f7f6d5a3c6ad59082dab7b124ce4dcb7ea0c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZThiODJlMzgwNWEzYTE4MDAzZjJmZTQ1ZDRmNWRiYjQ3YWZkZThjMmRkZjU1OWNlZDJiNGZkYzRmNDA2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNzRjZmQxZWQ1MTY5NmFiNDliZTgzNzAwZmMyNWM4YzgyMTIwMTM1YzZkYjdjZmVhNjE3ZjhiNzZkNWI1MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4ODk2ZWRhMWVhNWQyNjFiM2RhNDVlMjA5NmZhOTAxZTZmYjI4YzU0NWJkNWVkNjZkNTJjNjZiMWE5OTZjMGYifQ"
         }
       ]
     },
@@ -253,16 +289,20 @@
       "statement": "Each run-eval.mjs process keeps its own spend counter and budget from EVAL_BUDGET_USD (default 2), so the eval budget applies per changed skill rather than to the whole eval job.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L153-L158",
-          "version": "repo-lines-v1:sha256:5163eb4a7469f1827ac811a318bc4cb773bcf517aaeba4874e41137cb4f771a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY1YjZhNzU3ODBjYmE1NDM4ZGQ2NzZhZTJlZDliOGU4M2Y3YzI1Y2Y1ZmVkNTAzMWQ5NGNlMGE4ZTlmN2UwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M5YTJmZGYxODI2MmE3MWQ1MjYyNmE0YTFiZDUxMmY5NzE1YzdhOGQzNzAzYjE5ZTVlNzY0YTllOWMyZmYyOSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L178-L179",
+          "version": "repo-lines-v1:sha256:b41b80281a0cb613410493b335010b5c3ec4f2d7f8eddea01446d871f28b5d73:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVmZmIwODNiZWFhMDJmMzEzMDNkNTAzYjM4ZjAwODdmZjlmZWQ5MTg2NmY1MDRlNjRkM2E1MWY0ZGM2NzFmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM3OTNkYTU3NjQ3YzRkNjI2NzljZWNkNzRmYzg4MTJjYjkxMjk1NTMxMTk3MzRlYmQ3NGRlMWNiMDdhNjM3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVmNDI1NGY4NTNlNzdkZDFlM2FjNjNkZjVhYjExZjNiOTg4YjI5M2U4N2M5N2ZlMjBmZmM2ODg2YjE3ZTU0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA3ZGNiYjBhMmQyOTY1NzRhN2Q1ZjY5NWE0MDkwMjE3ZDQwOGRlNDJhODYyZjk5YmNmOTcwYWQ5Nzg3NTI1NCJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L42-L62",
-          "version": "repo-lines-v1:sha256:69de06248e1442a80adf025172673658852e5bc9e0f5a5a5fc6529221b6cec9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OGZlMTUzNzgyOWUyNjMzZDViZjU3MWU4ZDcxYTZiN2NlY2NhZGNlMGI2MmNjNGQyYjgxNDA1MGEwNjZhNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MjdjM2RmMWNlMzc5NDQzYjFiNWFiMmVjMWE4YjM2NjcwY2I2MjNiMWFjYjM2NGRkOTU5MmFkN2Q1NGYyZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YzFjODkwZDdlYTAyM2NkN2ZiZmUwMWY3NTc0ZWU1MGM2ODhhMmM4MTU5ZWQxMWVlYjIyNmEwY2M5Zjk2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YzRmZTk2YmY2MTYwYmVjODU2MGFjZTRiZTE0MzVlZjRiMDc5NDUzYjYxZjg4YjdjNzJkMjYyNDRlMTljNjUifQ"
+          "resource": "repo://scripts/run-eval.mjs#L246-L249",
+          "version": "repo-lines-v1:sha256:a4065f1711d302927f78286bad8dcc9fa4a373927f4978d6644f4412d961c16e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU1YWE0ZjljOGJmNjRmNjdlNTRiMDZmZjVmZWRjZmFhNjA0YmY3MjBjMjM0NGQyZjlkMTcxMWZiNmFlNGU4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0MzJiOGMyNjUxYTQyZDc4NmNiYTMzN2JmOGZmYzFkZjcyNTg2YjljZGI5YmZkYzBiZDBhNjdiYjdlYmFlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyMmZiOTExZWE0YjE1MGFlMTUyNzJkMGQ4MzEzMmI0YjczYzY5ZWQ4ODRiMjcxMmY0MzRlMDQ5N2ZmZDkzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBiY2YyNTRmNDJkNzE0Y2ZjNTkxMzg0Y2NhOGIxNzA4YjExZTk5YWQ0ZDA0NTFiYWExMjcxZTQxNWE1OWVkNiJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L9-L14",
-          "version": "repo-lines-v1:sha256:bc091d7cf63e32e16541a694bb63c579aacde2b621c5f14aec9ca98d6a9fbb15:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZWFkOTM2YTIyODFkNTNkY2MwNjRiN2UyYTJhYjBkNTNiOTJlZjNlZjdiMzRiNjY4NjczMDA3ODk1Yzg2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzNmM4YWI1N2FkMDI1MjliZTA3ZDM3ODczZTIyOTUwYTdmZjIwYzc4YmRkNWI4M2ZlZTYwM2JjMTc1MDhjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZhOThkYzVjODBmYzY1MmVjOWU3MGI1N2I5ZDBkMTViODgyN2ZhZWViOThlYmUzNWQ3ZmVlNjRkMWYxMGE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM5YjU4MzJlZTI1NTU1NDdhNzJmOTVlMzdhNjNjZGUzMjU1ODQ1YTY3OTRiZDIwMjFmNjRjZTI1MmZiNzQ1ZCJ9"
+          "resource": "repo://scripts/run-eval.mjs#L26-L27",
+          "version": "repo-lines-v1:sha256:5f659d6ed5e521fcf6aedf16b50fc03528650c606f2aad2d614540d008be0f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzOGJiZDk3NzA2NmQ0ODZjZjc5OGE2OWUyODNhZDk4OGFiY2FiNDJkYzJkMjNhNWUwNjgwOTMzZjg3YjNjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlZDA2NWJiNGE3YjViODE4ZDNiNzU2NjlkMGRjZTUzMGY4N2RlMDA5ZTFiMDUwMmJiZGVhZmU1NmNiY2EyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDgyMDgwODc2ZDVkZTVmMmU2MGMxMTFiZDc1N2UxZWVmMmYzMjg4MDBjYWNiMWYzYzY4NzgzYTUwMTBiZTI5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5MmQ4ZmMzYTUxZTQyMzRjNmZiZTkyMWZmMDgzNjRlOGVjM2Y1YzczMzViZWFjOGIxM2VmNTIyMmEwZDUwZSJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L49-L49",
+          "version": "repo-lines-v1:sha256:bf190d2e9c9d066e076064074a41cca29990c307d935ca9e3fb94e99f206b67b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxOTBkMmU5YzlkMDY2ZTA3NjA2NDA3NGE0MWNjYTI5OTkwYzMwN2Q5MzVjYTllM2ZiOTRlOTlmMjA2YjY3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxOTBkMmU5YzlkMDY2ZTA3NjA2NDA3NGE0MWNjYTI5OTkwYzMwN2Q5MzVjYTllM2ZiOTRlOTlmMjA2YjY3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZkMDVlYzczMDZkODk2YWU5N2M0YzgyM2FkNmZjOGQ2ZTk0MzgxOTgxOTdmOGU2MTU3MTVlZTU3OThmNzhkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QzYWE3MmQxYmM1MmUwOWY5MDE0YzlkOTMzMGEyYWRhMDM0NTkxMmE3ZGU3ODk4YjljOTMzNDRmOGU1MTQ4OCJ9"
         }
       ]
     },
@@ -271,76 +311,56 @@
       "statement": "run-eval.mjs exits non-zero only for usage errors, unloadable cases.yaml, or uncaught exceptions; a case whose status is error is recorded in the JSON output without changing the process exit code.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L209-L219",
-          "version": "repo-lines-v1:sha256:b464661f09eead3efed8edf851f85c5a4a7bdf73042cf2fc1f53cc60f634c516:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNmI5NzIxNDdkYWJjMzQ2YzVkODk4YTM0MTYxN2QwZGIzY2QzYWIwZjhiNzJiNDEyNjk2MGE4N2NmYWI5MTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNGY5OTQ5NGMyNDc4M2RjNGIwOGUwMjg1ODMyYzk5NDI5MWIyMDc4MGNjMGVmODljZGE2NzAzZjNjNGU3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmVhMWYyMjY2MzM5MTlkNDNiN2EyOGQwNmNlZWNjNTQxMTQ2NTdiZWYyZWZiOTNiOWE2Y2Q0YmY3MWI5MzcifQ"
+          "resource": "repo://scripts/run-eval.mjs#L230-L234",
+          "version": "repo-lines-v1:sha256:d9a7363ae06b2e89524abd649ee69094928f92b6ec5c3ae42f6636c7ae5bee24:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4OWM0NDQ4YzUzOWYxZDIzOTViOTI3NmFiNTlhMzI1Y2M0ZDdjYWY5ZWRmNGQ2NGY1ODMyYjk5OWU4MDBlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUxNDk5MTc1ZmUxNTg2YjQyYzJkYTAxMjhmOGYxN2ZhN2QwYzQyNDdlMTBjOGQzNDU2NDk5ODQ4NWQwNzA1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM3N2UyOGNkYmZmYjVhMzI0M2I2ZjEzODFhODQ1ZTcyY2I0YWIzNzEyOTRmNDI5YTBlNDg0OGYxZjJjZjBiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMyYTNiMTg0YjNjNGIyNjkzYmY3NmYyZmRlMTVjMTIzYzFkOTY2ZWE1ODZiODMxNGI4MmUyNmYyMGE2OTM2ZSJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L223-L275",
-          "version": "repo-lines-v1:sha256:a72e0bdaecb963093cf5b37c015cfec67b87617099db972cfa314f713531c435:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNmVhMWYyMjY2MzM5MTlkNDNiN2EyOGQwNmNlZWNjNTQxMTQ2NTdiZWYyZWZiOTNiOWE2Y2Q0YmY3MWI5MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YTY5MzkzYzcyNzIxM2JlMzg1ODQ1MDU3NGYxMjc0MGIxMzRhNmIyM2QyZTZlNjc4YTFjMDQ3NGE3N2ZmNDIifQ"
+          "resource": "repo://scripts/run-eval.mjs#L258-L262",
+          "version": "repo-lines-v1:sha256:386d20c52cf4b6adc62d3f47eda6e3832e63f9eb6bbd7bf94e73dd2f44911b46:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFjZWZkZmU2NmQ0YTEzY2U3MzI4ZGZiM2Y4OGU5ZDE3ZWU1NDNhNTMwZWI0YmYxNzI0ZTJkZGRiZjk1NjlkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzY2FlYThmMjQzMzliNThkYmRjMTc1OGVkODgzYjQ3ODc2NzU3NjRkZTExMDdkOGJlMDQxOTUwN2MwY2E0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkxODkxYTJkNmNmM2Q4ZWMwZmJjMjJhNzE3ZWJiNzBlNTE1YThiZjI0YTJmN2Y3OWIxYzg2ZTE2NTc2MzYwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM2MjdhODQ1OTEzNWQxNGIwN2JhNzMwOTliZjM5MWQ0ZmEwYWI1NzFkYTA0Y2EzODY1NDhkYTJiZTVmOGQ3MSJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L43-L43",
+          "version": "repo-lines-v1:sha256:f48fe1537829e2633d5bf571e8d71a6b7ceccadce0b62cc4d2b814050a066a71:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ4ZmUxNTM3ODI5ZTI2MzNkNWJmNTcxZThkNzFhNmI3Y2VjY2FkY2UwYjYyY2M0ZDJiODE0MDUwYTA2NmE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ4ZmUxNTM3ODI5ZTI2MzNkNWJmNTcxZThkNzFhNmI3Y2VjY2FkY2UwYjYyY2M0ZDJiODE0MDUwYTA2NmE3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTljMWM4OTBkN2VhMDIzY2Q3ZmJmZTAxZjc1NzRlZTUwYzY4OGEyYzgxNTllZDExZWViMjI2YTBjYzlmOTYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzc3MmUyZTcxODJiM2QxYmQ0OGYzZDI4NTUwNzlhZmFkOWY4ZmQ0NDk2OTk3ZTA1MzMyNDRlZDFjMjMwYzU4NyJ9"
         }
       ]
     },
     {
       "id": "claim_083ea4359d3b407daa865599fb50d45c",
-      "statement": "The report job runs under always() whenever detect succeeded, count is nonzero and same_repo is true, downloads all artifacts and builds metrics and the PR comment with report.mjs, posts the comment only through a bot-authored comment found by marker, and keeps the previous eval section when the current run has no eval results.",
+      "statement": "The report job runs under always() when detect succeeded and count is nonzero, downloads the lint, security and eval artifacts that were produced, builds metrics and the PR comment with report.mjs, and posts through upsertComment, which updates only a bot-authored comment containing the skill-check marker and replaces its whole body.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L189-L190",
-          "version": "repo-lines-v1:sha256:e5f81eb8fe4666f2784c46091ebfef5e5a20fbd0bb87c6b349fb25ea81c374ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJjZDFkMzMzOTgwZDNkODEzYzE3OTI2MWI4ZTMyYzViYmU2NmJjY2I0YjU3N2IxZDJjNjZjYTZjOGQ4OWE2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L204-L205",
+          "version": "repo-lines-v1:sha256:52a24b3a77f3925660ad4dd0eefa7a14a6f8eb3ba3331b33867ab0e2117bf820:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L200-L213",
-          "version": "repo-lines-v1:sha256:e4b800f84feb1b87416f6817332aa24add0923cb59b5be77b3d8d6f237ddb38c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNGIwNzQyYTFhMGU0NWMwODkyZTRhY2NiMzdhMjBhZTk4MTlmODUxOWUxZTA5YTk0NTBiNTdmNzNhYzZiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDdjNmY5NDcwMjQ1MTI5MDI3YTI3YmEwNWNkOWFmY2M2ZjVlZTEzMjY1NDFhNTdkZTJlYjkzZjgzMTJhNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NmIzZTBjMWVlMjZiYmEyMjJiOGYyN2JlNTk5ZDY3NDA5NDE5YzNhZDNjMGY0NTM5MzI3ZjE1MTg3OGM3MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3Zjc0ODNlMjRkMWZhMzVjN2FhMzM3YzFiNGQ0Y2FlMDMyMTI3M2I1ZDdmNjNhNTJjYTBiYjA0OWVhZTgyZDgifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L219-L230",
+          "version": "repo-lines-v1:sha256:b4986cbb00d156ef0796d49ad72521459fd66100bcd3e340642466f78463e8a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YjEzY2NiNjI2ZjE4NmM2NmNlMTdiMTNlZTYxYjRhNDVjNTJkNjFjMGE2ZjRmMTA4NjZmYjE1ZjU1Nzg4ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMmE4ODE3NTgxZDZjMWIzYmEwNjU2ZDVjMTI0NjhlMjc1NmZhMGYwYjcxNjVkNDE0YTI5MDQyMTYyOGQwMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYjM1NWQyZDYzM2U0YjJkZjZjNThiMzQ3YThhMzRlODMxMzY1NWYxMGFlNjRlM2VmMDQyMzNiMjBhMjljNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MjU3Y2ZmZjAyOTNjMmU3NDFjODU5Y2ZiMjAwMjYxMzY0MzEzN2UyZjY4ZmI3ZWQ4MmIzZDNkODc1ZjU1ZjAifQ"
         },
         {
-          "resource": "repo://scripts/lib/github.mjs#L15-L33",
-          "version": "repo-lines-v1:sha256:1e9cf0ce96e3a16f72a8b8fe00ecdc5a0b6f4884b30ae1dc9506a72c5fc99a66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMDc5YTIyZjgzYTZiYmFjNDRkMjRmZTBiNzQzMWI4OTAyZDc0OGU0YjUzZDQ4OTc5ZTRjMzcxNmZhYjlmYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MWY5MDE4Yzg3MDdhMWY3YTg3OGUwYWMzOTY2OGUwMGZmNGY0NGFhNWIwMjMyYTBlNzE5ZDdjMmI0MjQ0OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMzk1MDQ2ZGQzNjNlMGQyMmE5MWI5MmE3MWNjOTA2NDMxZjc4MzcyYjAxODkzYTRlZmQyNWRjMGZlOWJjNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NDE4OTk5Nzg1M2I4MTZkNzczOTJmOGMzMmVjZjg1NWU3ZmI3NmM1NTc5ZDdjMTJlM2NhYmE3Mjk2NWI1ZDcifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L231-L245",
+          "version": "repo-lines-v1:sha256:157f62a0b99eb86e51172e4ee77d1fa0289e386d943f46a839b3089df6ee970e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYTU5NDUxMGFiZDE5NmM0OTRmYTA4MDdhODRiODNjM2Q0ZmUyODAzZGE4ZTYxMmRkNDBhNTVlYjczYWQ1ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZWJjMWNhODliNDA2ZjJjMjE5ZmQyM2RhMmMzY2U5OWU4ZmRhNGMxYWEwOWM3MTI5ZmRkNDI2YTFjZTg3NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZGViYjhjMzc2ZTMxNzg0NTIzNGFkNmI5MjA4OWM1ZTM1NGYxYWEzOTEyZTAxZjRiM2M4MWFmNjJlZWRiYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkODA4OWUxZjkwNDEyNmMyMjAxYWFlYjU3ZTA3ZmQ3N2Y5MGI1ZGZhOGQ5NzMwY2VmODVhMDk0YWMxNTQxOTgifQ"
         },
         {
-          "resource": "repo://scripts/report.mjs#L162-L180",
-          "version": "repo-lines-v1:sha256:89bb44fec699896674f903d880ac83afa99d253a211da879daf1ae9693b432ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZjI4OWRjMDcwZDZmNTZjMjBmMWUxYWU4NDE0YTlhNTBiZWQ2YmI3MmIwMzNkOTE5ODJhNWFkZjg5ZjRlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZjlkNmE0MTA0Y2Q1NTdhZTdhYmZkYzY0NGJhYTgxYmI3MTdiZDA4MjI0NzFkN2FlOGJiMGUwZTlhZWJkNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYmY0NDhhZDI0MWZmN2Y5MTQ4NWYwNTU4YzMzZjBlNmE5YWZmZTc5Mjk1MjlkNWVmYmU3Y2JhOTEyYjBjNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYTg2N2U3YmY3NzYzY2IxODM5YmM4ZWU0MWM0YjFhNzkwOTU5N2IwNGM5MTY3YjJiOWQ4ODY4YWM4ZWVmOGEifQ"
+          "resource": "repo://scripts/lib/github.mjs#L15-L31",
+          "version": "repo-lines-v1:sha256:73dce244d52e911a8af77f96851b886e814d099e00880cb2f5be9ce8b110b45f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMDc5YTIyZjgzYTZiYmFjNDRkMjRmZTBiNzQzMWI4OTAyZDc0OGU0YjUzZDQ4OTc5ZTRjMzcxNmZhYjlmYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYmQ3MzQwNmYwNmJmYTQ0ZTlhMWI1ZjliMGNjYjU5YmE1Zjk5ZjFiN2M1NTUzYmI4ZjZhNTdhZGU5YmY2MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMzk1MDQ2ZGQzNjNlMGQyMmE5MWI5MmE3MWNjOTA2NDMxZjc4MzcyYjAxODkzYTRlZmQyNWRjMGZlOWJjNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODlhNDI5MGIwMzE0ZDAyNWQ3NmMzZmQ3ZDY0NWYxMWRiMjMxZTQzNGU0MzBjODNlZWU1NjFjZDA2MGVlZDMifQ"
         },
         {
-          "resource": "repo://scripts/report.mjs#L86-L110",
-          "version": "repo-lines-v1:sha256:185a8d7ea21ee4b48292bb8b30faf2a5e4e5b4ac95f1de41b2bcacddb1e5c375:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZjU0NDEwODBmMWJjZjA1MGVmY2Q3Y2Q2ODNiNzViNjc3MzMwNjFmNDY2Mzc0ZTg5NTFkNTI1NzA0ZjdhMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGE3ZDhkMDQ2ZWYyYTk3Y2ZiN2RkOTI2YmY1ZGVjN2VjM2I5YjFlYzMzMjhiOWQ1NzllYjE1OTMyYzVkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NTNlMzU2MDA2NTA0YTYwZTg4NWNkYTg0MWU2NzhmMjYxMzU3ZWFhZDJjMzRjZTRkZjEzZjI2ODEwYjI5Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyYWUzYzQyODY2ZDZlZmRjMmM4ODVhMDIyNWZlZDY1OWYxZTUyMDA4NjE5MTg2ZjEwMDdkYWU0NzVjMWNlMTYifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_0e69bbfaef1a46b38cc9695ed3a19ddb",
-      "statement": "The report job removes the run-eval label after reporting when run_eval was true, ignoring failures, and because the workflow does not trigger on unlabeled the removal cannot restart a run, which makes the label a one-shot eval request.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/skill-check.yml#L234-L236",
-          "version": "repo-lines-v1:sha256:32e786670f39fef42007dffe816c433318cd7dcbe43a828595def22814594409:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdlMjI2ZTU0MzdjYWM3ZjJjZjc2NDQ5NzI3ZWRjZjg2NTA0NGUxYzQ5MmRkMjgwNWNkNzVhYmZjMmIxMDI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlmNmI3MTRjZjg2YTZhNjMzMTcyMjgxMTg3YWJmOTk5MjBhODUyYTU4MjMxYTY3MDA2OWRjNjNkYmI2ODAxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUzYWQ4NjU2ZDMzMGVlMjk5Mjc1OThjNDZjMDgyOTYyMTQ1YjNhYmRkNWFhZWJhM2Y5MDY3MDg3OTAwM2RhNSJ9"
+          "resource": "repo://scripts/report.mjs#L176-L179",
+          "version": "repo-lines-v1:sha256:6574194cd459a8066073e2974166d36c3f7edbb905bfac0023233be06f507115:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmMTg3N2Y4NDE0NWYzMzQyNjM1YzQ0ODk2ZWIzNjZiY2JiYzM5MDI1MzRiNjIzNWU4MDk1M2MxMjM0MzI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTEwNDFmY2RlMWQ4YWUxMjNjOTVhZThiMjVhYTY1Nzc3NzU3MGExM2VhODk0MGNlYzAwNTVlNzQ3YzRlZGI3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYwNmZmMmVmMzhlZTc3NDQxM2MwYmNhNzgwZDY0MGIyZGJlMjI1M2MzNTNlMjkyYzJhZjJjOWVkZjAyNzI5NSJ9"
         }
       ]
     },
     {
       "id": "claim_ffbbecf8df9141af9a8ab62340d7a96e",
-      "statement": "The gate job always runs and decides only from detect, count, same_repo, lint and security results: it fails when detect did not succeed, passes when count is zero, fails for fork PRs that changed skills, and fails when lint or security did not succeed.",
+      "statement": "The gate job runs under always() and decides only from detect, count, lint and security results: it fails when detect did not succeed, passes when count is zero, and fails when lint or security did not succeed; warn verdicts do not change its result.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L242-L265",
-          "version": "repo-lines-v1:sha256:249f6af07a4d152ebc8c403bc74189c4be9c000ada3c07beddd6f7c5185b6ea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMDFhNDc0YTRlZjNlNzJhZmViZWU4NTA3MTA1OTNiYjhmODRlYTFlNzc4YTg1ZDI3ZWNmZDQzZGY1YWQ4ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MmQ5MzJjOWY0ZWQyZTRkMzQ5ZDE0MTBhMmY4ZmFlNDRmNmM0NjI4YTYzOGJmZDMyNjU2ZWVmNjJiNGIzMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_509f6632fc414d899cabd23dd452c7ef",
-      "statement": "Fork PRs get no model checks: security, eval and report require same_repo, lint still runs, and gate fails for a fork PR that changes skills with an error message directing the author to open the PR from a branch in this repository; no workflow invokes report.mjs --fork.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/skill-check.yml#L101-L103",
-          "version": "repo-lines-v1:sha256:cb1827d51d494aef66dde955d5b8d59c4082a43b325c9369bc164afcdf8114ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0MmMxZGJmYzYwYWQ0ZjE1NjNiYjhkNzUyYTI4ODU5YzFlNWNjMTZhYjRkNWQ3NGE0MzFlYmM2MmQyMDI0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdlN2U5NjM1MjliNjQ1ZDVlMzJkYjUyYzk3NzYyMTljM2VkYjBlMWZjYzEyOTc0MjFjOGNhYjA3MTdhYWU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzIzMTI0YTJhYTI5NDEwMDVhYzMxMGYxOWUwOGEyYWE1NmQwZGUwMGU2NzA4YjIzOTNhYmMzMmJmZjlmMTMyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L261-L262",
+          "version": "repo-lines-v1:sha256:3dabde39e3d8bab585d9232a43f89f28a56ec3aa9c8aeab55da64c3d6c24d489:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEwMWE0NzRhNGVmM2U3MmFmZWJlZTg1MDcxMDU5M2JiOGY4NGVhMWU3NzhhODVkMjdlY2ZkNDNkZjVhZDhmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiYWJiZjY5YjQ3MTQ1ZTA0OGM0Yjk3YjBjZmViMTBjYTZjMTQ2OTAwNzA0YmQ2NGIxYmIzMmUxMGE4OTlhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNhYmIyZDEyYjEwZmE1ZTQwMmIwYWNlMTIyYTcyMGU3YzRiMjExOTA3NmM2MzQzYTY1OWNjOTQ2YThhNTA2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzVlYzJkY2FiOTVmY2ZkY2UxZmVkYThiOTk0MTFiNzFlNDA4NjgxOWVjOGQyOGEwYjg5NTEyYzU3OTJlOWU2YiJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L250-L252",
-          "version": "repo-lines-v1:sha256:c5be34d4d3e2da9fdd0aec77b540a257675e7ec0092803014a51e967e7b6394b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE5Y2EzMGI2MDg4MTdhZTJjZGM0YTFlYTcwYjQ2ZGE2YzRhMWM5NmNhNzA2MWJlNTFhODdhMWYyOGYzZjI4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVkMzliZjBiZjlkODZjMjdhMTViOTA1MGJjZDZhMWY2MmZlOTMyNzVkMzlmN2VkM2UzYzJlZTQ5OGZhNzNhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRjMTcxZDQ1M2E2OTJjMDdlNzYzYmU3ZjVjNTllZTc3MjhhNWQzNTA5Mjg2ZTQwMGMwNjAyNzIzNzYwMDJhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNhMGQwOGE4MTBlNjkzZDlmYjQ1ZjU1NzhhMWVjNzgyNDFkM2FjYTE2NGExMGNhY2Q4NGYzYWI4YTYzYTZmZiJ9"
-        },
-        {
-          "resource": "repo://scripts/report.mjs#L19-L28",
-          "version": "repo-lines-v1:sha256:3bd76665f15616c1d866a8fb622d490d3c2491ae345d2aa72c289668a07cddf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNTRhOTQxNzhlYTQyMDJmNTNjMmMyOTRhMWFhMTg4NWZmZjAxMjY1OWZiZTg5MzFmNDYxYWE5YmViY2QzZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZjhkOGMxZWUyMDRmYjZmODAyNjUwNWMzMTc5MTJhMjM1ZDI0ZmRlMjI5Y2VjMzRlZTAwNjcxODViN2QxMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjODE1YWY3NjRiYjNlZWU1MjJmYzcyZGJmMTBiYTE0MjQ2ZmU0MGQwMjU3Yjg4MDdjNGJjNmY2YTY0MWM3Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OTA5YTIwZWZmYjcwNDllZWQ1ZmQyZTM0YmRiMWY5ZTQxMjkzMjQyZmMyMjVmZDA1ZDE3NGNiMjU1MmNhMmEifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L267-L279",
+          "version": "repo-lines-v1:sha256:07828441705ed69b89ed85d59d369163b51a922f0becaae80787f50e1ae459e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjY2M2RjMjA2Mjk0NTcxNGQyM2I5ZThlODg3OWM3OWY1ZTg3Y2UwZjU4OTJkOGY4ZjUzZWZhYzM5NjMwYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOWE0ZDE3NDFmNTgzY2Y5YzY4M2VmOTkxYzM3ZDVhMTUxMjM2ZTIxYmU2Zjk4NDNhNjMzNjc3ZDVmN2Q2NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -349,20 +369,20 @@
       "statement": "Skill-check uploads lint, security and eval results as artifacts with 7-day retention, and uploads metrics.json as the metrics artifact with 30-day retention.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L127-L134",
-          "version": "repo-lines-v1:sha256:beab507e86c94d46f8fbb6ebc0c3e2236965233ca17a0f9fbc9b184431eb7785:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVmNDI1NGY4NTNlNzdkZDFlM2FjNjNkZjVhYjExZjNiOTg4YjI5M2U4N2M5N2ZlMjBmZmM2ODg2YjE3ZTU0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQxMzk4MTNmZTYxMjk2NmFhMGQxZDRlNDA1YjQ5OTM4OTZlYjFiNGViM2UyNWUwNDg0MjdlYTkyNDEyYjNjOCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L141-L141",
+          "version": "repo-lines-v1:sha256:9bf45d2bc210895e67bd1d20daaac1b5982a76640829fd1f1bb4a69955292942:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxMzk4MTNmZTYxMjk2NmFhMGQxZDRlNDA1YjQ5OTM4OTZlYjFiNGViM2UyNWUwNDg0MjdlYTkyNDEyYjNjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg5ZDZiMTM1MGE5OWM5YmI0MmUwMWVmYTkwM2U5OTNjMmEwMTExMTAwNjRmMGY1YmNlN2Y4YWZkYTk2MTJhNyJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L172-L179",
-          "version": "repo-lines-v1:sha256:bf34e457ee262ba91b6b9e318ec66db2e2f6d211a4f8d0ce7057a566503fc113:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkyOTRiOGVmNDFhMzE0OTdhNjZmMWZkZDk4MjEyZTY0YzA1ZjUwODBkYzZhODQzMDJlMTYyMDdjYjYzODA5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdhOTk2YjhiNWEzNTg1ODk1NzA5Y2EyYzNjYTNlMTY0ODQyYmJmYTQxMTVjOTJiZjI2MmJiOGRhODI0YTM3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJhYWU1NjU5NmZhM2JmZWMxNDFkZDdlYzdkYWI1NGNhNDZlZGYwMGJiNTQzNzg2YzdhMzA1ZWUyZWVjMzI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIwZGUzZWJkMmMzYmY0ODkwOGFjMTVhM2U5NWU4ZTZjOWZiZWYzMGViMDI4N2M4NGRhNTM3NDUzMjQ0ZjI2NSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L201-L201",
+          "version": "repo-lines-v1:sha256:9bf45d2bc210895e67bd1d20daaac1b5982a76640829fd1f1bb4a69955292942:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWExNzRiMTRiYjU4N2QzMThlOWNkYTNkMjg1MWJhZDVjODA4ZWM5NWQ1Y2YyOGU2OTQxZDBjYmM5MWEzMzE5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzczZmY2ZmZkOTBiNTZlYmNjNDE2M2FmOWE3ZTQ3ZThkZjc3NGZmOTQwOGVmZTNmMmE2N2FjMTZmY2M2MTY4ZSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L212-L217",
-          "version": "repo-lines-v1:sha256:6981b2a5c4d5fb01b01ebd3709de327b072fe15fde830ff9104f975a1111d85b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlMzg3YTVhNGFlODA4OTFlNTQ1OGE3MTc4ODNlMDdlYjRlM2JmY2Y0MjcyYmNiNmNmMGI4ZWFkMDIwNTM0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ2N2U3ZjIwNTVkZjM1YjQzZWM2MDVkNTdlNzJmZmRiNWE0MjZiMWRhNTQwOTE3MjhhNTBkNWRkYmNjN2JlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2NiZjM3ZTc5YWY3MzFlYThmZTVjMGM5YWRmZjA5YTFlYWIwMmVjYWQ0YmYwMmFjMjU4ODU2ZGRmYTkzMmE2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzc4NTM2NGFlMjFiODNhYWQ4NmM1NTRiMWQ2MGYzM2I5YmNkZmY1NjU5N2U4NTNiNWNhMDJmNzEzZmI5ODc0ZCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L251-L251",
+          "version": "repo-lines-v1:sha256:8d32ac2080a1345c6468d0e0e09a4932015176743f92a525355cfdfd5897cfd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0NzI0ZWY0MWUwZDFkZDJhODY1MmYwZDdmZDQ2NGM4MTY5NmEwMjhkYTAyYmNiMjFiNzczNDNlZmQ2NDE2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM5OGMxMjIyOWMxNDRlOTIwMzY3ZjU1ZGEwOGQ5Yzc0M2IwMjIwYTAyZDVhYmI0MjY4MjE0Y2RhYzE2ZDM4NiJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L90-L97",
-          "version": "repo-lines-v1:sha256:b12fcd72a518834d9768e4bcd23a231e793dbca939579a7ae998509162a6cdd1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYxZGY5NTBjZDUwZjIwOTQ2NjZlYzg2M2I4OTEwZTI0NmU5NWQwZWNlNjNkY2E2MTg4YjA5YzBjMTVlZTVlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBlOWExZWVkNDE1YzE3NWE1MTk2M2E4ODM4MmEyMmRkN2RkZjgwNDM5NzhkNzc3YjVjNzhlZDlmMjVjOGIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRlZDBhZDk4NzkwZmFkYzMzNTlkMTlmYWM2MTZhOTVlNzVmZWQzYzhhODBkMWIxZWMxZjE2MjQyNTIxNzMwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzIzMTI0YTJhYTI5NDEwMDVhYzMxMGYxOWUwOGEyYWE1NmQwZGUwMGU2NzA4YjIzOTNhYmMzMmJmZjlmMTMyZiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L97-L97",
+          "version": "repo-lines-v1:sha256:9bf45d2bc210895e67bd1d20daaac1b5982a76640829fd1f1bb4a69955292942:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJmNDVkMmJjMjEwODk1ZTY3YmQxZDIwZGFhYWMxYjU5ODJhNzY2NDA4MjlmZDFmMWJiNGE2OTk1NTI5Mjk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJhMjViMjNlNjMyMWJjZDkyMjRiNTA0ZmRmMWJlNDJhNmJiNzA5MWY3ZjNmYWU0NmFkYWVkMzEzOGNkMTUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk0Y2QyZjQ1ZDI0OTE5NTI5ZGJhMmVhODA3MTJiMWMzZDVmNThlYTUyZmQ3MGZkNzc1OTAyODg4OTYxZDY2MCJ9"
         }
       ]
     },
@@ -371,7 +391,7 @@
       "statement": "metrics.json produced by report.mjs contains run identifiers, per-skill lint and security verdict counts and categories, eval scores and costs, and totals, but omits finding messages and judge details, and drops per-case checks and judge fields.",
       "evidence": [
         {
-          "resource": "repo://scripts/report.mjs#L60-L110",
+          "resource": "repo://scripts/report.mjs#L51-L101",
           "version": "repo-lines-v1:sha256:a3e1198910d6b84fa2636e084025d5cacd4ea8743eb2e451736ff065847895b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMGU4ODcyNTg3NjM0ZTVkZjUwODhjNzIyMTBjZDhkNzhiOWYxZDExZjJjMzczZWFlOGM1NzcyOTQ5YTAwNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGE3ZDhkMDQ2ZWYyYTk3Y2ZiN2RkOTI2YmY1ZGVjN2VjM2I5YjFlYzMzMjhiOWQ1NzllYjE1OTMyYzVkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNTk4OTNmM2FmNzkwNjJlOTliOTY3OGQyNTczOGE2OTU4N2NjY2Q2NzY5MGE4YTcwNzE3OGNiNWNhOGUxMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyYWUzYzQyODY2ZDZlZmRjMmM4ODVhMDIyNWZlZDY1OWYxZTUyMDA4NjE5MTg2ZjEwMDdkYWU0NzVjMWNlMTYifQ"
         }
       ]
@@ -381,16 +401,16 @@
       "statement": "Langfuse upload is optional: to-langfuse.mjs exits successfully without sending when either Langfuse key is missing, and any upload error is downgraded to a ::warning:: so it cannot fail the PR.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L218-L224",
-          "version": "repo-lines-v1:sha256:dd7fa5102aa4072599903e316f9b742e138044aaa7cd98b4661d48a6be635847:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQxYTQxNmNkNjM3M2YwYTVkZTNkZjIyNWU3OWJmZDYzOGY2OGY0MGU5Y2E4M2UwYmJmODg4YWM0MmNhOWIzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q1OGExMGJiZDhlZDkwNjdmNGE4MjY4MDIxOGY0YTNlZTJjYTU1ODIwOTMzZWE4OWM3ZWExMWI0YTY4NmEyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWViZTQxODQwYTMwMTRjZmNjMGYxOTk5Zjk0MzhlNGI2MDIxZTViNGM5MzExYWE1NGIyMTA3YmRmNTc5YWFiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM3Y2MyYjE3ODZiMGJlZTAxNTBjNjIyZmU0YmFkMDJiMmEwNDI5NjMxMDJlN2MxYmNkMDVlMDZlZjgzMDYwYSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L252-L258",
+          "version": "repo-lines-v1:sha256:30d992f51efb690600f86971601a667851c829521d522b3d8765037f7992427e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ4NWQxYmJjMzNhNDlhMWJlODFiMmIzMTVmOGY2YjY2MDQ4ZTRlMWU5NDhiN2M0ZDVlZjliZWFkZDRmMDRlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdiYjRjMzg0MDhhMDViY2I0YjAxYWE0YTI2Mjc5ZDg5ZjgzYWM4MmIwNjAyMWNkNjA2Njc5NTI1YTAxZDliMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFhN2FjOTRiOTU1NjI1YjVlZDY5NDliMzE4MjQ2NDFmYzlkMWVmM2E1ZjE0NDNkNjI1NmM2ZjVlZGY2MzI2MyJ9"
         },
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L17-L24",
-          "version": "repo-lines-v1:sha256:c26788b022095e02d35cea178417eeae5a22c8165a14f472d4469789e894eb5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5NGE5M2M1NjNjYmFiZjI3YWQzYjM0NGE1NGM5MDQyNzQyNjE2YTU2ZjE3OWY0YzgxOTE4ZGZlYjI1YjYzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVjN2U2NzVmNzE1OGUzODg5M2E1MGQzZTdkOTE5ZTA5OTI3YzBkOTE4YTc1ZGMzMDFmMTkxYzJmOGJhNDZiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFlMzc4ZjE1MDNmM2Q3ZmM5NTQ2YTQ4MjRiNjhlNTZkZDNjNTVjZjFkOTQ5MTU3NzJmZjc2NTVjMmU2ODU1YiJ9"
+          "resource": "repo://scripts/to-langfuse.mjs#L176-L181",
+          "version": "repo-lines-v1:sha256:4fcf5a60243ecf8243df37fa491ffb07de24ed0a72551c7f34bd8b6db37d0db8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVjMTZmZTA0NzQwNjg3N2U4MGQyOTVjZGE0MzE0OTIyNzE3MzMyNjgxNjM4ZDhmMTc0MzlkNmI1MzE4ODQ0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFhMzNiMTYzYTIyMjA2YWEyMDU1NDVhNDM3NTNiOTQzZGJlMjhiOGIzYzkyYjVlZWJmYWU0OWU4NDdkN2EzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L172-L180",
-          "version": "repo-lines-v1:sha256:1c4c7d1db9f723d3aad27b2f0f39e97965e460058864857daafef8c4dc2067db:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzcwODlkZDkwMmRjZGZiN2I1YWVmNzMyM2U5YTk2MTBhMzBmOTM1YjBmOTYyOTkxNzVmYzQ5NTI4ZDZiZWQ4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://scripts/to-langfuse.mjs#L19-L23",
+          "version": "repo-lines-v1:sha256:24bc52ffab4055b05b73caa9f3cb17a0e1b027c24e0d6b7c91c7e1be942b4832:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3Y2NkY2NjNDU2MTBjYzdmZDU2MzAwYmFmNDVjODg1YWI0ZmViYzUyNjI1YTcyNDdhYzA4ZTA1ZGYxYjYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAwYzNlZWNjYjZiNWViOThiNDE2NDMwZmQ0MTZjOGU4OWIwMDhlZmE5ZjNiNWFlNDEzMGIwZWNmYzhiMjA2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNkMzQxZjkyNTMyMjZlYzY2ZThhODY4ZDI4Yjg5NTAyZTUwODBlNjAzOGQxMGQwOGQ4YTFjMTRhODFlYjZiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjcyYjdjYzVjNDAyMGM1YjVhYTU5ZjYyMzEyNTFlYTlhZDc3OTY2YWQzMzNjMTZmMWViODI3MDA4YWU0MTlhOSJ9"
         }
       ]
     },
@@ -399,30 +419,46 @@
       "statement": "Every checkout and action reference in skill-check is pinned to a full commit SHA and every checkout sets persist-credentials false.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L39-L51",
-          "version": "repo-lines-v1:sha256:267857c78666d9b95ed2106aa4a5fa80dfd2ec1bdfc04a9afaaaf5b194f12687:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjZjYjIzNmE4MTIzMjgwN2JjYjUyNzMwN2FkZDQwOGNmZTg0NDhkNzVkM2U4NzQyMGJjZWQwNzlhMmY1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMTZlMWMxOWM4MjYxOTJlZTMxYzU2MzM0OTBiMmM5OTA0YmFmOGRhY2EwN2E2NzkzYmRkZTFhOTU3N2MyYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYzg2NzAxM2EyNWYwY2RkYjljMjIyN2NiOWUzMmQzMjIwZTMwNGFjMGVhZmIyOTgzMzc2MmEyOTNiOWQwYjUifQ"
+          "resource": "repo://.github/workflows/skill-check.yml#L109-L113",
+          "version": "repo-lines-v1:sha256:65b09c7137d2d5510efb3925f1e72e6955ec0d2bbd929385b84b954d9f380788:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNkNGZkYTM0NzU0OTY4NmRhMTA4OTM5NzhjNzM1OTZmMjZjNmYzZDMyNDY2MjJkZGQ0NzAxNjUzMjJiNTMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YjA3NDJhMWEwZTQ1YzA4OTJlNGFjY2IzN2EyMGFlOTgxOWY4NTE5ZTFlMDlhOTQ1MGI1N2Y3M2FjNmJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFlOGNiY2UxZmNiNGViZWZiMjQ2ZjNiOWVkMDU5NjQ3NWM4MTYyMTRiNDlhODQxOTA0MDRjYTk5YjIyMzU3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L52-L54",
-          "version": "repo-lines-v1:sha256:0dc867013a25f0cddb9c2227cb9e32d3220e304ac0eafb29833762a293b9d0b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YjA3NDJhMWEwZTQ1YzA4OTJlNGFjY2IzN2EyMGFlOTgxOWY4NTE5ZTFlMDlhOTQ1MGI1N2Y3M2FjNmJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0OGQ1YmY3OThjZGY0MjBkMzgyNWM0OTYxODczNjkzNjI4ZTEzNDk1YWJlNjgxMTIxZGExY2I3MjU2ZTA0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc5YjVmZTg5ZWE0ODNmYjFlNzQyOGJkZWYwZTVlZjJjNzE2YjdiZjY0MzliODgxOWYzODExZWVhYjk4N2E2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRjNTIyMWJkY2ViMWM5ZTdjYzNlZDkxNzdlNDAyYWQ1YWJjMTk5YTAzM2MxZGQyZTUxMWE2OTkyNjhkMjYwOSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L153-L157",
+          "version": "repo-lines-v1:sha256:65b09c7137d2d5510efb3925f1e72e6955ec0d2bbd929385b84b954d9f380788:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNkNGZkYTM0NzU0OTY4NmRhMTA4OTM5NzhjNzM1OTZmMjZjNmYzZDMyNDY2MjJkZGQ0NzAxNjUzMjJiNTMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YjA3NDJhMWEwZTQ1YzA4OTJlNGFjY2IzN2EyMGFlOTgxOWY4NTE5ZTFlMDlhOTQ1MGI1N2Y3M2FjNmJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFlOGNiY2UxZmNiNGViZWZiMjQ2ZjNiOWVkMDU5NjQ3NWM4MTYyMTRiNDlhODQxOTA0MDRjYTk5YjIyMzU3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L92-L93",
-          "version": "repo-lines-v1:sha256:3005571857c02d6507940352636dec5560e983456dcf6600679243503fc1cbde:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlOTkwOTRiNDdiYzY3YjM2NzA1ZDQ5YmYwNmYzODBmNmI4ODc4NzE0YjkwNTM4ZmVmZWYyYzUxMWQ3OWQwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlMjQ4ZjNiMTA3ZGYwMjhiMDA1MDRiNDljNWM0MjdiMmQwZGQ1ZTZkMGU5NjliZjg1NDZiZDE1Y2Y0NDU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ4YWJlNDljMDYzN2VkMTQ5NzY5NjQ5MmVmZDYyMjNlMTczMzY3NTExZDFmZDBmMjU0YzY2YWFhNjAzYTljMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ4M2FjYmJiMGY1MjEzYmFkMWQ4NTA0OTRlMGRjYmNlOWEyZDg1ODRlMjZkY2QzODdmYTU5MWVjZjMwNTNkYiJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L213-L215",
+          "version": "repo-lines-v1:sha256:f0ce4eff77a3ea4d53315cb45e1c23db5cb12c2182278df067d123f102d343b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNkNGZkYTM0NzU0OTY4NmRhMTA4OTM5NzhjNzM1OTZmMjZjNmYzZDMyNDY2MjJkZGQ0NzAxNjUzMjJiNTMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YjA3NDJhMWEwZTQ1YzA4OTJlNGFjY2IzN2EyMGFlOTgxOWY4NTE5ZTFlMDlhOTQ1MGI1N2Y3M2FjNmJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg3MjhjY2U4NzdjYWY2YTE1NGFjYzUyMDhlNzE1MWZiMGVlYWY4YWE2ZmFmZTFlNGY1OGE2ZmViMDkzNzQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L219-L230",
+          "version": "repo-lines-v1:sha256:b4986cbb00d156ef0796d49ad72521459fd66100bcd3e340642466f78463e8a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YjEzY2NiNjI2ZjE4NmM2NmNlMTdiMTNlZTYxYjRhNDVjNTJkNjFjMGE2ZjRmMTA4NjZmYjE1ZjU1Nzg4ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMmE4ODE3NTgxZDZjMWIzYmEwNjU2ZDVjMTI0NjhlMjc1NmZhMGYwYjcxNjVkNDE0YTI5MDQyMTYyOGQwMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYjM1NWQyZDYzM2U0YjJkZjZjNThiMzQ3YThhMzRlODMxMzY1NWYxMGFlNjRlM2VmMDQyMzNiMjBhMjljNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MjU3Y2ZmZjAyOTNjMmU3NDFjODU5Y2ZiMjAwMjYxMzY0MzEzN2UyZjY4ZmI3ZWQ4MmIzZDNkODc1ZjU1ZjAifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L39-L53",
+          "version": "repo-lines-v1:sha256:d1b61cedc03f3c73f6a2498f58813a9b28e75a5694f81a4399fffb2df3d57b89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjZjYjIzNmE4MTIzMjgwN2JjYjUyNzMwN2FkZDQwOGNmZTg0NDhkNzVkM2U4NzQyMGJjZWQwNzlhMmY1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNGIwNzQyYTFhMGU0NWMwODkyZTRhY2NiMzdhMjBhZTk4MTlmODUxOWUxZTA5YTk0NTBiNTdmNzNhYzZiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMWU0YmY1ODZmNThkMzllNDg1NjgwMmUyNzJlYWJjY2JkNWU5ODE4NjQ0Nzk1NDcyY2M2ZGNmMmZiOTBmOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYjM1NWQyZDYzM2U0YjJkZjZjNThiMzQ3YThhMzRlODMxMzY1NWYxMGFlNjRlM2VmMDQyMzNiMjBhMjljNmEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L71-L75",
+          "version": "repo-lines-v1:sha256:65b09c7137d2d5510efb3925f1e72e6955ec0d2bbd929385b84b954d9f380788:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNkNGZkYTM0NzU0OTY4NmRhMTA4OTM5NzhjNzM1OTZmMjZjNmYzZDMyNDY2MjJkZGQ0NzAxNjUzMjJiNTMxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YjA3NDJhMWEwZTQ1YzA4OTJlNGFjY2IzN2EyMGFlOTgxOWY4NTE5ZTFlMDlhOTQ1MGI1N2Y3M2FjNmJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFlOGNiY2UxZmNiNGViZWZiMjQ2ZjNiOWVkMDU5NjQ3NWM4MTYyMTRiNDlhODQxOTA0MDRjYTk5YjIyMzU3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSJ9"
         }
       ]
     },
     {
       "id": "claim_c518e687e4ae476bbc9a4264ca8607c3",
-      "statement": "Because the security job fails when any changed skill is blocked or errors, and eval requires security success, a single blocked skill causes the eval job to be skipped for the entire PR, not only for that skill.",
+      "statement": "Because security fails when any changed skill is blocked or errors, and the eval run-eval step requires security success, one blocked skill prevents the run-eval loop for every changed skill in the PR.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L141-L142",
-          "version": "repo-lines-v1:sha256:4a7f7af04121dd333fe61124708684a654ffcdba64866de1354521dda36bfccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhM2Y5ZDNkMmI5YzM1MmYyNTliNDJhODZiMTkxNDIwYzQyODA3NTc3ZWRmYzA5ZWQzOTNmMGUyZDdlYTI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L144-L145",
+          "version": "repo-lines-v1:sha256:d98a6feae1ca0f85d9c83c2a3185b2eddff0265d8f1e1a6cb6dc54e55eadad81:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L68-L68",
-          "version": "repo-lines-v1:sha256:fb727f1304c57b76a3937ea6979eba32b599f96dce8ef83c2e8432dfe47fa00e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwNzEyN2ExODU4MDA2NGU4NTA1OGQwYmRjNGRjOTRlZGUyY2E3YmEwZGU0YjFmMzAwNjViOWFjNDA1ZTA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L172-L172",
+          "version": "repo-lines-v1:sha256:73b9d72001e3994f58075dbca6217bd4abab223c83d21eed7cc266ce48e7d412:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M0YTFhMTNkZjU0ZGYwZGY4ZTM2MzcyNTYxMmI0YjkyNTE1YWNiNjhmNDg2MGU4NmE3Y2NiZWI2MDY3OGI4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdhZjY0NjUzNzUzMDY5YmJjN2QwODQwMDhlNDI4OGRiODUyNThlMmNmYjg5MDNiYWI3Zjc5YmJkNDA4NmQ5OSJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L68-L69",
+          "version": "repo-lines-v1:sha256:98d1ab6df6a60bd248e0c3f8947cf1577d9d30f9686288943f2236fb64da978f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFjNTk5Zjk3YTQwMjVhNzEyYjFkMWY5YTJhNWEyMTlkMTI5NTYyNDNlYWVhYjU2YmQ2ZjBhNGViYjI4N2I5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJlZGJiZmI1YjJhMGZhYTY0NWMyMzIwMzkxNDM5YTNmNzBmNzI4YzQ4M2RkMzM4YzdhMjY4NzBiNmQ2NmMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -431,15 +467,15 @@
       "statement": "The skill-check workflow pins the Claude Code CLI with CLAUDE_CODE_VERSION set to 2.1.340, and installs @anthropic-ai/claude-code globally at that version only in the security and eval steps that call the model.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L115-L119",
-          "version": "repo-lines-v1:sha256:f29c9d5318469808704d373be67b421ebfbc5c4f32f6e0366548f70205d2fbc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0OGQ1YmY3OThjZGY0MjBkMzgyNWM0OTYxODczNjkzNjI4ZTEzNDk1YWJlNjgxMTIxZGExY2I3MjU2ZTA0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4ZDM3MjU1NjI2YzY3OGIwOGZhZjllYTI0NGVhMGI4OTU4MDBjNjdmNjE4MGFlMjNiMWFhMmRkODEyNDk3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU4MjhiNGI4ZWJlY2I5NGM3MjhiMDI4ZjU0YmRkYjQxMDQzY2Y3MjBkNmU1YWU5Y2U3NWM0MWVkMDFhMzRhNCJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L121-L121",
+          "version": "repo-lines-v1:sha256:b694cdb6971d17a3923a0e3c5a18b93eb16512c309148c6eb56e81fae38cabb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDEzZWQyODJhYzVmNzdiZWJjZGMwZWQ0MDdkM2VhMTcyMDk2Mzc0MGNhZDA4ZjZhZDY1YjMzMTEyNTE4NThkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU4MjhiNGI4ZWJlY2I5NGM3MjhiMDI4ZjU0YmRkYjQxMDQzY2Y3MjBkNmU1YWU5Y2U3NWM0MWVkMDFhMzRhNCJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L154-L158",
-          "version": "repo-lines-v1:sha256:f29c9d5318469808704d373be67b421ebfbc5c4f32f6e0366548f70205d2fbc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0OGQ1YmY3OThjZGY0MjBkMzgyNWM0OTYxODczNjkzNjI4ZTEzNDk1YWJlNjgxMTIxZGExY2I3MjU2ZTA0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4ZDM3MjU1NjI2YzY3OGIwOGZhZjllYTI0NGVhMGI4OTU4MDBjNjdmNjE4MGFlMjNiMWFhMmRkODEyNDk3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M5YTJmZGYxODI2MmE3MWQ1MjYyNmE0YTFiZDUxMmY5NzE1YzdhOGQzNzAzYjE5ZTVlNzY0YTllOWMyZmYyOSJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L165-L165",
+          "version": "repo-lines-v1:sha256:b694cdb6971d17a3923a0e3c5a18b93eb16512c309148c6eb56e81fae38cabb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDEzZWQyODJhYzVmNzdiZWJjZGMwZWQ0MDdkM2VhMTcyMDk2Mzc0MGNhZDA4ZjZhZDY1YjMzMTEyNTE4NThkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM1YzY5NDE2MDdiNzRlMWEyYTAxZjk1MGQ4YjgxODJmMGU2ZmEwNmZmNWI5OWQzMzFkYjZkZmMxMWNiOTFhMCJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L22-L22",
+          "resource": "repo://.github/workflows/skill-check.yml#L23-L23",
           "version": "repo-lines-v1:sha256:e0d79e93fe1a6b5d04859e2fcf8a0e6f572426be3bff323e4724edc0f2c1a8a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNzllOTNmZTFhNmI1ZDA0ODU5ZTJmY2Y4YTBlNmY1NzI0MjZiZTNiZmYzMjNlNDcyNGVkYzBmMmMxYThhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNzllOTNmZTFhNmI1ZDA0ODU5ZTJmY2Y4YTBlNmY1NzI0MjZiZTNiZmYzMjNlNDcyNGVkYzBmMmMxYThhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxZDRmMDM3NDE4OGVhNmFiNzgxNmJiNGFjNGExMjZhZmJmNjhkZjc3YjU1MWZkMDRlOTAwZWYwYWM0NDBjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2MzBhZTljNTQzOThkNDViYTk5OWVjNzRhMGMzOTQ5NDExOWVhYWY5N2JiMWYzYzUwNmVlYzAwYzYwZjA0NyJ9"
         }
       ]
@@ -449,36 +485,248 @@
       "statement": "Model budgets are bounded per call: security-review.mjs caps each skill review at SECURITY_BUDGET_USD (default 0.3 USD) with a 180-second timeout, run-eval.mjs caps each case variant at EVAL_CASE_BUDGET_USD (default 0.5 USD) and each judge call at 0.2 USD, and run-eval.mjs stops starting new cases once its per-process EVAL_BUDGET_USD total (default 2) is spent.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L120-L180",
-          "version": "repo-lines-v1:sha256:17cc245b9dbc07b507356f1b932078d88ddae6108f7cfacff68b3f3123eb7a85:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTIzNGRiOWMxNDFhYzk5YmQ2Y2M5ZTk3NDU4MWFiYjEzNTNjNTM0MzBiOGM0ZmIwNmY5YTQ1MDcwYzQ0ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjZmOTE4NDlmMWU4YzVmMzQ5MGUzM2IwZDA1ODVlZTE2ZWYzNjExNGZlNDdkYjEwY2E5M2IxMDUzOTA4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzN2M0NzVhZjJkNTUzNTRhYzVlMjFiNTFmNDk1YmM4ZmQ0ZTc5MTBiMDJiNTVlNDZmOWZiMDM3MmU3YTRjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlOWIxNmU4YjZjNjk4OTA1NTlhNDIwYzA2MzI4ZWU1MzQzMmM2YWZlYzc4YjY0ODY5OTUzOGY0MTZhYzRiMGEifQ"
+          "resource": "repo://scripts/run-eval.mjs#L158-L158",
+          "version": "repo-lines-v1:sha256:6fb6a9a61377661b2d0028f055502d2fec38194ad843ead7f88870387c748661:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZiNmE5YTYxMzc3NjYxYjJkMDAyOGYwNTU1MDJkMmZlYzM4MTk0YWQ4NDNlYWQ3Zjg4ODcwMzg3Yzc0ODY2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZiNmE5YTYxMzc3NjYxYjJkMDAyOGYwNTU1MDJkMmZlYzM4MTk0YWQ4NDNlYWQ3Zjg4ODcwMzg3Yzc0ODY2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjg5MTQ1MDkyNWM4MzAyM2M3OTExMWI5OTg3ZDE1YjFmNDI5M2ZmM2VkZjkyYzhjNDU4OGY1NWQ5MDhlYTMwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRlYTQ3M2JhM2Q1MTcyMTEwZGViOWY2NGQ3MDQyMTg1NjIwYzVlZmE4M2MxZWYzNTdkZDQzOGI2MGFhMzQxOSJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L9-L14",
-          "version": "repo-lines-v1:sha256:bc091d7cf63e32e16541a694bb63c579aacde2b621c5f14aec9ca98d6a9fbb15:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZWFkOTM2YTIyODFkNTNkY2MwNjRiN2UyYTJhYjBkNTNiOTJlZjNlZjdiMzRiNjY4NjczMDA3ODk1Yzg2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzNmM4YWI1N2FkMDI1MjliZTA3ZDM3ODczZTIyOTUwYTdmZjIwYzc4YmRkNWI4M2ZlZTYwM2JjMTc1MDhjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZhOThkYzVjODBmYzY1MmVjOWU3MGI1N2I5ZDBkMTViODgyN2ZhZWViOThlYmUzNWQ3ZmVlNjRkMWYxMGE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM5YjU4MzJlZTI1NTU1NDdhNzJmOTVlMzdhNjNjZGUzMjU1ODQ1YTY3OTRiZDIwMjFmNjRjZTI1MmZiNzQ1ZCJ9"
+          "resource": "repo://scripts/run-eval.mjs#L189-L189",
+          "version": "repo-lines-v1:sha256:f1a23134165be289ad9ca762de9e909edeacb482c8ba2e91044527c5a19c3914:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFhMjMxMzQxNjViZTI4OWFkOWNhNzYyZGU5ZTkwOWVkZWFjYjQ4MmM4YmEyZTkxMDQ0NTI3YzVhMTljMzkxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFhMjMxMzQxNjViZTI4OWFkOWNhNzYyZGU5ZTkwOWVkZWFjYjQ4MmM4YmEyZTkxMDQ0NTI3YzVhMTljMzkxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNlODNiYmQ4Nzk3Yzk5NTZkMjg2ZDM0YjNmOTIwYjI5MmJkODAzN2Y0OWVkMzhhMzQ3ZDI1ZTE0ZmZmNzk5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk2YTJiY2MzOGE0MTA1ODI0ZGI2ZTJmMDdmNjVkZmJiNzE0Yjk1MTM5NTlhN2U3OGU0NzhhNTdmYWUyNDQzNCJ9"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L10-L12",
-          "version": "repo-lines-v1:sha256:c7e0dde6e214701e39b7e2e2aeec97f7ca979a21fe6c8f67dda12f87a47845e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI5N2M1ZGRmZGU0NmI1Njk1NGRmZjJmY2Q3YmI2NjA0NzFiMDBmZDNlMGUyMTI3MDVlYzUzMjcyNjBkNTNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM3M2IxNDg5Nzc1MTYwNDYxZWIwYmE4NjE2NjViMGI2Yzg4M2Y2ZWM2ODhkZDY4Y2U5NjE5MjhhZmFiYzU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTViNmQ1MmMyM2RiNmIyNzIxYWM1Zjg2YWJlYjMzOTQyYTYxNDM2OTZlOGFkNGVmZTUwZGRiMTQ0OWJmMGY4OSJ9"
+          "resource": "repo://scripts/run-eval.mjs#L246-L249",
+          "version": "repo-lines-v1:sha256:a4065f1711d302927f78286bad8dcc9fa4a373927f4978d6644f4412d961c16e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU1YWE0ZjljOGJmNjRmNjdlNTRiMDZmZjVmZWRjZmFhNjA0YmY3MjBjMjM0NGQyZjlkMTcxMWZiNmFlNGU4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0MzJiOGMyNjUxYTQyZDc4NmNiYTMzN2JmOGZmYzFkZjcyNTg2YjljZGI5YmZkYzBiZDBhNjdiYjdlYmFlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyMmZiOTExZWE0YjE1MGFlMTUyNzJkMGQ4MzEzMmI0YjczYzY5ZWQ4ODRiMjcxMmY0MzRlMDQ5N2ZmZDkzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBiY2YyNTRmNDJkNzE0Y2ZjNTkxMzg0Y2NhOGIxNzA4YjExZTk5YWQ0ZDA0NTFiYWExMjcxZTQxNWE1OWVkNiJ9"
         },
         {
-          "resource": "repo://scripts/security-review.mjs#L20-L30",
-          "version": "repo-lines-v1:sha256:a688463482446e156abe0a8c1decfa6e774628820b8aa53eb6162718c062672c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYTkxNTYyZTlkYjJiYTExYzI1OGZmNTgyMmJkNzRhMzkwNjUwNDU0YmQyZjgyMDI2YmJiNzQ5MjM5MDM0MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNjU2OTgyZjU3YWIzOTg2ZDk1MzIyYjZiNDcwNzdkOGRiYmU3ODA3MDdlYTc2Mzk1YjE0ZWI5YTQ2YmM0ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZGJkMTU1YjFlOWQzZDI5ZTRiNzMzYTcwNGY3NGVlNmM3ZjI0NjE1YmY4MDM0NzcwZThkYzNlZTg3NzVkZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzOGQ0YzljNzFjZTgxOTRjYTYyMDZkZjc0ZTg5ZDA5NTQ1YWQzMmRjNzQ3MGJhOTU0MjVhNTUzNTY0OGEyNjUifQ"
+          "resource": "repo://scripts/run-eval.mjs#L26-L27",
+          "version": "repo-lines-v1:sha256:5f659d6ed5e521fcf6aedf16b50fc03528650c606f2aad2d614540d008be0f3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzOGJiZDk3NzA2NmQ0ODZjZjc5OGE2OWUyODNhZDk4OGFiY2FiNDJkYzJkMjNhNWUwNjgwOTMzZjg3YjNjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlZDA2NWJiNGE3YjViODE4ZDNiNzU2NjlkMGRjZTUzMGY4N2RlMDA5ZTFiMDUwMmJiZGVhZmU1NmNiY2EyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDgyMDgwODc2ZDVkZTVmMmU2MGMxMTFiZDc1N2UxZWVmMmYzMjg4MDBjYWNiMWYzYzY4NzgzYTUwMTBiZTI5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5MmQ4ZmMzYTUxZTQyMzRjNmZiZTkyMWZmMDgzNjRlOGVjM2Y1YzczMzViZWFjOGIxM2VmNTIyMmEwZDUwZSJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L11-L13",
+          "version": "repo-lines-v1:sha256:7f17825c7a6563b903dd9fa400c243e63d2cfd2df758c0aaa3e35eaf3f0e6a42:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU3MWRlMzczNjg0YTkxZjYyZmQ2NzkxOGI4YmEzMjViN2E0NzRmOTc3MDVkYmU0NWM0NGFmMTM1Mjk3M2MyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY5MmY1Mjg1NGNmOGU1YjQ0MmY1ZmQ1NzIwZWUxYWI5MmE5NDhmYTQ0MzY5MGYyNDcxYzY4NTkyNmVkOTE5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVhZDQ3YzQ5NzM4NjQzMDk1MGVmOTRmMzU3ZThjNzlmNDM3OGFlNzJiYTBhNGQyOWFkY2M0ZDhiNjJlZDBlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDY5NmQ2NWE0NGEwOGE5NGIwOWNlYmY2MmRmNzA5YTZlNTJmY2Q4Y2FmZjRiZWM2M2YwYWIyZDJiZTU2NmM4MyJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L31-L33",
+          "version": "repo-lines-v1:sha256:ff84adf1f1bc6f294ed92ba0e2436164e124c9bdc97aa53ca04ee312c15e1402:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ2NTY5ODJmNTdhYjM5ODZkOTUzMjJiNmI0NzA3N2Q4ZGJiZTc4MDcwN2VhNzYzOTViMTRlYjlhNDZiYzRmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBmZGUxNzdiMWQ0Y2UyYjQ4NzZkZjU4NWZiYmU3NTRjMWNhMGQwM2ZkYzEzYTc4ZThjMGI2MjQ3ZjU5Mzc4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRlYjQzYzI2M2EwOTUyODc2ZDFkMDRkZTc5ZDc2ZTkzMWZmMDY3YmE4NzE0NDY0NmJmMTI1ZThlYWEzMDYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNiMmQxZmExYzA2Y2FlNGUwYjg0ZmZjZTEyZWY1ZGE2MzRiZDZmN2Y1YmE4YTFjZmI4YzA1ZGMzZDU2NTJmZCJ9"
         }
       ]
     },
     {
-      "id": "claim_5983a5b21cd84023923ad4066cd2a730",
-      "statement": "The workflow's labeled trigger is what turns the run-eval label into an on-demand eval request, and it also re-runs the whole pipeline so that the required gate job is never left skipped.",
+      "id": "claim_c85325fde1af4729a561dd87a680b6a0",
+      "statement": "No job in skill-check has a same-repository condition, so lint, security, eval and report run for fork PRs that change skills, and the security and eval model steps receive ANTHROPIC_API_KEY.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L5-L13",
-          "version": "repo-lines-v1:sha256:6311c08d068cb98e04dcec9651a28ff832c9ffb3382e593fbdc1ceb9edd9e579:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQyYTgyMjM1MzI5MDEwZDE2YmJiNTMzMDc2NjJkZjdlZDI3Nzk3ZWYwMzczNWZjMmRlNjA4ZDBiNjUzMTQ4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlMzM2ZmVjMDg4M2YwZTY4NGU5MmYwMjRjNDNiMWEzZmMyNWE0MjlkMGVlYWExNzBmMzI2ZjAxZTNjZTc0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwNTMxZDM0MjBmZTVkZTI2YmYyNGYzMjJjMzIwMzE1MjE2ZjcxNTBiNmY2MTA0MmZmYThmYTBjODk1NWY0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyJ9"
+          "resource": "repo://.github/workflows/skill-check.yml#L101-L101",
+          "version": "repo-lines-v1:sha256:7dc9c6a31e67716e4c02104ebc4f558a55ee845a80b9552c2c06229c5eb03f41:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzk0Y2QyZjQ1ZDI0OTE5NTI5ZGJhMmVhODA3MTJiMWMzZDVmNThlYTUyZmQ3MGZkNzc1OTAyODg4OTYxZDY2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L125-L125",
+          "version": "repo-lines-v1:sha256:63670479267615667f2ee9e2939866c1e49dadb097ebf132293542ae64e2e5ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2NzA0NzkyNjc2MTU2NjdmMmVlOWUyOTM5ODY2YzFlNDlkYWRiMDk3ZWJmMTMyMjkzNTQyYWU2NGUyZTVjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2NzA0NzkyNjc2MTU2NjdmMmVlOWUyOTM5ODY2YzFlNDlkYWRiMDk3ZWJmMTMyMjkzNTQyYWU2NGUyZTVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU4MjhiNGI4ZWJlY2I5NGM3MjhiMDI4ZjU0YmRkYjQxMDQzY2Y3MjBkNmU1YWU5Y2U3NWM0MWVkMDFhMzRhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVmNDI1NGY4NTNlNzdkZDFlM2FjNjNkZjVhYjExZjNiOTg4YjI5M2U4N2M5N2ZlMjBmZmM2ODg2YjE3ZTU0ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L145-L145",
+          "version": "repo-lines-v1:sha256:89e4824abcb1e9e0c3208a3497f89c52a0d2d7c54007a2c51cb407e2b6efd1db:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg5ZDZiMTM1MGE5OWM5YmI0MmUwMWVmYTkwM2U5OTNjMmEwMTExMTAwNjRmMGY1YmNlN2Y4YWZkYTk2MTJhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L174-L174",
+          "version": "repo-lines-v1:sha256:63670479267615667f2ee9e2939866c1e49dadb097ebf132293542ae64e2e5ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2NzA0NzkyNjc2MTU2NjdmMmVlOWUyOTM5ODY2YzFlNDlkYWRiMDk3ZWJmMTMyMjkzNTQyYWU2NGUyZTVjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM2NzA0NzkyNjc2MTU2NjdmMmVlOWUyOTM5ODY2YzFlNDlkYWRiMDk3ZWJmMTMyMjkzNTQyYWU2NGUyZTVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FlY2YwNzk2NTU4YjQ3NjE0MzM5MmM1MzM3MjVlMjdiOTJiOTQ2M2M4NWE2NDY3OGY4MjNkMmJlODZiNmQzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTVmNDI1NGY4NTNlNzdkZDFlM2FjNjNkZjVhYjExZjNiOTg4YjI5M2U4N2M5N2ZlMjBmZmM2ODg2YjE3ZTU0ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L205-L205",
+          "version": "repo-lines-v1:sha256:89e4824abcb1e9e0c3208a3497f89c52a0d2d7c54007a2c51cb407e2b6efd1db:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzczZmY2ZmZkOTBiNTZlYmNjNDE2M2FmOWE3ZTQ3ZThkZjc3NGZmOTQwOGVmZTNmMmE2N2FjMTZmY2M2MTY4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L63-L63",
+          "version": "repo-lines-v1:sha256:7dc9c6a31e67716e4c02104ebc4f558a55ee845a80b9552c2c06229c5eb03f41:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjOWM2YTMxZTY3NzE2ZTRjMDIxMDRlYmM0ZjU1OGE1NWVlODQ1YTgwYjk1NTJjMmMwNjIyOWM1ZWIwM2Y0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb6cc19080c04f14a924d8c472e9d31f",
+      "statement": "Gate and report have no fork-specific failure or comment: gate's failure messages cover only detect, lint and security outcomes, and report.mjs accepts no fork option.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L267-L279",
+          "version": "repo-lines-v1:sha256:07828441705ed69b89ed85d59d369163b51a922f0becaae80787f50e1ae459e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYjY2M2RjMjA2Mjk0NTcxNGQyM2I5ZThlODg3OWM3OWY1ZTg3Y2UwZjU4OTJkOGY4ZjUzZWZhYzM5NjMwYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOWE0ZDE3NDFmNTgzY2Y5YzY4M2VmOTkxYzM3ZDVhMTUxMjM2ZTIxYmU2Zjk4NDNhNjMzNjc3ZDVmN2Q2NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L1-L9",
+          "version": "repo-lines-v1:sha256:10a88efd38f7ec58660fdafe430c6c7e08c685584196d40957b1e92f10af296a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE5YTU2NzdjYjkxZDYwNjY1ZTU4NjU1YzE1ZWEzODFmMGExNmJjMjM3YmQ2NTc5OTZmOTY3OTQwZWUzNzQzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU3Yjg0ODg2YmMzMDNhN2IxYjcxZWQzNGQyMDAwNDU0Mzc0NTMwODEwMjMyNTZiNzAyOGNmNjNiYzExZmEzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b27fea0ba5064ee981c899bec2c40337",
+      "statement": "The workflow does not read the run-eval label: eval runs for every PR with changed skills whose security review passed, and report sets EVAL_REQUESTED to true on every run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L172-L172",
+          "version": "repo-lines-v1:sha256:73b9d72001e3994f58075dbca6217bd4abab223c83d21eed7cc266ce48e7d412:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2M0YTFhMTNkZjU0ZGYwZGY4ZTM2MzcyNTYxMmI0YjkyNTE1YWNiNjhmNDg2MGU4NmE3Y2NiZWI2MDY3OGI4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdhZjY0NjUzNzUzMDY5YmJjN2QwODQwMDhlNDI4OGRiODUyNThlMmNmYjg5MDNiYWI3Zjc5YmJkNDA4NmQ5OSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L235-L235",
+          "version": "repo-lines-v1:sha256:a6239b2f6ca8df0d0b0d487f43dbaa47c439ba19aee18abad17d3c0bb9be4b72:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYyMzliMmY2Y2E4ZGYwZDBiMGQ0ODdmNDNkYmFhNDdjNDM5YmExOWFlZTE4YWJhZDE3ZDNjMGJiOWJlNGI3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYyMzliMmY2Y2E4ZGYwZDBiMGQ0ODdmNDNkYmFhNDdjNDM5YmExOWFlZTE4YWJhZDE3ZDNjMGJiOWJlNGI3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU4NjZhYmIwNmE5ODcyYzQ3Mjg1MDhmNjNkZDA3MzlkNDQ0OWQyZWI2ZDNjNDA1NmYzYTIxY2M5NzAxZGIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRjZWE5MzY2OWU4MDEwYTVjMmFmZTM0ZTBhMWE4OTY2MDE4OGUzZDgxZDE3YmQ5Zjc0MzA2Y2RmZWE0OGUxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0af75e3aba644d0281bfc67869ddba6d",
+      "statement": "The detect and gate jobs are skipped for same-repository PRs from the openwiki/update branch, so that branch receives no skill-check decision.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L262-L262",
+          "version": "repo-lines-v1:sha256:7cbabbf69b47145e048c4b97b0cfeb10ca6c146900704bd64b1bb32e10a899ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiYWJiZjY5YjQ3MTQ1ZTA0OGM0Yjk3YjBjZmViMTBjYTZjMTQ2OTAwNzA0YmQ2NGIxYmIzMmUxMGE4OTlhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiYWJiZjY5YjQ3MTQ1ZTA0OGM0Yjk3YjBjZmViMTBjYTZjMTQ2OTAwNzA0YmQ2NGIxYmIzMmUxMGE4OTlhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFhN2FjOTRiOTU1NjI1YjVlZDY5NDliMzE4MjQ2NDFmYzlkMWVmM2E1ZjE0NDNkNjI1NmM2ZjVlZGY2MzI2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzVlYzJkY2FiOTVmY2ZkY2UxZmVkYThiOTk0MTFiNzFlNDA4NjgxOWVjOGQyOGEwYjg5NTEyYzU3OTJlOWU2YiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L30-L30",
+          "version": "repo-lines-v1:sha256:bddd2d44df9f9e39bb8cef7eb6f19f07ea0c7753674c0db3afa822de8d39925b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5OWE2YmVhNzMzNjBkMGYzNjJjOGY2ZGEzNmQzMTdkMDgyYjk1NjE3MWI3ZTBjOTU5OTBlODFiNzQ0OThmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b120c704add34a2da26c1c2a40f15063",
+      "statement": "The eval preflight step runs before any model call and checks skill files without secrets; on failure it records the reasons to eval-errors, fails the eval job, skips the model step, and the report shows those reasons instead of eval scores.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L166-L172",
+          "version": "repo-lines-v1:sha256:e95d95b189fa14f339c29a46fbe694aa46407a2fa483d244786055a3d3055487:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQxY2Y2YzVjNGExM2QwMjY4MGMxNGU0OGQzZTAwNjI4MDdiZWZmMTQ5YWE1Njc3NzljYjEyNmY4OTQ0NDkyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNiOWQ3MjAwMWUzOTk0ZjU4MDc1ZGJjYTYyMTdiZDRhYmFiMjIzYzgzZDIxZWVkN2NjMjY2Y2U0OGU3ZDQxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZlYTVmOTM4ZWRiZWZiYjE5NjI1ZjNkMTU2Y2E0OTA1ODUwZmRiNWJjNzlhYmE2MjUxNzYwMDk2MmQzOWQyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjdhZjY0NjUzNzUzMDY5YmJjN2QwODQwMDhlNDI4OGRiODUyNThlMmNmYjg5MDNiYWI3Zjc5YmJkNDA4NmQ5OSJ9"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs#L1-L57",
+          "version": "repo-lines-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L163-L171",
+          "version": "repo-lines-v1:sha256:3e5ca089569d14d94de4bc75ab68678ac8b576c7ce4dd18c956830f905480399:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5NDYzYTQ3ZjU4Y2EwYTliMGYzN2JmZTU4Y2IxNGI4ZDVkMTExMTFhODdlNzI3ODAzMWUzNTE1ZDk2YTM2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY0OTZlYzIxNzQ5ZTM3OGJiOTY0MGUwMmRiNjZhYmZiM2ZmM2Q1MTY4YTIwZTdiOWViY2Q4OTViYTg1MTVhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViYjljZThmMjNlMmZhNDBiMjZmNmVhYmYyZmZhYjA0MjgzOGFiZmFiY2M4ZWIyMjBkZWVjNWEyNjNlYTQ2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5321d1f311f4cc2a4800fd015cc6857",
+      "statement": "eval-preflight rejects symlinks, hidden path components, executable files, non-Markdown or non-YAML files, Claude configuration files, dynamic command syntax, and SKILL.md frontmatter fields other than name, description and allowed-tools.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/eval-preflight.mjs#L1-L57",
+          "version": "repo-lines-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d75b71277bd54e6aae8e8f80505b0a44",
+      "statement": "lint-skill.mjs exits with code 1 only when a skill's verdict is block; warn findings leave the lint job successful and do not fail gate.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L122-L122",
+          "version": "repo-lines-v1:sha256:e7cbdedcf1a43630b2124fa734c482bbb88c4cbf169aa06d2e4dac0ea4b3306d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjYmRlZGNmMWE0MzYzMGIyMTI0ZmE3MzRjNDgyYmJiODhjNGNiZjE2OWFhMDZkMmU0ZGFjMGVhNGIzMzA2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjYmRlZGNmMWE0MzYzMGIyMTI0ZmE3MzRjNDgyYmJiODhjNGNiZjE2OWFhMDZkMmU0ZGFjMGVhNGIzMzA2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZiN2ZhMjc2YmRlNjI4ZGIxZDg2NzkzMTZlMzQ3YzZiNzNlOTQyMjE3ZGRiMmI2NTQyZDZjNzhmODE0NjBlMyJ9"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L146-L146",
+          "version": "repo-lines-v1:sha256:1224f86593b74dc4059b1c2ae1f35c96259cf3700d8c5340a317246e5283eb14:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyNGY4NjU5M2I3NGRjNDA1OWIxYzJhZTFmMzVjOTYyNTljZjM3MDBkOGM1MzQwYTMxNzI0NmU1MjgzZWIxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyNGY4NjU5M2I3NGRjNDA1OWIxYzJhZTFmMzVjOTYyNTljZjM3MDBkOGM1MzQwYTMxNzI0NmU1MjgzZWIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNjNDQ2YThkYjljMDhiZjhhNjFjOGM2NjRiNWM3NzAyNTA0MDU0NWUyZDg5N2RhMTFkZDM2MDRkNDZmNzJkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2b78e3017bf450296c28fc29de1bc86",
+      "statement": "security-review.mjs fails the security job when any skill verdict is block or error; a warn verdict passes, and error is assigned locally when the model run returns no structured verdict, for example after the timeout or the budget cap.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/security-verdict.json#L1-L26",
+          "version": "repo-lines-v1:sha256:e73239870a4bfa301333584a566af68f823a6a860bf771c145d68e9d74981626:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L37-L37",
+          "version": "repo-lines-v1:sha256:28268d3675c4ae11a3c77203574d76dcc1358923b4c4b2ea844f372256aa48b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyNjhkMzY3NWM0YWUxMWEzYzc3MjAzNTc0ZDc2ZGNjMTM1ODkyM2I0YzRiMmVhODQ0ZjM3MjI1NmFhNDhiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyNjhkMzY3NWM0YWUxMWEzYzc3MjAzNTc0ZDc2ZGNjMTM1ODkyM2I0YzRiMmVhODQ0ZjM3MjI1NmFhNDhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNiMmQxZmExYzA2Y2FlNGUwYjg0ZmZjZTEyZWY1ZGE2MzRiZDZmN2Y1YmE4YTFjZmI4YzA1ZGMzZDU2NTJmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE1ZmFjYzg3YzBhMWFjYTNiYzc2MmNjYmUwMDkyNTcxZjZkNGE1ZTQzMGJjOTVhNjhmNDQ1NTE5MGQ1NjZkYyJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L68-L69",
+          "version": "repo-lines-v1:sha256:98d1ab6df6a60bd248e0c3f8947cf1577d9d30f9686288943f2236fb64da978f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFjNTk5Zjk3YTQwMjVhNzEyYjFkMWY5YTJhNWEyMTlkMTI5NTYyNDNlYWVhYjU2YmQ2ZjBhNGViYjI4N2I5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJlZGJiZmI1YjJhMGZhYTY0NWMyMzIwMzkxNDM5YTNmNzBmNzI4YzQ4M2RkMzM4YzdhMjY4NzBiNmQ2NmMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_51325ff33d6e49e9a2d3bc6ff4123d23",
+      "statement": "report.mjs derives each skill's gate verdict as block when lint blocks or security blocks or errors, warn when lint or security warns, and pass otherwise; when a skill is blocked and no eval section exists, the comment states that eval was skipped.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs#L109-L109",
+          "version": "repo-lines-v1:sha256:794b1411532c2ab17c3ee06fce3d5dd4935da362f63884f30c339e8c99a24500:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk0YjE0MTE1MzJjMmFiMTdjM2VlMDZmY2UzZDVkZDQ5MzVkYTM2MmY2Mzg4NGYzMGMzMzllOGM5OWEyNDUwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk0YjE0MTE1MzJjMmFiMTdjM2VlMDZmY2UzZDVkZDQ5MzVkYTM2MmY2Mzg4NGYzMGMzMzllOGM5OWEyNDUwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDczZDRiOTFmNDcwZTYwMzA2YWE5OTQyNGM1MDFkZGFkNGVmYWQ4Zjk0MzA2ODVhYTBhMTVhMDg3NmJlMmQ1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyNjE4YjUzMjk0YWIwOGExMDNlMzMyM2Y5MTU0YzNkYmNjNjRmZjMzYjQwYjA2MWVlZGE1NGM5MmNhZGIwYiJ9"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L170-L171",
+          "version": "repo-lines-v1:sha256:dfe0b0909de50e0dcb6626122fe4d87819911a2f24b97153f4cc79ed0cc97716:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZkNmRlNTk1Y2JjYTcyOTRlOTI3YmUyNDFiMDdkMTc4NGJiZWRmZjg0ZTlkNzc3MzU5NWMyOTM2MDYxNGIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5NDYzYTQ3ZjU4Y2EwYTliMGYzN2JmZTU4Y2IxNGI4ZDVkMTExMTFhODdlNzI3ODAzMWUzNTE1ZDk2YTM2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ4MDhjNjRiZjcxNTE2NWJiM2UwNDkyODQzZmQ1Yzk1OWEyYWRhNjFhNzgxYjkzMmY5OTAxNzU2NGRiMjk4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViYjljZThmMjNlMmZhNDBiMjZmNmVhYmYyZmZhYjA0MjgzOGFiZmFiY2M4ZWIyMjBkZWVjNWEyNjNlYTQ2YiJ9"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L43-L46",
+          "version": "repo-lines-v1:sha256:c286ed3c2d15b817ff6b8b63519020905b770be8efa383fad624cec0bb062c69:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ1N2M5MDE3N2ViZjllOWYwNDZkMDM5OTlmOGE1YzQyMTkyYWU5ZDlkMDI3MDNhMjQxOWYwMTU0NzFmNTM3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZmEwZjExMTdiNWVhNDA0MzQxNDBkZGUxYTM0MGM3MjBkZGJmMzI2MjEyZTE5MTgzOGQ0YjE1NmQzMTZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlOWU3ZGI5M2Y0ODRhMmE4ZmZhYjg2MWM0MmE5MzdhMmQ5YzczNDEyN2VkMTFjMmM2YjM0ZmU2ZjhhZDM3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNmNmJlZTM3OGIwYjZjODUyZDUwNTRkNGEzOWZjMmRmZGQ5OTk4YjBjZmIyYTQ5ZmU2MGU1Y2ZhZmRjYjBlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a42ab13ed5a453ba2a12def2367d4be",
+      "statement": "The comment labels eval cases as ok, skill not invoked, or error, shows dashes for cases skipped because the budget was spent, and warns to rewrite the skill description when any case was not invoked; these statuses do not change gate.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs#L139-L144",
+          "version": "repo-lines-v1:sha256:ca9f51216704842a67053ea6390b5dc7130e1c7ecc42c2ac526ce91da56e0e73:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FhN2NjMWUzZjQ2NzMzZDc3MGVjMjQzODQ3Y2JhNjU5Y2E0ZWM0OTFlNjZhYmJlZjY2ZjFjNDg2YzA4ZTUwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZmMDUzNzYyNWMxNzliYmU5ZmE5M2RhZGY4MWM5MmI5NWEwMTk3Mzg3ZWVjYjYzMDIwNzUyMzg1ODY1NTc4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFmMDZkYmY4MGI3M2QzYWRjYTQwMDVhZmRlNjRhNTIzY2NhMmY0Mzg1OWVjMTgxOGQ1ODhlYWIzOWQ3YjM5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y2NWY5YTM3NGQxMjFlMzQwZGI1NDZhMzY5NjRlZmIzYTRjN2E2ZDFkY2Q4ZDkyN2ViN2ExNTYxZjg4MTg5YiJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L246-L249",
+          "version": "repo-lines-v1:sha256:a4065f1711d302927f78286bad8dcc9fa4a373927f4978d6644f4412d961c16e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU1YWE0ZjljOGJmNjRmNjdlNTRiMDZmZjVmZWRjZmFhNjA0YmY3MjBjMjM0NGQyZjlkMTcxMWZiNmFlNGU4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0MzJiOGMyNjUxYTQyZDc4NmNiYTMzN2JmOGZmYzFkZjcyNTg2YjljZGI5YmZkYzBiZDBhNjdiYjdlYmFlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGUyMmZiOTExZWE0YjE1MGFlMTUyNzJkMGQ4MzEzMmI0YjczYzY5ZWQ4ODRiMjcxMmY0MzRlMDQ5N2ZmZDkzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBiY2YyNTRmNDJkNzE0Y2ZjNTkxMzg0Y2NhOGIxNzA4YjExZTk5YWQ0ZDA0NTFiYWExMjcxZTQxNWE1OWVkNiJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L258-L262",
+          "version": "repo-lines-v1:sha256:386d20c52cf4b6adc62d3f47eda6e3832e63f9eb6bbd7bf94e73dd2f44911b46:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFjZWZkZmU2NmQ0YTEzY2U3MzI4ZGZiM2Y4OGU5ZDE3ZWU1NDNhNTMwZWI0YmYxNzI0ZTJkZGRiZjk1NjlkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzY2FlYThmMjQzMzliNThkYmRjMTc1OGVkODgzYjQ3ODc2NzU3NjRkZTExMDdkOGJlMDQxOTUwN2MwY2E0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkxODkxYTJkNmNmM2Q4ZWMwZmJjMjJhNzE3ZWJiNzBlNTE1YThiZjI0YTJmN2Y3OWIxYzg2ZTE2NTc2MzYwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM2MjdhODQ1OTEzNWQxNGIwN2JhNzMwOTliZjM5MWQ0ZmEwYWI1NzFkYTA0Y2EzODY1NDhkYTJiZTVmOGQ3MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_66669fead3bb40efa80a35856863bb71",
+      "statement": "When the current run has no eval results, report.mjs does not carry over an earlier eval section; it shows the preflight errors, an eval failure message, or the skipped-eval message instead.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L235-L236",
+          "version": "repo-lines-v1:sha256:ad2c33b67ac9c9c7e73b064f82287e7736a798179aea357e5391a1324129a696:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYyMzliMmY2Y2E4ZGYwZDBiMGQ0ODdmNDNkYmFhNDdjNDM5YmExOWFlZTE4YWJhZDE3ZDNjMGJiOWJlNGI3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY3NTdhZGQzNWFlM2M0NDcxYmQ4NzQyMmYzMzVkNmZiZDQ4NzVlMzdiMWU0YjIxZmNlNzk4ZWFmMTY1OTk1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU4NjZhYmIwNmE5ODcyYzQ3Mjg1MDhmNjNkZDA3MzlkNDQ0OWQyZWI2ZDNjNDA1NmYzYTIxY2M5NzAxZGIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNlM2I2ZTZhNzQwNDFiNzY3NGEwOGIyZjE2YWExNGE4NGYwODc1YWI2ZWQ0NzFiMzk2ZjM3Y2ZlNDIwODZmNyJ9"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L163-L171",
+          "version": "repo-lines-v1:sha256:3e5ca089569d14d94de4bc75ab68678ac8b576c7ce4dd18c956830f905480399:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5NDYzYTQ3ZjU4Y2EwYTliMGYzN2JmZTU4Y2IxNGI4ZDVkMTExMTFhODdlNzI3ODAzMWUzNTE1ZDk2YTM2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY0OTZlYzIxNzQ5ZTM3OGJiOTY0MGUwMmRiNjZhYmZiM2ZmM2Q1MTY4YTIwZTdiOWViY2Q4OTViYTg1MTVhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWViYjljZThmMjNlMmZhNDBiMjZmNmVhYmYyZmZhYjA0MjgzOGFiZmFiY2M4ZWIyMjBkZWVjNWEyNjNlYTQ2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_468d9081734f4c9d863142c985d9739a",
+      "statement": "A failed detect job makes the report job skip, so the PR comment from an earlier run is left unchanged while gate fails.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L204-L205",
+          "version": "repo-lines-v1:sha256:52a24b3a77f3925660ad4dd0eefa7a14a6f8eb3ba3331b33867ab0e2117bf820:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5NDZhZDkxOTkwODRjZTJjMTBjMGE3Y2ZmYmQ3NjFhYmNkNzYwNTdiNTJhZmFlOTMyZmVmM2FmMWYxNzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODllNDgyNGFiY2IxZTllMGMzMjA4YTM0OTdmODljNTJhMGQyZDdjNTQwMDdhMmM1MWNiNDA3ZTJiNmVmZDFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM2M2NhNzA1YmZlMzVhYTAxZmVhOWJlNmU2ZTE1ZTEyMmZhN2FhZDgwYjE3ODM1ZDNmNjA3MDkzNGViYWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L267-L272",
+          "version": "repo-lines-v1:sha256:e6b9c6d275c66e8a698ed8c592205f5c9d5fac4fd9ee99c22f9d707f3d79bbb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRiNjYzZGMyMDYyOTQ1NzE0ZDIzYjllOGU4ODc5Yzc5ZjVlODdjZTBmNTg5MmQ4ZjhmNTNlZmFjMzk2MzBjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJiOTQ1ZDE3NGJjZTZmMzA4Y2YzN2ViMWYyMDNiMWM0ZDg4MWM1N2RlZGJkMjAxMDQ3ZDEwNmM3NThmOGU3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI5YTRkMTc0MWY1ODNjZjljNjgzZWY5OTFjMzdkNWExNTEyMzZlMjFiZTZmOTg0M2E2MzM2NzdkNWY3ZDY0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk1OTVkMDUzOWE3ZWY2MDRhMzQ2NGYxODJjMWJjMGYwYjA0Y2I3N2YxZGNkYTM4NTQ2ZjUyNzZhMmZmZDY4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_851502ef15834ecd8fd5f65ed6021605",
+      "statement": "test/ci-scripts.test.mjs and test/lint.test.mjs cover eval-preflight, to-langfuse, run-eval, changed-skills, lint and report behavior; the root npm test runs in toolkit-check.yml, not in skill-check.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml#L29-L31",
+          "version": "repo-lines-v1:sha256:667d232b385e8f72180ef53362bca335ede9d85fc65022b65bdee8b37088ae10:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU4MmE3ZmM4NTYwMmY5Y2RlZWYwMGQ5ZjgzMzNiMWIxYTQ0NGQzNDU3ODI5MDgyM2ZiZDQ5OTJhZTgxNDEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQxOTUyMmVlNmEzZjcyNGIwNTRmNTdjM2MzMTVjZDk1NTk4NmIwZWFlODllNDNmMmEwZThiY2Y1MWRlZTdjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTE4Y2JhMTE2MTYwYWM0NjZjYTc1ODBhMDM3NmNiZjA3NzBmOWY2Y2NlYzg0MGU4YWZiM2UyZmJlNzI3NWJmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L23-L23",
+          "version": "repo-lines-v1:sha256:aea765cba73b8b4be3f73721ef0c939ed8857bae438670a9aa790d623d3a1c47:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhNzY1Y2JhNzNiOGI0YmUzZjczNzIxZWYwYzkzOWVkODg1N2JhZTQzODY3MGE5YWE3OTBkNjIzZDNhMWM0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhNzY1Y2JhNzNiOGI0YmUzZjczNzIxZWYwYzkzOWVkODg1N2JhZTQzODY3MGE5YWE3OTBkNjIzZDNhMWM0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwZjJkM2EzYWFkYTI3NTg2NDU3OGQwYTQzOTE1NjM4ZDU0M2ZlY2EyYzk0ODU4ZGI5NDEyMTFlODZjZWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU5ZTY1MTE4YzZmMjMzMjAwODIwZmNlMTI2Mjc1YTM4MGI2Zjk2NmEwN2VkZWJmM2E5NTEwZTQwNTAyNzIwOCJ9"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs#L108-L108",
+          "version": "repo-lines-v1:sha256:8cb924906444e4e6adb5d5386c3ae052874edc2b3e10f210f719d67504318acd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNiOTI0OTA2NDQ0ZTRlNmFkYjVkNTM4NmMzYWUwNTI4NzRlZGMyYjNlMTBmMjEwZjcxOWQ2NzUwNDMxOGFjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNiOTI0OTA2NDQ0ZTRlNmFkYjVkNTM4NmMzYWUwNTI4NzRlZGMyYjNlMTBmMjEwZjcxOWQ2NzUwNDMxOGFjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODJiZWEwYmU4N2E4ODZjOWM0MTdkMDhiZDk1ZjI3YTE0OWU5OTllNTEzNDg3ZWRmMGM0YjY1MzkwMDMwNmE4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNjNGQzZTY3YTc4ZTlhNGE5ZWY2ZDA5NmU1ZjQ5Nzk3MGY2NWU0ZTY2ZWUxNzc0YTEzNjM5MDZhZTdlNTZjNyJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

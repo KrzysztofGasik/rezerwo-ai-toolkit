@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32845e5a27cdf5759bb1e0308b92dabfaca30432d06a3a48dec85012da6a0a0b",
+  "pageVersion": "sha256:18ef1e566381eb88e662d4e5843856a7b86b224d825583fc496dab9b45b825b1",
   "claims": [
     {
       "id": "claim_f22a023ea484446ead447762b1133ec7",
@@ -108,17 +108,7 @@
       "evidence": [
         {
           "resource": "repo://README.md#L26-L72",
-          "version": "repo-lines-v1:sha256:52d10d9ccfc6c932f74bccdb496915536fad96bbaeb70533eeebf3e8423c2d59:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWZkNzY1Zjk2ZjM2ODhkODkzZWI4NjZkMWZlYTgzYzJlNmEzODZjNzVhYzNhYjAwMzJlNGM4NTg4N2RjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzg4M2E5M2QzZDdkOGEzNWFhZjIxZTNjYmM2YzZkOTRjZGQ3M2U5NGJjMWYxOTg0YzJkMmZiMTdmZDdlODMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_0ebd3f34200f4d669b5b42249726d48c",
-      "statement": "The linter test suite requires pr-description, tests-from-criteria and decision-record to pass lint with verdict pass on main, together with the rez-* skills and rez-delivery.",
-      "evidence": [
-        {
-          "resource": "repo://test/lint.test.mjs#L28-L35",
-          "version": "repo-lines-v1:sha256:f8c1048926684d5a155e8a3efb23929c9a7cbfc9ed56a1e8814ec1a3ec659ec0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE4NTAxZWJjZWU0ODE1NTEzZjRmYmU5ZmQ1YjBhZGRkZmIyN2FhMGNjMTRiNWQwYzA3MzM2MDhlODBlMGRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdmMzM4YWVkNDUwNzE2MTM3NTFkMDc5YmZjZWZhNjFhZTYwY2Y2Y2U2YjBlYzRlM2M1NzcwNzJkNGQ1ZWM4YSJ9"
+          "version": "repo-lines-v1:sha256:fb00cbb474154b132a91af1a9c4b005fbd47db068faa879eafe334186bcd3d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWZkNzY1Zjk2ZjM2ODhkODkzZWI4NjZkMWZlYTgzYzJlNmEzODZjNzVhYzNhYjAwMzJlNGM4NTg4N2RjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzg4M2E5M2QzZDdkOGEzNWFhZjIxZTNjYmM2YzZkOTRjZGQ3M2U5NGJjMWYxOTg0YzJkMmZiMTdmZDdlODMifQ"
         }
       ]
     },
@@ -151,11 +141,11 @@
       "statement": "The eval runner grants every eval run a fixed tool list (Skill, Read, Grep, Glob, Write(./**), Edit(./**)), so the allowed-tools frontmatter of a helper skill is documentation for the model and not the enforced boundary during evals.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L138-L146",
+          "resource": "repo://scripts/run-eval.mjs#L153-L161",
           "version": "repo-lines-v1:sha256:3631d96d0c21182b8b61d3b765897901f905b139038fce5712338aa5e3c87952:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUwODMwNjYzYjI3ZjA2ZGFiNjVkNWFkNTNiYjkxMTkwODkxMWE3ZGNkYTI2MzFiMGQ1Y2YyNDE3ZWY2OTA3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0ZDc0Mjk2ZmVlNGVkYmE4ZDhmNzU5Njc5ZDc1YmExNWY2MmI3YmI3ODJjOTBjMzgzNDhlZWRmZmQ5NGFkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhlZTllMzNlMmVhZGQ1ZjdhZGM1NTM3Nzg4Y2QwNmM1YmM4Mzc2OTdkNGNlZmI1OWI2ZmUxOTI4MDM2MDI2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDczMTdlZDI2ZmYxN2MwYzZkYjcwNjM5YTJlMWIzMmQyMDI3NjRlNzBmMDAyZDliOWU3Y2RkNWFiMDdlYjNjYyJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L29-L29",
+          "resource": "repo://scripts/run-eval.mjs#L30-L30",
           "version": "repo-lines-v1:sha256:429f16817fcbae05a1f4cb07c838ecb694521781fb0776ad301131ba48d4980e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZjE2ODE3ZmNiYWUwNWExZjRjYjA3YzgzOGVjYjY5NDUyMTc4MWZiMDc3NmFkMzAxMTMxYmE0OGQ0OTgwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZjE2ODE3ZmNiYWUwNWExZjRjYjA3YzgzOGVjYjY5NDUyMTc4MWZiMDc3NmFkMzAxMTMxYmE0OGQ0OTgwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFiNjI1OThkYWYzMmJjNDRiOWMxZGRmZWNhZDgyNzU0ZjEwMjdmM2I3NzhhMGE4ZTI3OTY5ZDAwZWE5MDI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY1N2JmNDIzNmVlODg4ZDliOTRhMGMyNjYzZjNjNjcxMTcwN2QyYTQwZmZhMjNhMTRmYjhhOWE1MDgwNzI0OCJ9"
         }
       ]
@@ -187,10 +177,34 @@
           "version": "repo-lines-v1:sha256:7b9806dc1737ff5d58a397466102d055e50207c7a83002b2f55a356c2b0497f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllYTU5NDBmMWFmNGJhZjQ5Y2IzNmUzMWRkMDI0ZWIzZGYzZjQ2ZDYzY2QwZDZiMGQ1ZWRiODBiMzdhMjgxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNhMmY4NDFlY2QyNzk2MjAzYTIzNzFkODQ2YmU5YzBhOGE1MzVhMzYwNzc4MzY2YTdiY2FkNTIyYTEwOGRiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJmNTVlYmFmZmE1ZTQ0YzRkNTNlZWMwZWQyZjNmNDdjNzgzYjY4ZTk0OTUwMDRjZWM0ZjYzYmRiZTllOGI3NyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_e2cd8f0b37cc4711ae67d71d175faac1",
+      "statement": "The README's manual ticket flow runs rez-plan, then rez-plan-review, then rez-implement, and then opening the PR with pr-description; it does not list rez-implementation-review, which only the automated rez-delivery flow runs.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L62-L62",
+          "version": "repo-lines-v1:sha256:18e68e7f6b8101ddf0f67716bfcf24aa08bf2d4c0250ad5eebd2d393ebd929e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlNjhlN2Y2YjgxMDFkZGYwZjY3NzE2YmZjZjI0YWEwOGJmMmQ0YzAyNTBhZDVlZWJkMmQzOTNlYmQ5MjllNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlNjhlN2Y2YjgxMDFkZGYwZjY3NzE2YmZjZjI0YWEwOGJmMmQ0YzAyNTBhZDVlZWJkMmQzOTNlYmQ5MjllNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E2YTFiYzAxNDViNTg0NDA4ZjQwYmFhZTk3OTk0NDdjODlmNjFhNzRkYzQ1ODkwOGMwMjNmYjhiNjhmYTAxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEzMWFhOTUzZDk3NTgyYjViMDE5NjlmMzgwMzg1YjY4MDk1YmE0NzI2MWEyNjEwNmJmMGI5MjQzZDRkZTUyOCJ9"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_fae0851f1b6e4628b90a034888047ee4",
+      "statement": "The skill linter enforces the skill contract for every skill in the plugin: name matching the directory, a description of at most 1024 characters, no hooks, a SKILL.md of at most 500 lines, and 2 to 3 eval cases each with an id, fixture, prompt, rubric and valid checks; it also flags risky patterns such as curl, .env references and destructive commands.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

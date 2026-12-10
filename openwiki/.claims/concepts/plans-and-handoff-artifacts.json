@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c8fb20b3642e76166d30e737ce3fafed71ed4aa066461949ea116dba68f94633",
+  "pageVersion": "sha256:ff5bc663833069c4f26bb7080f8aedd23e8d70ab1d628af43d9c48c809c5f071",
   "claims": [
     {
       "id": "claim_ba5401f6731b47768304c3c86b9820e4",
@@ -64,19 +64,15 @@
     },
     {
       "id": "claim_c561e39dc4124e419e0a736eebd6ac63",
-      "statement": "The app-check detect job sets plans=true for any changed .plans/*.md path, but the plan-review job runs only for same-repository pull requests; the review script then reviews only ticket-shaped plan files matching ^\\.plans/([A-Za-z]{1,6}-?\\d{1,5})\\.md$, skipping review files, README and plans deleted in the pull request.",
+      "statement": "The app-check detect job sets plans=true for any changed .plans/*.md path, and the plan-review job runs when plans is true without a same-repository condition of its own; the review script then reviews only ticket-shaped plan files matching ^\\.plans/([A-Za-z]{1,6}-?\\d{1,5})\\.md$, skipping review files, README and plans deleted in the pull request.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L51-L51",
-          "version": "repo-lines-v1:sha256:5bc4cb8e5c92f439f1d2dd7723b32c53cbffdb7dcecb5273c4cd3f4ca4804577:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJjNGNiOGU1YzkyZjQzOWYxZDJkZDc3MjNiMzJjNTNjYmZmZGI3ZGNlY2I1MjczYzRjZDNmNGNhNDgwNDU3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJjNGNiOGU1YzkyZjQzOWYxZDJkZDc3MjNiMzJjNTNjYmZmZGI3ZGNlY2I1MjczYzRjZDNmNGNhNDgwNDU3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmY2NlY2YxY2I4OGM2NzhkYzdjZTk2NzZmMTk0OTQ4NWFiMTFhODZiOGYxNzRiNDBiN2E2Y2RmZmNiZGM5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZhYmQzZWY4NDAwODYxOGU3NmY5NWUzMzY4MWU4ZTE5MzZiODhjMDQwMTZmMWY0OGI2NmVhMTkyNjFmYWFkNSJ9"
+          "resource": "repo://.github/workflows/app-check.yml#L51-L55",
+          "version": "repo-lines-v1:sha256:a80638f89c43109087084779f1f2210c28a763669ebe3f0cdfcc0106afd0fd02:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJjNGNiOGU1YzkyZjQzOWYxZDJkZDc3MjNiMzJjNTNjYmZmZGI3ZGNlY2I1MjczYzRjZDNmNGNhNDgwNDU3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY2NDFhNzljMWMzYmFmZTI3MzI1YTViYTZjNWY4OTYyYTA3YjU4N2ExZjIyOTNjZTJkYjc0ZTdkMTYyNzQ5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmY2NlY2YxY2I4OGM2NzhkYzdjZTk2NzZmMTk0OTQ4NWFiMTFhODZiOGYxNzRiNDBiN2E2Y2RmZmNiZGM5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
         },
         {
-          "resource": "repo://.github/workflows/app-check.yml#L78-L78",
-          "version": "repo-lines-v1:sha256:17d278d0e82be7eae44fc200df0f9300f68bff3a8d088af9f0d1d1aa12597f0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdkMjc4ZDBlODJiZTdlYWU0NGZjMjAwZGYwZjkzMDBmNjhiZmYzYThkMDg4YWY5ZjBkMWQxYWExMjU5N2YwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdkMjc4ZDBlODJiZTdlYWU0NGZjMjAwZGYwZjkzMDBmNjhiZmYzYThkMDg4YWY5ZjBkMWQxYWExMjU5N2YwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ4N2YxODk5M2Y1OTkxY2Q5NDZhNWIzOWIxNmIzYjJhYTNmMmY2YzM2MjVjM2MzZjcwOGQ1MjdiNmQ2MTgwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
-        },
-        {
-          "resource": "repo://scripts/agent-review.mjs#L128-L129",
-          "version": "repo-lines-v1:sha256:aa48e7bc66882cf1542ce240f1efa61bfa5abf1c33a426523c95dc42071881d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY5ZmM1MTQ3YTVkNTE3YWM1M2E0ZGE2MWNjZThlOWIyYmI3M2ZkYzE3ZjVkNzViNjUyZmI1M2E1MDRjYTAyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZiM2U5NWI3OTNjOWIyZWU4M2UyNTBlYTQ2OGFiZmMwZWNlZGY0NGI2ZmQ3OGY4MTc4MjJmNzg1YzNlNjhkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlNWE5OWE1YTdlNzVjMGJmYTgzMmZmYTFjZDU4Mjc3Yzg4MDg0ZTFmNmRhNjAzMDY2NjljOWQ3YmM2Yjg2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2M5NDFiMjU1OWJkZGMxY2FjMDc0YjQzMTdlOGVlMjY5YjJhMmI0NmYzOTgyMjdlNDk3Yjc2YTM2ZTMyNTRmZSJ9"
+          "resource": "repo://scripts/agent-review.mjs#L127-L133",
+          "version": "repo-lines-v1:sha256:37cd5cae19e3f08ec56093538bf3accc4b74d5b75ddc339c4491e9898b723171:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmNzM2MTFmY2QxZWE2ZjhhMDQxNWZlMTk1MWVkZmRkZDY5OWU2MmY1NThjYzFmNTc0NGMwNTlhYmVhMDBlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmZTY4YjVmNjZkZmM3YWRkZjE0Mzg2YWM2MTYzMDcwYWVhMjc1ZjgyYzA1ODM2ZThiYjI4NjVmNTY4YmMwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTExYWNkZDRkMDQ5YzJlNDg2OWU0YzRhNDI1ZTAwYjQwZmRiZThiMWY5NGM2NjQyZjAzODRhY2MyOWRmZjRmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0YTc3ZjdhOTQyOTM2NDRkZjZmZjFhOTZiZWEyMWNmMmE0OTkyNDQ0ZDk2MzczNGU5ZDFjYmNlOTVmNmU1OCJ9"
         },
         {
           "resource": "repo://scripts/agent-review.mjs#L25-L25",
@@ -86,15 +82,15 @@
     },
     {
       "id": "claim_99c5d29ddd9a442e939ecea1841c38e0",
-      "statement": "The impl-review CI job runs only when the pull request changes files under app/ and comes from the same repository; it reviews the whole base...head diff, not only app/ files, and it does not run on .plans/ changes alone.",
+      "statement": "The impl-review CI job runs only when detect sets app=true because the pull request changes a path under app/; it has no same-repository condition of its own, it reviews the whole base...head diff rather than only app/ files, and it does not run on .plans/ changes alone.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "resource": "repo://.github/workflows/app-check.yml#L89-L89",
+          "version": "repo-lines-v1:sha256:2b906b71d756d5a0d642cc53302484219771575fd8b3a62b6cca3d341cf3ddd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5MDZiNzFkNzU2ZDVhMGQ2NDJjYzUzMzAyNDg0MjE5NzcxNTc1ZmQ4YjNhNjJiNmNjYTNkMzQxY2YzZGRkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5MDZiNzFkNzU2ZDVhMGQ2NDJjYzUzMzAyNDg0MjE5NzcxNTc1ZmQ4YjNhNjJiNmNjYTNkMzQxY2YzZGRkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5ZmY1NjRmNWYyMzMwOTg5ZjhkMWQyZmI4MWJjMzJiOTVlOTFmMDkxNjY1NjgyYjg4ZjkxYTJkYWVkZDdmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
         },
         {
-          "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "resource": "repo://scripts/agent-review.mjs#L136-L152",
+          "version": "repo-lines-v1:sha256:8b8df22c32e211d552c9ea49c1b45795d78ba19cd1ae7a3cc294bfcb497f85ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDYzZDk2YzM0YWI3ODRhYTQzMmI3NzgyYTk4YzU5N2MwOTg3YzY2NzNmNmUyZWEwYmFkMWRlNjNiYmIwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjE5MjAwOGNhYTU3MjJiMGI1NzM4Mjc2NWNjMDNkZmQxYzQyMTViYWUyMDc4OTU0YjA1OGIzNjQ2ZjcyM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YmNlODEyNzA5ZWYxMjI3ZWM3ZDdlOGNlOTRmMzdmNTUzMDVkY2U4MDllNGVkZTk4MDI0YWUxOWU3YjgzN2UifQ"
         }
       ]
     },
@@ -114,7 +110,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://prompts/agent-review-ci.md",
@@ -132,15 +128,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://prompts/agent-review-ci.md",
           "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
         },
         {
-          "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "resource": "repo://scripts/agent-review.mjs#L80-L96",
+          "version": "repo-lines-v1:sha256:285cff35d51765f80d48d7b09a622d08567e165bd4186b2e86e8e46563d5cfe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZjYyNjRmMmJhZDljYTcxMjZjYWJkM2JjMGVjZTE4YzFiMjI4MTFiOThjNGJlYWVhODEyZTNmMDYxNWJlZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNDFhOWM5MTgxYjQwN2MzZDc0NzQ3MTU0M2ZlYTZhNmJlYmJjYThhMzE4OWQ5MzRhZjZhM2UyMzZlZWU2MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3Y2I0YWQwNTkxZTA2YmY4ODQ3YzllZjFkNWIyOWMwMzE1YzI2OTYxNGYzNWI3ZTY3MDgxMDU5ZWMyNDQ0ZjIifQ"
         }
       ]
     },
@@ -191,14 +187,24 @@
       "statement": "A test checks that a plan review in a copy of a pull request reviews only .plans/REZ-101.md and not REZ-101-review.md, includes the ticket path in the prompt, and replaces the PR's .claude settings with deny rules.",
       "evidence": [
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L77-L110",
-          "version": "repo-lines-v1:sha256:f155ac6266acd361f7dc691674a39a2dd9b819cf5de3e48ed8e17f7c146b5bac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTcxZTlmNmQwODk1ODY4MDVmOWRmZjBkOTg0ZDhlZDliMDkxMmVlM2EzYWY4MmY5MmU5YWIzZjM3ZDZlNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMDA4MjA0Y2Q3ZGRmZDBiODhhZWVkYWQzMTVmZDVmNDgwNDI4YWY0MDA2YzEzNTEyZjVhYjZkYjQzMDRhNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2JlMTA5MmE1ZTk0NDU1ODVhZjFkNzE2YTAwMDRkYWIxMTY0Mzg0ODRlMjFhYmMzMzE1YjJkYjU3NTY5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZDkxOTJhMWUwZTFiZjM0N2M3OTZiZWQ5ZmQ2ZTI2YTQwMmJiNDM0OTM5MjNlMmI4YjQxN2MwMzRmNGMwZjIifQ"
+          "resource": "repo://test/ci-scripts.test.mjs#L118-L154",
+          "version": "repo-lines-v1:sha256:4019e82765c549e730fe9ad308983be7ea0ad6903c9b037aacb89f2667d96638:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTcxZTlmNmQwODk1ODY4MDVmOWRmZjBkOTg0ZDhlZDliMDkxMmVlM2EzYWY4MmY5MmU5YWIzZjM3ZDZlNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2JlMTA5MmE1ZTk0NDU1ODVhZjFkNzE2YTAwMDRkYWIxMTY0Mzg0ODRlMjFhYmMzMzE1YjJkYjU3NTY5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTU2YTg0NjMwZWFhMDY5ZTIzNWM0NzZhYWY4NWNmNGI5NDA1MTFhMzc0ZjEwN2Y2NmZiMzQ5OGZkNDQwOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36649202a61446f38fdad338ced6c37e",
+      "statement": "app-check's detect job is skipped only for pull requests whose head comes from the same repository on the openwiki/update branch; the workflow otherwise does not restrict app-check to same-repository pull requests, so fork pull requests that change app/ or .plans/ also start the review jobs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L28-L31",
+          "version": "repo-lines-v1:sha256:ecd65b62ff5e246e21de0ba351c5903a409eb532d4c51d4d3b7e6a951d62852c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzNzMzNGFlYzBkY2IyNGU0MGUzYzIwZGMwOWQ1OWFmNjc0M2QwMjdkYmZmNTBjMWFjYTA4OTc0NzExNzY3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY0MDgxODY3YmY3NjliMDlmOGJkNTYyZjg1YzZlYTljMDBiZjRjOTM5ODYwZjA3YTJlYzIxNGJkZjczODNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM2NmQ4YWYwMGNlNzA4OGVlNzAxNzM4MTQ4OWU3MmIzODg0MmFkMmZlN2MwYzQ4YjJhZDI4Y2VhZGJhMWExYyJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }
