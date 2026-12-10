@@ -4,12 +4,13 @@ Na warsztacie najczęściej **poprawiasz istniejący skill** `rez-*`. Wtedy zmie
 `SKILL.md` (i ewentualnie `evals/cases.yaml`), a eval porówna twoją wersję z wersją z `main`.
 Nowy skill dodajesz tak samo, tylko w nowym katalogu.
 
-## 1. Gałąź, nie fork
+## 1. Fork i gałąź
 
-Otwieraj pull request z gałęzi w tym repozytorium. PR z forka nie dostaje sekretów, więc kontrola
-bezpieczeństwa modelem się nie uruchomi, a check `gate` będzie czerwony.
+Zrób fork `jploskonka/rezerwo-ai-toolkit` na GitHubie. Sklonuj go i utwórz gałąź:
 
 ```bash
+git clone https://github.com/<twoj-login>/rezerwo-ai-toolkit.git
+cd rezerwo-ai-toolkit
 git switch -c skill/<twoje-imie>-<nazwa-skilla>
 ```
 
@@ -77,8 +78,13 @@ node scripts/lint-skill.mjs plugins/rezerwo-skills/skills/<nazwa-skilla>
 
 ## 4. Pull request
 
-Po otwarciu PR-a dostaniesz komentarz z wynikiem lintu i kontroli bezpieczeństwa. Żeby uruchomić
-eval, dodaj etykietę **`run-eval`** (zdejmuje się sama po przebiegu – każdy eval kosztuje).
+Wypchnij gałąź do swojego forka (`git push -u origin HEAD`) i otwórz PR do `main` w
+`jploskonka/rezerwo-ai-toolkit`. CI uruchamia się automatycznie, bez etykiety i zatwierdzania
+kroków z modelem. Wyniki lintu, kontroli bezpieczeństwa i evalu dostaniesz w komentarzu.
+
+Eval przyjmuje tylko niewykonywalne pliki Markdown i YAML. Nie dopuszcza dowiązań,
+konfiguracji Claude, poleceń powłoki wstrzykiwanych w treść skilla, hooków ani uprawnień
+do Bash, sieci lub MCP. Jeśli wykryje taki element, poda powód blokady w raporcie.
 
 Jak czytać wynik evalu:
 

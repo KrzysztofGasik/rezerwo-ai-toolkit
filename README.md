@@ -39,7 +39,7 @@ Prefiks `rez-` odróżnia skille od wbudowanych komend Claude Code (`/plan`, `/r
 
 ### Dlaczego te skille, a nie wasze
 
-Repozytorium jest publiczne, więc nie ma w nim skilli z żadnego prawdziwego projektu. Ćwiczymy
+W repozytorium nie ma skilli z żadnego prawdziwego projektu. Ćwiczymy
 mechanikę: jak poprawić skill i udowodnić, że jest lepszy, jak CI pilnuje bezpieczeństwa i ile kosztuje
 review agentem. U siebie zrobicie to samo na własnym zestawie skilli do planowania i review.
 
@@ -47,10 +47,10 @@ review agentem. U siebie zrobicie to samo na własnym zestawie skilli do planowa
 
 ### W2: popraw skill i udowodnij, że jest lepszy
 
-1. `git switch -c skill/<twoje-imie>-<skill>` i popraw jeden ze skilli `rez-*`.
-2. `npm run lint`, potem pull request z gałęzi (nie z forka – patrz [CONTRIBUTING.md](CONTRIBUTING.md)).
-3. CI uruchamia lint i kontrolę bezpieczeństwa. Dodaj etykietę **`run-eval`**: eval uruchomi każdy
-   przypadek z `evals/cases.yaml` na wersji z `main` („przed”) i na twojej („po”) i porówna wynik oraz koszt.
+1. Zrób fork `jploskonka/rezerwo-ai-toolkit`, sklonuj swój fork i utwórz gałąź `skill/<twoje-imie>-<skill>`.
+2. Popraw skill `rez-*`, uruchom `npm run lint`, wypchnij gałąź do forka i otwórz PR do `main` w `jploskonka/rezerwo-ai-toolkit`. Szczegóły w [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Pełne CI startuje automatycznie. Eval porównuje punkty i koszt wersji z PR-a i wersji bazowej.
+
 
 ### W3: od ticketu do PR-a
 
@@ -67,7 +67,7 @@ patrzymy, co zrobi CI.
 ### W4: review w CI i jego koszt
 
 PR ze zmianami w `app/` lub `.plans/` przechodzi przez [`app-check`](.github/workflows/app-check.yml):
-build i testy aplikacji, review planu (`rez-plan-review`) i review implementacji (`rez-implementation-review`)
+build i testy aplikacji ([`app-build`](.github/workflows/app-build.yml)), review planu (`rez-plan-review`) i review implementacji (`rez-implementation-review`)
 agentem. Skille, skrypty i prompty pochodzą z `main`, nie z PR-a. Koszt każdego przebiegu trafia
 do komentarza w PR-ze i do Langfuse.
 
@@ -79,13 +79,13 @@ Każdy pull request przechodzi przez workflow [`skill-check`](.github/workflows/
    nieograniczony `Bash`, pliki wykonywalne). Bez modelu, zawsze.
 2. **Kontrola bezpieczeństwa** – model czyta skill (tylko odczyt) i ocenia: wstrzykiwanie poleceń,
    wyciek danych, destrukcyjne komendy, nadmiarowe uprawnienia, instrukcje sprzeczne z celem.
-3. **Eval** – po dodaniu etykiety `run-eval`. Zmieniony skill: wersja z PR-a kontra wersja z `main`.
+3. **Eval** - automatycznie po udanym lincie i kontroli bezpieczeństwa. Zmieniony skill: wersja z PR-a kontra wersja z `main`.
    Nowy skill: ze skillem kontra bez skilla. Wynik to punkty za checki i ocenę sędziego, koszt, czas
    i informacja, czy skill się uruchomił.
 4. **Raport** – jeden komentarz w PR-ze, aktualizowany przy kolejnych pushach, artefakt
    `metrics.json` (kontrakt w [`schemas/metrics.json`](schemas/metrics.json)) i ślad w Langfuse.
 
-Merge wymaga zielonego checka `gate` (lint i kontrola bezpieczeństwa) oraz review właściciela.
+Check `gate` zbiera wyniki lintu i kontroli bezpieczeństwa. Zmiany w konfiguracji CI wymagają review właściciela.
 Eval jest informacją dla autora i recenzenta, nie warunkiem merge'a.
 
 ## Langfuse

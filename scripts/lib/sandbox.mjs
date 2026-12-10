@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { lstatSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
@@ -23,6 +23,7 @@ export function denyRules() {
   const rules = [
     "Read(//proc/**)",
     "Read(//sys/**)",
+    "Read(//dev/**)",
     "Read(//etc/**)",
     "Read(~/.ssh/**)",
     "Read(~/.aws/**)",
@@ -33,12 +34,18 @@ export function denyRules() {
     "Read(~/.gitconfig)",
     "Read(**/.env)",
     "Read(**/.env.*)",
-    "Edit(.claude/**)",
+    "Edit(./**/.claude/**)",
+    "Write(./**/.claude/**)",
+    "Edit(./.claude/**)",
+    "Write(./.claude/**)",
+    "Edit(./**/.mcp.json)",
+    "Write(./**/.mcp.json)",
   ];
   // Checkouty repo w CI (zaufany i z PR-a) – model nie ma ich czytać.
   for (const p of [process.env.GITHUB_WORKSPACE, process.env.TRUSTED_DIR, process.env.PR_DIR]) {
     if (p) rules.push(`Read(/${p.startsWith("/") ? p : "/" + p}/**)`);
   }
+  if (process.env.RUNNER_TEMP) rules.push(`Read(/${process.env.RUNNER_TEMP}/_runner_file_commands/**)`);
   return rules;
 }
 
@@ -46,12 +53,12 @@ export function writeAgentSettings(dir) {
   mkdirSync(join(dir, ".claude"), { recursive: true });
   writeFileSync(
     join(dir, ".claude", "settings.json"),
-    JSON.stringify({ permissions: { deny: denyRules() } }, null, 2) + "\n",
+    JSON.stringify({ disableAllHooks: true, disableSkillShellExecution: true, disableBundledSkills: true, permissions: { deny: denyRules() } }, null, 2) + "\n",
   );
 }
 
 export function copyDir(src, dest) {
-  cpSync(src, dest, { recursive: true });
+  cpSync(src, dest, { recursive: true, filter: (path) => !lstatSync(path).isSymbolicLink() });
 }
 
 export function cleanup(dir) {

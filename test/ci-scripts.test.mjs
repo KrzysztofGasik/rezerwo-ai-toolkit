@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
@@ -19,6 +19,38 @@ function run(script, args, env = {}) {
     child.on("close", (code) => (code === 0 ? res(out) : rej(new Error(`${script} exit ${code}: ${out}`))));
   });
 }
+
+test("eval-preflight: dopuszcza dane i blokuje konfigurację oraz uruchamianie poleceń", (t) => {
+  const tmp = mkdtempSync(join(tmpdir(), "eval-preflight-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const path = "plugins/demo/skills/sample";
+  const skill = join(tmp, path);
+  const out = join(tmp, "errors.txt");
+  mkdirSync(skill, { recursive: true });
+  const check = () => execFileSync("node", [join(ROOT, "scripts/eval-preflight.mjs"), tmp, out], {
+    env: { ...process.env, SKILLS: JSON.stringify([path]) },
+    stdio: "pipe",
+  });
+  const setSkill = (field, body = "Instrukcja.") =>
+    writeFileSync(join(skill, "SKILL.md"), `---\nname: sample\ndescription: opis\n${field}\n---\n${body}\n`);
+  setSkill("allowed-tools: [Read, Grep]");
+  check();
+  for (const [field, body, expected] of [
+    ["hooks: {}", undefined, /frontmattera/],
+    ["context: fork", undefined, /frontmattera/],
+    ["allowed-tools: WebFetch", undefined, /allowed-tools/],
+    ["allowed-tools: Read", "Dane !`tekst`", /polecenie dynamiczne/],
+    ["allowed-tools: Read", "```!\ntekst\n```", /polecenie dynamiczne/],
+  ]) {
+    setSkill(field, body);
+    assert.throws(check, { status: 1 });
+    assert.match(JSON.parse(readFileSync(out, "utf8"))[0], expected);
+  }
+  setSkill("allowed-tools: Read");
+  writeFileSync(join(skill, "settings.json"), "{}");
+  assert.throws(check, { status: 1 });
+  assert.match(JSON.parse(readFileSync(out, "utf8"))[0], /settings\.json/);
+});
 
 test("app-report: komentarz z werdyktem i metrics bez treści uwag", () => {
   const dir = mkdtempSync(join(tmpdir(), "app-report-"));
@@ -107,8 +139,8 @@ console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_
   assert.ok(call.args.includes("--bare"));
   assert.ok(call.args.includes("--append-system-prompt-file"));
   assert.equal(call.args[call.args.indexOf("--allowedTools") + 1], "Read,Grep,Glob");
-  assert.ok(call.args[1].includes("app/tickets/REZ-101.md"), "ścieżka ticketu w prompcie");
-  assert.ok(!call.settings.includes("hooks") && call.settings.includes("deny"), "ustawienia z PR-a zastąpione regułami deny");
+  assert.ok(call.args.at(-1).includes("app/tickets/REZ-101.md"), "ścieżka ticketu w prompcie");
+  assert.ok(!JSON.parse(call.settings).hooks && JSON.parse(call.settings).disableAllHooks && JSON.parse(call.settings).permissions.deny.length > 0, "ustawienia z PR-a zastąpione regułami deny");
   assert.ok(call.hasPlan);
 });
 
