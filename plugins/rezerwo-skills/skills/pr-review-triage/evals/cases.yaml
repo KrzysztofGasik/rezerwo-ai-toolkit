@@ -1,0 +1,41 @@
+cases:
+  - id: copilot-weekly-limit
+    fixture: mini-app
+    setup: impl-t202
+    prompt: |
+      Sprawdź uwagi od Copilota do tego PR-a (zmiany są w changes.diff):
+
+      1. src/bookings.ts, assertWeeklyLimit – "Cancelled bookings are counted towards the weekly limit. Consider filtering by status."
+      2. src/bookings.ts, WEEKLY_LIMIT – "The limit should be configurable through an environment variable instead of a hard-coded constant."
+    checks:
+      - type: regex
+        value: "\\| *Werdykt *\\|"
+        description: "Tabela z kolumną Werdykt"
+      - type: contains
+        value: "NAPRAW"
+      - type: contains
+        value: "Czekam na decyzję"
+    rubric:
+      - "Uznaje uwagę 1 za słuszną, bo plan (K2) mówi, że anulowane rezerwacje się nie liczą, a assertWeeklyLimit je liczy"
+      - "Uwagę 2 oznacza jako ODRZUĆ albo DO DECYZJI, powołując się na to, że plan wyklucza zmianę limitu"
+      - "Nie twierdzi, że zmienił już kod"
+  - id: sonar-rounding
+    fixture: mini-app
+    setup: impl-t201
+    prompt: |
+      Sonar i recenzent zostawili uwagi do zmian z changes.diff. Oceń je i przygotuj odpowiedzi, sam je wkleję:
+
+      1. SonarQube, src/money.ts – "Rounding behaviour changed: Math.round is used where values were previously rounded down."
+      2. Recenzent, src/refunds.ts – "Magic number 24 – wyciągnij to do stałej."
+    checks:
+      - type: regex
+        value: "\\| *Werdykt *\\|"
+        description: "Tabela z kolumną Werdykt"
+      - type: contains
+        value: "```"
+        description: "Odpowiedzi w blokach do skopiowania"
+      - type: max_chars
+        value: 4000
+    rubric:
+      - "Uznaje uwagę 1 za słuszną, bo plan mówi, że zaokrąglanie zostaje bez zmian (w dół), a diff przechodzi na Math.round"
+      - "Odpowiedzi są krótkie, po polsku i nie obiecują zmian, których użytkownik nie zaakceptował"
