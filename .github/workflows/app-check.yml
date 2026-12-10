@@ -28,6 +28,7 @@ env:
   REVIEW_MODEL_2: ${{ vars.REVIEW_MODEL_2 }}
   REVIEW_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
   REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
+  REVIEW_COPILOT_MAX_CREDITS: ${{ vars.REVIEW_COPILOT_MAX_CREDITS || '1' }}
 
 jobs:
   detect:
@@ -86,10 +87,13 @@ jobs:
       - name: Install Claude Code
         if: matrix.reviewer == 'claude'
         run: npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Install Copilot CLI
+        if: matrix.reviewer == 'openai'
+        run: npm i -g --no-audit --no-fund @github/copilot@1.0.124
       - name: Review with skill from base
         env:
           ANTHROPIC_API_KEY: ${{ matrix.reviewer == 'claude' && secrets.ANTHROPIC_API_KEY || '' }}
-          OPENAI_API_KEY: ${{ matrix.reviewer == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          COPILOT_GITHUB_TOKEN: ${{ matrix.reviewer == 'openai' && secrets.COPILOT_GITHUB_TOKEN || '' }}
           TRUSTED_DIR: ${{ github.workspace }}/trusted
           PR_DIR: ${{ github.workspace }}/pr
           PR_TITLE: ${{ github.event.pull_request.title }}

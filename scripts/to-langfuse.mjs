@@ -72,7 +72,8 @@ function modelCalls(m) {
     if (r.verdict === "skipped" || !r.numTurns) continue;
     calls.push({ name: `${r.kind} ${r.reviewer}${r.ticket ? ` ${r.ticket}` : ""}`, model: r.model, costUsd: r.costUsd, durationMs: r.durationMs,
       input: r.inputTokens, output: r.outputTokens,
-      meta: { reviewer: r.reviewer, skill: r.skill, step: r.kind, ticket: r.ticket, verdict: r.verdict, findings: r.findings } });
+      meta: { reviewer: r.reviewer, skill: r.skill, step: r.kind, ticket: r.ticket, verdict: r.verdict, findings: r.findings,
+        premiumRequests: r.premiumRequests, aiCredits: r.aiCredits } });
   }
   return calls;
 }

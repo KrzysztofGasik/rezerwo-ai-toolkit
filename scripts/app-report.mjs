@@ -53,6 +53,8 @@ const metrics = {
     findingsBySeverity: r.findingsBySeverity,
     model: r.model,
     costUsd: r.costUsd,
+    premiumRequests: r.premiumRequests,
+    aiCredits: r.aiCredits,
     durationMs: r.durationMs,
     numTurns: r.numTurns,
     inputTokens: r.inputTokens,
@@ -81,15 +83,18 @@ for (const group of groups.values()) {
   const r = pair.find(Boolean);
   const title = r.kind === "plan-review" ? `Review planu \`${safe(r.target)}\`` : `Review implementacji${r.ticket ? ` ${safe(r.ticket)}` : ""}`;
   lines.push(`### ${title}`, "", `Skill: \`${r.skill}\` z bazy PR-a${pair.some((x) => x?.ticketFound === false) ? " - nie znaleziono ticketu" : ""}.`, "",
-    "| | A: Claude | B: OpenAI |", "| --- | --- | --- |",
+    "| | A: Claude | B: GitHub Copilot |", "| --- | --- | --- |",
     row("Werdykt", pair, (x) => x.verdict === "skipped" ? x.summary : verdictText[x.verdict]),
     row("Model", pair, (x) => x.model),
     row("Uwagi", pair, (x) => x.verdict === "skipped" || x.verdict === "error" ? "-" : severity(x)),
-    row("Koszt", pair, (x) => x.costUsd == null ? "-" : usd(x.costUsd)),
+    row("Koszt", pair, (x) => x.reviewer === "openai"
+      ? [x.premiumRequests == null ? null : `${x.premiumRequests} premium requests`,
+        x.aiCredits == null ? null : `${x.aiCredits} AI credits`].filter(Boolean).join(" / ") || "-"
+      : x.costUsd == null ? "-" : usd(x.costUsd)),
     row("Czas", pair, (x) => x.verdict === "skipped" ? "-" : sec(x.durationMs)), "");
   for (const [i, x] of pair.entries()) {
     if (!x || x.verdict === "skipped") continue;
-    const name = i === 0 ? "A: Claude" : "B: OpenAI";
+    const name = i === 0 ? "A: Claude" : "B: GitHub Copilot";
     lines.push(`**${name}:** ${safe(x.summary)}`, "");
     if (x.findings.length) {
       lines.push(`<details open><summary>Uwagi (${name})</summary>`, "");
