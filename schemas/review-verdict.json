@@ -4,6 +4,7 @@
   "required": ["verdict", "summary", "findings"],
   "properties": {
     "verdict": {
+      "type": "string",
       "enum": ["approve", "changes", "reject"],
       "description": "approve = ready / approve, changes = changes needed, reject = reject"
     },
@@ -14,10 +15,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["severity", "issue"],
+        "required": ["severity", "where", "issue"],
         "properties": {
-          "severity": { "enum": ["critical", "major", "minor"] },
-          "where": { "type": "string", "description": "file:line or plan section" },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] },
+          "where": { "type": ["string", "null"], "description": "file:line or plan section; null if unavailable" },
           "issue": { "type": "string", "description": "problem and suggested fix" }
         }
       }

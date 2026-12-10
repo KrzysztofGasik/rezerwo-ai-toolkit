@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Składa metrics.json i komentarz w PR-ze z wyników workflow app-check (build, plan-review, impl-review).
 // Użycie:
-//   node scripts/app-report.mjs [--build success|failure|skipped] [--plan plan.json] [--impl impl.json]
+//   node scripts/app-report.mjs [--build success|failure|skipped] --reviews out
 //        --metrics metrics.json --comment comment.md [--post]
 // --post publikuje lub aktualizuje komentarz (GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import { upsertComment, safe } from "./lib/github.mjs";
 
 const MARKER = "<!-- app-check-report -->";
+const REVIEWERS = ["claude", "openai"];
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
 const opt = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : null; };
@@ -20,7 +22,9 @@ const usd = (n) => `$${(n ?? 0).toFixed(3)}`;
 const sec = (ms) => `${((ms ?? 0) / 1000).toFixed(0)} s`;
 
 const build = opt("--build") || "skipped";
-const reviews = [...(readJson(opt("--plan"))?.results ?? []), ...(readJson(opt("--impl"))?.results ?? [])];
+const reviewDir = opt("--reviews");
+const reviews = reviewDir ? ["plan", "impl"].flatMap((kind) =>
+  REVIEWERS.flatMap((reviewer) => readJson(join(reviewDir, `${kind}-${reviewer}.json`))?.results ?? [])) : [];
 const totalCost = reviews.reduce((s, r) => s + (r.costUsd ?? 0), 0);
 
 const metrics = {
@@ -42,6 +46,8 @@ const metrics = {
     kind: r.kind,
     skill: r.skill,
     ticket: r.ticket,
+    target: r.target,
+    reviewer: r.reviewer,
     verdict: r.verdict,
     findings: r.findings.length,
     findingsBySeverity: r.findingsBySeverity,
@@ -52,7 +58,7 @@ const metrics = {
     inputTokens: r.inputTokens,
     outputTokens: r.outputTokens,
   })),
-  totals: { costUsd: Math.round(totalCost * 10000) / 10000, modelCalls: reviews.length },
+  totals: { costUsd: Math.round(totalCost * 10000) / 10000, modelCalls: reviews.filter((r) => r.numTurns > 0).length },
 };
 if (opt("--metrics")) writeFileSync(opt("--metrics"), JSON.stringify(metrics, null, 2) + "\n");
 
@@ -60,21 +66,40 @@ const buildIcon = { success: "✅ przeszedł", failure: "⛔ nie przeszedł", sk
 const verdictText = { approve: "✅ zatwierdź", changes: "⚠️ do poprawy", reject: "⛔ odrzuć", error: "❓ błąd" };
 const lines = [MARKER, "## App check", "", `**Build i testy:** ${buildIcon}`, ""];
 
-if (!reviews.length) {
-  lines.push("Review agentem nie było uruchamiane (PR nie zmienia `app/` ani planów w `.plans/`).");
-}
+const groups = new Map();
 for (const r of reviews) {
+  const key = `${r.kind}:${r.target}`;
+  if (!groups.has(key)) groups.set(key, {});
+  groups.get(key)[r.reviewer] = r;
+}
+if (!groups.size) lines.push("Brak wyników review dla zmienionych artefaktów.", "");
+
+const severity = (r) => ["critical", "major", "minor"].map((s) => `${s}: ${r.findingsBySeverity[s] ?? 0}`).join(", ");
+const row = (label, pair, format) => `| ${label} | ${pair.map((r) => r ? safe(format(r)).replaceAll("|", "&#124;") : "brak wyniku").join(" | ")} |`;
+for (const group of groups.values()) {
+  const pair = REVIEWERS.map((name) => group[name]);
+  const r = pair.find(Boolean);
   const title = r.kind === "plan-review" ? `Review planu \`${safe(r.target)}\`` : `Review implementacji${r.ticket ? ` ${safe(r.ticket)}` : ""}`;
-  lines.push(`### ${title}`, "");
-  lines.push(`${verdictText[r.verdict] ?? r.verdict} · skill \`${r.skill}\` z \`main\` · model \`${r.model}\` · koszt ${usd(r.costUsd)} · ${sec(r.durationMs)}${r.ticketFound === false ? " · ⚠️ nie znaleziono ticketu" : ""}`, "");
-  lines.push(safe(r.summary), "");
-  if (r.findings.length) {
-    lines.push("<details open><summary>Uwagi</summary>", "");
-    for (const f of r.findings) lines.push(`- **${f.severity}**${f.where ? ` \`${safe(f.where)}\`` : ""} – ${safe(f.issue)}`);
-    lines.push("", "</details>", "");
+  lines.push(`### ${title}`, "", `Skill: \`${r.skill}\` z bazy PR-a${pair.some((x) => x?.ticketFound === false) ? " - nie znaleziono ticketu" : ""}.`, "",
+    "| | A: Claude | B: OpenAI |", "| --- | --- | --- |",
+    row("Werdykt", pair, (x) => x.verdict === "skipped" ? x.summary : verdictText[x.verdict]),
+    row("Model", pair, (x) => x.model),
+    row("Uwagi", pair, (x) => x.verdict === "skipped" || x.verdict === "error" ? "-" : severity(x)),
+    row("Koszt", pair, (x) => x.costUsd == null ? "-" : usd(x.costUsd)),
+    row("Czas", pair, (x) => x.verdict === "skipped" ? "-" : sec(x.durationMs)), "");
+  for (const [i, x] of pair.entries()) {
+    if (!x || x.verdict === "skipped") continue;
+    const name = i === 0 ? "A: Claude" : "B: OpenAI";
+    lines.push(`**${name}:** ${safe(x.summary)}`, "");
+    if (x.findings.length) {
+      lines.push(`<details open><summary>Uwagi (${name})</summary>`, "");
+      for (const f of x.findings) lines.push(`- **${f.severity}**${f.where ? ` \`${safe(f.where)}\`` : ""} - ${safe(f.issue)}`);
+      lines.push("", "</details>", "");
+    }
   }
 }
-lines.push(`<sub>Koszt modelu w tym przebiegu: ${usd(totalCost)} · commit \`${headSha ? headSha.slice(0, 7) : "lokalnie"}\`${env.GITHUB_RUN_ID ? ` · [przebieg](${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})` : ""}</sub>`);
+if (groups.size) lines.push("Nie dopasowujemy uwag automatycznie: to samo miejsce może oznaczać inny problem, a sekcje planu nie mają numerów linii.", "");
+lines.push(`<sub>Znany koszt modeli w tym przebiegu: ${usd(totalCost)} · commit \`${headSha ? headSha.slice(0, 7) : "lokalnie"}\`${env.GITHUB_RUN_ID ? ` · [przebieg](${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})` : ""}</sub>`);
 
 const body = lines.join("\n") + "\n";
 if (opt("--comment")) writeFileSync(opt("--comment"), body);
