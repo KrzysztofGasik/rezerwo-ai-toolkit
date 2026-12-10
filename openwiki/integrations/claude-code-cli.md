@@ -1,11 +1,11 @@
 ---
 type: integration
 title: Claude Code CLI integration in CI scripts
-description: How the CI scripts run `claude -p` through runClaude, including flags, stream-json parsing, captured skill and denied-tool data, tool restrictions, the CLAUDE_BIN override, and the Claude Code version pinned in the workflows.
+description: How the CI scripts run `claude -p` through runClaude, including flags, tool restrictions, bare mode, deny settings, stream-json parsing, captured skill and denied-tool data, budgets, the CLAUDE_BIN override, and the Claude Code version pinned in the workflows.
 tags: [claude-code, cli, stream-json, ci, sandbox, skills, github-actions]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -31,7 +31,7 @@ sources:
     resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-b0e34df01d3fb0a99df0ea6e
     resource: repo://scripts/security-review.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Claude Code CLI integration in CI scripts
@@ -48,7 +48,7 @@ The surrounding CI pipeline is described in [CI Scripts Toolchain](../architectu
 
 `runClaude` picks the executable with `process.env.CLAUDE_BIN || "claude"`. `CLAUDE_BIN` therefore overrides the binary path. It is read on every call and is not a credential. The lint step does not touch it: `lint-skill.mjs` never calls `claude`, and the lint job in `skill-check.yml` installs no CLI and receives no `ANTHROPIC_API_KEY`.
 
-The version is pinned with `CLAUDE_CODE_VERSION: "2.1.340"` in the `env` block of both `skill-check.yml` and `app-check.yml`. The CLI is installed globally with `npm i -g` using that variable, and only in steps that run the model:
+The version is pinned with `CLAUDE_CODE_VERSION: "2.1.340"` in the `env` block of both `skill-check.yml` and `app-check.yml`. Each job that runs the model installs the CLI globally with `npm i -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"`. Jobs without model steps do not install it:
 
 | Workflow | Job or step | Uses the model |
 |---|---|---|
@@ -57,7 +57,7 @@ The version is pinned with `CLAUDE_CODE_VERSION: "2.1.340"` in the `env` block o
 | `app-check.yml` | `plan-review` | yes, `agent-review.mjs --kind plan` |
 | `app-check.yml` | `impl-review` | yes, `agent-review.mjs --kind impl` |
 
-The `detect`, `lint`, `report`, and `gate` jobs do not install the CLI. `ANTHROPIC_API_KEY` is set only in the same steps that run the model.
+The `detect`, `lint`, `report`, and `gate` jobs do not install the CLI. `ANTHROPIC_API_KEY` is set only on the model-running steps themselves, not on the install steps.
 
 ## Plugin marketplace and project settings
 
@@ -69,7 +69,7 @@ The skills are shipped as one Claude Code plugin, distributed from the repositor
 
 The same settings file also holds developer-side permissions (an allow rule for `dotnet test`, deny rules for application secrets and a production database, and ask rules for `git push`) and `PreToolUse` hooks for Bash and PowerShell that run scripts under `app/.claude/hooks/`. These apply to interactive sessions in the repository.
 
-CI does not use that file. The model-running scripts remove `.claude` from their working copies and write their own deny rules, so the marketplace and enabled-plugin entries are not in effect during CI runs. Eval skills reach the model by being copied into `.claude/skills/<name>` of the fixture workspace instead (see [Where the skill text goes](#where-the-skill-text-goes)).
+CI does not use that file. The model-running scripts never run in the repository's own `.claude` directory: each one works on a copy and writes its own sandbox settings there (see [Working copies and sandbox settings](#working-copies-and-sandbox-settings)). The marketplace and enabled-plugin entries are therefore not in effect during CI model runs. Eval skills reach the model by being copied into `.claude/skills/<name>` of the fixture workspace instead (see [Where the skill text goes](#where-the-skill-text-goes)).
 
 ## Call sites and options
 
@@ -77,10 +77,10 @@ Each caller passes its own tool allow list, budget, timeout, and optional schema
 
 | Caller | `allowedTools` | Budget (env, default) | Timeout | Other options |
 |---|---|---|---|---|
-| `agent-review.mjs` | `Read`, `Grep`, `Glob` | `REVIEW_BUDGET_USD`, 0.5 | 600 s | `bare: true`, `appendSystemPromptFile`, inline `settings`, `review-verdict.json` schema |
-| `security-review.mjs` | `Read`, `Grep`, `Glob` | `SECURITY_BUDGET_USD`, 0.3 | 180 s | `security-verdict.json` schema |
-| `run-eval.mjs` candidate and reference | `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)`, `Edit(./**)` | `EVAL_CASE_BUDGET_USD`, 0.5 | default 300 s | none |
-| `run-eval.mjs` judge | none (flag omitted) | fixed 0.2 | 120 s | `judge-verdict.json` schema, model `EVAL_JUDGE_MODEL`, default `claude-haiku-5-5` |
+| `agent-review.mjs` | `Read`, `Grep`, `Glob` | `REVIEW_BUDGET_USD`, 0.5 | 600 s | `bare: true`, `appendSystemPromptFile`, inline `settings` with deny rules, `review-verdict.json` schema |
+| `security-review.mjs` | `Read`, `Grep`, `Glob` | `SECURITY_BUDGET_USD`, 0.3 | 180 s | `bare: true`, inline `settings` with deny rules, `security-verdict.json` schema |
+| `run-eval.mjs` candidate and reference | `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)`, `Edit(./**)` | `EVAL_CASE_BUDGET_USD`, 0.5 | default 300 s | none; project settings come from the fixture copy |
+| `run-eval.mjs` judge | none (`--allowedTools` omitted, `--tools` empty) | fixed 0.2 | 120 s | `bare: true`, `judge-verdict.json` schema, model `EVAL_JUDGE_MODEL`, default `claude-haiku-5-5` |
 
 Models default to `claude-sonnet-5-5` through `REVIEW_MODEL`, `SECURITY_MODEL`, and `EVAL_MODEL`.
 
@@ -88,31 +88,62 @@ Models default to `claude-sonnet-5-5` through `REVIEW_MODEL`, `SECURITY_MODEL`, 
 
 `runClaude` always builds these arguments:
 
-- `-p <prompt>`, the prompt text.
+- `-p <prompt>`, the prompt text, passed after a `--` separator.
 - `--output-format stream-json` and `--verbose`, which produce one JSON event per line.
-- `--setting-sources project`, so project-level settings are loaded. The sandbox writes `.claude/settings.json` into the working copy, and that file carries the deny rules.
+- `--setting-sources <value>`. The value is `project` normally, so project-level settings are loaded from the working copy. When `bare` is set, the value is an empty string and no project settings sources are requested.
 - `--no-session-persistence`, so no session is stored after the run.
+- `--strict-mcp-config`. The module passes no MCP configuration of its own.
+- `--tools <names>`, built from `allowedTools` with any parenthesized specifier removed. For example, `Write(./**)` becomes `Write`. An empty allow list produces an empty `--tools` value.
 - `--disallowedTools Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent`, a fixed deny list applied to every caller regardless of `allowedTools`.
 
 It adds these conditionally:
 
-- `--bare` only when `bare` is set. The code comment says this strips hooks, plugins, MCP servers, and the automatic `CLAUDE.md`. Only `agent-review.mjs` sets it, because the agent reads untrusted pull request code.
-- `--settings <json>` when `settings` is given. `agent-review.mjs` passes the deny rules inline, so they do not depend on project settings being loaded.
+- `--bare` only when `bare` is set. The code comment says this strips hooks, plugins, MCP servers, and the automatic `CLAUDE.md`. It is set by `agent-review.mjs`, `security-review.mjs`, and the `run-eval.mjs` judge. The first two read untrusted pull request or skill content; the judge only sees model outputs.
+- `--settings <json>` when `settings` is given. `agent-review.mjs` and `security-review.mjs` pass the deny rules inline, so they do not depend on project settings being loaded.
 - `--append-system-prompt-file <path>` when `appendSystemPromptFile` is given.
-- `--allowedTools <list>` only when the list is non-empty. The judge call passes an empty list, so it runs with the fixed deny list and the prompt, without an allow list.
+- `--allowedTools <list>` only when the list is non-empty, with the full rule strings including specifiers. The judge passes an empty list, so the flag is omitted.
 - `--model`, `--max-budget-usd`, and `--json-schema <json>` when the matching option is set. The schema is what fills `structured_output`.
+
+### What the tool restrictions mean
+
+The restrictions combine in four layers. The code only builds the arguments; the meaning below follows from the flag names and how each caller uses them:
+
+| Layer | Source | Effect in these scripts |
+|---|---|---|
+| Available tools | `--tools`, from `allowedTools` names without specifiers | Limits the built-in tools offered to the model. The judge gets an empty list. |
+| Pre-approved rules | `--allowedTools`, with full specifiers | Carries path-scoped rules such as `Write(./**)` and `Edit(./**)`. These specifiers reach the CLI only through this flag. |
+| Fixed deny list | `--disallowedTools` | Removes `Bash`, `WebFetch`, `WebSearch`, `NotebookEdit`, `Task`, and `Agent` from every call. Adding a tool to `allowedTools` does not lift this list. |
+| Path deny rules | `permissions.deny` in settings | Blocks reads of host and user secrets and of checkout directories, and blocks writes to agent configuration. See [Working copies and sandbox settings](#working-copies-and-sandbox-settings). |
+
+Consequently, the review agents can only read, search, and glob inside their copy, and the eval agents can additionally load a skill and write or edit inside their fixture copy. The judge has no tools at all. Because `bare` makes `--setting-sources` empty, the judge does not load project settings either; its protection is the empty tool list.
 
 ## Where the skill text goes
 
 Scripts deliver skill content in different ways. Only the review script puts `SKILL.md` into the system prompt:
 
 - **`agent-review.mjs`**: `skillPromptFile` reads the `SKILL.md` body from the trusted base checkout (`plugins/rezerwo-skills/skills/<skill>/SKILL.md`), appends `prompts/agent-review-ci.md`, and writes the result to a file under `workRoot()/prompts`. That file is passed with `--append-system-prompt-file`. It sits outside the review working directory, so the reviewed pull request cannot read or edit it. The file is deleted when the script finishes. The skill always comes from the base branch, never from the pull request.
-- **`security-review.mjs`**: copies the skill directory into the working copy and sends `prompts/security-review.md` through `-p`. The skill is the data under review, not a system prompt.
+- **`security-review.mjs`**: copies the skill directory into `skill/` inside a fresh work directory and sends `prompts/security-review.md` through `-p`. The skill is the data under review, not a system prompt.
 - **`run-eval.mjs`**: copies the skill into `.claude/skills/<name>` of the fixture workspace, excluding `evals/` so the model cannot read the rubric. The `Skill` tool then loads it.
 
-### Review workspace
+## Working copies and sandbox settings
 
-`agent-review.mjs` copies the pull request checkout into a fresh directory under `workRoot()`. It skips `.git`, `node_modules`, and symbolic links. It removes `.claude`, `.github`, and `.mcp.json`, then writes `.claude/settings.json`. `denyRules()` in `scripts/lib/sandbox.mjs` supplies the deny list. It blocks reads of `/proc`, `/sys`, `/etc`, SSH, AWS, and Claude config paths, `.npmrc`, `.gitconfig`, and `.env` files. It also blocks `Edit(.claude/**)`, and it blocks reads of the GitHub workspace, trusted, and PR checkout directories when those environment variables are set.
+Each model-running script works on a copy and never on the checkout that holds the scripts or the repository's own `.claude` directory. `writeAgentSettings(dir)` in [`scripts/lib/sandbox.mjs`](../../scripts/lib/sandbox.mjs) then writes `.claude/settings.json` into that copy with three disable flags (`disableAllHooks`, `disableSkillShellExecution`, `disableBundledSkills`) and `permissions.deny` from `denyRules()`.
+
+`denyRules()` blocks:
+
+- reads of `/proc`, `/sys`, `/dev`, and `/etc`;
+- reads of `~/.ssh`, `~/.aws`, `~/.config`, `~/.claude`, `~/.claude.json`, `~/.npmrc`, and `~/.gitconfig`;
+- reads of `.env` and `.env.*` files anywhere in the copy;
+- `Edit` and `Write` of `.claude/**` and `.mcp.json` anywhere in the copy;
+- reads of the `GITHUB_WORKSPACE`, `TRUSTED_DIR`, and `PR_DIR` checkouts when those variables are set, and of `RUNNER_TEMP/_runner_file_commands`.
+
+Per-script preparation differs:
+
+- **`agent-review.mjs`** copies the pull request checkout into a fresh directory under `workRoot()`. It skips `.git`, `node_modules`, and symbolic links. It removes `.claude`, `.github`, and `.mcp.json`, then calls `writeAgentSettings`. It also passes the same deny rules inline with `--settings`.
+- **`security-review.mjs`** creates a fresh work directory, copies only the skill into `skill/`, and calls `writeAgentSettings`. It also passes the deny rules inline with `--settings`.
+- **`run-eval.mjs`** copies each fixture, applies the patch, removes `patches/` and `.claude`, and then calls `writeAgentSettings`. The judge also calls `writeAgentSettings`, but it has no tools and runs with `bare`, so that file is not relied on.
+
+`cleanup(dir)` removes working directories unless `KEEP_RUNS` is set.
 
 ## Parsing the stream
 
@@ -180,6 +211,7 @@ Each call receives `--max-budget-usd` from its caller's budget. `run-eval.mjs` a
 
 - The skill and the review prompt come from the trusted base checkout. Pull request content is only ever used as data inside the working directory.
 - The fixed `--disallowedTools` list applies to every call. Adding a tool to an `allowedTools` list does not override it.
+- `--tools` receives only bare tool names. Path-scoped rules such as `Write(./**)` are effective only through the `--allowedTools` argument, so changing an allow list means changing both forms consistently.
 - Structured output depends on passing `--json-schema`. A caller without a schema receives only the free-text `result`.
-- To add a new caller, call `runClaude` with an explicit `allowedTools` list, a budget, a timeout, and a schema if the output must be machine-readable. Keep the workspace in a copy, not in the PR checkout itself.
+- To add a new caller, call `runClaude` with an explicit `allowedTools` list, a budget, a timeout, and a schema if the output must be machine-readable. Use `bare: true` for any caller that reads untrusted content, and keep the workspace in a copy, not in the PR checkout itself.
 - To change the CLI version, update `CLAUDE_CODE_VERSION` in both `skill-check.yml` and `app-check.yml` together, since both pin the same value.

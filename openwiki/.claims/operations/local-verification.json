@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:228195055d789cadd5d4281d4a3b5b29d87d7e54163da3921fad3e10ed29b318",
+  "pageVersion": "sha256:78b838334fe82e56b415c9a8e4695993be97912bd4bacd7b8f37fa7e48d85919",
   "claims": [
     {
       "id": "claim_0cc346812f194b0f9c070482a94d3de3",
@@ -60,7 +60,7 @@
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         }
       ]
     },
@@ -84,21 +84,21 @@
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         }
       ]
     },
     {
       "id": "claim_bfe94bd2164c4ec380dcbf13d5aeea61",
-      "statement": "`security-review.mjs` reviews a skill in a temporary copy with only Read, Grep and Glob tools, removes any `.claude/` folder from the copy, writes its own deny rules, defaults to `claude-sonnet-5-5` with a 0.3 USD budget per skill, and exits with code 1 on a block or error verdict.",
+      "statement": "`security-review.mjs` copies a skill into a temporary work directory and reviews it with only Read, Grep and Glob tools in bare mode under deny rules written by the sandbox helper (it does not itself remove a `.claude/` folder from the copy), defaults to `claude-sonnet-5-5` with a 0.3 USD budget per skill and a 180-second timeout, and exits with code 1 on a block or error verdict.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
-          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -166,29 +166,29 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         }
       ]
     },
     {
       "id": "claim_2c14db9320a841f7a640f3291270939c",
-      "statement": "In the `skill-check` CI workflow, the security review runs on every same-repository PR with changed skills, while the eval runs only when the `run-eval` label is present; the merge gate requires lint and security but not the eval, so the eval is advisory.",
+      "statement": "In the `skill-check` CI workflow, lint, security review and eval all start automatically for PRs that change skills, with no `run-eval` label involved; the eval step runs only when the security step succeeded, and the merge gate requires only lint and security, so the eval result is advisory.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -212,13 +212,51 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+        }
+      ]
+    },
+    {
+      "id": "claim_099c0aad345a45e9abba2cc95789d98e",
+      "statement": "The `toolkit-check` CI workflow runs `npm ci`, `npm run lint` and `npm test` on pull requests that change workflows, `scripts/`, `test/` or `package*.json`, and it does not call a model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_54269f789f374391a7580133a2a3dec3",
+      "statement": "The `app-build` workflow runs `app/setup.sh all` and then `app/check.sh all` on Linux with .NET 10.x and Node 22 for pull requests that change `app/**`, while `app-check` runs only the plan and implementation agent reviews and has no build job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_3291c58b0e044620ac362b0de9b012e9",
+      "statement": "`app/setup.sh` needs network access for `dotnet restore` and `npm ci`, and `app/check.sh` runs `dotnet build` without `--no-restore`, so its first run on a machine without cached packages may download NuGet packages; neither script calls a model.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c69222552b306ccc5cd5aa636554990daeeee7b5b0c08bd4b250de1a462acfd8",
+  "pageVersion": "sha256:b16b3838f1b3c176b5917452a60cc7d004271c89ac2639331acd58a8e40394cc",
   "claims": [
     {
       "id": "claim_f4a3aad1dcc54fa4914e0fb053114cbc",
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -42,17 +42,17 @@
       "evidence": [
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
     {
       "id": "claim_d41b8d13ffa84fd9b008ca08d673a560",
-      "statement": "The gate job in skill-check.yml fails when detect failed, when a skill-changing PR comes from a fork, or when lint or security is not success; a PR that changes no skills passes.",
+      "statement": "The gate job in skill-check.yml decides from job results: it fails when detect did not succeed, when lint or security is not success for a PR that changes skills, and passes when no skills changed. Its job-level if skips it only for same-repository PRs from the openwiki/update branch; the Decide step has no fork-specific rule.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
@@ -90,15 +90,15 @@
     },
     {
       "id": "claim_a68c8234b5c8489dbee62f4c3e8599d1",
-      "statement": "App-check review verdicts are advisory: the app-check workflow's report job posts the comment and metrics regardless of review verdicts, and the only gating-relevant input shown is the build result.",
+      "statement": "App-check has no gate job. Its report job runs when detect succeeded and app/ or .plans/ changed, posts the comment and metrics regardless of review verdicts, and shows the build result without letting it fail the workflow; review verdicts never block the PR.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         }
       ]
     },
@@ -116,7 +116,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -126,7 +126,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
@@ -136,7 +136,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -150,11 +150,11 @@
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         },
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -164,11 +164,11 @@
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         },
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -178,7 +178,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         }
       ]
     },
@@ -188,7 +188,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -198,17 +198,21 @@
       "evidence": [
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
         }
       ]
     },
     {
       "id": "claim_b70527ba52b04f83bd344d6d3ba7304d",
-      "statement": "On PR close, to-langfuse.mjs writes a merged boolean score with a deterministic ID to all traces for the PR's skill-check and app-check runs, so re-scoring overwrites instead of duplicating.",
+      "statement": "On PR close, to-langfuse.mjs --pr-closed finds the PR's skill-check and app-check runs on the head branch through the GitHub API (matching the display title, at most five pages of 100 runs per workflow), then writes a BOOLEAN merged score (1 or 0) with a deterministic ID onto every attempt's trace, so re-scoring overwrites instead of duplicating.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
         }
       ]
     },
@@ -218,23 +222,117 @@
       "evidence": [
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
         }
       ]
     },
     {
       "id": "claim_082a6283190b4265af490d14aebd6d23",
-      "statement": "The eval job is not in the gate job's needs list in skill-check.yml, so eval results and eval failures never fail the skill-check gate; eval runs only when the run-eval label is present.",
+      "statement": "The eval job is not in the gate job's needs list in skill-check.yml, so eval results and eval failures never fail the skill-check gate.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_e748ede2be0041339d5ef44b2003b579",
+      "statement": "The skill-check eval job has no label condition: it runs for PRs with changed skills once detect succeeded, and its model step (run-eval.mjs) runs only when the security job succeeded. report.mjs sets evalRequested from a hardcoded EVAL_REQUESTED value of true in the workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad472e4a8c414b59bb2c600f0daa9b4a",
+      "statement": "Before the eval model step, scripts/eval-preflight.mjs validates each changed skill without calling a model and writes its rejection reasons as a JSON array; report.mjs then shows those reasons in place of the eval section.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs",
+          "version": "repo-file-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_33d24487e82e47c29c9679eb69d0fe9f",
+      "statement": "A judge call that returns no structured verdict makes the eval case status error, so the case is excluded from score totals.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_d499bd476af14dcb9cbd78cb28f4ef63",
+      "statement": "In app-check, the build result is the conclusion of the app-build run for the PR head SHA, polled with gh api up to 125 times at 10-second intervals and recorded as unavailable when no conclusion appears; the metrics schema build.result enum lists only success, failure, skipped, and cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://schemas/metrics.json",
+          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_5af5b20b9248445cad5f8408886575d7",
+      "statement": "app-report.mjs reads the optional --plan and --impl review artifacts only when their files exist; a missing artifact contributes no reviews, and reviews from both artifacts are merged so that totals.modelCalls equals the number of reviews.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_58db7497bfc8487cb3e3e85ac54956f2",
+      "statement": "to-langfuse.mjs writes one generation observation per skill security run, per eval variant of each non-skipped case, per recorded judge cost, and per review, while skipped_budget cases produce no generations.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c36873d87734e7c9aed465546abc6f3",
+      "statement": "The security job's if tests only the detect count, so the workflow does not skip security when lint fails; the gate still fails because the lint result is not success.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

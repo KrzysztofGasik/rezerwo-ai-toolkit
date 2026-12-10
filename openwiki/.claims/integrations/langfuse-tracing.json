@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b45b9703617e3406bd7328fbed842bc9c31b6f9457a5c1a32d48cc870749d58f",
+  "pageVersion": "sha256:f04defff419d7f896fe70afdd1d5ff24c121b6d77fefe1ae52e13ebd720026ee",
   "claims": [
     {
       "id": "claim_fea4a1b7477c496489ece8a1d3535140",
@@ -11,7 +11,7 @@
           "version": "repo-lines-v1:sha256:12337917542ba34e938a6fbc0a52f4789ca30d51f65536152351277b9e19a46b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY3Y2NkY2NjNDU2MTBjYzdmZDU2MzAwYmFmNDVjODg1YWI0ZmViYzUyNjI1YTcyNDdhYzA4ZTA1ZGYxYjYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNkMzQxZjkyNTMyMjZlYzY2ZThhODY4ZDI4Yjg5NTAyZTUwODBlNjAzOGQxMGQwOGQ4YTFjMTRhODFlYjZiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFlMzc4ZjE1MDNmM2Q3ZmM5NTQ2YTQ4MjRiNjhlNTZkZDNjNTVjZjFkOTQ5MTU3NzJmZjc2NTVjMmU2ODU1YiJ9"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L36-L39",
+          "resource": "repo://test/ci-scripts.test.mjs#L77-L80",
           "version": "repo-lines-v1:sha256:371dd2fe3f13ae232ac80a99f9e1114a7e8b39febf77ccf8f53ef99bb00b4393:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwM2NjNWE5ZGVlNmE2MWQ2YzQ1ZjE2MGMwMjkzY2VkODMxZDE4NDg2MzY0YzM5OWJjYjBhNjY1NWVlOTYzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhmMWMxMzExN2VkZDQ2ZDE2NjBlMzRiYTgzNzZkYzIwY2Y0Y2YzMWQ4ZGU2MWJkODY1ZTQyMzg4ZDAyZDQ4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjM4Nzc5NjU3NGEwY2U4YjQ3ODFiNTc3M2Q1MWI2NTBjNTQ5NGFjODdmNjdjYmYxMDU3NGE4NGYyMWQ0ZDdhZSJ9"
         }
       ]
@@ -87,11 +87,11 @@
       "statement": "Sending failures never block a PR: the top-level handler catches every error and prints a ::warning:: line instead of failing the process, and the skill-check send step is annotated as non-blocking.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L226-L233",
+          "resource": "repo://.github/workflows/skill-check.yml#L251-L258",
           "version": "repo-lines-v1:sha256:456ab8756686d626b0de6197f38988fe85a26a164dc575043d8c6035117e479a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0NzI0ZWY0MWUwZDFkZDJhODY1MmYwZDdmZDQ2NGM4MTY5NmEwMjhkYTAyYmNiMjFiNzczNDNlZmQ2NDE2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJlNzg2NjcwZjM5ZmVmNDIwMDdkZmZlODE2YzQzMzMxOGNkN2RjYmU0M2E4Mjg1OTVkZWYyMjgxNDU5NDQwOSJ9"
         },
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L169-L179",
+          "resource": "repo://scripts/to-langfuse.mjs#L170-L180",
           "version": "repo-lines-v1:sha256:80fb13f5afdd0adcadc80c63ba47aeaa54d972a02792130ed2719eb6e35e69a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjAxNjJmZTBjY2UzNjgwYWRjOGM4ODc0ODllZjMxYjZmYzNlYTBmMTY5OTg3MGE1MjJhNTEwMjgxNjg1MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjQxZTU1MzNlNjI0NjcxNWVmOTQ2MGM5ZGM3MGFiMjhhOGQzMTRhNTc4ODNiMmNhODU4OTJkNjBjNjQ5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4YTBkNDUzNGEyMWRhZjNjNjE1MWNjNjMwNjEwN2MwYTEzOGM2MzRhYmQ3MGUzYzhlMzhkNDliMjEzNGIxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
@@ -101,32 +101,36 @@
       "statement": "The CI send steps in skill-check and app-check run trusted/scripts/to-langfuse.mjs, the copy from the base commit, not a script from the PR branch.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L175-L179",
+          "resource": "repo://.github/workflows/app-check.yml#L179-L183",
           "version": "repo-lines-v1:sha256:69712b3f1ffbc68b73d0cc05dfea0de01329988e6813783d3af1892382413252:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJlZmQwY2M1ZjM4NmNhZmJjNjU4NGY4YWYwNzY5MzhhNGFlMDY2ZWFhZjlkZWFmZjNhM2MxNTI2ZDU2YTE4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://.github/workflows/skill-check.yml#L226-L233",
+          "resource": "repo://.github/workflows/skill-check.yml#L251-L258",
           "version": "repo-lines-v1:sha256:456ab8756686d626b0de6197f38988fe85a26a164dc575043d8c6035117e479a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzMmFjMjA4MGExMzQ1YzY0NjhkMGUwZTA5YTQ5MzIwMTUxNzY3NDNmOTJhNTI1MzU1Y2ZkZmQ1ODk3Y2ZkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWM2NGViOTVkNTc2MWE3OGFhM2U0Njg2ZTRlZjNiMzdlNzEyYTEzOTg4NjZjMzk3OWZlMTk2NDhhOGM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0NzI0ZWY0MWUwZDFkZDJhODY1MmYwZDdmZDQ2NGM4MTY5NmEwMjhkYTAyYmNiMjFiNzczNDNlZmQ2NDE2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJlNzg2NjcwZjM5ZmVmNDIwMDdkZmZlODE2YzQzMzMxOGNkN2RjYmU0M2E4Mjg1OTVkZWYyMjgxNDU5NDQwOSJ9"
         }
       ]
     },
     {
       "id": "claim_eed5a8cc6d604bf9a067ea44f99e16ca",
-      "statement": "The langfuse-pr-closed workflow runs when a PR to main is closed, only for same-repository head branches, checks out the base SHA and runs to-langfuse.mjs --pr-closed with the PR number, head ref and merged flag.",
+      "statement": "The langfuse-pr-closed workflow runs on pull_request_target closed events for PRs to main, filtered by paths (excluding openwiki/** except openwiki/INSTRUCTIONS.md). Its job is skipped only for same-repository PRs whose head ref is openwiki/update. It checks out the base SHA and runs to-langfuse.mjs --pr-closed with the PR number, head ref and merged flag.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/langfuse-pr-closed.yml#L1-L37",
-          "version": "repo-lines-v1:sha256:53f76fc06a81dce02f919ffeaf55526a7e9f5519b992427e490e2894eaf468f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMzZlMmIxOWMxNWRjYzdiZjE3ZDBjYWNiYmQ1OTM4NjFkZmU1Nzc3OGEzZTg3Nzg3MmYxOWRiZGNhYTdkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYzQ3YTMzNjQ3YzdhNjAzMjhmNGFhODlkMjVkZTc2OWVkNTI1OTE4M2I2ZDA1YjQxYzBiMjc1OTE0MWY1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml#L1-L44",
+          "version": "repo-lines-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMzZlMmIxOWMxNWRjYzdiZjE3ZDBjYWNiYmQ1OTM4NjFkZmU1Nzc3OGEzZTg3Nzg3MmYxOWRiZGNhYTdkNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYWRmYzJiNDEzNTAwMmRmYTM4M2M1YzZkMGJhYjkzZGNjNzE5Mjk5MmY0ZjhhM2Y4OWZmNWU5NzkzNjRlMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_8ce538511c5b401b848c2d2e91204644",
-      "statement": "Closed-PR scoring rediscovers CI traces without storing ids: it lists workflow runs for the head branch, keeps runs named skill-check or app-check that belong to the PR, and recomputes a trace id for every attempt up to run_attempt.",
+      "statement": "Closed-PR scoring rediscovers CI traces without storing ids: for each of skill-check and app-check it lists pull_request_target workflow runs of the head branch, keeps only runs whose display title is '<workflow> PR #<N>' for the closed PR, and recomputes a trace id (via traceIdFor) for every attempt from 1 up to run_attempt.",
       "evidence": [
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L143-L158",
-          "version": "repo-lines-v1:sha256:1d2873912ffcd0a5c479ff710a18b9acb16c459e53e616eafa227295173f7121:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjVlNzMwMjVmZDNkZWUyODAwYzk2OTA4ODZlZmM4YTVmMjU4MGVlNjZjYmVjNzE2NGExOTlmMTRlYTczMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZjQ0Yzc5YWRiNTIzOGQyYmViMTJjOTk2MGUwZjk1MzU3M2FjYmQ5ZDRjNmQ4NDA0NDRkYmJjY2UzMjYzZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOTNkMGIyNGI4ZThkMTM0OWYyNjI2YjA2YTk0M2I5MDAyMTgyZTBkYmVlOGFlNzNjZDY3Mjk5NzNiZTgzNjIifQ"
+          "resource": "repo://scripts/to-langfuse.mjs#L145-L160",
+          "version": "repo-lines-v1:sha256:ea018f7e44b49322dd930a4440e9d478d1891740becab74252aae8a6cd20307e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMTI2MGMyMTdiMzIwM2NiNjAwNjkyMDNhOGRhMDI2NDE0MzY5NGYyMzVhMzA0YWFlZDAwODgzOWUzOWE3OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZGJmMjFiY2RhOGFhYWNhZDc1NWVkNjU3MDUwOTNkMjA1YjVhMGU0ZGJlN2IzNTVjZDI5NTRhMGEzMjRkNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDU4YjliMmJkOGJlNmU5NjY5MWQzYWYxMjVlODE0ODEzZjJhMGNlYjk1YzBiM2NiMDhmYjk5YjU1ZjhmMTAifQ"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L29-L29",
+          "version": "repo-lines-v1:sha256:7853354821853dfe9a8aace516d4b31b49e0ff52dfc79e7e45561f896f9c6495:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg1MzM1NDgyMTg1M2RmZTlhOGFhY2U1MTZkNGIzMWI0OWUwZmY1MmRmYzc5ZTdlNDU1NjFmODk2ZjljNjQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg1MzM1NDgyMTg1M2RmZTlhOGFhY2U1MTZkNGIzMWI0OWUwZmY1MmRmYzc5ZTdlNDU1NjFmODk2ZjljNjQ5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ3ZWVjZWRiOGJhOTk0NzkzMmUxYWJiYTAwODg4ZjI4MDcyMjVhZjNlN2ViYjViOGQ3MGY2ODhiMzA3OWFhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIxMGY1NjgxMDgwNTYxMDNhOTViMWY3MWMyNTA4MGQ5YzRjOGE0MTJlM2VhN2NlZDc3ODg4YmI4Njc3ZTc3ZiJ9"
         }
       ]
     },
@@ -135,7 +139,7 @@
       "statement": "Each rediscovered trace receives a BOOLEAN score named merged with value 1 for merged PRs and 0 otherwise; its score id is derived from traceId and 'merged', so re-closing the PR overwrites rather than duplicates the score.",
       "evidence": [
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L159-L166",
+          "resource": "repo://scripts/to-langfuse.mjs#L160-L167",
           "version": "repo-lines-v1:sha256:b551849e4c0b465bf74b803b92d0b7ed1f2951f347172e6ac9c87cc36fb5ac87:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ5Zjc0ZTNmYjQyMTRkNjQ2NDM1NDZkNThiYmUyMmYzMGZhYWNlYmM4YjYwN2IyNTljMWRhMzk3MTUxMWIyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc1NDQyODNlZTYzOTFiNTkwZDc3NTA4OTE4NGM2MzQ3MWVlZjBlYTJkMjExNTViNDdiNmQ5NTdlNGQ1YTc2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE0N2NlNmE3NTkwYjgzOTlmYWJkNzFkOTk5YzAxZWQyZDhjMzYwNzEwY2M5NDc0NGViZjY2ZTViOThlMDZmYyJ9"
         }
       ]
@@ -156,15 +160,15 @@
     },
     {
       "id": "claim_11be8602afd34f48b53a979fd7596c88",
-      "statement": "The OpenWiki generation step loads scripts/openwiki/langfuse-preload.mjs through NODE_OPTIONS --import, together with the Langfuse secrets and LANGFUSE_HOST, so OpenWiki's Node process is instrumented before the generator starts.",
+      "statement": "The OpenWiki generate step loads scripts/openwiki/langfuse-preload.mjs through NODE_OPTIONS --import, together with the Langfuse secrets and LANGFUSE_HOST, so OpenWiki's Node process is instrumented before the generator starts.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L1-L5",
-          "version": "repo-lines-v1:sha256:6aee6d2cfc96b101dd5a366c4b7599d9e840b9adabd87171c479a19ff046657e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2YzA4YjhlYTM2MzlkMmU1MTI0ZTcwODZkYTYzZDQzMDQ3NmJiNmYwNjc3YzI5NDc2MDNkNTc2NjUyMDA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEwNTM5NTc2NjRmM2ZlMjA0ZDVjMGRiMTEzNWUzYzMwMzBjZmQyMzYzOGRlOWVkMjQxZWFkYTg0YzE3MzE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdhZGIyYWEzOTQ3NDFjMTQzYTczN2VhZDdiYmYxMGY0MjcyN2RhMWU1M2QzNmU2M2RjZWVlMzY4NTA5NjgwOCJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L1-L6",
+          "version": "repo-lines-v1:sha256:d3e920db0fd185bcc210a17c82c22a544cf6215905938f92c7255ec7efe1d5c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MTE5ZDEzMDhjNTJiYWEzNTY5Y2IxODJhZDIyY2ZjMjhiOTI0ZWViMzM0YzZhMWQ3NGExODA2YWE5OTJlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNlZTAyZGQ4ZjI2NDkwMDI2ZDY4YzEwYTExODdhNTVlZmZmNjcxNzEwZGM0NzY0YjU2NGU0YTczZmRmOGQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFiMTE3NTI0ZTc1MWFmMThmYTczZmU3ZjA0ZGQxM2E4MmE2N2RhNzU3Y2YwNGFhOGE5ZjJlMTcxYmQzMTcyMCJ9"
         },
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L44-L60",
-          "version": "repo-lines-v1:sha256:8e8d2867608c566b784e7cade0b1fee3c6b9881532ec65871d21f1e7cd5d8f0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NTMwZjc1ZTljZjMyNmMzNTBhNzg1YmZlMjU3MmI2NjNiOGY2MTRjOGUzYTBhNDYwNjIxZTQ0NzUxOWFiYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YzRlOTAyMTE3ZmJiOTFiMGFlODEzY2FjMGEyNTAyMTc2MzI4MjkwNmIzOWIwNTFhMTkxMzlmZmZjMDM5NTIifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L93-L104",
+          "version": "repo-lines-v1:sha256:cf4d38a649ff7ce4578c183cde847d2850cddb21cb0ee6b9fb9932713cf1e649:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2JjNDRlM2FkZTkyZDYwZjlkNjA4MmMyMzE4MTY1NzA3OTEzZjIwNWRjNjIzODc4M2I5ZjAyODVkNDZlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyODkwY2U0NTg2MjZjOGYwNGU2NmQwOWI0Y2NmZDFiNjk3MjRkYTFlNjkzNmE3MDUxNDMyYTM2ZWNiM2RiNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjYjlhZjVjMGJiMzEzMzFhZmY5NDFhMzg3MjMxZWU0MjBmOTgxNjlmOTQyMjI2NWE1MWUyOWYzNzM5YTAxMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljODM4ZjBiY2YwODA5YjgzMTg2MzM0ZTYxMGIzODZkMmFkYjAyNDhhZGE4Yjc5ZDA1YmE5YTcxNjE3NDljOTEifQ"
         }
       ]
     },
@@ -211,7 +215,7 @@
           "version": "repo-lines-v1:sha256:0b586d0af0783496098a852de173fa725c95ee303ccf53d92c54d22267704b02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MjNmYjc2Y2RkNzAxNjhiZTU0N2E3N2JiZjYzZTg2ODc3Zjk3YjZmMWE3ZWMzYzg4NTQ4ODEwMmQzNGRkNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NjdhNWRjOWZmYzE5NDk0ODhhOGQ0NGY0MzJhYTgxZTUyMjkxYzgyMzA5MTA3NjlkZmMwMjczNTExNmFiOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZDQzN2M5NDY2MjlhZDlkOTA3MzIyYzk1NDlhY2NiMjlmYzIwYjM4ZDZhNWE4M2ZhOTAxMmIwNzk5MjZjZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ODUwYjM1MmM3MjY1ZWUwY2VkNTk1MWEwOGUzMWJkYjdlZmI3NTgzMzJkOTgzMTQ5YWVjNDIwMDA5NWE1OGEifQ"
         },
         {
-          "resource": "repo://scripts/report.mjs#L88-L96",
+          "resource": "repo://scripts/report.mjs#L79-L87",
           "version": "repo-lines-v1:sha256:f95d013e56ef68498f9446052c9e05b6d4c9daf132c32c8f242af34c7c81ab86:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgyM2ZiNzZjZGQ3MDE2OGJlNTQ3YTc3YmJmNjNlODY4NzdmOTdiNmYxYTdlYzNjODg1NDg4MTAyZDM0ZGQ2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5N2Q5Y2M4MGNjM2I4ZTYxMGE2ZGI2YTg1YmMyNDI0ZjdmMzQzZjVlMjI2ZmY3ODNhZjc1YWU0NmEzYTYzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQzMTViNWNmMWQ3ZTc1YTFkMzg5NmY5Yzc1NTVhMTM2MzYwNjYyZWJmMDBhYzQ2ZmUxZjEwYTIwMzg4YmRhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNkYTIzZTc4ZGRmZjAwODUxYTEzYjBlYzFkZDdmMmU1MjBjNjkxNGExOWNhOTNhZTc2YmYwNjgwMTQ2NzFiNCJ9"
         },
         {
@@ -236,11 +240,19 @@
     },
     {
       "id": "claim_38518171d89143d28988e698f255e231",
-      "statement": "Closed-PR scoring has two lookup limits: it matches runs by head branch name, so runs with an empty pull_requests list can be included even if they belong to an earlier PR that reused the branch, and it reads at most 5 pages of 100 runs (500 runs), so older runs on long-lived branches may not be scored.",
+      "statement": "Closed-PR scoring is bounded: it reads at most 5 pages of 100 runs per workflow name (up to 500 runs), so older runs on long-lived branches may not be scored. Matching by run title rather than by the pull_requests list means runs of an earlier PR that reused the branch are not included, but a renamed run-name would make scoring find no runs.",
       "evidence": [
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L147-L158",
-          "version": "repo-lines-v1:sha256:834e227dae967b87290fab474d76d86b96cfd9e5811fc7e8f74fce4a6e862a04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiZDA3MTM1NmVkZjMxZDNjYTk4NGU4NWJjN2VhNDljMTFjYjk5MzAyODc3ZmZjNmRmODAzOWFkNzMyZmMyYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjVlNzMwMjVmZDNkZWUyODAwYzk2OTA4ODZlZmM4YTVmMjU4MGVlNjZjYmVjNzE2NGExOTlmMTRlYTczMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNjM5YzVhYTNkY2VmOTAyZjVhODEyZTg0YThlMWFkZGVlNDcyN2I1M2NmZjgwNWQ0ODMzODY0NzY1OTlkYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOTNkMGIyNGI4ZThkMTM0OWYyNjI2YjA2YTk0M2I5MDAyMTgyZTBkYmVlOGFlNzNjZDY3Mjk5NzNiZTgzNjIifQ"
+          "resource": "repo://.github/workflows/app-check.yml#L6-L6",
+          "version": "repo-lines-v1:sha256:574c7c05e7564cb0d965493aebd9ecfa5350c6cdf69e1444013b614cf8ba48da:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc0YzdjMDVlNzU2NGNiMGQ5NjU0OTNhZWJkOWVjZmE1MzUwYzZjZGY2OWUxNDQ0MDEzYjYxNGNmOGJhNDhkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc0YzdjMDVlNzU2NGNiMGQ5NjU0OTNhZWJkOWVjZmE1MzUwYzZjZGY2OWUxNDQ0MDEzYjYxNGNmOGJhNDhkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZlZWFhNDlmNTE1NWM5OWI5OWVmY2ZkNDRhOTQ4MjBkMmNhN2JiYjhmYTMxN2EzZTRiODEzNDU0NDQ3MDdhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY5ODM2ODY3NzcyZmM3MDNlY2IwNTkxMDY0ZjUxOGNjOWIxMGZmNTE1NTZmMjM2ODk0ZGFjODkwZDgwZDAwMCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L5-L5",
+          "version": "repo-lines-v1:sha256:c7c73a1cdcabe3813ddd20cd0ff4a07173380d2680a5eff83e88b164a23fc825:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdjNzNhMWNkY2FiZTM4MTNkZGQyMGNkMGZmNGEwNzE3MzM4MGQyNjgwYTVlZmY4M2U4OGIxNjRhMjNmYzgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdjNzNhMWNkY2FiZTM4MTNkZGQyMGNkMGZmNGEwNzE3MzM4MGQyNjgwYTVlZmY4M2U4OGIxNjRhMjNmYzgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg4M2FhMmQwNDRmNWNlZjg4NTE1YTFlNDVmOThiY2ZjMWY4NDU0Yzg4NDhjMzg3ZGNlNDQ3MDQzMWY5ZjUyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY5ODM2ODY3NzcyZmM3MDNlY2IwNTkxMDY0ZjUxOGNjOWIxMGZmNTE1NTZmMjM2ODk0ZGFjODkwZDgwZDAwMCJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L151-L160",
+          "version": "repo-lines-v1:sha256:08c70652516aae04f89872944d3c62b0dcabd244dc0d69d3e5d494f0b7aeea1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNTdkMzliYjg5Y2U3ODBjODkxNDBiM2Q3MGVlMzZkYmU3NDc5MzE3ZDE5YzQ3NmY3ZjU0YzNkOGFkZGM2NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMDZhZjU4NTM2Yzk4Yjk0NGIxYTk3ODYyNmE0NDAyYjkyNzMwZDRmNzZmZjdmNTBhYjRlZTQyNTIxODMzMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDU4YjliMmJkOGJlNmU5NjY5MWQzYWYxMjVlODE0ODEzZjJhMGNlYjk1YzBiM2NiMDhmYjk5YjU1ZjhmMTAifQ"
         }
       ]
     },
@@ -249,7 +261,7 @@
       "statement": "All merged score-create events for one closed PR are sent in a single ingestion request. A non-2xx response throws, is reported as a workflow warning, and leaves the remaining traces of that batch unscored in that run.",
       "evidence": [
         {
-          "resource": "repo://scripts/to-langfuse.mjs#L159-L170",
+          "resource": "repo://scripts/to-langfuse.mjs#L160-L171",
           "version": "repo-lines-v1:sha256:71313e160ea6c52c8f9e7a0c773eecc69c70ea9ce18a11e61ac995ca136e534a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZjM1ZTYyODA4ZWE1OWM0NzEwOWYxZmIwMGM4NGQ3YjgxZDVhMTlmYmY1ZmFlODk2YzAzMmVlYTg2ZjE5MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NTQ0MjgzZWU2MzkxYjU5MGQ3NzUwODkxODRjNjM0NzFlZWYwZWEyZDIxMTU1YjQ3YjZkOTU3ZTRkNWE3NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZGRmMWE3ODZiZDQwZGJhZGRkODI0OTk0NTgxZmQxYjBkNGViYmU1NmFjY2M0NTExMGI2ZjYzOGUwMTNkYWYifQ"
         },
         {
@@ -260,19 +272,23 @@
     },
     {
       "id": "claim_7cc5c1f345b74fe8a947649745f71f4a",
-      "statement": "The OpenWiki generate step passes the Langfuse secrets and LANGFUSE_HOST only to the generation process; the wiki commit and the GitHub Pages deploy run only when the workflow ref is main, so a manual run from another branch generates the wiki and its Langfuse trace without committing or publishing.",
+      "statement": "In the OpenWiki workflow the Langfuse secrets and LANGFUSE_HOST are passed only to the generate step. The wiki commit and PR creation run only when github.ref is main, and the Pages job runs only for push events whose changed paths publish openwiki/ pages (never for workflow_dispatch). A manual run from another branch therefore generates the wiki and its Langfuse trace and exports a preview artifact, without committing or publishing.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L1-L5",
-          "version": "repo-lines-v1:sha256:6aee6d2cfc96b101dd5a366c4b7599d9e840b9adabd87171c479a19ff046657e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2YzA4YjhlYTM2MzlkMmU1MTI0ZTcwODZkYTYzZDQzMDQ3NmJiNmYwNjc3YzI5NDc2MDNkNTc2NjUyMDA1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEwNTM5NTc2NjRmM2ZlMjA0ZDVjMGRiMTEzNWUzYzMwMzBjZmQyMzYzOGRlOWVkMjQxZWFkYTg0YzE3MzE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdhZGIyYWEzOTQ3NDFjMTQzYTczN2VhZDdiYmYxMGY0MjcyN2RhMWU1M2QzNmU2M2RjZWVlMzY4NTA5NjgwOCJ9"
+          "resource": "repo://.github/workflows/openwiki.yml#L105-L105",
+          "version": "repo-lines-v1:sha256:06f0250a3377ac1367ff85455cc9638ea495f1f6f03a80d50e013bac68a8a62f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmMDI1MGEzMzc3YWMxMzY3ZmY4NTQ1NWNjOTYzOGVhNDk1ZjFmNmYwM2E4MGQ1MGUwMTNiYWM2OGE4YTYyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmMDI1MGEzMzc3YWMxMzY3ZmY4NTQ1NWNjOTYzOGVhNDk1ZjFmNmYwM2E4MGQ1MGUwMTNiYWM2OGE4YTYyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRmMzQ3NmEzMjkwNTkwNDEwY2ExZDg5OGFmY2YzNmU5YjUzMzgxYWVkZTA1NmI5YmZmOWM0MzQyMTg2ZTI0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVjY2FiM2UwNjM1YmE2ODAzNjQ1OTBmMzAyZjBlM2I4MWE2N2YyNzA5YWJjYmUyYjJmZjIyZTJkMjk5YmE4YyJ9"
         },
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L44-L66",
-          "version": "repo-lines-v1:sha256:1e6d55bb8004e3d8b56c34f49fc6a48a7d161b6a26193856b81813e6f173a16f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZjdlMTY4ODA5NjgwNWM3ZWU4ZWU3Y2U2OGYyMzEzOTc3NGM0MmZlZmZlMWFkY2VkN2M3ZTVhOGRiMTQ0NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NTMwZjc1ZTljZjMyNmMzNTBhNzg1YmZlMjU3MmI2NjNiOGY2MTRjOGUzYTBhNDYwNjIxZTQ0NzUxOWFiYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MjRjYmJlZjRiZTBkOTFmMWFjMGY1YTMxMDJjYTM2ZjVkYzA2OGU1YWY1MGJlMWM3ODJiOWExMmEzMzZmMDEifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L155-L164",
+          "version": "repo-lines-v1:sha256:82c9d906671c59609841e2c30e30405621ea785c5a6b531509822b4b8ddba797:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MzAxYmVjMWNkODg0Y2QyYWNiNjIwOWMzZjRjMjMwNjI4NzM3NDU3ODZhMmJlM2VjNWQyNmI0ZTgzZmM2ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZmI1MDNmODdkMGZjZjA5NzBmYTBjMGRkN2Q2OGI0YjI2OWQ2ZWVhNzM2MDQ0YThjOGVkOWJlMTRhMjhmMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ODc5YzFmMjAyNGQ2Yzk2ODM1NjNhYjJkZjE1YWViZDk3ZmQ4NzEzNDI2ZTdiODMwNzUxZGUxMmUwMGZmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliMTU1YzU5Y2MxMGJkNjlhODdiNTI5NGNlOTg4OWU0N2RlZGZhYzUxMGQ4MzY4ZTAzM2YwODFlZjdhOTMzZDEifQ"
         },
         {
-          "resource": "repo://.github/workflows/openwiki.yml#L68-L80",
-          "version": "repo-lines-v1:sha256:96c6d8079b331f2a5bcf8eb638e9cc19e29cd4a2c0871b071e2e0a504337cf6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZTBiZDQzYmI4NjhkZWNhZWNjMzgzNjZiNDgwODllNjhkNjlmYmI2YjE0YWViMmViZmEyNzRmZTNlYTllMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMWI3ZTNjZjgyOTBiZTBmMmQzOGE3ZjYzNDc4ODY0ODc2MThiZjNjODAwNGMzMjY5ZmIyNjNjZjczOTkwOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYjA4ODY1ZjJhNGMwOTAzNWIxMGU2YTMwNWZlNTJkNDRhZjc0MWQ3MWQ5YzllYzRjNGFhNDk3OWFjMmRlNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNGI5MWJiYjJjNjhkNzY4NmU5NGZiYjM1ZDkxZjkzYjc0MzNlZTkwYzc0Y2U0ZTEyOGUzZjRiMDA1ZGE2OGIifQ"
+          "resource": "repo://.github/workflows/openwiki.yml#L34-L34",
+          "version": "repo-lines-v1:sha256:1424ac0314eb52e56707af1326827d23268b8c9ae00b4836e87c160fbe1c738a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQyNGFjMDMxNGViNTJlNTY3MDdhZjEzMjY4MjdkMjMyNjhiOGM5YWUwMGI0ODM2ZTg3YzE2MGZiZTFjNzM4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQyNGFjMDMxNGViNTJlNTY3MDdhZjEzMjY4MjdkMjMyNjhiOGM5YWUwMGI0ODM2ZTg3YzE2MGZiZTFjNzM4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFmODc3NzM5Y2NmOTg5NTQ5YTdhZGI0YzMxMDAxNzFjNzYwOWNmZTY1MzZhYWRjMWMxNWY1ODJiMWJlZTZkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA5MDcyYmFkMjA1N2Q2OWMwYTNmNTZiYjRiZjExNGE1MjY1MTBmMGFlN2JlODViMGQ4ZWQxMzlkODMyYTMzNCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L40-L59",
+          "version": "repo-lines-v1:sha256:322fb4f76639bd775e8269b257222571a3d6084f940c8b56222c3d434135a4aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MmMwOGVjOGZlM2Y4NjFkZTY1MjY0MTMxNmY5MjFmZmE4NzZhNGUzYTQ5MjRlZGI2YzA4Nzg4NjZmYjAxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NWM2NzVkM2JlNzZjZDMzNjA1OGJhMWViMGIzNWM1NDY1MThlNWMzNDk1MWNiNWM5ZTY2MDc5MWYwNDc3N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NTZhOTJkYWEyMjhjNGIyZTVlMTc4NzVhZjFkOThkMmNkMTA1NGNkZTI5YjE5MTY4MTIxM2Y1MTAyZmJmYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYjk5M2Q1NzE3YzhkNWY5YjU4ZTY2ZGE2NzM5N2ZlYWE5ZmU4NGIyN2JkYmY4M2MwNmMzZDQ4YjA2ZGUzOGMifQ"
         }
       ]
     },
@@ -281,14 +297,24 @@
       "statement": "The automated tests cover only the no-key skip path and the OTLP send of to-langfuse.mjs, including the deterministic trace id across two sends; no test exercises the --pr-closed scoring mode or the OpenWiki preload callback patch.",
       "evidence": [
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L36-L75",
+          "resource": "repo://test/ci-scripts.test.mjs#L77-L116",
           "version": "repo-lines-v1:sha256:c5a460d370e044f733a04c00a388941ccf1f06d45054ee6afe2b39e05e664d78:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MDNjYzVhOWRlZTZhNjFkNmM0NWYxNjBjMDI5M2NlZDgzMWQxODQ4NjM2NGMzOTliY2IwYTY2NTVlZTk2MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZjFjMTMxMTdlZGQ0NmQxNjYwZTM0YmE4Mzc2ZGMyMGNmNGNmMzFkOGRlNjFiZDg2NWU0MjM4OGQwMmQ0OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5M2UwNzg4MDM4YzliM2JmN2FkMmQ1MGExYTc5NTI3MjJiYjM4MTllZjI4YjZhYTQ1ZWJhODJmN2FlOGVhNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a574f28e8b1418ba86abe35fa8c6356",
+      "statement": "The CI metrics send step in skill-check.yml is the last step of the report job, passes the Langfuse secrets and LANGFUSE_HOST only to that step, and has no if: always(). It therefore runs under the default success() condition, so if an earlier report step fails the metrics are not sent.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L234-L258",
+          "version": "repo-lines-v1:sha256:dee932db4c7c5839361e4718ca150153ce1182416a33e82039891c445ece0355:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NGEzNzIyNmU5OTg0NWQ1MjRhMDQzNTlkZDQzYWFmYzdiNWIxNjU2MjM2MDBhNmFhNTBhOWU2OGUwYzlhMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTVjNjRlYjk1ZDU3NjFhNzhhYTNlNDY4NmU0ZWYzYjM3ZTcxMmExMzk4ODY2YzM5NzlmZTE5NjQ4YThjNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MjU3Y2ZmZjAyOTNjMmU3NDFjODU5Y2ZiMjAwMjYxMzY0MzEzN2UyZjY4ZmI3ZWQ4MmIzZDNkODc1ZjU1ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYTdhYzk0Yjk1NTYyNWI1ZWQ2OTQ5YjMxODI0NjQxZmM5ZDFlZjNhNWYxNDQzZDYyNTZjNmY1ZWRmNjMyNjMifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9f674a1abacac86d3999e95341401699ffe84eb99dc8f812fa0c580f29473ba5",
+  "pageVersion": "sha256:15e165748cc2c81c907a01c65fa37a84f7935ac51318da9ae64ead868944d8e1",
   "claims": [
     {
       "id": "claim_9416ff82a27e415fa6296455c178c53d",
@@ -119,28 +119,50 @@
       "statement": "The run-eval harness installs each with_skills helper from plugins/rezerwo-skills/skills into .claude/skills without evals/ in both the candidate and reference variants, always taking helpers from the checkout that runs the harness, which in CI is the base commit rather than the pull request head.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L66-L68",
+          "resource": "repo://scripts/run-eval.mjs#L67-L69",
           "version": "repo-lines-v1:sha256:de489c0fda202274c965db1ff69b4985c2b22e9592adb36c9c7e22023dbfc0c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZlZTYxNGEwZmEzZTQ1YmFkN2IyODQwZWUyMTMzNzI1ZWE3ZDAxMDY3NmIyMzllODAyOTNlNmI4MmQ5YzFlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwNmI5ZTljNzNhNmUyNDVkYTgyNjc0YzkxY2I4YjNmZWU3ZDI3NTk2NTM0YzAxMWRkNWM1ZGM5OTFmMGYwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZjNGZlOTZiZjYxNjBiZWM4NTYwYWNlNGJlMTQzNWVmNGIwNzk0NTNiNjFmODhiN2M3MmQyNjI0NGUxOWM2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgwYTRlMGY2N2YzMTI3YjA0YzY2OGMwNmM3M2Q2NGUwNmQxOTMxYWM5YTZlYTIwODA3ZTdiZTFkOWU2NWNiYSJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L99-L105",
+          "resource": "repo://scripts/run-eval.mjs#L100-L106",
           "version": "repo-lines-v1:sha256:290c7aa111c696d71237ef3bd867eccae99128284dd835a665b1e73da6efd59a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdhYTNmMmJhMjk0NTgwOGM3Y2QwMTU4MjJiNWI4YjdiZTM0ZDljN2M1ODI2MmRjM2Y1ZTMwMjkzMzM1YzcxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFhMzRhNTAyNTRlZjkzMGJjY2ViYjc3YWY0Yzk0ODFmNmUzNTU1NTA1MDg4M2UxOThmYzg5YzUxZDQ4NGVkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM3ZmRiNjU4NWRkMTUzYmRmMzk4NTA4MmQwZGE1YTBkMzExNTliZGQ3ZTI4ZjZlNTM5ZGI1ZGJiOTA3MDJlNSJ9"
         }
       ]
     },
     {
       "id": "claim_7d91e38ca89e4609906bd3ef221f02fa",
-      "statement": "In run-eval, the reference variant is the base copy of the evaluated skill in baseline mode when a baseline directory has SKILL.md, and otherwise the same helpers without the skill in without mode; a case whose candidate does not invoke the skill is reported as skill_not_invoked.",
+      "statement": "In run-eval, the reference variant is chosen by whether the baseline directory contains SKILL.md: if it does, the mode is baseline and the reference runs the base copy of the evaluated skill; otherwise the mode is without and the reference runs the same with_skills helpers without the evaluated skill. A candidate run in which the Skill tool was never invoked for the skill's name is marked skill_not_invoked before judging, so it is not scored as a normal run.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "resource": "repo://scripts/run-eval.mjs#L164-L164",
+          "version": "repo-lines-v1:sha256:11429d2d48800193d890fce2c1f105569271dbe356e70b8178ce87af94f77629:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE0MjlkMmQ0ODgwMDE5M2Q4OTBmY2UyYzFmMTA1NTY5MjcxZGJlMzU2ZTcwYjgxNzhjZTg3YWY5NGY3NzYyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE0MjlkMmQ0ODgwMDE5M2Q4OTBmY2UyYzFmMTA1NTY5MjcxZGJlMzU2ZTcwYjgxNzhjZTg3YWY5NGY3NzYyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjlmYzUxOGU4ZWRiNzY1YzdlMTY5OThiMDQwOTZjNmVlYTA0MzczZmZkNTY3MmI2ZmZiN2RkNjAyMDQ1NjBmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGYwNmExZDljYTVkNTMyNDVhNzNhOWMwMjE2NzEzNzNjYTcxZWU3OGZiYTliZjFjYmYwN2I3ZDBmMDVmNTIwZiJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L255-L255",
+          "version": "repo-lines-v1:sha256:88dba7764741e67bd6d10076e9517ef0fe6f5194a7c90e8c122bbf13cc0fa767:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhkYmE3NzY0NzQxZTY3YmQ2ZDEwMDc2ZTk1MTdlZjBmZTZmNTE5NGE3YzkwZThjMTIyYmJmMTNjYzBmYTc2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhkYmE3NzY0NzQxZTY3YmQ2ZDEwMDc2ZTk1MTdlZjBmZTZmNTE5NGE3YzkwZThjMTIyYmJmMTNjYzBmYTc2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA0NzVmNDc3MDFhNmViODc3YzY4MWNjNjgzM2IwM2IwMGJjZTA3YTEyM2Y2ZTVlNjFhOTQ4Mzg2ZmZiNjk4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM5OWMxNWRlM2VmYjJiZmRhZWQwOTk5YzkzZGZmM2MyMTM2MzkyZGVhODk1Yzc3YjgzNmViMjkyNTc5ZTYxMiJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L259-L266",
+          "version": "repo-lines-v1:sha256:9cbf98f66c6c9597fed8dc77025b71fd95cd0622849ef55ff0156b556fc5665f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIxNDJkYmM3NzBmZWMwYjBlN2ViNTQzZWI3YWE5YzE5YTVjMWFjMjhlMjg3YWFkZWYzZGQ3ZDEwYWQxZmUwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM5OWMxNWRlM2VmYjJiZmRhZWQwOTk5YzkzZGZmM2MyMTM2MzkyZGVhODk1Yzc3YjgzNmViMjkyNTc5ZTYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFhYzBlMjljNTVhZDNmN2NjNjM4YWYxYmNmNWY0MTA3ZDk0ZjY3YmVlZDJmMTUzNTM0OGNjODc5NjU1NzViYSJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L46-L47",
+          "version": "repo-lines-v1:sha256:0d00e2446f8a3a6ad9c7da0747fa0cfcfdb5c16449c4d5e5f574a57bcb1d54e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY0MTYzN2ZiYzk2ZDBkZjE1MDUzNDRiNGVmOWE5N2I0MTc1YjEzYmYyMTY2OWU5ODZjOGM4ZjkwODUxYTJmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdkZGNkMWQ0YTU3OTdiZTFiOTIyYzY3YzQ4NGQ5NjQwMWVkMzVmYzQ5YjgwMGY2MzgyYzA3NDIwODc0ODU3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZhZTk0NjMyYWU0YWE0ZjAxZTU4MWJmNTgzZmE2OTk5YWVlYjBhNTAzYzhiZjJiZGY1OTYwYTcwNjNjYWY3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZiNjhlMTllMGM4MzYwZWQwNTk2YjNlMjA1MmNlMmJiOTg3OTAzN2MwODk0OGYzODk5ZTVhOGUyM2ViMmFhZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bd80f3147404beba6d8468a4e55eeef",
+      "statement": "When the PR_DIR environment variable is set, run-eval writes the same static adapter over SKILL.md in both the candidate and the reference variant: the original body is saved as .eval-instructions.md and the adapter tells the agent to read and follow that file, so both versions are loaded through an identical wrapper.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs#L107-L122",
+          "version": "repo-lines-v1:sha256:caee68c447cde95ec72907b96c76083fa2a028bfeb55366963395242e4384b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYzc2MmM0NDBkYTA1NDAzNzkxMDliNjE1NjRiZjgwOTJiYTBiM2MyYjM4YTAzZjA5NmIxNmRkOGU3OGU4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYzcyNjFjMTA3NjQ1YTExZDJlYzQ4MDQwNTdkYjhlYTU3Y2U0OTYyMmMxNzNkOWZkMWY0YzRlNzRmZGM3ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZGI4OTcyMTU1MzJiNWRkYzBmMTg2YmJmN2U5MzFlOTQzZjU2ZDI1MjI5YWZhNDYxMjU2MDM5OTQzZjVkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMGY1MzU2MjBkZjEwYzFlMTU2ODY0ODBlOGYwMjQ3YjU4Yzc0MjQ3N2I1YWVmNTRlZTgzYmRmNzBiOGU4OTYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

@@ -1,16 +1,22 @@
 ---
 type: operations
 title: Skill-check pipeline in GitHub Actions
-description: How the skill-check workflow runs on pull requests, which jobs gate a PR (detect, lint, security, eval, report, gate), when each job runs, which scripts and PR files it trusts, what artifacts and PR comments it produces, and how fork PRs are handled. Read before changing the workflow or its gate.
-tags: [ci, github-actions, skill-check, operations, gate, artifacts, fork-prs, timeouts]
+description: How the skill-check workflow runs on pull_request_target, which jobs decide a PR (detect, lint, security, eval, report, gate), when each job runs, what each lint, security and eval outcome means for the gate and the PR comment, which scripts and PR files it trusts, what artifacts it produces, and how fork PRs are handled. Read before changing the workflow or its gate.
+tags: [ci, github-actions, skill-check, operations, gate, artifacts, fork-prs, timeouts, pull-request-target]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
+  - id: openwiki-source-d001a6b6f0e8977a90a49745
+    resource: repo://.github/workflows/toolkit-check.yml
+  - id: openwiki-source-0c46795906c98e75e014e395
+    resource: repo://schemas/security-verdict.json
   - id: openwiki-source-ba7e5d3d8f71732d28f83746
     resource: repo://scripts/changed-skills.mjs
+  - id: openwiki-source-b9621c54d293f70ed05d9866
+    resource: repo://scripts/eval-preflight.mjs
   - id: openwiki-source-055d5583f92f94b19fde9794
     resource: repo://scripts/lib/claude.mjs
   - id: openwiki-source-c3b4d9045a6078d749d50c0d
@@ -27,45 +33,51 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+  - id: openwiki-source-17d9a76366a5488b12305668
+    resource: repo://test/ci-scripts.test.mjs
+  - id: openwiki-source-6424660703e36ee75d6f59cc
+    resource: repo://test/lint.test.mjs
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Skill-check pipeline in GitHub Actions
 
-The `skill-check` workflow (`.github/workflows/skill-check.yml`) checks the skills that a pull request changes. It runs six jobs: `detect`, `lint`, `security`, `eval`, `report`, and `gate`. Only `gate` is meant to be a required status check. `gate` turns the results of `lint` and `security` into the PR result. `eval` is opt-in and only reports results. `report` posts the PR comment and metrics.
+The `skill-check` workflow (`.github/workflows/skill-check.yml`) checks the skills that a pull request changes against `main`. It runs six jobs: `detect`, `lint`, `security`, `eval`, `report`, and `gate`. `gate` is the only job that decides the PR result, and it is the job meant to be a required status check. `lint` and `security` are its inputs. `eval` runs model-based before/after comparisons and reports the scores, but its result never feeds `gate`. `report` builds and posts the PR comment and the metrics.
 
-This page describes the job graph, the conditions under which each job runs, the timeouts, the artifacts, and the fork-PR behavior. For the trust rules behind the checkout layout, see [Trust boundaries](../concepts/trust-boundaries.md). For what each script does internally, see [CI scripts toolchain](../architecture/ci-scripts-toolchain.md).
+Two points differ from older descriptions of this pipeline. There is no opt-in label: `eval` runs for every PR with changed skills whose security review passed. And the workflow has no fork check: model steps run for fork PRs as well (see [Fork pull requests](#fork-pull-requests)).
+
+This page describes the job graph, the conditions under which each job runs, what each lint, security and eval outcome means for the gate and the comment, the timeouts, the artifacts, and the common failures. For the trust rules behind the checkout layout, see [Trust boundaries](../concepts/trust-boundaries.md). For what each script does internally, see [CI scripts toolchain](../architecture/ci-scripts-toolchain.md).
 
 ## Triggers, concurrency, and permissions
 
-The workflow runs on `pull_request` events of types `opened`, `synchronize`, `reopened`, and `labeled`, for PRs that target `main`. It has no path filter. A PR that changes no skills still runs, so that `gate` always produces a result. Two consequences follow from this design:
+The workflow runs on `pull_request_target` events of types `opened`, `synchronize`, and `reopened` for pull requests that target `main`. It does not listen for `labeled`, `unlabeled`, or `pull_request` events. It has a paths filter with three entries: `**`, `!openwiki/**`, and `openwiki/INSTRUCTIONS.md`. In practice, a PR that touches only files under `openwiki/` (apart from `openwiki/INSTRUCTIONS.md`) does not start a run. Any other PR starts a run, even one that changes no skill. Then `detect` counts zero skills and `gate` passes, so the required check still gets a result.
 
-- **Why `gate` always runs.** A required check that is skipped counts as success on GitHub. If `gate` were skipped, a PR could merge without any check having decided anything. So `gate` has `if: always()`, and the workflow has no path filter that could skip the whole run. A PR without skill changes gets `count == 0` from `detect`, and `gate` passes after recording that decision.
-- **Why `labeled` is a trigger.** The `run-eval` label is the on-demand request for the model eval. Adding the label fires a `labeled` event, and that event starts a new run, which then reaches `eval`. Any other label also starts a run. The workflow's own comment gives the reason: `labeled` re-runs the whole pipeline, so `gate` is never skipped. Removing the label does not fire a run, because `unlabeled` is not a trigger (see [report](#report)).
+The `detect` and `gate` jobs both carry the condition `github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'openwiki/update'`. A same-repository PR from the branch `openwiki/update` therefore skips `detect` and `gate` entirely, and the documentation bot's branch gets no skill-check decision. `gate` uses `always()`, so it is not skipped by a failed upstream job. Its only other skip path is this branch condition.
 
-Concurrency uses the group `skill-check-<PR number>` with `cancel-in-progress: true`. A new event for the same PR cancels the run in progress. That includes a run that is in the middle of `eval`.
+Concurrency uses the group `skill-check-<PR number>` with `cancel-in-progress: true`. A new event for the same PR cancels the run in progress, including a run that is in the middle of `eval`.
 
 The top-level `permissions` is `{}`. Each job then sets its own permissions:
 
-- `detect`, `lint`, `security`, and `eval` only have `contents: read`.
-- `report` also has `pull-requests: write` and `issues: write`, because it posts the comment and removes the label.
+- `detect`, `lint`, `security`, and `eval` have only `contents: read`.
+- `report` also has `pull-requests: write` and `issues: write`, because it posts the comment.
 - `gate` has `permissions: {}`.
 
-Environment variables are pinned at the workflow level: `CLAUDE_CODE_VERSION` is `2.1.340`, `NODE_VERSION` is `22`, and `BASE_SHA` and `HEAD_SHA` come from the PR's base and head commit SHAs. The Claude Code CLI is installed globally with `npm i -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"`, and only in the `security` and `eval` steps that call the model. Every `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, and `actions/download-artifact` step is pinned to a full commit SHA, with the release tag in a trailing comment. Every checkout sets `persist-credentials: false`.
+Environment variables are pinned at the workflow level: `CLAUDE_CODE_VERSION` is `2.1.340`, `NODE_VERSION` is `22`, and `BASE_SHA` and `HEAD_SHA` come from the PR's base and head commit SHAs. The Claude Code CLI is installed globally with `npm i -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"`, and only in the `security` and `eval` steps that call the model. Every checkout sets `persist-credentials: false`, and every action reference is pinned to a full commit SHA with the release tag in a trailing comment.
 
 ## Job graph
 
 ```mermaid
 flowchart TD
-    detect["detect: changed-skills"] --> lint["lint: lint-skill"]
-    detect --> security["security: security-review"]
+    detect["detect: changed-skills.mjs"] --> lint["lint: lint-skill.mjs"]
+    detect --> security["security: security-review.mjs"]
     lint --> security
-    security --> eval["eval: run-eval with label"]
+    detect --> eval["eval: preflight and run-eval.mjs"]
+    security --> eval
     detect --> report["report: report.mjs"]
     lint --> report
     security --> report
     eval --> report
-    detect --> gate["gate: decide"]
+    detect --> gate["gate: decision"]
     lint --> gate
     security --> gate
 ```
@@ -74,74 +86,67 @@ Caption: the `needs` graph of the skill-check jobs. `gate` depends only on `dete
 
 | Job | Needs | Runs when | Timeout (min) | Output or artifact |
 |---|---|---|---|---|
-| `detect` | none | always | 5 | outputs `skills`, `count`, `same_repo`, `run_eval` |
-| `lint` | `detect` | `count != '0'` | 5 | artifact `lint` (`lint.json`) |
-| `security` | `detect`, `lint` | `count != '0'` and `same_repo == 'true'` | 10 | artifact `security` (`security.json`) |
-| `eval` | `detect`, `security` | `run_eval == 'true'` and `same_repo == 'true'` | 30 | artifact `eval` (`out/evals/*.json`) |
-| `report` | `detect`, `lint`, `security`, `eval` | `always()`, `detect` succeeded, `count != '0'`, and `same_repo == 'true'` | 5 | artifact `metrics` (`metrics.json`), PR comment |
-| `gate` | `detect`, `lint`, `security` | `always()` | 2 | the required check result |
+| `detect` | none | not a same-repository `openwiki/update` branch | 5 | outputs `skills` and `count` |
+| `lint` | `detect` | `count != '0'` | 5 | artifact `lint` (`out/lint.json`), 7 days |
+| `security` | `detect`, `lint` | `count != '0'` and `lint` succeeded | 10 | artifact `security` (`out/security.json`), 7 days |
+| `eval` | `detect`, `security` | `always()`, `detect` succeeded, and `count != '0'`; the run-eval step only when `security` succeeded | 30 | artifact `eval` (`out/evals/`), 7 days |
+| `report` | `detect`, `lint`, `security`, `eval` | `always()`, `detect` succeeded, and `count != '0'` | 5 | artifact `metrics` (`metrics.json`), 30 days; PR comment; step summary; Langfuse upload |
+| `gate` | `detect`, `lint`, `security` | `always()` and not a same-repository `openwiki/update` branch | 2 | the required check result |
 
-`eval` and `report` have a `needs` on a job that might be skipped. Because `eval` has no `always()`, it runs only when `security` succeeded. Since `security` runs one review per changed skill and fails if any skill is blocked, one blocked skill means that no skill in the PR is evaluated. `report` uses `always()`, so it still runs when `lint`, `security`, or `eval` failed or was skipped. It only needs `detect` to have succeeded.
+`security` has no `always()`, so it is skipped when `lint` fails. `eval` does have `always()`, so it still starts when `security` failed or was skipped. Inside `eval`, the preflight step runs first and the model step runs only when `security` succeeded. `report` uses `always()` too, but it needs `detect` to have succeeded.
 
 ## Where scripts and PR content come from
 
 Every job that runs a script checks out two trees:
 
 - `trusted/` at `BASE_SHA`. All scripts, prompts, schemas, and fixtures come from here.
-- `pr/` at `HEAD_SHA`. This tree is read only as data. The workflow passes skill directories from it to the scripts as arguments.
+- `pr/` at `HEAD_SHA`. This tree is read only as data. The PR checkouts set `allow-unsafe-pr-checkout: true`, so the PR head is checked out inside a `pull_request_target` run. The workflow passes skill directories from it to the scripts as arguments.
 
-This has a direct consequence for PR authors. A PR that changes only `scripts/`, `.github/`, or anything else outside `plugins/*/skills/*` does not run the new code. Its `count` is `0`, so `gate` passes without checking those changes. Changes to the pipeline take effect only after they reach `main`.
+A PR that changes only `scripts/`, `prompts/`, `schemas/`, or `.github/` does not run the new code. Its skill count is `0`, so `gate` passes without checking those changes. Changes to the pipeline take effect only after they reach `main`. Until then, the PR is checked by the pipeline that is already on `main`.
 
-The `detect` job runs `changed-skills.mjs` from `trusted/` against the `pr/` checkout. It diffs `base...head` and keeps only paths that match `plugins/<plugin>/skills/<skill>/...`. A skill is kept only when its directory still exists at head. A directory that exists but has no `SKILL.md` is still kept, so that `lint` can block it. Skill names must match a strict lowercase pattern. If a name does not match, the script exits with `1`, `detect` fails, and `gate` fails.
+The `detect` job runs `changed-skills.mjs` from `trusted/` against the `pr/` checkout. It diffs `base...head` and keeps only paths that match `plugins/<plugin>/skills/<skill>/...`. A skill is kept only when its directory still exists at head. A directory that exists but has no `SKILL.md` is still kept, so that `lint` can block it. Names must match a strict lowercase pattern, and any name that does not match fails the job.
 
 ## Jobs
 
 ### detect
 
-`detect` produces four outputs that the other jobs use:
+`detect` produces two outputs that the other jobs use:
 
 - `skills`: a JSON array of skill directories, for example `["plugins/<plugin>/skills/<name>"]`.
 - `count`: the length of that array. Later jobs test `count != '0'`.
-- `same_repo`: `true` when `github.event.pull_request.head.repo.full_name` equals `github.repository`.
-- `run_eval`: `true` when the PR has the `run-eval` label.
+
+No job reads a `same_repo` or `run_eval` output. The workflow has neither.
 
 ### lint
 
-`lint` runs only when `count` is not `0`. It runs for fork PRs too, because it does not require `same_repo`. It installs trusted script dependencies with `npm ci --ignore-scripts` and runs `lint-skill.mjs` on each `pr/<skill>` directory. The script makes no model call and needs no secrets. It blocks contract violations, such as a missing or mismatched `name`, a missing `description`, a skill that declares hooks, an unrestricted `Bash` in `allowed-tools`, a script file inside the skill, or an `evals/cases.yaml` with fewer than 2 or more than 3 cases. It also blocks risk patterns such as `curl`, `wget`, `.env` references, and `rm -rf`, and any URL whose host is outside the allowed list. The result is written to `out/lint.json` and uploaded as the `lint` artifact, even when the step fails.
+`lint` runs when `count` is not `0`. It has no fork condition, so it runs for fork PRs too. It installs trusted script dependencies with `npm ci --ignore-scripts` and runs `lint-skill.mjs` on each `pr/<skill>` directory. The script makes no model call and needs no secrets. It blocks contract violations, such as a missing or mismatched `name`, a missing `description`, a skill that declares hooks, an unrestricted `Bash` in `allowed-tools`, a script file or a `.claude/` directory inside the skill, or an `evals/cases.yaml` with fewer than 2 or more than 3 cases. It also blocks risk patterns such as `curl`, `wget`, `.env` references, `rm -rf`, and URL hosts outside the allowed list. Some findings are warnings only. The result is written to `out/lint.json` and uploaded as the `lint` artifact, even when the step fails.
 
 ### security
 
-`security` runs only when `count` is not `0` and `same_repo` is `true`. Before it runs, `lint` must have succeeded, because `security` depends on `lint`. The job installs trusted dependencies and `@anthropic-ai/claude-code` at the pinned version, then runs `security-review.mjs` on each changed skill directory.
+`security` runs when `count` is not `0` and `lint` succeeded. It has no same-repository condition. The job installs trusted dependencies and the pinned Claude Code CLI, then runs `security-review.mjs` on each changed skill directory.
 
-`ANTHROPIC_API_KEY` appears only in this step's `env`, next to `SKILLS`, `TRUSTED_DIR`, and `PR_DIR`. The script reviews each skill in turn. A `block` or `error` verdict for any skill makes the script exit with `1`. The `security` artifact is uploaded with `if: always()`.
-
-Each model review is capped at `SECURITY_BUDGET_USD` (default `0.3` USD) and a 180-second timeout per call. The review runs in a sandbox copy of the skill, with read-only tools.
+`ANTHROPIC_API_KEY` appears only in this step's `env`, next to `SKILLS`, `TRUSTED_DIR`, and `PR_DIR`. For each skill, the script copies the skill into a work directory, writes agent settings with deny rules, and calls the model with `prompts/security-review.md` and `schemas/security-verdict.json`. The model may only use `Read`, `Grep`, and `Glob`. Each call is capped at `SECURITY_BUDGET_USD` (default `0.3` USD) and a 180-second timeout. The `security` artifact is uploaded with `if: always()`.
 
 ### eval
 
-`eval` runs only when the PR carries the `run-eval` label and `same_repo` is `true`. It also needs `security` to have succeeded. Because `security` fails when any changed skill is blocked, a blocked skill also prevents evaluation of the other changed skills in the same PR.
+`eval` starts when `detect` succeeded and `count` is not `0`. It does not look at a label, and it has no same-repository condition. It runs in two steps:
 
-The step loops over the changed skills in order, and runs `run-eval.mjs` once per skill:
+1. **Preflight.** `eval-preflight.mjs` checks each skill from `trusted/` against the `pr/` tree, without secrets. It rejects symlinks, hidden path components, executable files, non-Markdown and non-YAML files, `claude.md` configuration files, dynamic command syntax, a `SKILL.md` with unparseable frontmatter, and frontmatter fields other than `name`, `description`, and `allowed-tools`. On failure it writes the reasons to `out/evals/eval-errors.txt` and exits with `1`.
+2. **Eval.** This step runs only when `security` succeeded. It loops over the changed skills in order and runs `run-eval.mjs` once per skill. If `trusted/<skill>/SKILL.md` exists, the script compares the PR version with the base version (`--baseline trusted/<skill>`). For a new skill, no baseline is passed, and the script compares the skill with and without itself. Each call writes `out/evals/<name>.json`. If one call exits non-zero, the loop prints `::warning::Eval <name> zakończył się błędem` and moves on to the next skill.
 
-- If `trusted/<skill>/SKILL.md` exists, the script compares the PR version with the base version (`--baseline trusted/<skill>`). This is the "before and after" comparison.
-- If the skill is new, no baseline is passed, and the script compares the skill with and without itself.
-- Each call writes `out/evals/<name>.json`.
-
-If a `run-eval.mjs` call fails, the loop prints `::warning::Eval <name> zakończył się błędem` and moves on to the next skill. One skill's failure does not stop the others. The warning only fires when the process exits non-zero, for example on a usage error, on unloadable `cases.yaml`, or on an uncaught exception. A case that ends with an error status is recorded in the JSON and does not produce a warning.
-
-The budget is passed through `EVAL_BUDGET_USD`, which defaults to `2` when the repository variable is unset. Each `run-eval.mjs` process keeps its own spend counter starting at zero. The budget therefore applies per skill, not to the whole job, so a run with several changed skills can spend up to that amount for each of them. Inside one process, each case variant is capped at `EVAL_CASE_BUDGET_USD` (default `0.5` USD), and each judge call is capped at `0.2` USD. Eval never affects `gate`. Its results appear in the PR comment and in `metrics.json`.
+The budget comes from `EVAL_BUDGET_USD`, which defaults to `2` when the repository variable is unset. Each `run-eval.mjs` process keeps its own spend counter starting at zero. The budget therefore applies per skill, not to the whole job. Inside one process, each case variant is capped at `EVAL_CASE_BUDGET_USD` (default `0.5` USD), and each judge call is capped at `0.2` USD. Eval results appear in the PR comment and in `metrics.json`. They never affect `gate`.
 
 ### report
 
-`report` always runs once `detect` has succeeded and the PR has skill changes from a same-repo branch. It downloads all artifacts into `out/` and calls `report.mjs` with `--lint out/lint/lint.json`, `--security out/security/security.json`, `--eval-dir out/eval`, `--metrics metrics.json`, `--comment comment.md`, and `--post`.
+`report` runs under `always()` when `detect` succeeded and the PR has skill changes. It downloads the `lint`, `security`, and `eval` artifacts only when the corresponding job produced an artifact ID. It then calls `report.mjs` with `--lint out/lint/lint.json`, `--security out/security/security.json`, `--eval-dir out/eval`, `--eval-errors out/eval/eval-errors.txt`, `--metrics metrics.json`, `--comment comment.md`, and `--post`. The workflow sets `EVAL_REQUESTED` to `"true"` in every run, so `metrics.json` always records `evalRequested: true`.
 
-The comment is created or updated by a marker. `report.mjs` and `findComment` only update a comment that a bot wrote, and that contains the marker. If the current run has no eval results, the previous eval section in the comment is kept and labeled as coming from an earlier commit. The comment text is also appended to `GITHUB_STEP_SUMMARY`.
+The comment is created or updated by a hidden marker, `<!-- skill-check-report -->`. `upsertComment` updates only a comment that a bot wrote and that contains the marker. Otherwise it creates a new comment. An update replaces the whole body. The comment text is also appended to `GITHUB_STEP_SUMMARY`.
 
-After the comment step, `report` uploads `metrics.json` as the `metrics` artifact, sends it to Langfuse, and removes the `run-eval` label. Label removal runs only when `run_eval` was `true`, and its failure is ignored (`|| true`). Removing the label does not trigger a new run, because the workflow does not listen for `unlabeled`. The label therefore works as a one-shot request for eval. The label is removed only after the report step has run, so the request stays in place until the run has produced a report.
+After the comment step, `report` uploads `metrics.json` as the `metrics` artifact and runs `to-langfuse.mjs metrics.json`. The Langfuse step is described under [Artifacts and metrics](#artifacts-and-metrics).
 
 ### gate
 
-`gate` is the only job that turns lint and security results into a PR failure. It runs with `if: always()`, so it always reports a result. A skipped required check counts as success on GitHub, so `gate` must not be skipped. Its decision runs in this order:
+`gate` is the only job that turns lint and security results into a PR failure. It runs with `if: always()`, so it always produces a result, except for the same-repository `openwiki/update` branch. Its decision runs in this order:
 
 ```mermaid
 flowchart TD
@@ -149,9 +154,7 @@ flowchart TD
     b -- no --> f1["fail: skills could not be determined"]
     b -- yes --> c{"count is 0?"}
     c -- yes --> p1["pass: PR changes no skills"]
-    c -- no --> d{"same_repo is true?"}
-    d -- no --> f2["fail: fork PR cannot run model checks"]
-    d -- yes --> e{"lint succeeded?"}
+    c -- no --> e{"lint succeeded?"}
     e -- no --> f3["fail: lint blocked a skill"]
     e -- yes --> g{"security succeeded?"}
     g -- no --> f4["fail: security review blocked a skill"]
@@ -160,62 +163,98 @@ flowchart TD
 
 Caption: the decision logic of the `gate` step. Eval and report results are not inputs.
 
-If `detect` did not succeed, `gate` fails. If `count` is `0`, it passes. If the PR is from a fork, it fails with an error message that asks the author to open the PR from a branch in this repository. Otherwise it fails if `lint` or `security` did not succeed. Because `lint` runs before `security`, a `lint` failure also skips `security`. `gate` then reports the lint message first.
+If `detect` did not succeed, `gate` fails. If `count` is `0`, it passes. Otherwise it fails if `lint` did not succeed, and then if `security` did not succeed. Because `security` is skipped after a `lint` failure, the first failing message is always the lint message. The failure messages are Polish: `Nie udało się ustalić zmienionych skilli` for detect, `Lint zablokował skill – szczegóły w komentarzu w PR-ze` for lint, and `Kontrola bezpieczeństwa zablokowała skill – szczegóły w komentarzu w PR-ze` for security.
+
+## What each result means for the gate and the comment
+
+The gate reads only the job results of `detect`, `lint`, and `security`. The comment is built from the JSON files and the eval section. The table below combines both views.
+
+| Stage | Result | Effect on `gate` | Effect on the PR comment |
+|---|---|---|---|
+| `lint` | `pass` (no findings) | none | ✅ in the Lint column |
+| `lint` | `warn` (warning findings only, for example a short description or a risky-looking eval rule) | passes; `lint-skill.mjs` exits `0` | ⚠️ in the Lint column; findings listed under the skill |
+| `lint` | `block` | fails with `Lint zablokował skill` | ⛔ in the Lint column; the skill is marked `zablokowany`; the Security column shows `– (pominięte)` |
+| `security` | `pass` | none | ✅ in the Security column |
+| `security` | `warn` | passes; the script exits `0` | ⚠️ in the Security column; the skill still counts as `przepuszczony` |
+| `security` | `block` | fails with `Kontrola bezpieczeństwa zablokowała skill` | ⛔ and `zablokowany`; eval does not run for the PR |
+| `security` | `error` (no structured verdict from the model, for example after the 180-second timeout or the budget cap) | fails, the same as `block` | ❓ in the Security column; the report treats it as `block` |
+| `security` | skipped because `lint` failed | already failed by `lint` | `– (pominięte)` |
+| `eval` | preflight errors | none | `### Eval zablokowany przed wywołaniem modelu` with the reasons; no scores |
+| `eval` | per-skill results | none | scores per case (see below) |
+| `eval` | no results and `security` blocked | none | `Eval pominięty: lint lub kontrola bezpieczeństwa nie przeszły.` |
+| `detect` | failed (for example, an unsafe skill name) | fails with `Nie udało się ustalić zmienionych skilli` | `report` is skipped, so the comment from an earlier run stays as it is |
+
+The per-case statuses in the eval table mean the following. `ok` shows both scores and the cost. `skill_not_invoked` shows a warning that the model did not invoke the skill, and suggests rewriting `description` so that it names the words a user would use. `error` shows an error mark next to the scores that were recorded. `skipped_budget` shows dashes and appears when the process budget was spent before that case started. None of these statuses changes the gate. Their values appear in `metrics.json`, which is covered in [Artifacts and metrics](#artifacts-and-metrics).
+
+Because the report step needs `detect` to have succeeded, a failed `detect` leaves the previous comment in place while `gate` fails. Read the Actions log for the current cause.
 
 ## Conditions at a glance
 
 | Condition | Effect |
 |---|---|
-| `count == 0` (no changed skills) | `lint`, `security`, `eval`, and `report` are skipped or do nothing. `gate` passes. |
-| `same_repo != true` (fork PR) | `security`, `eval`, and `report` are skipped. `lint` still runs. `gate` fails if skills changed. |
-| `run_eval != true` (no label) | `eval` is skipped. `report` still runs, and the comment says eval was not run. |
-| `security` blocks or errors | `eval` is skipped for the whole PR. `report` still runs. `gate` fails. |
-| `lint` blocks | `security` and `eval` are skipped. `report` still runs. `gate` fails. |
+| `count == 0` (no changed skills) | `lint`, `security`, `eval`, and `report` are skipped. `gate` passes. |
+| Same-repository `openwiki/update` branch | `detect` and `gate` are skipped. The other jobs depend on `detect` and are skipped with it. |
+| Fork PR with changed skills | `lint`, `security`, `eval`, and `report` run. The workflow passes `ANTHROPIC_API_KEY` to the `security` and `eval` model steps, with no fork check. |
+| `detect` fails | `lint`, `security`, `eval`, and `report` are skipped. `gate` fails. |
+| `lint` blocks | `security` is skipped, so the eval model step never runs. Preflight still runs in `eval`. `report` runs. `gate` fails. |
+| `security` blocks or errors | The eval model step is skipped for every skill in the PR. `report` runs. `gate` fails. |
+| `run-eval` label is absent or present | No effect. The workflow does not read the label. |
+| PR touches only `openwiki/` files, except `openwiki/INSTRUCTIONS.md` | The workflow does not run. |
 
 ## Fork pull requests
 
-A PR from a fork gets no secrets, so the model steps cannot run. The workflow handles it this way:
+The current workflow has no same-repository condition on `lint`, `security`, `eval`, or `report`. A PR from a fork that changes skills therefore runs the same model checks as a same-repository PR, with the workflow's `ANTHROPIC_API_KEY`. The workflow runs under `pull_request_target`, which is the event that runs with the base repository's context. The workflow file does not add a fork check, so this is a trust decision that the workflow makes implicitly.
 
-- `same_repo` is `false`, so `security`, `eval`, and `report` are skipped.
-- `lint` still runs on the fork's files. It is deterministic and needs no secrets.
-- `gate` fails when the fork PR changes at least one skill. The error message refers the author to `CONTRIBUTING.md` and asks for a PR from a branch in this repository.
-- A fork PR that changes no skills gets `count == 0` and passes.
+The controls that limit the risk are these. The scripts, prompts, and schemas come from the base commit, and the PR tree is read only as data. The model review works on a copy of the skill with deny rules, and its tools are limited to `Read`, `Grep`, and `Glob`. Preflight rejects symlinks, hidden paths, executables, and dynamic command syntax before the model runs. `lint-skill.mjs` blocks network commands and secret references. A PR from a fork that changes no skill gets `count == 0` and passes.
 
-`scripts/report.mjs` has a `--fork` mode that would post a comment with the same explanation. No workflow calls that mode. For fork PRs, the only explanation a contributor sees in this workflow is the error message from `gate`.
+No gate or report path produces a fork-specific message. `gate` has only the three failure messages listed above. `scripts/report.mjs` accepts the flags listed in its header and does not read a fork option. Older descriptions of fork PRs that mention a fork gate failure, a `--fork` report mode, or a fork exclusion do not match this workflow. Any change that adds a fork check changes the trust model, so decide it on purpose and update this page with it.
 
 ## Artifacts and metrics
 
 | Artifact | Produced by | Retention | Contents |
 |---|---|---|---|
 | `lint` | `lint` | 7 days | `lint.json` with per-skill verdicts and findings |
-| `security` | `security` | 7 days | `security.json` with per-skill verdicts, categories, cost, and duration |
-| `eval` | `eval` | 7 days | one JSON per skill in `out/evals/` |
+| `security` | `security` | 7 days | `security.json` with per-skill verdicts, findings, categories, cost, and duration |
+| `eval` | `eval` | 7 days | one JSON per skill in `out/evals/`, plus `eval-errors.txt` when preflight failed |
 | `metrics` | `report` | 30 days | `metrics.json` with run metadata, per-skill summaries, and totals |
 
-`metrics.json` carries schema version `2`. It contains the run identifiers, the PR number, the head SHA, the author, `evalRequested`, per-skill lint and security counts and categories, and eval scores and costs. It does not contain finding messages or judge details, because findings can quote PR code. The per-case entries drop `checks` and `judge` before they are written. Totals include security and eval cost and a count of model calls.
+`metrics.json` carries schema version `2`. It contains the run identifiers, the PR number, the head SHA, the author, `evalRequested`, per-skill lint and security counts and categories, and eval scores and costs. It does not contain finding messages or judge details. The per-case entries drop `checks` and `judge` before they are written. Totals include security and eval cost and a count of model calls.
 
-The `metrics` artifact is also the input for the optional Langfuse upload. The upload step only sends data when both `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set. A failed upload is logged as a warning and does not fail the job.
+The `metrics` artifact is also the input for the optional Langfuse upload. `to-langfuse.mjs` sends a trace only when both `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set. Without them, it logs a message and exits successfully. Any upload error is logged as a `::warning::`, so the Langfuse step cannot fail the PR.
 
-## Timeouts
+## Timeouts and budgets
 
 | Job | Timeout (min) | What happens on expiry |
 |---|---|---|
-| `detect` | 5 | Its result is not `success`, so `gate` fails. |
-| `lint` | 5 | `security` is skipped and `gate` fails. |
-| `security` | 10 | `eval` is skipped and `gate` fails. |
-| `eval` | 30 | Upload steps might not run, so `report` may have no eval results. `gate` is not affected. |
+| `detect` | 5 | Its result is not `success`, so `gate` fails and `report` is skipped. |
+| `lint` | 5 | `security` is skipped, and `gate` fails. |
+| `security` | 10 | `eval`'s model step is skipped, and `gate` fails. |
+| `eval` | 30 | The upload may not finish, so `report` may have no eval results. `gate` is not affected. |
 | `report` | 5 | The comment or metrics may be missing. `gate` is not affected. |
 | `gate` | 2 | The required check fails or stays pending. |
 
-The model runs have their own limits as well. Per skill, `security-review.mjs` uses a budget of `0.3` USD and a 180-second timeout per model call. `run-eval.mjs` uses a per-case budget of `0.5` USD by default. Each judge call is capped at `0.2` USD. See [Verdicts and metrics](../concepts/verdicts-and-metrics.md) for how these numbers become verdicts.
+The model calls have their own limits. `security-review.mjs` caps each skill review at `SECURITY_BUDGET_USD` (default `0.3` USD), with a 180-second timeout per call. `run-eval.mjs` caps each case variant at `EVAL_CASE_BUDGET_USD` (default `0.5` USD), and each judge call at `0.2` USD. It stops starting new cases once its per-process `EVAL_BUDGET_USD` total (default `2`) is spent. See [Cost and limits](cost-and-limits.md) for how these values interact with the rest of the toolkit.
+
+## Typical failures
+
+- **Unsafe skill path name.** `changed-skills.mjs` names the rejected paths in its error message. `detect` fails, `gate` fails, and the comment is not updated.
+- **Lint block.** The lint section of the comment lists the rule ID and location. The full result is in the `lint` artifact. The rules are described in [Skill contract](../concepts/skill-contract.md).
+- **Security error or block.** An `error` verdict means the model run returned no structured verdict. This happens after the 180-second timeout, after the budget cap, or when the CLI produced no result. It fails `security` just like a `block`.
+- **Eval blocked by preflight.** The comment shows the reasons under `Eval zablokowany przed wywołaniem modelu`. Fix the skill and push again.
+- **Eval failure for one skill.** Only a non-zero exit from `run-eval.mjs` produces the `::warning::`. The other skills still run. A case that ends with status `error` is recorded in the JSON and does not produce a warning.
+- **Stale or missing comment.** The report step is skipped when `detect` fails, so the comment from an earlier run is not updated for that run.
 
 ## Operating notes
 
-- Keep `gate` `if: always()` and keep its `needs` list to `detect`, `lint`, and `security`. Adding `eval` or `report` to `gate` would make an opt-in step block every PR.
-- Keep `same_repo` in the `if` of every job that uses `ANTHROPIC_API_KEY` or writes to the PR.
-- Keep the `ANTHROPIC_API_KEY` in its own step. Adding it to a job-level `env` would expose it to other steps in that job.
-- Changes to scripts, prompts, or skill rules take effect only after they reach the base branch. A PR that changes the pipeline is checked by the pipeline that is already on `main`.
-- When `eval` runs, a new event on the same PR, including another label, cancels it.
+- Keep `gate` at `if: always()` and keep its `needs` list to `detect`, `lint`, and `security`. Adding `eval` or `report` to `gate` would make an opt-in-style step block every PR.
+- Keep `ANTHROPIC_API_KEY` in its own step. Adding it to a job-level `env` would expose it to other steps in that job.
+- Treat any change that adds or removes a fork check as a trust-boundary change. Update [Trust boundaries](../concepts/trust-boundaries.md) with it.
+- Changes to scripts, prompts, or skill rules take effect only after they reach the base branch.
+- Eval budgets are set through the repository variables `EVAL_BUDGET_USD` and `EVAL_CASE_BUDGET_USD`. Since `eval` runs on every PR with a passing security review, those variables are the main cost control for this job.
+
+## Focused tests
+
+The pipeline scripts are tested locally, not by the skill-check workflow. `test/ci-scripts.test.mjs` covers `eval-preflight`, `to-langfuse` (both the no-key path and the OTLP shape), `run-eval` (before/after and `@diff` outputs, and no secrets in git), `app-report`, and the symlink case of `lint`. `test/lint.test.mjs` covers the demo skills, the contract checks, `changed-skills` (including the rejection of unsafe names), and the `report` metrics shape. The root `npm test` runs in `toolkit-check.yml`, not in `skill-check.yml`.
 
 ## Related pages
 
@@ -224,4 +263,7 @@ The model runs have their own limits as well. Per skill, `security-review.mjs` u
 - [Eval harness](../architecture/eval-harness.md) explains how `run-eval.mjs` scores each case.
 - [Verdicts and metrics](../concepts/verdicts-and-metrics.md) defines the verdict and score values used in the comment and metrics.
 - [GitHub Actions and comments](../integrations/github-actions-and-comments.md) covers the comment marker and how the report updates it.
+- [Langfuse tracing](../integrations/langfuse-tracing.md) describes the traces that `to-langfuse.mjs` sends.
 - [Skill contract](../concepts/skill-contract.md) lists the rules that `lint` enforces.
+- [Cost and limits](cost-and-limits.md) describes the model budgets across the toolkit.
+- [Change a skill](../workflows/change-a-skill.md) describes the local steps before opening a skill PR.

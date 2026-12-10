@@ -5,7 +5,7 @@ description: How the rez-delivery skill drives one ticket through plan, plan rev
 tags: [rez-delivery, orchestration, skill-flow, plan-approval, resume-state, git-read-only, evals, with-skills]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-6ddb6fbd0bc76bc0d381557f
     resource: repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml
@@ -17,7 +17,7 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md
   - id: openwiki-source-b9219e1abc7e176bf422726c
     resource: repo://scripts/run-eval.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # rez-delivery orchestrator skill
@@ -55,6 +55,8 @@ flowchart TD
   S6 --> S7["Step 7: pr-description, show the text"]
   S7 --> Out["Report files per step and both verdicts"]
 ```
+
+The diagram shows one ticket run from the resume state to the final report; the checkpoint is the only pause by design.
 
 The checkpoint is the one place where the flow pauses by design. After step 2 the skill reports the plan path, a two-sentence summary, the review verdict with finding counts per severity, and asks "Approve the plan and start the implementation?". It does not start step 4 in the same turn. A request for changes makes it update the plan, run `rez-plan-review` again and return to the same checkpoint. Because `rez-plan` overwrites `.plans/<ID>.md`, a revised plan always needs a new review before approval.
 
@@ -94,7 +96,7 @@ The eval suite is `evals/cases.yaml`, run by [scripts/run-eval.mjs](../../script
 - `delivery-stops-for-approval` starts with no plan and uses `with_skills: [rez-plan, rez-plan-review]`. Deterministic checks require the plan path `.plans/T-201.md`, the review path `.plans/T-201-review.md`, and a request for approval. The rubric requires the skill to stop before implementation, and to give the verdict and the finding counts by severity without claiming code changed or tests passed.
 - `delivery-continues-after-approval` applies the `plan-t201-ok` patch, so the plan is already approved, and uses `with_skills: [rez-implement, rez-implementation-review]`. Its output is the git diff (`@diff`). Checks require a change to `src/refunds.ts`, a new `.plans/T-201-impl-review.md`, and no rewrite of `.plans/T-201.md`. The rubric checks that the implementation keeps the plan's rule that corporate bookings still get 0% refund during the cooling-off period, and that changes stay within the planned files and new `.plans/` files.
 
-The `with_skills` mechanism matters for reading these results. The orchestrator is only useful with its step skills present, so the harness copies each listed skill from `plugins/rezerwo-skills/skills/` into `.claude/skills/<name>/` without its `evals/` folder, in both the candidate and the reference variant. The helpers always come from the checkout that runs the harness. In CI that is the base commit, so the step skills used to evaluate a pull request are the base version, while `rez-delivery` itself is the pull request version. The reference variant for `rez-delivery` is the base copy of the skill when the base branch has one (`baseline` mode); otherwise the reference is the same helpers without the skill (`without` mode). A case where the candidate never invokes `rez-delivery` is reported as `skill_not_invoked`, not scored as a normal run.
+The `with_skills` mechanism matters for reading these results. The orchestrator is only useful with its step skills present, so the harness copies each listed skill from `plugins/rezerwo-skills/skills/` into `.claude/skills/<name>/` without its `evals/` folder, in both the candidate and the reference variant. The helpers always come from the checkout that runs the harness. In CI that is the base commit, so the step skills used to evaluate a pull request are the base version, while `rez-delivery` itself is the pull request version. The reference variant for `rez-delivery` is the base copy of the skill when the base branch has one (`baseline` mode); otherwise the reference is the same helpers without the skill (`without` mode). A case where the candidate never invokes `rez-delivery` is reported as `skill_not_invoked`, not scored as a normal run. Invocation is read from the `Skill` tool calls in the agent's event stream and matched by the skill's directory name, and the check runs before the judge, so such a case is never judged. When `PR_DIR` is set, the same static adapter is written over `SKILL.md` in both variants: the original body is kept in `.eval-instructions.md` and the agent is told to follow it, so the two versions are loaded through the same wrapper.
 
 ## Failure modes and where to look
 

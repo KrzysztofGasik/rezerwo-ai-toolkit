@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f10aa82dc9372e7ab07e8431a27eb55b24e1799c1b7b3cc80054e8a39352e8dd",
+  "pageVersion": "sha256:0a907eb18be8bff6e5b14357a2e7c3049a0662580e9e99225acba4ff6eabf7ac",
   "claims": [
     {
       "id": "claim_aa6c5a915c1e49fba25b324a6c18e7f6",
@@ -72,11 +72,11 @@
     },
     {
       "id": "claim_2107651aafc84efc965c70236aabc7c0",
-      "statement": "The skill-check workflow runs on every PR to main without a path filter: detect lists changed skill directories from the PR and checks out the base for scripts; lint and security run on those skills; security runs only for same-repository PRs and eval runs only when the run-eval label is present; report posts one PR comment and removes the run-eval label.",
+      "statement": "skill-check runs on pull_request_target to main with a path filter that excludes only openwiki/** except openwiki/INSTRUCTIONS.md. detect checks out the PR head and the base and lists changed skill directories with changed-skills.mjs; lint and security run for those skills when any skill changed; eval runs after security succeeds; report posts or updates one PR comment, uploads metrics.json and sends metrics to Langfuse.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/changed-skills.mjs",
@@ -86,29 +86,25 @@
     },
     {
       "id": "claim_953c9245fbab42bbbc19c925dec7fdfe",
-      "statement": "The gate job of skill-check is the only required check; it fails when skill detection fails, when a PR that changes skills comes from a fork, or when lint or security did not succeed, and eval results do not affect it.",
+      "statement": "The gate job of skill-check decides the outcome: it fails when detect did not succeed, and when skills changed it fails when lint or security did not succeed; it passes when no skill changed, and eval results do not affect it.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
-        },
-        {
-          "resource": "repo://CONTRIBUTING.md",
-          "version": "repo-file-v1:sha256:a2abcae7d46242b28539820953a083639c83c0ded1c7358d69e0b94b6bfc498a"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         }
       ]
     },
     {
       "id": "claim_9fcaace6606647c3bbfd179b1723ca6a",
-      "statement": "CI scripts, prompts, schemas and skill definitions are always taken from the base commit (trusted checkout), while PR content is only read or copied as data; the API key is exposed only to the security and eval steps.",
+      "statement": "CI checks take scripts, prompts, schemas and the review skill bodies from a trusted checkout of the base commit, while PR content is only read or copied as data or used as the object under test in eval; ANTHROPIC_API_KEY is injected only into model steps (skill-check security and eval, and app-check plan and implementation reviews).",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
@@ -118,15 +114,19 @@
     },
     {
       "id": "claim_157bebc249724adb8a1c9e323b00c1af",
-      "statement": "The app-check workflow triggers only on pull requests that change app/** or .plans/**; it runs an app build and checks on Linux, a plan review for changed .plans/<ID>.md files, and an implementation review for same-repository PRs that change app/.",
+      "statement": "app-check runs on pull_request_target for PRs touching app/** or .plans/**. plan-review runs when a top-level .plans/*.md file changed and agent-review reviews only ticket-shaped plan files; impl-review runs when app/ changed, with no same-repository condition; the report job waits up to about 21 minutes for the separate app-build conclusion via the GitHub API and posts one app-check comment.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         }
       ]
     },
@@ -140,11 +140,11 @@
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
-          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
         }
       ]
     },
@@ -162,13 +162,13 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
     },
     {
       "id": "claim_31e429d2f0154219a10485c550579991",
-      "statement": "Model budgets are passed to each model call as --max-budget-usd: security review defaults to 0.3 USD, each eval variant run to 0.5 USD and the eval total to 2 USD (checked before each case, so an exhausted total marks remaining cases skipped_budget), judge calls to 0.2 USD and agent reviews to 0.5 USD; these are overridable through SECURITY_BUDGET_USD, EVAL_CASE_BUDGET_USD, EVAL_BUDGET_USD and REVIEW_BUDGET_USD.",
+      "statement": "Model budgets are passed to each call as --max-budget-usd: security review defaults to 0.3 USD (SECURITY_BUDGET_USD), each eval variant run to 0.5 USD (EVAL_CASE_BUDGET_USD), agent reviews to 0.5 USD (REVIEW_BUDGET_USD), and judge calls use a fixed 0.2 USD; run-eval keeps a total of EVAL_BUDGET_USD (default 2) per process, checked before each case, so an exhausted total marks remaining cases skipped_budget.",
       "evidence": [
         {
           "resource": "repo://scripts/agent-review.mjs",
@@ -176,15 +176,15 @@
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
-          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
         }
       ]
     },
@@ -228,7 +228,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
         },
         {
           "resource": "repo://scripts/lib/github.mjs",
@@ -236,7 +236,7 @@
         },
         {
           "resource": "repo://scripts/report.mjs",
-          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
         }
       ]
     },
@@ -246,21 +246,21 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
-          "version": "repo-file-v1:sha256:53f76fc06a81dce02f919ffeaf55526a7e9f5519b992427e490e2894eaf468f4"
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
         },
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
         }
       ]
     },
     {
       "id": "claim_333d02b45d194795805e7029804cfcba",
-      "statement": "The openwiki workflow runs on pushes to main that touch plugins/, app/, openwiki/INSTRUCTIONS.md or scripts/openwiki/, and on manual dispatch; it generates the wiki in update mode, or init mode when openwiki/index.md is missing or init is chosen, commits it to main with the message 'docs: deploy OpenWiki [skip ci]' and deploys an exported visualizer to GitHub Pages. No separate daily openwiki-update workflow is defined in the repository.",
+      "statement": "The openwiki workflow runs on every push to main and on manual dispatch. A changes job sets generate for any path outside openwiki/ or for openwiki/INSTRUCTIONS.md, and publish for other openwiki/ paths. On main, generation opens or updates a PR from branch openwiki/update (closing it when there is no content change) instead of committing to main, and publishing exports the main wiki to GitHub Pages. No daily openwiki-update workflow exists.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
         }
       ]
     },
@@ -297,34 +297,12 @@
       ]
     },
     {
-      "id": "claim_dd4e00930b9b4e0ba1b04602763e0dbd",
-      "statement": "The fixtures/mini-app project is fictional eval input, not part of the documented system: run-eval.mjs copies fixture directories into temporary workspaces, and AGENTS.md states it has no relation to any real system.",
-      "evidence": [
-        {
-          "resource": "repo://AGENTS.md#L1-L20",
-          "version": "repo-lines-v1:sha256:7b60ba942e1572542f8f87ddf0fbc4de6fd8a83bee4b4d7dc288b62007621a35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTAyZDE4MTMzMGFkYWYyNTZkY2NkYzUwMGVkYjYyZWFlMjk4OGQ4Yzk1ZWM5MDE3OTcyOGZhYTExM2QwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZGE1M2RhYjg3YzI2Y2U1MzMyNWExY2IwYmYzZmU2ZjJlYjBjZGIwZjdmNmZkNWZlZDk3MzY5YzUwOWYyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMzcwNmUyNmFlNjJjYzA3ZDA0ZGNhZGUyM2IwODliNDVmZDJiNDljMjgyMjM5ZWI0YjY5MTUxNmEwZTE0ZDAifQ"
-        },
-        {
-          "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
-        }
-      ]
-    },
-    {
       "id": "claim_5833e888c930480fadf846c5632c3385",
-      "statement": "The Node package is ESM targeting Node 22 or later with a single runtime dependency, yaml; npm run lint runs lint-skill over all skills without network access, npm test runs node --test over test/*.test.mjs without a model, and npm run test:leak is a model-calling isolation probe kept out of npm test.",
+      "statement": "The Node package is ESM targeting Node 22 or later with a single runtime dependency, yaml. npm run lint runs lint-skill over all plugin skills, npm test runs the Node test runner without calling a model, and npm run test:leak runs a model-calling probe that is kept out of npm test.",
       "evidence": [
         {
           "resource": "repo://package.json",
           "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
-        },
-        {
-          "resource": "repo://test/ci-scripts.test.mjs",
-          "version": "repo-file-v1:sha256:775e535e054e3cbf725d0b9c948d22d814aeed7d22c21e99d9f55cef3d554941"
-        },
-        {
-          "resource": "repo://test/leak-probe.mjs",
-          "version": "repo-file-v1:sha256:31f575e1452b69bca588e2bdafeaa41b99ef31b5dddaf16ea66972c0dcb94c0d"
         }
       ]
     },
@@ -340,11 +318,11 @@
     },
     {
       "id": "claim_7674f66f9a17462a83c150a4efe77b22",
-      "statement": "The app/ area is the Rezerwo practice application with a .NET 10 api/ and a Next.js web/ frontend, its own AGENTS.md and generated openwiki, and setup and check scripts; the root tree documents it only at a high level.",
+      "statement": "The app/ area is the Rezerwo practice application with a .NET 10 api/ and a Next.js web/ frontend, its own AGENTS.md and wiki in app/openwiki/, and setup and check scripts; the repository's app-build workflow sets up .NET 10 and runs app/setup.sh and app/check.sh.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
         },
         {
           "resource": "repo://app/AGENTS.md",
@@ -372,7 +350,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml",
-          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
         },
         {
           "resource": "repo://scripts/openwiki/langfuse-preload.mjs",
@@ -383,10 +361,78 @@
           "version": "repo-file-v1:sha256:640d1c7e047c33ae7c1dad3fa98536ba2bbf9b6a5f99ebfb14a2a29fbd92dbff"
         }
       ]
+    },
+    {
+      "id": "claim_1ecdcfac73b8482695626499468512ff",
+      "statement": "No workflow reads PR labels: the skill-check eval job runs for every run with changed skills and does not wait for a run-eval label, and no workflow step removes a label.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_7524c30d4ec144da9bd2895222e3e81a",
+      "statement": "Neither skill-check nor app-check has a same-repository condition on its security, eval or review steps, and the gate has no fork check; so fork PRs that change skills or app/ reach the model steps that receive ANTHROPIC_API_KEY.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_90a38537e437432c836e658791dd1087",
+      "statement": "The app-build workflow runs on pull requests touching app/**, with contents read permission and no secrets: it checks out the PR head, sets up .NET 10 and Node 22, and runs bash app/setup.sh all and bash app/check.sh all on Linux.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_d654dd0a493546759ca3cb26ffe968c3",
+      "statement": "toolkit-check runs on pull requests to main that touch .github/workflows, scripts, test, or package files; it runs npm ci, npm run lint and npm test, and never calls a model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a44a4ac4ae48fb84d25cc2d253dcfe",
+      "statement": "eval-preflight.mjs runs in the skill-check eval job before any model step, without secrets, and rejects skill directories with symlinks, hidden paths, executable or non-Markdown/YAML files, dynamic shell injections, or SKILL.md frontmatter fields other than name, description and allowed-tools; a preflight failure stops the eval step before any model call.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs",
+          "version": "repo-file-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca40547b6cd942a4a4c40a805348b67f",
+      "statement": "CODEOWNERS assigns @matwiatrzyk and @jploskonka to .github/, .claude/, app/.claude/, scripts/, prompts/, schemas/, package.json and package-lock.json; plugins/, .plans/ and app/ outside app/.claude/ have no code owner.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:57b166b1340a64465f5fe1f33faa4806326f832c09e9818f362a4d7e739881e6"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T04:36:42.495Z"
+    "at": "2026-12-10T05:46:43.480Z"
   }
 }

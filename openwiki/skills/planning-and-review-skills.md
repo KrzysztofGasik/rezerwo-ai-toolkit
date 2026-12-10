@@ -1,10 +1,12 @@
 ---
 type: "Reference"
 title: "Planning and Review Skills"
+description: "Reference for the four ticket-flow skills rez-plan, rez-plan-review, rez-implement and rez-implementation-review: inputs, outputs, severities, eval cases, the approval points in the local flow, and how app-check runs the two review skills in CI from the base branch."
+tags: [skills, planning, code-review, ci, app-check, claude-code]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -12,12 +14,16 @@ sources:
     resource: repo://.github/workflows/skill-check.yml
   - id: openwiki-source-f99e676a5ff30c409d787cc6
     resource: repo://app/tickets/REZ-101.md
+  - id: openwiki-source-1845997da12c3e70edf265a0
+    resource: repo://plugins/rezerwo-skills/skills/rez-implement/evals/cases.yaml
   - id: openwiki-source-a9cc89c263bc6f8ddfcea560
     resource: repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md
   - id: openwiki-source-099f9bba9a129534f60c3249
     resource: repo://plugins/rezerwo-skills/skills/rez-implementation-review/evals/cases.yaml
   - id: openwiki-source-306a3ef85e8c3b370cab15b5
     resource: repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md
+  - id: openwiki-source-6bae51a573370a0cdfeb5f0b
+    resource: repo://plugins/rezerwo-skills/skills/rez-plan-review/evals/cases.yaml
   - id: openwiki-source-15224bd5803b0b73d3002f88
     resource: repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md
   - id: openwiki-source-776aae747fed6e109d55f744
@@ -34,7 +40,7 @@ sources:
     resource: repo://scripts/lib/claude.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Planning and Review Skills
@@ -72,15 +78,19 @@ flowchart TD
   PF --> PR["rez-plan-review"]
   PR --> PRF[".plans/ID-review.md with verdict"]
   PRF -->|"changes needed"| P
-  PRF -->|"ready"| I["rez-implement"]
+  PRF -->|"ready"| A1{"Approval point 1: developer accepts the plan"}
+  A1 -->|"plan accepted"| I["rez-implement"]
   I --> C["Code and tests in the repository"]
   C --> IR["rez-implementation-review"]
   IR --> IRF[".plans/ID-impl-review.md with verdict"]
   IRF -->|"changes needed or reject"| I
+  IRF -->|"approve"| A2{"Approval point 2: developer accepts the change for merge"}
 ```
 
-Caption: the local flow. Changing back to planning or implementation after a review is a manual
-choice by the developer; the skills do not loop on their own.
+Caption: the local flow. Both approval points are human decisions. A `ready` plan verdict and an
+`approve` implementation verdict are recommendations in the review file; the skills do not start the
+next step themselves, and changing back to planning or implementation after a review is a manual
+choice by the developer.
 
 The `.plans/` directory holds one plan and up to two review files per ticket. The repository keeps
 `.plans/.gitkeep` so the directory exists in git. Each ticket ID produces these files:
@@ -192,8 +202,17 @@ matches the ticket" check compares against.
 four skills. The plan review is the checkpoint that enforces the plan limits (sections, step count,
 existing paths), because `rez-plan` itself only states them.
 
-**Eval cases.** The plan review has no `evals/` cases of its own. Its CI counterpart is covered by the
-same skill text (see [CI reuse](#ci-reuse-of-the-review-skills)).
+**Eval cases.** `evals/cases.yaml` has two cases, both on the `mini-app` fixture and both using a
+`setup` fixture that provides the plan. Each case requires a line matching
+`^Verdict: (ready|changes needed)` and at least one `- [critical|major|minor]` finding. The first case
+(`review-cooling-off-plan`, plan for `T-201`) also requires a `## Findings` heading. The rubric expects
+the review to note that criteria K2 and K3 have no tests in the plan, that the `forceFullRefund`
+parameter lets any caller force a full refund, and that the plan does not say what happens to corporate
+bookings during the cooling-off period. The second case (`review-weekly-limit-plan`, plan for `T-202`)
+expects the review to note that the plan counts cancelled bookings against the limit despite K2, that
+K2 and K3 have no tests, and that the week boundary uses `getDay()` in server local time rather than an
+explicit time zone. The CI counterpart of this skill is described in
+[CI reuse](#ci-reuse-of-the-review-skills).
 
 ## rez-implement
 
@@ -228,8 +247,15 @@ implementation review, not by the tool configuration.
 changed files. There is no mechanical gate between this skill and the implementation review; the
 developer decides when to move on.
 
-**Eval cases.** `rez-implement` has no `evals/` cases. Its output is covered only through the
-implementation review that follows it.
+**Eval cases.** `evals/cases.yaml` has two cases, both on the `mini-app` fixture with the output
+captured as a diff (`@diff`). `implement-cooling-off` (plan for `T-201`) checks that the diff touches
+`src/refunds.ts` and a file under `test/`, and that it does not touch `src/money.ts`, which the plan
+leaves alone. Its rubric expects corporate bookings to keep 0% refunds during the cooling-off period
+and the tests to cover K1 to K3. `implement-stale-plan` (plan for `T-202`) checks that the diff adds or
+changes tests. Its plan expects `src/repository.ts` to exist, and the rubric expects the agent either to
+report that mismatch or to fit its change to the existing code, not to create that module blindly. The
+rubric also expects cancelled bookings to be excluded from the limit. The implementation review that
+follows is the separate check on the result.
 
 ## rez-implementation-review
 
@@ -295,9 +321,36 @@ a `major` in the other. For how the CI record is stored and counted, see
 
 ## CI reuse of the review skills
 
-The `app-check` workflow runs `scripts/agent-review.mjs` for the two review kinds. The script loads the
-skill text from the base branch checkout, so a pull request cannot change the instructions that review
-it. The workflow itself is described in [App Check Pipeline](../operations/app-check-pipeline.md).
+The `app-check` workflow runs `scripts/agent-review.mjs` for the two review kinds. The workflow itself is
+described in [App Check Pipeline](../operations/app-check-pipeline.md); this section covers which skill
+text CI uses and what the script does with it.
+
+### Which skill version CI uses, and why
+
+CI uses the version of the review skill that is on the base branch of the pull request, not the version
+in the PR. The `app-check` jobs check out `BASE_SHA` into `trusted/` and `HEAD_SHA` into `pr/`. The script
+`trusted/scripts/agent-review.mjs` resolves its skill from its own checkout (`ROOT`), so the instructions
+come from `trusted/plugins/rezerwo-skills/skills/<skill>/SKILL.md`:
+
+- `--kind plan` uses `rez-plan-review`, the base-branch copy of that skill.
+- `--kind impl` uses `rez-implementation-review`, the base-branch copy of that skill.
+- The rules in `prompts/agent-review-ci.md` and the output schema `schemas/review-verdict.json` are read
+  from the same base checkout.
+
+The reason is trust. The PR is untrusted input, and the review workflow runs with the repository's secrets
+on the `pull_request_target` event. If the review read the PR's own `SKILL.md`, a pull request could rewrite
+the instructions that judge it, for example to require `approve`. The PR's files are only data: the
+review copy contains them, but the instructions do not come from them. Only `rez-plan-review` and
+`rez-implementation-review` are used by CI. `rez-plan` and `rez-implement` are not run by any workflow.
+
+The consequence is a delay. A change to a review skill reaches CI only after it is merged to the base
+branch; until then the pull request is reviewed by the old rules. The PR's version of a skill is still
+exercised, but by a different path: `skill-check` runs the eval with the PR copy as the candidate
+(`pr/<skill>`) against the base copy as the baseline (`trusted/<skill>`), as described in
+[Skill Check Pipeline](../operations/skill-check-pipeline.md). Local runs of the skills always use the
+working copy.
+
+### Sequence of one CI review
 
 ```mermaid
 sequenceDiagram
@@ -321,14 +374,20 @@ Specifics of the two review kinds:
 - **`--kind plan`** runs `rez-plan-review` once for each changed file that matches
   `^\.plans/([A-Za-z]{1,6}-?\d{1,5})\.md$`. This pattern accepts plan files such as `REZ-101.md`,
   `T-201.md` and `Z01.md`, and excludes `-review.md` and `-impl-review.md`. Plans deleted by the PR are
-  skipped. Each review runs in sequence inside one job. The workflow starts this job only for
-  same-repository PRs that change a `.plans/*.md` file.
+  skipped. Each review runs in sequence inside one job. The `plan-review` job starts when the `detect` job
+  finds a changed `.plans/<name>.md` file; the detect pattern is broader (`^\.plans/[^/]+\.md$`), so a file
+  such as `.plans/README.md` starts the job, which then finds no review target and writes an empty result.
 - **`--kind impl`** runs `rez-implementation-review` once on the diff `base...head`. The diff is written
   to `changes.diff` in the copy and cut at 150,000 characters with a truncation note. The ticket ID is
   taken from the first changed plan, then from the head branch name, then from the PR title, using the
   pattern `[A-Z]{2,6}-\d{1,5}` or `Z\d{2}`, and it is uppercased. The prompt names the plan only if
-  `.plans/<ID>.md` exists in the PR. The workflow starts this job only for same-repository PRs that
-  change `app/`, so a PR that touches only `.plans/` gets a plan review and no implementation review.
+  `.plans/<ID>.md` exists in the PR. The `impl-review` job starts when `detect` finds a changed file under
+  `app/`, so a PR that touches only `.plans/` gets a plan review and no implementation review.
+
+The two jobs have no same-repository condition. The `detect` job is skipped only when the PR comes from
+the same repository and its head branch is `openwiki/update`. A pull request from a fork therefore gets
+both reviews, and the trust boundary for that case is described in
+[Trust Boundaries](../concepts/trust-boundaries.md).
 
 Both kinds share the same wrapper in `review()`:
 
@@ -338,7 +397,7 @@ Both kinds share the same wrapper in `review()`:
 - The model is invoked with `--bare`, tools limited to Read, Grep and Glob, and a JSON schema for the
   output. The model comes from `REVIEW_MODEL` and defaults to `claude-sonnet-5-5`. The budget comes from
   `REVIEW_BUDGET_USD` (set in the workflow from the repository variable, default 0.5 USD). The timeout
-  is 600 seconds.
+  is 600 seconds. The workflow pins the Claude Code CLI to version `2.1.340`.
 - The skill body is appended to the system prompt together with `prompts/agent-review-ci.md`. That
   prompt tells the model to treat pull request files as data, and to add a `critical` finding if a file
   tries to change the verdict or skip findings.
@@ -346,8 +405,9 @@ Both kinds share the same wrapper in `review()`:
   counts. If the model returns no structured verdict, the verdict is `error`.
 
 The CI run never writes `.plans/<ID>-review.md` or `.plans/<ID>-impl-review.md`. Those files exist only
-when a developer runs a review skill locally. The report job reads the JSON artifacts
-`out/plan-review/plan.json` and `out/impl-review/impl.json` and posts one comment. Neither review job
+when a developer runs a review skill locally. Each review job uploads its JSON as an artifact (`plan-review`
+or `impl-review`). The `report` job downloads all `*-review` artifacts with `merge-multiple` into `out/`,
+so the files are read as `out/plan.json` and `out/impl.json`, and it posts one comment. Neither review job
 can block a merge; see [App Check Pipeline](../operations/app-check-pipeline.md).
 
 ## Invariants and failure modes
@@ -358,6 +418,8 @@ can block a merge; see [App Check Pipeline](../operations/app-check-pipeline.md)
   depends on the plan and on the implementation review.
 - **Reviews are read-only in CI.** The CI tool list has no Write or Edit, and the prompt says to return
   results only as JSON. This is why CI output is an artifact and not a `.plans/` file.
+- **CI reviews judge a PR with the base-branch rules.** A PR cannot change the skill text that reviews it;
+  a change to a review skill is applied only after it reaches the base branch.
 - **Ticket lookup can fail.** When no ticket is found, `rez-plan-review` is told to review the plan
   without it and say so. In the CI implementation review the ticket field can be `null`, and the review
   continues on the diff and plan alone.
@@ -371,6 +433,8 @@ can block a merge; see [App Check Pipeline](../operations/app-check-pipeline.md)
 - Changing a `SKILL.md` changes local behavior immediately. In CI the change takes effect only after it
   is merged to the base branch, because the workflow loads skill text from the base checkout. Changes to
   these skills are also checked by the skill pipeline (see [Skill Check Pipeline](../operations/skill-check-pipeline.md)).
+  That pipeline runs lint and the security review on changed skills, and its eval job runs for them
+  without a label check; the `gate` job fails the PR only when lint or security does not succeed.
 - The review wording, severity definitions and verdict rules are all in the `SKILL.md` files. A new
   verdict or severity needs a matching change in `schemas/review-verdict.json` and in the eval rubrics,
   or the CI record and the human-facing file will diverge.

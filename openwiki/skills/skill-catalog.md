@@ -5,7 +5,7 @@ description: Catalog of the eight skills in the rezerwo-skills Claude Code plugi
 tags: [skills, claude-code, plugin, sdlc, catalog, installation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -13,6 +13,8 @@ sources:
     resource: repo://.claude/settings.json
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
+  - id: openwiki-source-b27de6cbc17c225c5a526564
+    resource: repo://.github/workflows/skill-check.yml
   - id: openwiki-source-fb39141cd3253038af03da16
     resource: repo://app/.claude/hooks/hook-blokada-prod.sh
   - id: openwiki-source-ff0fc3c16fd4fc3132052fcb
@@ -21,6 +23,8 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md
   - id: openwiki-source-d1c4b6ce804ad3297f49c1aa
     resource: repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md
+  - id: openwiki-source-6ddb6fbd0bc76bc0d381557f
+    resource: repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml
   - id: openwiki-source-865aac334dc4aa6cf6d70eb0
     resource: repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md
   - id: openwiki-source-a9cc89c263bc6f8ddfcea560
@@ -29,6 +33,8 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md
   - id: openwiki-source-15224bd5803b0b73d3002f88
     resource: repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md
+  - id: openwiki-source-776aae747fed6e109d55f744
+    resource: repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml
   - id: openwiki-source-8d1e523f8de9268442c35740
     resource: repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md
   - id: openwiki-source-cf3240b7d022fae71db01578
@@ -41,7 +47,7 @@ sources:
     resource: repo://scripts/changed-skills.mjs
   - id: openwiki-source-ba916ab094314f1f0c341910
     resource: repo://scripts/lint-skill.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Skill catalog for rezerwo-skills
@@ -66,7 +72,7 @@ one. Otherwise it says where the result goes.
 | [rez-plan](../../plugins/rezerwo-skills/skills/rez-plan/SKILL.md) | Plan a ticket: scope, files, steps, tests, risks | Ticket ID such as `REZ-101` or `T-201`, found under `**/<ID>.md` | `.plans/<ID>.md` | Read, Grep, Glob, Write |
 | [rez-plan-review](../../plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md) | Judge whether a plan is ready before coding starts | `.plans/<ID>.md` plus the ticket | `.plans/<ID>-review.md` | Read, Grep, Glob, Write |
 | [rez-implement](../../plugins/rezerwo-skills/skills/rez-implement/SKILL.md) | Write code and tests step by step from the plan | `.plans/<ID>.md` plus the ticket | Changes in the repository; reply lists changed files (no fixed file) | Read, Grep, Glob, Write, Edit, Bash(dotnet test:*), Bash(npm test:*) |
-| [rez-implementation-review](../../plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md) | Review the implementation against the diff, plan, and ticket | Diff file if given, otherwise `git diff main...HEAD`; plus the plan and ticket | `.plans/<ID>-impl-review.md` | Read, Grep, Glob, Write |
+| [rez-implementation-review](../../plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md) | Review the implementation against the diff, plan, and ticket | Diff file if given, otherwise the output of `git diff main...HEAD` supplied by the user (in CI the diff is written to `changes.diff`); plus the plan and ticket | `.plans/<ID>-impl-review.md` | Read, Grep, Glob, Write |
 | [pr-description](../../plugins/rezerwo-skills/skills/pr-description/SKILL.md) | Write a pull request description in the team format | Diff (file or `git diff main...HEAD`) | Chat reply only; no file | Read, Grep, Glob |
 | [tests-from-criteria](../../plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) | Turn acceptance criteria into Given/When/Then test cases with a coverage table | File with acceptance criteria | Chat reply only; no file | Read, Grep, Glob |
 | [decision-record](../../plugins/rezerwo-skills/skills/decision-record/SKILL.md) | Turn a note, chat thread, or decision description into an ADR | Source material named by the user | Chat reply; the skill writes a file only when the user asks, with the number taken from an existing ADR directory | Read, Grep, Glob, Write |
@@ -208,9 +214,11 @@ checking tool access should look at both.
 
 ## Quality checks that touch every skill
 
-The `skill-check` workflow runs `scripts/lint-skill.mjs` on each changed skill. The changed skills come from
-`scripts/changed-skills.mjs`, which matches paths under `plugins/<plugin>/skills/<skill>/`. The lint script
-blocks a skill when:
+The `skill-check` workflow runs on pull requests to `main` that touch files other than the OpenWiki output under
+`openwiki/`. Its `detect` job runs `scripts/changed-skills.mjs`, which lists the skill directories a pull request
+touches, matching paths under `plugins/<plugin>/skills/<skill>/`. Its `lint` job passes only those directories
+to `scripts/lint-skill.mjs`. Each skill directory carries an `evals/cases.yaml` next to its `SKILL.md`. The lint
+script blocks a skill when:
 
 - `SKILL.md` is missing, or `name` does not equal the directory name;
 - `allowed-tools` contains an unrestricted `Bash`;
@@ -219,8 +227,11 @@ blocks a skill when:
 - `evals/cases.yaml` does not contain 2 to 3 cases, or a case lacks an `id`, `fixture`, `prompt`, or `rubric`.
 
 The lint script also flags risky patterns such as `curl`, references to `.env` files, and `rm -rf`, and
-flags any URL whose host is not on its allowlist. The CI review agent loads skills from the base branch,
-not from the pull request, so a pull request cannot change the instructions that review it. The
+flags any URL whose host is not on its allowlist. The [`app-check`](../../.github/workflows/app-check.yml) workflow runs the two review agents only for the
+matching changes: the plan review for changed `.plans/<ID>.md` files, and the implementation review when `app/`
+changes. Both run `scripts/agent-review.mjs` from the base-branch checkout (`trusted/`), and that script loads
+`rez-plan-review` or `rez-implementation-review` from its own checkout, never from the pull request. A pull
+request therefore cannot change the instructions that review it. The
 [Skill contract](../concepts/skill-contract.md) page covers the full contract, and
 [Trust boundaries](../concepts/trust-boundaries.md) covers the CI isolation model.
 

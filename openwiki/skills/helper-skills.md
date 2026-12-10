@@ -5,7 +5,7 @@ description: Reference for the three helper skills in rezerwo-skills. Covers eac
 tags: [skills, pr-description, tests-from-criteria, decision-record, adr, rez-delivery, rezerwo-skills]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
   - id: openwiki-source-bcc3d03b15ffd92f6e3e6ed1
     resource: repo://plugins/rezerwo-skills/skills/decision-record/evals/cases.yaml
@@ -27,9 +27,7 @@ sources:
     resource: repo://scripts/lint-skill.mjs
   - id: openwiki-source-b9219e1abc7e176bf422726c
     resource: repo://scripts/run-eval.mjs
-  - id: openwiki-source-6424660703e36ee75d6f59cc
-    resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Helper skills: pr-description, tests-from-criteria, decision-record
@@ -65,10 +63,22 @@ flowchart LR
   and then runs `pr-description` as step 7. Before calling it, `rez-delivery` collects the changes itself
   (`git diff`, `git status --short`, and the full text of every untracked file) and keeps them in the
   conversation, so the helper does not need to ask the user for a diff. In the manual flow described in the
-  [README](../../README.md), the same skill comes after `rez-implement`, and the user runs it by hand.
+  [README](../../README.md), the same skill comes after `rez-implement`, and the user runs it by hand. That
+  manual chain lists `rez-plan`, `rez-plan-review`, `rez-implement` and then the PR with `pr-description`; it
+  does not list `rez-implementation-review`, which only the automated flow runs.
 - **`tests-from-criteria` and `decision-record` are not called by any skill.** The README lists them as
   helper skills outside the ticket chain, and no `rez-*` skill invokes them. They are used on material the
   user already has.
+
+### When to call a helper on its own
+
+- **`pr-description`**: after you have a branch or diff that did not come from `rez-delivery` (for example a
+  hand-written change), pass the diff, a `changes.diff` file, or `git diff main...HEAD` and paste the result into
+  the pull request. The skill never commits, pushes, or opens the PR.
+- **`tests-from-criteria`**: when a team has a file of numbered acceptance criteria (K1, K2, ...) and needs test
+  cases before or alongside implementation. The output is a plan for tests; the skill does not write test files.
+- **`decision-record`**: when a meeting note, chat thread, or written decision needs to become an ADR. Ask for a
+  file only when you want one saved; otherwise the ADR is the reply.
 
 The per-skill catalog is in [Skill Catalog](skill-catalog.md). The ticket flow as a whole is in
 [Ticket to PR](../workflows/ticket-to-pr.md), and the orchestrator is described on the
@@ -183,8 +193,8 @@ lists only the read tools. The linter does enforce a part of the frontmatter: an
 
 All three skills follow the common skill contract: a `SKILL.md` with frontmatter, and `evals/cases.yaml` with
 two cases, each with checks and a rubric. The contract, the linter and the eval runner are described in
-[Skill contract](../concepts/skill-contract.md). The linter tests in `test/lint.test.mjs` require these three
-skills, among the eight in the plugin, to pass lint on `main`.
+[Skill contract](../concepts/skill-contract.md). `npm run lint` checks the contract of every skill in the plugin, so these three must pass it like the other
+five `rez-*` skills and `rez-delivery`.
 
 ## Changing these skills
 
@@ -200,4 +210,4 @@ when the content is correct. The format items the checks pin down are:
 Because `rez-delivery` invokes `pr-description` by name at step 7, renaming that skill or changing what it
 expects as input breaks the automated flow as well as its evals. Keep the `description` frontmatter specific:
 the model decides whether to invoke a skill from that text alone. For the general change process, see the
-[Skill contract](../concepts/skill-contract.md) page.
+[Skill contract](../concepts/skill-contract.md) page and the [change-a-skill](../workflows/change-a-skill.md) workflow.

@@ -1,17 +1,21 @@
 ---
 type: Reference
 title: "Local verification: commands, costs and requirements"
-description: "Which checks to run locally in the rezerwo-skills repository (npm run lint, npm test, npm run test:leak, single-skill lint, the app setup.sh and check.sh), which ones call a model, what they cost, and what each requires."
-tags: [local-verification, operations, cost, lint, testing, eval, claude-code]
+description: "Which checks to run locally in the rezerwo-skills repository (npm run lint, npm test, npm run test:leak, single-skill lint, the app setup.sh and check.sh), which ones call a model, which need network access, what they cost, and what each requires."
+tags: [local-verification, operations, cost, lint, testing, eval, claude-code, network]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
+  - id: openwiki-source-cb46ab4a7a2273b5647010de
+    resource: repo://.github/workflows/app-build.yml
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
+  - id: openwiki-source-d001a6b6f0e8977a90a49745
+    resource: repo://.github/workflows/toolkit-check.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-350c097d6d1addfe8f953db5
@@ -42,31 +46,32 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-eb634a8f92d7eeddb3b37838
     resource: repo://test/leak-probe.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Local verification: commands, costs and requirements
 
-This page lists the commands you can run locally to check a change in the `rezerwo-skills` repository, says which of them call a model and spend money, and lists what each one needs. The checks fall into three groups:
+This page lists the commands you can run locally to check a change in the `rezerwo-skills` repository, says which of them call a model and spend money, which need network access, and lists what each one needs. The checks fall into three groups:
 
 - **Free checks** that never call a model: `npm run lint`, `npm test`, and `node scripts/lint-skill.mjs <dir>`.
 - **Paid checks** that call Claude: `node scripts/security-review.mjs`, `node scripts/run-eval.mjs`, `node scripts/agent-review.mjs`, and `npm run test:leak`.
-- **Application checks** for the `app/` practice project, which build and test the API and frontend without a model.
+- **Application checks** for the `app/` practice project. `app/check.sh` does not call a model, but its first run may download .NET and npm packages.
 
 Run a paid check only when the change needs it. A security review or eval is not a routine step for every edit. The root [README](../../README.md) and [AGENTS.md](../../AGENTS.md) state the same rule: each model call costs money.
 
 ## Command overview
 
-| Command | What it does | Calls a model | Estimated cost (from documentation) | Run it when |
-|---|---|---|---|---|
-| `npm run lint` | Lints every skill under `plugins/rezerwo-skills/skills/*` against the skill contract and risk patterns | No | None; no network calls | Every change to a skill |
-| `npm test` | Runs the script test suite (`node --test test/*.test.mjs`) | No | None | Every change to `scripts/` or to skill contract rules |
-| `node scripts/lint-skill.mjs <dir>` | Lints one skill directory | No | None | Checking one skill |
-| `node scripts/security-review.mjs <dir>` | Asks a model for a read-only security verdict on one skill | Yes, one agent run per skill | 0.3 USD per skill (`SECURITY_BUDGET_USD`) | Before opening a PR that changes a skill's instructions or permissions |
-| `node scripts/run-eval.mjs <dir>` | Runs each eval case in two variants and has a judge compare them | Yes, two agent runs and one judge call per case | 2 USD per run in total (`EVAL_BUDGET_USD`); per case 0.5 USD per agent run and 0.2 USD for the judge | Only when you need to show that a skill's behaviour improved |
-| `node scripts/agent-review.mjs` | Asks the review agent for an opinion on a plan or a diff | Yes, one agent run per reviewed plan or diff | 0.5 USD per review (`REVIEW_BUDGET_USD`) | Only when you want the review agent's opinion on a plan or diff |
-| `npm run test:leak` | Runs the eval isolation probe, which is not part of `npm test` | Yes, one agent run | About 0.2 USD (estimate in the script header) | Only when you change eval isolation |
-| `./check.sh all` (in `app/`) | Builds and tests the API and the frontend | No | None | Before pushing changes to `app/` |
+| Command | What it does | Calls a model | Network | Estimated cost (from documentation) | Run it when |
+|---|---|---|---|---|---|
+| `npm run lint` | Lints every skill under `plugins/rezerwo-skills/skills/*` against the skill contract and risk patterns | No | Not needed (after `npm ci`) | None | Every change to a skill |
+| `npm test` | Runs the script test suite (`node --test test/*.test.mjs`) | No | Not needed (after `npm ci`) | None | Every change to `scripts/` or to skill contract rules |
+| `node scripts/lint-skill.mjs <dir>` | Lints one skill directory | No | Not needed | None | Checking one skill |
+| `node scripts/security-review.mjs <dir>` | Asks a model for a read-only security verdict on one skill | Yes, one agent run per skill | Yes (model API) | 0.3 USD per skill (`SECURITY_BUDGET_USD`) | Before opening a PR that changes a skill's instructions or permissions |
+| `node scripts/run-eval.mjs <dir>` | Runs each eval case in two variants and has a judge compare them | Yes, two agent runs and one judge call per case | Yes (model API) | 2 USD per run in total (`EVAL_BUDGET_USD`); per case 0.5 USD per agent run and 0.2 USD for the judge | Only when you need to show that a skill's behaviour improved |
+| `node scripts/agent-review.mjs` | Asks the review agent for an opinion on a plan or a diff | Yes, one agent run per reviewed plan or diff | Yes (model API) | 0.5 USD per review (`REVIEW_BUDGET_USD`) | Only when you want the review agent's opinion on a plan or diff |
+| `npm run test:leak` | Runs the eval isolation probe, which is not part of `npm test` | Yes, one agent run | Yes (model API) | About 0.2 USD (estimate in the script header) | Only when you change eval isolation |
+| `./setup.sh all` (in `app/`) | Restores and builds the API, validates DbAdmin config, creates local databases, runs `npm ci` in `web/` | No | Yes (NuGet and npm downloads) | None from models | Once after cloning, or after dependency changes |
+| `./check.sh all` (in `app/`) | Builds and tests the API and runs the frontend check | No | First run may need it (NuGet and npm restore) | None | Before pushing changes to `app/` |
 
 The spend limits are the defaults in the scripts; they can be changed with environment variables (see [Environment variables](#environment-variables)).
 
@@ -86,7 +91,7 @@ Install dependencies once with `npm ci` in the repository root. The only runtime
 
 ### `npm run lint`
 
-Runs `node scripts/lint-skill.mjs plugins/rezerwo-skills/skills/*` over every skill in the plugin. It makes no network calls.
+Runs `node scripts/lint-skill.mjs plugins/rezerwo-skills/skills/*` over every skill in the plugin. It makes no model or network calls.
 
 ```bash
 npm run lint
@@ -133,9 +138,9 @@ Before running any paid check, make sure you intend to spend the money. The scri
 node scripts/security-review.mjs plugins/rezerwo-skills/skills/rez-plan
 ```
 
-Reads a skill's files with `Read`, `Grep` and `Glob` only, and asks the model for a verdict against `prompts/security-review.md`. The script copies the skill to a temporary directory, removes any `.claude/` folder from the copy, and writes its own deny rules. The default model is `claude-sonnet-5-5`, the default budget is 0.3 USD per skill (`SECURITY_BUDGET_USD`), and each run times out after 180 seconds. A `block` or `error` verdict makes the process exit with code 1, and an error is not treated as a pass.
+Copies the skill into a temporary work directory and asks the model for a verdict against `prompts/security-review.md`. The agent may use only `Read`, `Grep` and `Glob`, runs in bare mode, and gets the deny rules from `scripts/lib/sandbox.mjs`. The script does not strip a `.claude/` folder from the copy; the lint step is what blocks such a folder, so run `npm run lint` first. The default model is `claude-sonnet-5-5`, the default budget is 0.3 USD per skill (`SECURITY_BUDGET_USD`), and each run times out after 180 seconds. A `block` or `error` verdict makes the process exit with code 1, and an error is not treated as a pass.
 
-Source: [security-review.mjs](../../scripts/security-review.mjs).
+Source: [security-review.mjs](../../scripts/security-review.mjs), [sandbox.mjs](../../scripts/lib/sandbox.mjs).
 
 ### `run-eval.mjs`
 
@@ -179,7 +184,7 @@ Source: [agent-review.mjs](../../scripts/agent-review.mjs). The CI version of th
 npm run test:leak
 ```
 
-Runs the eval isolation probe (`test/leak-probe.mjs`) that the `test:leak` script points to. The probe plants a random canary outside the fixture and in an environment variable, runs an eval of a probe skill, and fails with exit code 1 if the canary appears in the result or the raw output. It calls a model, is not part of `npm test`, and the script header estimates its cost at about 0.2 USD. Run it only when you change how eval workspaces are isolated.
+Runs the eval isolation probe that the `test:leak` script points to. It calls a model, is not part of `npm test`, and the script header estimates its cost at about 0.2 USD. Run it only when you change how eval workspaces are isolated.
 
 Source: [package.json](../../package.json), [leak-probe.mjs](../../test/leak-probe.mjs).
 
@@ -195,13 +200,24 @@ cd app
 
 On Windows, the PowerShell equivalents `setup.ps1` and `check.ps1` are used in place of the `.sh` scripts.
 
-`setup.sh` checks the requirements, creates `.env` from `.env.example` if it is missing, runs `dotnet restore` and `dotnet build` for the API solution, runs `DbAdmin validate-config`, starts the API briefly to create `dev.db` and `prod.db`, and runs `npm ci` in `web/`. The script can be run more than once.
+`setup.sh` checks the requirements, creates `.env` from `.env.example` if it is missing, runs `dotnet restore` and `dotnet build` for the API solution, runs `DbAdmin validate-config`, starts the API briefly to create `dev.db` and `prod.db`, and runs `npm ci` in `web/`. It needs network access for the restore and the npm install. The script can be run more than once.
 
-`check.sh` builds the API solution and runs its tests (`dotnet build` and `dotnet test`), then runs `npm run check` in `web/`. Each part is checked before it runs: the API part stops with a message if .NET SDK 10 with the 10 runtimes is missing, and the web part stops if Node.js 22 is missing. A typical message is `Wymagane są .NET SDK 10 oraz środowiska uruchomieniowe .NET 10 i ASP.NET Core 10` (the message is in Polish in the scripts). SDK 11 alone can build the project but cannot run it or the tests without the 10 runtimes.
+`check.sh` builds the API solution and runs its tests (`dotnet build` and `dotnet test`), then runs `npm run check` in `web/`. Each part is checked before it runs: the API part stops with a message if .NET SDK 10 with the 10 runtimes is missing, and the web part stops if Node.js 22 is missing. A typical message is `Wymagane są .NET SDK 10 oraz środowiska uruchomieniowe .NET 10 i ASP.NET Core 10` (the message is in Polish in the scripts). SDK 11 alone can build the project but cannot run it or the tests without the 10 runtimes. The `dotnet build` call does not pass `--no-restore`, so a first run on a machine without cached packages downloads them.
 
 For a frontend-only check, use `./check.sh web` (no .NET needed). For an API-only check, use `./check.sh api`.
 
-In CI, the `build` job of [app-check.yml](../../.github/workflows/app-check.yml) runs `setup.sh all` and `check.sh all` on Linux with `dotnet 10.x` and Node 22. Sources: [setup.sh](../../app/setup.sh), [check.sh](../../app/check.sh), [check.ps1](../../app/check.ps1), [app README](../../app/README.md). For the application itself, see [Rezerwo app](../app/rezerwo-app.md).
+In CI, the `build` job in [app-build.yml](../../.github/workflows/app-build.yml) runs `setup.sh all` and `check.sh all` on Linux with `dotnet 10.x` and Node 22 for pull requests that change `app/**`. [app-check.yml](../../.github/workflows/app-check.yml) does not build the app; it only runs the plan and implementation reviews. Sources: [setup.sh](../../app/setup.sh), [check.sh](../../app/check.sh), [check.ps1](../../app/check.ps1), [app README](../../app/README.md). For the application itself, see [Rezerwo app](../app/rezerwo-app.md).
+
+## What CI runs for the same checks
+
+| Workflow | Trigger | Local equivalent |
+|---|---|---|
+| [toolkit-check.yml](../../.github/workflows/toolkit-check.yml) | PRs that change workflows, `scripts/`, `test/` or `package*.json` | `npm ci`, then `npm run lint` and `npm test`. No model call. |
+| [skill-check.yml](../../.github/workflows/skill-check.yml) | PRs that change skills (not the OpenWiki-only branch) | Lint, then `security-review.mjs`; the eval runs automatically after a successful security step, with no label. Only lint and security gate the merge. |
+| [app-build.yml](../../.github/workflows/app-build.yml) | PRs that change `app/**` | `setup.sh all`, then `check.sh all` |
+| [app-check.yml](../../.github/workflows/app-check.yml) | PRs that change `app/**` or `.plans/**` | `agent-review.mjs --kind plan` and `--kind impl`; no local build |
+
+The CI pipelines are described in [Skill check pipeline](skill-check-pipeline.md) and [App check pipeline](app-check-pipeline.md).
 
 ## Quick test of a changed skill
 
@@ -262,10 +278,11 @@ The `ANTHROPIC_API_KEY` variable is the alternative to a logged-in Claude Code s
 ## Related pages
 
 - [Repository overview](../architecture/repository-overview.md) for the layout of the scripts, tests and workflows.
+- [CI scripts toolchain](../architecture/ci-scripts-toolchain.md) for how the scripts fit together in CI.
 - [Before/After Skill Eval in run-eval.mjs](../architecture/eval-harness.md) for how an eval run works internally.
 - [Skill contract](../concepts/skill-contract.md) for the rules that `lint-skill.mjs` enforces.
 - [Verdicts and metrics](../concepts/verdicts-and-metrics.md) for what the security, eval and review results mean.
 - [Claude Code CLI](../integrations/claude-code-cli.md) for how the scripts call `claude`.
 - [Rezerwo app](../app/rezerwo-app.md) for the practice application in `app/`.
-- [Cost and limits](cost-and-limits.md) and [Skill check pipeline](skill-check-pipeline.md) for how these checks run in CI.
+- [Cost and limits](cost-and-limits.md), [Skill check pipeline](skill-check-pipeline.md) and [App check pipeline](app-check-pipeline.md) for how these checks run in CI.
 - [Change a skill](../workflows/change-a-skill.md) for the workflow that uses these checks.

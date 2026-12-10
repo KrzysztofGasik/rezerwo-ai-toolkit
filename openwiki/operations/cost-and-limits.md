@@ -5,8 +5,10 @@ description: Reference for every USD budget, timeout, model default, concurrency
 tags: [ci, cost, budget, limits, timeouts, claude-code, eval, openwiki, github-actions]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T04:36:42.495Z
+    at: 2026-12-10T05:46:43.480Z
 sources:
+  - id: openwiki-source-cb46ab4a7a2273b5647010de
+    resource: repo://.github/workflows/app-build.yml
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
   - id: openwiki-source-6d3ac2bdfb0e76882a670989
@@ -29,14 +31,14 @@ sources:
     resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-b0e34df01d3fb0a99df0ea6e
     resource: repo://scripts/security-review.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
 ---
 
 # Cost and limits in CI
 
-This page lists the numbers that control what a CI run may spend and how long it may take. It covers the automated pipelines that call a model: [skill-check](skill-check-pipeline.md), [app-check](app-check-pipeline.md) and [OpenWiki generation](openwiki-generation.md). Most values have a hard-coded fallback in a script, and a few can be overridden with repository variables in the workflow. Read the tables as "default, where it is set, and what the code does when the limit is hit".
+This page lists the numbers that control what a CI run may spend and how long it may take. It covers the automated pipelines that call a model: [skill-check](skill-check-pipeline.md), [app-check](app-check-pipeline.md) and [OpenWiki generation](openwiki-generation.md). The separate `app-build` workflow runs for app pull requests too, but it calls no model and has no USD budget. Most values have a hard-coded fallback in a script, and a few can be overridden with repository variables in the workflow. Read the tables as "default, where it is set, and what the code does when the limit is hit".
 
-Operating rule: do not run security checks, evals or agent reviews unless they are needed. Every one of them calls a paid model, and the `run-eval` label deliberately makes evals opt-in.
+Operating rule: every security check, eval and agent review calls a paid model. Evals are not opt-in. The skill-check `eval` job runs for every PR that changes a skill, so the per-skill eval budget is the main per-PR spend control.
 
 ## Models and tool versions
 
@@ -49,9 +51,9 @@ Operating rule: do not run security checks, evals or agent reviews unless they a
 | `OPENWIKI_MODEL_ID` | `claude-haiku-5-5` | `vars.OPENWIKI_MODEL_ID` with fallback in `.github/workflows/openwiki.yml` | OpenWiki page generation |
 | `CLAUDE_CODE_VERSION` | `2.1.340` | `env` block of `skill-check.yml` and `app-check.yml` | global `@anthropic-ai/claude-code` install |
 
-The Claude Code CLI is pinned to 2.1.340 only in the two PR-check workflows. The OpenWiki workflow installs its own packages from the `scripts/openwiki` lockfile and does not install Claude Code.
+The Claude Code CLI is pinned to 2.1.340 only in the two PR-check workflows. `app-build.yml` and the OpenWiki workflow do not install it. OpenWiki installs its own packages from the `scripts/openwiki` lockfile and calls the Anthropic provider directly.
 
-The repository currently has a single OpenWiki workflow, `.github/workflows/openwiki.yml`. Any cost or limit described for an `openwiki-update` workflow in other pages does not apply to the current tree, so the OpenWiki values on this page come from `openwiki.yml` alone.
+The workflow directory contains `app-build.yml`, `app-check.yml`, `langfuse-pr-closed.yml`, `openwiki.yml`, `skill-check.yml` and `toolkit-check.yml`. The only OpenWiki workflow is `openwiki.yml`. No `openwiki-update` workflow with its own limits exists, so the OpenWiki values on this page come from `openwiki.yml` alone.
 
 ## USD budgets
 
@@ -60,9 +62,9 @@ Budgets reach the Claude CLI as `--max-budget-usd`, which `scripts/lib/claude.mj
 | Limit | Default | Where set | Scope | Effect when reached |
 | --- | --- | --- | --- | --- |
 | `EVAL_BUDGET_USD` | `2` | `vars.EVAL_BUDGET_USD` (fallback `'2'`) in the skill-check eval step; fallback `2` in `run-eval.mjs` | The whole `run-eval.mjs` process, which evaluates one skill. The counter starts at zero for each process. | Checked before each case. Remaining cases are recorded as `skipped_budget`, the summary sets `budgetExceeded`, and the job keeps going. |
-| `EVAL_CASE_BUDGET_USD` | `0.5` | fallback in `run-eval.mjs`; not set in workflows | A single case: each candidate or reference agent run | Passed as `--max-budget-usd`. The run stops at the CLI cap, and its cost counts toward the `EVAL_BUDGET_USD` total. |
+| `EVAL_CASE_BUDGET_USD` | `0.5` | `vars.EVAL_CASE_BUDGET_USD` (fallback `'0.5'`) in the skill-check eval step; fallback `0.5` in `run-eval.mjs` | A single case: each candidate or reference agent run | Passed as `--max-budget-usd`. The run stops at the CLI cap, and its cost counts toward the `EVAL_BUDGET_USD` total. |
 | Judge cap | `0.2` | constant in `run-eval.mjs`; not configurable | Each judge call | Passed as `--max-budget-usd`. A judge call that returns no structured verdict makes the case `error`. |
-| `SECURITY_BUDGET_USD` | `0.3` | fallback in `security-review.mjs`; the skill-check security step does not pass it | Each skill reviewed | A missing verdict becomes `error`, which blocks the gate. |
+| `SECURITY_BUDGET_USD` | `0.3` | fallback in `security-review.mjs`; not set in workflows | Each skill reviewed | Passed as `--max-budget-usd`. A missing verdict becomes `error`, which blocks the gate. |
 | `REVIEW_BUDGET_USD` | `0.5` | `vars.REVIEW_BUDGET_USD` (fallback `'0.5'`) in both review steps of `app-check.yml`; fallback in `agent-review.mjs` | Each `agent-review.mjs` call | A missing verdict becomes `error`. The app-check workflow has no gate job, so the error is reported only in the PR comment. |
 
 Three details matter when you change these numbers:
@@ -71,7 +73,7 @@ Three details matter when you change these numbers:
 - **The eval total can be overshot.** `EVAL_BUDGET_USD` is checked only before a case starts. A case that has started is never cut short. A case has two agent runs plus one judge call, so with default values one case can add roughly `2 × 0.5 + 0.2 = 1.2` USD after the check passes.
 - **Plan review multiplies the review budget.** `agent-review.mjs --kind plan` makes one call per changed `.plans/<ID>.md` file, all in one job. Each call gets its own `REVIEW_BUDGET_USD`.
 
-`EVAL_CASE_BUDGET_USD`, `SECURITY_BUDGET_USD`, `EVAL_MODEL`, `REVIEW_MODEL`, `SECURITY_MODEL` and `EVAL_JUDGE_MODEL` can be set in the environment of a local run, but no workflow forwards them. In CI they always take their script defaults.
+`EVAL_BUDGET_USD`, `EVAL_CASE_BUDGET_USD` and `REVIEW_BUDGET_USD` are forwarded from repository variables. `SECURITY_BUDGET_USD`, `SECURITY_MODEL`, `EVAL_MODEL`, `EVAL_JUDGE_MODEL` and `REVIEW_MODEL` can be set in the environment of a local run, but no workflow forwards them. In CI they always take their script defaults.
 
 No USD budget is set for OpenWiki. The workflow sets no budget variable, so its cost is bounded only by the model choice, the page concurrency and the job timeout.
 
@@ -81,7 +83,7 @@ No USD budget is set for OpenWiki. The workflow sets no budget variable, so its 
 
 | Call | Timeout | Set in | Effect when reached |
 | --- | --- | --- | --- |
-| Eval candidate and reference runs | 300 s (default) | not passed by `run-eval.mjs` | Case status `error`. The judge is not called. |
+| Eval candidate and reference runs | 300 s (default) | not passed by `run-eval.mjs`; `runClaude` default | Case status `error`. The judge is not called. |
 | Eval judge | 120 s | `run-eval.mjs` | Case status `error`. |
 | Security review | 180 s | `security-review.mjs` | Verdict `error`. The security step exits 1 and the gate fails. |
 | Agent review | 600 s | `agent-review.mjs` | Verdict `error`. The report shows it. |
@@ -95,27 +97,35 @@ GitHub's `timeout-minutes` ends a job that runs too long. Steps marked `if: alwa
 | `skill-check.yml` | `detect` | 5 | Checkout and changed-skill listing |
 | | `lint` | 5 | Deterministic, no model |
 | | `security` | 10 | One model call per changed skill, each capped at 180 s |
-| | `eval` | 30 | Runs only with the `run-eval` label from a same-repo PR |
-| | `report` | 5 | Builds comment, sends metrics, removes the label |
+| | `eval` | 30 | Runs for any PR with changed skills, after `security` |
+| | `report` | 5 | Builds comment, sends metrics |
 | | `gate` | 2 | Decides the required `gate` check |
 | `app-check.yml` | `detect` | 5 | Path filters for `app/` and `.plans/` |
-| | `build` | 20 | Linux only; runs `app/setup.sh all` and `app/check.sh all` |
 | | `plan-review` | 15 | Same-repo PRs that change a plan file |
 | | `impl-review` | 15 | Same-repo PRs that change `app/` |
-| | `report` | 5 | Comment and metrics |
-| `openwiki.yml` | `build` | 60 | Full generation, commit to `main`, visualizer export |
-| | `deploy` | 5 | GitHub Pages deployment |
+| | `report` | 24 | Comment and metrics, plus up to about 21 minutes waiting for the `app-build` result |
+| `app-build.yml` | `build` | 20 | Linux only; runs `app/setup.sh all` and `app/check.sh all`; no secrets |
+| `openwiki.yml` | `changes` | 5 | Decides whether to generate and whether to publish |
+| | `generate` | 60 | Full generation, commit and PR on `main`, preview export elsewhere |
+| | `pages` | 10 | Pages export and deployment |
+
+The `app-build` workflow runs on pull requests that change `app/**`. Its result is not a gate of app-check. Instead, the app-check `report` job polls the `app-build` run for the PR head SHA up to 125 times, 10 seconds apart (about 21 minutes), and records `unavailable` if no conclusion appears. The 24-minute `report` limit covers that wait.
 
 Other concurrency controls also limit cost:
 
-- `skill-check` and `app-check` use one concurrency group per PR with `cancel-in-progress: true`, so a new push cancels the previous run.
-- `openwiki.yml` uses the single group `openwiki` with `cancel-in-progress: false`. Runs queue, because a cancelled generation would lose all its work.
-- `skill-check` listens to the `labeled` event. Adding any label re-runs the whole pipeline, including the paid security step.
-- Evals run only when the PR carries the `run-eval` label. The report job removes that label after the run, so each eval must be requested again.
+- `skill-check` and `app-check` use one concurrency group per PR with `cancel-in-progress: true`, so a new push cancels the previous run, including its paid security and eval steps.
+- `skill-check` is triggered only by `opened`, `synchronize` and `reopened`. Adding a label does not re-run it.
+- `openwiki.yml` queues generation in the group `openwiki-generate-<ref>` and page publication in `openwiki-pages`, both with `cancel-in-progress: false`. A cancelled generation would lose all its work. A waiting run that is replaced loses no changes, because the next run takes the current `main`.
 
-## OpenWiki page concurrency
+## OpenWiki page concurrency and triggers
 
-`openwiki.yml` sets `OPENWIKI_PAGE_CONCURRENCY` to `"8"`, which is the largest value the bundled OpenWiki library accepts. The library reads the variable in `resolvePageConcurrency`: unset means 1, and any value that is not an integer from 1 to 8 makes the run fail with an "Invalid OPENWIKI_PAGE_CONCURRENCY" error. The setting controls how many model calls run at once, so it is the main cost and rate-limit lever for a generation run. The library can also lower concurrency on its own after a provider rate limit.
+`openwiki.yml` sets `OPENWIKI_PAGE_CONCURRENCY` to `"8"`, which is the largest value the bundled OpenWiki library accepts. The library reads the variable in `resolvePageConcurrency`: unset means 1, and any value that is not an integer from 1 to 8 makes the run fail with an "Invalid OPENWIKI_PAGE_CONCURRENCY" error. The setting controls how many model calls run at once, so it is the main cost and rate-limit lever for a generation run.
+
+Which events start a paid run:
+
+- A push to `main` starts the `generate` job when the `changes` job finds any changed path outside `openwiki/`, or the path `openwiki/INSTRUCTIONS.md`. A push that touches only other `openwiki/` files skips generation and only publishes the Pages site.
+- `workflow_dispatch` always generates. Runs outside `main` produce only a preview artifact, because the commit step runs only on `main`.
+- The mode is `init` when the `mode` input is `init` or `openwiki/index.md` is missing. Otherwise it is `update`. `init` rebuilds the whole wiki, so it has the largest model spend.
 
 ## Size and count thresholds
 
@@ -136,27 +146,27 @@ The findings limit is a good example of a rule that exists in three places. The 
 
 ```mermaid
 flowchart TD
-  A[PR opened or labeled] --> B[detect: changed skills]
+  A[PR opened, synchronized or reopened] --> B[detect: changed skills]
   B --> C[lint: deterministic, no budget]
   C --> D[security: 0.3 USD and 180 s per skill]
-  D --> G[gate: fails on block or error]
-  B --> E{run-eval label and same repo}
-  E -- yes --> F[eval: 2 USD total per skill, 0.5 USD per run, 0.2 USD judge]
-  F --> R[report removes run-eval label]
+  D --> G[gate: fails when lint or security is not success]
+  B --> E[eval: no label gate, 2 USD total per skill]
+  D -. eval waits for security; model step runs only on success .-> E
+  E --> R[report: comment and metrics]
   G --> R
 ```
 
 ## Failure semantics
 
 - **A missing verdict is an error, not a pass.** `security-review.mjs` uses `verdict ?? "error"` and exits with 1 for `block` or `error`. The skill-check gate then fails, so a budget or timeout hit on the security step blocks the PR instead of letting it through.
-- **Eval failures do not block.** The eval step ends with `|| echo "::warning::..."`, and the gate job does not depend on eval. A budget-skipped or errored case lowers the reported score but never fails the PR.
+- **Eval failures do not block.** The eval step ends with `|| echo "::warning::..."`, and the gate job does not depend on eval. The eval job runs even when `security` failed, but its model step runs only when `security` succeeded. A budget-skipped or errored case lowers the reported score but never fails the PR.
 - **Lint is free but can block.** The lint job calls no model, so it costs nothing. Its size and contract thresholds (500 lines, 1024 characters, 2 to 3 cases) do block the gate.
-- **A failed OpenWiki generation publishes nothing.** `openwiki.yml` sets no `continue-on-error`, and its commit and visualizer-export steps have no `if:` override, so they run only after a successful generation. A run that hits the 60-minute timeout or fails mid-generation therefore leaves `main` and the Pages artifact unchanged.
+- **A failed OpenWiki generation changes nothing published.** The commit step (which pushes the `openwiki/update` branch and opens or updates its PR) and the preview-export step have `if:` expressions that test only the ref. Without a status function in the expression, GitHub still requires `success()`, so they run only after a successful generation. No workflow in the tree sets `continue-on-error`. A generation that fails or hits the 60-minute timeout therefore leaves any open documentation PR, `main` and the Pages site unchanged.
 
 ## Where to change a limit
 
-- For a value that operators should tune per repository, set a repository variable. Today that is `EVAL_BUDGET_USD`, `REVIEW_BUDGET_USD`, `OPENWIKI_MODEL_ID` and `LANGFUSE_HOST`.
+- For a value that operators should tune per repository, set a repository variable. Today that is `EVAL_BUDGET_USD`, `EVAL_CASE_BUDGET_USD`, `REVIEW_BUDGET_USD`, `OPENWIKI_MODEL_ID` and `LANGFUSE_HOST`.
 - For everything else, change the constant in the script or the `timeout-minutes` field in the workflow. Update this page and the pipeline pages when you do.
-- `SECURITY_BUDGET_USD`, `EVAL_CASE_BUDGET_USD` and the model variables are read from the environment by the scripts, but the workflows do not pass them. Wiring them up is a workflow change and needs a review of its effect on the security gate.
+- `SECURITY_BUDGET_USD`, `SECURITY_MODEL`, `EVAL_MODEL`, `EVAL_JUDGE_MODEL` and `REVIEW_MODEL` are read from the environment by the scripts, but the workflows do not pass them. Wiring them up is a workflow change and needs a review of its effect on the security gate.
 
 For the agent invocation model behind these budgets, see [Eval harness](../architecture/eval-harness.md). For how traces and metrics that record these costs reach Langfuse, see [Langfuse tracing](../integrations/langfuse-tracing.md).
