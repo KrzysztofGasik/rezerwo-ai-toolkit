@@ -61,6 +61,8 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
@@ -81,6 +83,7 @@ jobs:
           mapfile -t dirs < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log("pr/" + s)')
           node trusted/scripts/lint-skill.mjs "${dirs[@]}" --json out/lint.json
       - name: Upload lint result
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -96,6 +99,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
@@ -122,6 +127,7 @@ jobs:
           mapfile -t dirs < <(node -e 'for (const s of JSON.parse(process.env.SKILLS)) console.log("pr/" + s)')
           node trusted/scripts/security-review.mjs "${dirs[@]}" --json out/security.json
       - name: Upload security result
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -137,6 +143,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
@@ -179,6 +187,7 @@ jobs:
               || echo "::warning::Eval $name zakończył się błędem"
           done
       - name: Upload eval results
+        id: upload
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -203,10 +212,18 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
-      - name: Download results
+      - name: Download lint result
+        if: needs.lint.outputs.artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          path: out
+        with: { name: lint, path: out/lint }
+      - name: Download security result
+        if: needs.security.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: security, path: out/security }
+      - name: Download eval results
+        if: needs.eval.outputs.artifact != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: eval, path: out/eval }
       - name: Build report and comment
         env:
           GITHUB_TOKEN: ${{ github.token }}
