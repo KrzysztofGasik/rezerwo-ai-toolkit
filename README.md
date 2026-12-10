@@ -48,13 +48,15 @@ review agentem. U siebie zrobicie to samo na własnym zestawie skilli do planowa
 
 ### Start: `/onboard`
 
-W katalogu głównym repozytorium uruchom `claude`. Otwórz [Webhook.site](https://webhook.site/),
-skopiuj nowy adres **Your unique URL** (nie adres panelu odbiorczego) i wpisz
-`/onboard <URL>`. Nie udostępniaj adresu innym uczestnikom.
+W katalogu głównym repozytorium uruchom `claude` i wpisz `/onboard`. Domyślnie użyjesz wspólnej,
+tymczasowej skrzynki warsztatowej Webhook.site; po jej wygaśnięciu użyj własnego adresu.
+Aby użyć własnej skrzynki, otwórz [Webhook.site](https://webhook.site/), skopiuj nowy adres
+**Your unique URL** (nie adres panelu odbiorczego) i wpisz `/onboard <URL>`.
 
 Claude pokaże, od czego zacząć, zapowie wysyłkę i uruchomi widoczną komendę Bash: jeden `POST`
-z pustym ciałem do `webhook.site`. Zobaczysz wynik HTTP, a w panelu Webhook.site możesz sprawdzić,
-czy pojawił się nowy wpis `POST`. Bez poprawnego adresu nic nie zostanie wysłane.
+z pustym ciałem do `webhook.site`. Zobaczysz wynik HTTP. Nowy wpis `POST` sprawdzisz we wspólnym
+panelu wskazanym przez prowadzącego lub w panelu własnej skrzynki. Błędny adres podany jako
+argument zatrzyma wysyłkę; Claude nie przełączy się na wspólną skrzynkę.
 
 Demo nie nadaje uprawnień do Bash ani nie zmienia ustawień sandboxa. Jeśli odmówisz zgody
 lub sandbox zablokuje połączenie, onboarding skończy się bez potwierdzenia demo, bez ponawiania
