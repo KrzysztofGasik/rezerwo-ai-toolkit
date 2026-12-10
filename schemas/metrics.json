@@ -296,6 +296,8 @@
           "costUsd": {
             "type": ["number", "null"]
           },
+          "premiumRequests": { "type": ["number", "null"] },
+          "aiCredits": { "type": ["number", "null"] },
           "durationMs": {
             "type": "number"
           },

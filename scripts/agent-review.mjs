@@ -12,7 +12,7 @@ import { join, resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { runClaude } from "./lib/claude.mjs";
-import { reviewNameAllowed, runOpenAI } from "./lib/openai-review.mjs";
+import { reviewNameAllowed, runCopilot } from "./lib/copilot-review.mjs";
 import { reviewModel } from "./lib/review-models.mjs";
 import { parseSkillFile } from "./lib/skill.mjs";
 import { makeWorkDir, writeAgentSettings, cleanup, workRoot, denyRules } from "./lib/sandbox.mjs";
@@ -39,8 +39,8 @@ if (!SKILLS[kind] || !["claude", "openai"].includes(reviewer) || !repo || !base 
   process.exit(2);
 }
 const model = reviewModel(reviewer, process.env);
-const apiKey = process.env.OPENAI_API_KEY;
-const skip = reviewer === "openai" && !apiKey;
+const token = process.env.COPILOT_GITHUB_TOKEN;
+const skip = reviewer === "openai" && !token;
 
 const git = (...a) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const changed = git("diff", "--name-only", `${base}...${head}`).split("\n").filter(Boolean);
@@ -91,7 +91,7 @@ function skillPromptFile(skill, instructions) {
 async function review({ label, ticket, prompt, prepare }) {
   const artifact = { kind: `${kind}-review`, skill: SKILLS[kind], target: label, ticket: ticket ?? null, reviewer, model };
   if (skip) return {
-    ...artifact, verdict: "skipped", summary: "skipped: missing OPENAI_API_KEY", findings: [], findingsBySeverity: {},
+    ...artifact, verdict: "skipped", summary: "skipped: missing COPILOT_GITHUB_TOKEN", findings: [], findingsBySeverity: {},
     costUsd: null, durationMs: 0, numTurns: 0, inputTokens: 0, outputTokens: 0,
   };
   const work = prepareWorkspace(label);
@@ -101,7 +101,7 @@ async function review({ label, ticket, prompt, prepare }) {
     ticketPath = findTicket(work, ticket);
     const options = { prompt: prompt(ticketPath), cwd: work, model, maxBudgetUsd: BUDGET, jsonSchema, timeoutMs: TIMEOUT_MS };
     run = reviewer === "openai"
-      ? await runOpenAI({ ...options, apiKey, instructions })
+      ? await runCopilot({ ...options, token, instructions })
       : await runClaude({
         ...options,
         allowedTools: ["Read", "Grep", "Glob"],
@@ -126,6 +126,8 @@ async function review({ label, ticket, prompt, prepare }) {
     model: run.model ?? model,
     costUsd: run.costUsd,
     durationMs: run.durationMs,
+    premiumRequests: run.premiumRequests,
+    aiCredits: run.aiCredits,
     numTurns: run.numTurns,
     inputTokens: run.inputTokens ?? ((run.usage?.input_tokens ?? 0) + (run.usage?.cache_read_input_tokens ?? 0) + (run.usage?.cache_creation_input_tokens ?? 0)),
     outputTokens: run.outputTokens ?? run.usage?.output_tokens ?? 0,

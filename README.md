@@ -85,24 +85,22 @@ patrzymy, co zrobi CI.
 
 Otwórz PR ze zmianami w `app/` i planem w `.plans/`. [`app-build`](.github/workflows/app-build.yml)
 buduje aplikację i uruchamia testy. [`app-check`](.github/workflows/app-check.yml) uruchamia
-dwóch niezależnych recenzentów: A (Claude) i B (OpenAI). Obaj dostają ten sam skill z bazy PR-a
-(`rez-plan-review` lub `rez-implementation-review`), ten sam format werdyktu i kopię zmian tylko
-do odczytu. Recenzent OpenAI korzysta z Responses API i może jedynie czytać pliki lub listować
-katalogi w kopii. Nie ma dostępu do powłoki ani narzędzi sieciowych.
+dwóch niezależnych recenzentów: A (Claude) i B (GitHub Copilot z modelem OpenAI). Obaj dostają ten sam
+skill z bazy PR-a (`rez-plan-review` lub `rez-implementation-review`), ten sam format werdyktu
+i kopię zmian tylko do odczytu. Copilot nie ma dostępu do powłoki, zapisu, MCP ani narzędzi sieciowych.
 
-Porównaj w komentarzu werdykty, uwagi według wagi, model, czas i koszt w USD (dla OpenAI szacunek
-z użycia API). Langfuse pokazuje osobną generację na wykonane review każdego recenzenta. Uwagi
-porównaj ręcznie: dwa modele mogą wskazać tę samą linię z innych powodów. Zdecyduj, czy przyjąć PR.
+Porównaj werdykty, uwagi, model, czas i koszt (USD dla Claude, premium requests lub AI credits
+dla Copilot). Langfuse pokazuje osobną generację na wykonane review. Uwagi porównaj ręcznie.
 
-- W repozytorium dodaj sekret `OPENAI_API_KEY` z kluczem projektu OpenAI API. Bez niego B wyświetli
-  `skipped: missing OPENAI_API_KEY`, a A i build nadal się uruchomią.
-- Domyślne modele: `REVIEW_MODEL` = `claude-sonnet-5-5`, `REVIEW_MODEL_2` = `gpt-5.4-mini`.
-  `REVIEW_MODEL_2` przyjmuje `gpt-5.4-mini` lub `gpt-5.4` (modele ze stawkami do liczenia budżetu).
+- Dodaj sekret `COPILOT_GITHUB_TOKEN`: fine-grained PAT konta z Copilot, z uprawnieniem
+  **Copilot Requests**. Bez niego B wyświetli `skipped: missing COPILOT_GITHUB_TOKEN`.
+- Domyślne modele: `REVIEW_MODEL` = `claude-sonnet-5-5`, `REVIEW_MODEL_2` = `gpt-5.3-codex`.
 - Aby porównać inne modele na tym samym PR-ze, dodaj etykietę: dla A `model:haiku`, `model:sonnet`
-  lub `model:opus`; dla B `model:gpt-5.4-mini` lub `model:gpt-5.4`. Dodanie lub usunięcie etykiety
+  lub `model:opus`; dla B `model:gpt-5.3-codex` lub `model:gpt-5.4`. Dodanie lub usunięcie etykiety
   uruchamia review ponownie. Zostaw jedną etykietę na recenzenta; przy kilku workflow użyje
   skonfigurowanego modelu tego recenzenta.
-- `REVIEW_BUDGET_USD` (domyślnie 0,5) i limit 10 minut obowiązują osobno dla każdego review artefaktu.
+- Limit sesji to 10 minut. Claude ma `REVIEW_BUDGET_USD` (domyślnie 0,5), a Copilot
+  `REVIEW_COPILOT_MAX_CREDITS` (domyślnie 1 AI credit) i nie uruchamia autopilota.
 
 ## Jak działa kontrola skilli
 
