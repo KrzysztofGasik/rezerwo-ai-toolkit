@@ -8,18 +8,24 @@ export function reviewNameAllowed(name) {
   return !["..", ".git", "node_modules", ".claude", ".github", ".copilot", ".mcp.json", ".env"].includes(name) && !name.startsWith(".env.");
 }
 
-// Every balanced top-level `{...}` in the text, string-aware; the model may wrap JSON in prose or fences.
+// Every balanced top-level `{...}` in the text, string-aware; the model may wrap JSON in prose or fences,
+// and the CLI hard-wraps long lines, so a raw newline inside a JSON string is read as a space.
 function jsonObjects(text) {
   const out = [];
   for (let i = text.indexOf("{"); i !== -1; i = text.indexOf("{", i + 1)) {
-    let depth = 0, inString = false, escaped = false;
+    let depth = 0, inString = false, escaped = false, json = "";
     for (let j = i; j < text.length; j++) {
       const c = text[j];
-      if (inString) { if (escaped) escaped = false; else if (c === "\\") escaped = true; else if (c === '"') inString = false; continue; }
+      if (inString) {
+        if (escaped) escaped = false; else if (c === "\\") escaped = true; else if (c === '"') inString = false;
+        json += c === "\n" || c === "\r" ? (c === "\n" ? " " : "") : c;
+        continue;
+      }
+      json += c;
       if (c === '"') inString = true;
       else if (c === "{") depth++;
       else if (c === "}" && --depth === 0) {
-        try { out.push(JSON.parse(text.slice(i, j + 1))); i = j; } catch { /* not JSON, try the next brace */ }
+        try { out.push(JSON.parse(json)); i = j; } catch { /* not JSON, try the next brace */ }
         break;
       }
     }
