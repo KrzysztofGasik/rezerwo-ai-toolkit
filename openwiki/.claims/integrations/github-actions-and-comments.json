@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3f187550c4df2989085b5cf519159e6422f65d61ea53f24ad0b611aada7a7c10",
+  "pageVersion": "sha256:3fb28904f7d1d6ee1745639d1d841c1d0977ce5f0036a0efee44d50967fbab2b",
   "claims": [
     {
       "id": "claim_0b55c331c1284e368906d36f6a738bec",
@@ -42,7 +42,7 @@
     },
     {
       "id": "claim_5df466f37ebe41239edcc77c387cd5ec",
-      "statement": "Workflows check out the base commit into trusted/ and run scripts, prompts, and skill definitions from it, treating the PR checkout (pr/) as data; agent-review.mjs loads its skill text from the base checkout rather than the PR.",
+      "statement": "Jobs that run repository scripts check out the base commit into trusted/ and run scripts, prompts, and skill definitions from it, treating the PR checkout (pr/) as data; agent-review.mjs loads its skill text from the base checkout rather than the PR. The app-check detect and build jobs check out only the PR head.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
@@ -264,7 +264,7 @@
         },
         {
           "resource": "repo://CONTRIBUTING.md",
-          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+          "version": "repo-file-v1:sha256:a2abcae7d46242b28539820953a083639c83c0ded1c7358d69e0b94b6bfc498a"
         }
       ]
     },
@@ -337,10 +337,28 @@
           "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
         }
       ]
+    },
+    {
+      "id": "claim_da0c5f3814c144569db02c578b558b63",
+      "statement": "For a fork PR that changes skills, the skill-check gate fails with an error stating that the PR has no secrets, so the model-based security check cannot run, and pointing to CONTRIBUTING.md; this gate annotation is the only fork-facing explanation in the current workflows, since no workflow posts the report.mjs --fork comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:a2abcae7d46242b28539820953a083639c83c0ded1c7358d69e0b94b6bfc498a"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

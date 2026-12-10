@@ -1,11 +1,11 @@
 ---
 type: reference
 title: Skill catalog for rezerwo-skills
-description: Catalog of the seven skills in the rezerwo-skills Claude Code plugin, covering purpose, input, output file, allowed-tools, the SDLC order (plan, plan review, implement, implementation review), helper skills, the rez- prefix, and the three installation paths with the project settings.
+description: Catalog of the eight skills in the rezerwo-skills Claude Code plugin, covering purpose, input, output file, allowed-tools, the SDLC order (plan, plan review, implement, implementation review) orchestrated by rez-delivery, helper skills, the rez- prefix, and the three installation paths with the project settings.
 tags: [skills, claude-code, plugin, sdlc, catalog, installation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -21,6 +21,8 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md
   - id: openwiki-source-d1c4b6ce804ad3297f49c1aa
     resource: repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md
+  - id: openwiki-source-865aac334dc4aa6cf6d70eb0
+    resource: repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md
   - id: openwiki-source-a9cc89c263bc6f8ddfcea560
     resource: repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md
   - id: openwiki-source-306a3ef85e8c3b370cab15b5
@@ -39,19 +41,20 @@ sources:
     resource: repo://scripts/changed-skills.mjs
   - id: openwiki-source-ba916ab094314f1f0c341910
     resource: repo://scripts/lint-skill.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # Skill catalog for rezerwo-skills
 
-The `rezerwo-skills` repository ships one Claude Code plugin, also named `rezerwo-skills`, from
-`plugins/rezerwo-skills/`. The plugin contains seven skills under `skills/`. Four of them cover the
-SDLC path from a ticket to a reviewed implementation. Three are helpers for pull requests, test cases,
-and architecture decision records. This page is the index. Each skill's behavior lives in its own
-`SKILL.md`; this page does not reproduce those files. For the contract every skill must meet, see
-[Skill contract](../concepts/skill-contract.md).
+The `rezerwo-skills` repository ships one Claude Code plugin, named `rezerwo-skills`, from
+`plugins/rezerwo-skills/`. The plugin is owned by Rezerwo: the root marketplace lists `Rezerwo` as the
+owner, and the plugin's `plugin.json` names `Rezerwo` as the author. The plugin contains eight skills under
+`skills/`. One of them, `rez-delivery`, is an orchestrator that runs the four SDLC skills in order. Three
+more are helpers for pull requests, test cases, and architecture decision records. This page is the index.
+Each skill's behavior lives in its own `SKILL.md`; this page does not reproduce those files. For the
+contract every skill must meet, see [Skill contract](../concepts/skill-contract.md).
 
-## The seven skills
+## The eight skills
 
 The table lists each skill with its purpose, the input it expects, the output it produces, and the
 `allowed-tools` declared in its frontmatter. The output column gives the file path when the skill writes
@@ -59,6 +62,7 @@ one. Otherwise it says where the result goes.
 
 | Skill | Purpose | Input | Output (file path) | allowed-tools |
 |---|---|---|---|---|
+| [rez-delivery](../../plugins/rezerwo-skills/skills/rez-delivery/SKILL.md) | Run the whole flow for one ticket: plan, plan review, stop for approval, implementation, collect changes, implementation review, PR description | Ticket ID such as `REZ-101` or `T-201`, found under `**/<ID>.md` outside `.plans/` | Files in `.plans/` from the sub-skills; summary of both verdicts and the PR description in chat | Skill, Read, Grep, Glob, Write, Edit, Bash(dotnet test:*), Bash(npm test:*), Bash(git diff:*), Bash(git status:*) |
 | [rez-plan](../../plugins/rezerwo-skills/skills/rez-plan/SKILL.md) | Plan a ticket: scope, files, steps, tests, risks | Ticket ID such as `REZ-101` or `T-201`, found under `**/<ID>.md` | `.plans/<ID>.md` | Read, Grep, Glob, Write |
 | [rez-plan-review](../../plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md) | Judge whether a plan is ready before coding starts | `.plans/<ID>.md` plus the ticket | `.plans/<ID>-review.md` | Read, Grep, Glob, Write |
 | [rez-implement](../../plugins/rezerwo-skills/skills/rez-implement/SKILL.md) | Write code and tests step by step from the plan | `.plans/<ID>.md` plus the ticket | Changes in the repository; reply lists changed files (no fixed file) | Read, Grep, Glob, Write, Edit, Bash(dotnet test:*), Bash(npm test:*) |
@@ -67,20 +71,23 @@ one. Otherwise it says where the result goes.
 | [tests-from-criteria](../../plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) | Turn acceptance criteria into Given/When/Then test cases with a coverage table | File with acceptance criteria | Chat reply only; no file | Read, Grep, Glob |
 | [decision-record](../../plugins/rezerwo-skills/skills/decision-record/SKILL.md) | Turn a note, chat thread, or decision description into an ADR | Source material named by the user | Chat reply; the skill writes a file only when the user asks, with the number taken from an existing ADR directory | Read, Grep, Glob, Write |
 
-Two details in the table matter in practice:
+Details in the table that matter in practice:
 
-- Only `rez-implement` can edit existing files and run tests. Its `allowed-tools` is the only list with
-  `Edit` and scoped `Bash` entries. The three review and planning skills that write to `.plans/` have
-  `Write` but no `Edit` or `Bash`.
+- Only `rez-implement` and `rez-delivery` can edit existing files, and only they declare scoped `Bash`
+  entries (`dotnet test` and `npm test`). `rez-delivery` also has `Bash(git diff:*)` and
+  `Bash(git status:*)` for reading changes; it has no commit, push, or branch commands. The planning and
+  review skills that write to `.plans/` have `Write` but no `Edit` or `Bash`.
+- `rez-delivery` is the only skill that declares `Skill`, because it invokes the other skills.
 - `decision-record` declares `Write`, but its instructions tell it to save a file only on request. The
   file name and number follow the ADR numbering rule in that skill.
 
-## The SDLC path
+## The SDLC path and its orchestrator
 
-The four SDLC skills are meant to run in order. Each step writes an artifact that the next step reads.
-The plan and the reviews live in `.plans/`, and the repository README says they are part of the pull
-request. The flow is also used in the team's workshop exercise described in the
-[ticket-to-PR workflow](../workflows/ticket-to-pr.md).
+The four SDLC skills are meant to run in order: plan, plan review, implementation, implementation review.
+Each step writes an artifact that the next step reads. The plan and the reviews live in `.plans/`, and the
+repository README says they are part of the pull request. `rez-delivery` drives this order for one ticket,
+passing files between the steps and reporting to the user. The flow is also used in the team's workshop
+exercise described in the [ticket-to-PR workflow](../workflows/ticket-to-pr.md).
 
 ```mermaid
 flowchart TD
@@ -88,16 +95,37 @@ flowchart TD
   B --> C["rez-plan-review writes ID-review.md"]
   C --> D{"Verdict ready?"}
   D -- "changes needed" --> B
-  D -- "ready" --> E["rez-implement changes code and tests"]
-  E --> F["Pull request with pr-description text"]
+  D -- "ready" --> H{"User approves plan?"}
+  H -- "no, changes requested" --> B
+  H -- "yes" --> E["rez-implement changes code and tests"]
+  E --> F["rez-delivery collects git diff and new files"]
   F --> G["rez-implementation-review writes ID-impl-review.md"]
+  G --> I["pr-description shows PR text"]
 ```
 
-Caption: the SDLC path from ticket to implementation review. The loop back to the plan is the practical
-reading of the "changes needed" verdict; the skill itself does not define the loop.
+Caption: the SDLC path from ticket to implementation review, as run by `rez-delivery`. The loop back to
+the plan follows the "changes needed" verdict and the user's answer at the approval checkpoint; the
+individual skills do not define the loop themselves.
+
+Order of operations in `rez-delivery`:
+
+1. Locate the ticket and inspect `.plans/`. A missing ticket stops the flow. An existing `<ID>.md` that the
+   user has not approved restarts at the plan review; an approved one restarts at implementation.
+2. Run `rez-plan`, then `rez-plan-review`.
+3. Stop at the approval checkpoint. The user receives the plan path, a short summary, the review verdict,
+   and the finding counts per severity. The flow does not continue in the same turn.
+4. After approval, run `rez-implement`.
+5. Read the changes with `git diff` and `git status --short`, plus every untracked file. These are passed to
+   the next step, so the user is not asked for the diff again.
+6. Run `rez-implementation-review`.
+7. Run `pr-description` and show the result. Committing, pushing, switching branches, and opening the pull
+   request remain the user's job.
 
 Each stage has rules that a change to the skill must keep:
 
+- **Delivery (`rez-delivery`)**: it does not do a step's work itself when a skill exists for that step. It
+  uses git only for reading. Its final output lists the files created or changed per step and both review
+  verdicts.
 - **Plan (`rez-plan`)**: the plan is written in English, has the sections Scope, Files to change, Steps,
   Tests, and Risks, and contains at most 10 steps. It must name real files and functions. The skill
   overwrites an existing `.plans/<ID>.md`.
@@ -126,22 +154,25 @@ their `allowed-tools` do not include `Bash`. Their formats are fixed by their in
 
 ## The rez- prefix
 
-The `rez-` prefix separates the team's planning and implementation skills from Claude Code's built-in
-commands. The README names `/plan`, `/review`, and `/security-review` as the built-in commands that the
-prefix keeps apart. The lint script requires that the `name` field match the directory name
+The `rez-` prefix separates the team's planning, implementation, and orchestration skills from Claude Code's
+built-in commands. The README names `/plan`, `/review`, and `/security-review` as the built-in commands that
+the prefix keeps apart. The lint script requires that the `name` field match the directory name
 (see [Skill contract](../concepts/skill-contract.md)).
 
 ## Discovery and triggering
 
 Each skill's `description` is the text Claude uses to decide when to load it. The descriptions of the
 SDLC skills include trigger phrases in Polish, such as "zaplanuj ticket" for `rez-plan` and "zrób review
-planu" for `rez-plan-review`. Changing a description therefore changes when the skill runs, not only how
-it is documented. The lint script limits `description` to 1024 characters and warns when it is shorter
-than 40.
+planu" for `rez-plan-review`. `rez-delivery` triggers on requests to take a ticket through the whole flow,
+such as "przeprowadź REZ-101 przez cały przepływ", "deliver REZ-101", or "/rez-delivery REZ-101", and its
+description says it is not for a single step. Changing a description therefore changes when the skill runs,
+not only how it is documented. The lint script limits `description` to 1024 characters and warns when it is
+shorter than 40.
 
 ## Installation
 
-The plugin can be installed in three ways. Each one loads the same `skills/` directory.
+The plugin can be installed in three ways. Each one loads the same `skills/` directory, so all eight skills
+come along.
 
 1. **Marketplace in this repository.** The root `.claude/settings.json` declares
    `extraKnownMarketplaces` with a directory source at `"."` and sets
@@ -196,6 +227,7 @@ not from the pull request, so a pull request cannot change the instructions that
 ## Related pages
 
 - [Planning and review skills](planning-and-review-skills.md) describes the SDLC skills in more depth.
+- [Helper skills](helper-skills.md) describes `pr-description`, `tests-from-criteria`, and `decision-record`.
 - [Skill contract](../concepts/skill-contract.md) defines what a skill must provide to pass lint.
 - [Ticket to PR](../workflows/ticket-to-pr.md) walks through the workflow that uses these skills.
 - [Trust boundaries](../concepts/trust-boundaries.md) explains how CI isolates skills from pull requests.

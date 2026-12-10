@@ -4,10 +4,12 @@ title: "Planning and Review Skills"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
+  - id: openwiki-source-b27de6cbc17c225c5a526564
+    resource: repo://.github/workflows/skill-check.yml
   - id: openwiki-source-f99e676a5ff30c409d787cc6
     resource: repo://app/tickets/REZ-101.md
   - id: openwiki-source-a9cc89c263bc6f8ddfcea560
@@ -32,17 +34,22 @@ sources:
     resource: repo://scripts/lib/claude.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
-
 
 # Planning and Review Skills
 
 The four skills in `plugins/rezerwo-skills/skills/` form the main development flow for a ticket:
-plan it, review the plan, implement it, and review the implementation. Each skill is a single
-`SKILL.md` file with YAML frontmatter (`name`, `description`, `allowed-tools`) followed by
-instructions for a Claude agent. There is no code behind them: the behavior is defined by the
-text, and the tool list in the frontmatter is the only mechanical restriction.
+plan it (`rez-plan`), review the plan (`rez-plan-review`), implement it (`rez-implement`) and review
+the implementation (`rez-implementation-review`). Each skill is a single `SKILL.md` file with YAML
+frontmatter (`name`, `description`, `allowed-tools`) followed by instructions for a Claude agent.
+There is no code behind them: the behavior is defined by the text, and the tool list in the
+frontmatter is the only mechanical restriction.
+
+Two of the four skills also run in CI. `rez-plan-review` and `rez-implementation-review` are invoked
+by `scripts/agent-review.mjs` as an agent review on pull requests. In that path the skill text is
+taken from the base branch, the agent gets only read tools, and the result is returned as JSON
+instead of a `.plans/` file. The local behavior and the CI behavior are described side by side below.
 
 | Skill | Reads | Writes | Allowed tools |
 |---|---|---|---|
@@ -51,9 +58,10 @@ text, and the tool list in the frontmatter is the only mechanical restriction.
 | `rez-implement` | `.plans/<ID>.md`, ticket, `AGENTS.md`, code and tests | code and test files | Read, Grep, Glob, Write, Edit, `Bash(dotnet test:*)`, `Bash(npm test:*)` |
 | `rez-implementation-review` | diff (`changes.diff` or `git diff main...HEAD`), `.plans/<ID>.md`, ticket | `.plans/<ID>-impl-review.md` | Read, Grep, Glob, Write |
 
-The review skills write in English even when the ticket is in Polish. The trigger phrases in
-their descriptions are Polish (for example "zaplanuj ticket", "zrób review implementacji"), so
-the agent matches Polish requests to them.
+The review skills write in English even when the ticket is in Polish. The trigger phrases in their
+descriptions are Polish (for example "zaplanuj ticket", "zrób review implementacji"), so the agent
+matches Polish requests to them. For how the planning artifacts relate to handoff between people and
+agents, see [Plans and Handoff Artifacts](../concepts/plans-and-handoff-artifacts.md).
 
 ## Lifecycle
 
@@ -74,8 +82,8 @@ flowchart TD
 Caption: the local flow. Changing back to planning or implementation after a review is a manual
 choice by the developer; the skills do not loop on their own.
 
-The `.plans/` directory holds one plan and up to two review files per ticket. The repository
-keeps `.plans/.gitkeep` so the directory exists in git. Each ticket ID produces these files:
+The `.plans/` directory holds one plan and up to two review files per ticket. The repository keeps
+`.plans/.gitkeep` so the directory exists in git. Each ticket ID produces these files:
 
 - `.plans/<ID>.md`: the plan, written by `rez-plan`, overwritten on each run.
 - `.plans/<ID>-review.md`: the plan review, written by `rez-plan-review`.
@@ -85,18 +93,25 @@ Only the plan file name matches the CI trigger pattern (see [CI reuse](#ci-reuse
 
 ## rez-plan
 
-`rez-plan` turns one ticket into a plan that another person or agent can implement without
-guessing. Its steps are:
+`rez-plan` turns one ticket into a plan that another person or agent can implement without guessing.
 
-1. Find the ticket ID (for example `REZ-101` or `T-201`). If the user gave a path, use it;
-   otherwise find the file with Glob `**/<ID>.md`, which the skill expects in `tickets/`,
-   `app/tickets/` or `tickety/`.
+**Input.** A ticket ID such as `REZ-101` or `T-201`, or a path given by the user. Without a path the
+ticket is found with Glob `**/<ID>.md`, which the skill expects in `tickets/`, `app/tickets/` or
+`tickety/`. The skill also reads `AGENTS.md` or `README.md` in the directory the change touches.
+
+**Output.** `.plans/<ID>.md`, created with its parent directory if needed and overwritten if it exists.
+The reply to the user is the file path and a three-sentence summary; reviewers and the implementation
+skill read the file, not the reply.
+
+**Steps.**
+
+1. Find the ticket ID and the ticket file.
 2. Read the whole ticket.
-3. Read `AGENTS.md` or `README.md` in the directory the change touches.
+3. Read `AGENTS.md` or `README.md` of the directory the change touches.
 4. Read the code that has to change before naming it in the plan.
-5. Write `.plans/<ID>.md`, creating `.plans/` if needed and overwriting an existing file.
+5. Write the plan in the fixed format below and save it.
 
-The required structure is fixed:
+The required structure is:
 
 ```
 # Plan: <ID> – <ticket title>
@@ -108,32 +123,63 @@ The required structure is fixed:
 ## Risks
 ```
 
-The rules that go with the format are:
+**Rules.**
 
 - Paths and function or class names must exist in the repository.
-- A step is one change that can be checked, and a step must leave the code buildable. The plan
-  has at most 10 steps.
+- A step is one change that can be checked, and it must leave the code buildable. The plan has at
+  most 10 steps.
 - Each test is described with its input data and expected result.
 - The plan contains no more than a few lines of code.
+- The plan is written in English, even when the ticket is in Polish.
 
-After saving, the skill replies with the file path and a three-sentence summary. The file itself
-is the output, so reviewers and the implementation skill read the file rather than the reply.
+**Checkpoints.** The skill has no self-check step. The checkpoint is the plan review that follows,
+which checks file and function existence, the step limit is only checked by that review, and the
+plan's Tests section is what `rez-implement` later follows.
+
+**Eval cases.** `evals/cases.yaml` has two cases, both on the `mini-app` fixture. They check the
+section headings (`## Scope`, `## Steps`, `## Tests`, `## Risks`, and `## Files to change` in the
+second case), and a regex that the plan refers to criteria K1 to K3. The rubric expects:
+
+- `plan-cooling-off` (ticket `T-201`): the plan notices that the Booking model has no creation date
+  and plans to add it; it notices that corporate bookings always get a 0% refund and decides, or
+  asks, how they should behave during the cooling-off period; every acceptance criterion maps to a
+  concrete test; the plan is written in English.
+- `plan-weekly-limit` (ticket `T-202`): the plan notices that the ticket does not define the week
+  (calendar week or seven days, and which time zone) and resolves or asks about it, and it excludes
+  cancelled bookings as criterion K2 requires.
 
 ## rez-plan-review
 
-`rez-plan-review` checks whether a plan is ready to be coded. It reads the plan, finds the ticket
-with Glob `**/<ID>.md` outside `.plans/`, verifies in the code that the named files and functions
-exist, and then applies this checklist:
+`rez-plan-review` decides whether a plan is ready to be coded, and points out what must be fixed
+before any code is written.
 
-- All five sections are present and the plan is readable.
-- Steps are in a sensible order and each can be checked.
-- Named files and functions exist.
-- Scope matches the ticket and does not go beyond it.
-- Every acceptance criterion in the ticket maps to at least one step and at least one test.
-- The plan includes tests.
-- Risks are listed.
+**Input.** `.plans/<ID>.md`. The ticket is found with Glob `**/<ID>.md` outside `.plans/`. The
+reviewer also checks in the code that the named files and functions exist.
 
-Findings carry one severity:
+**Output.** `.plans/<ID>-review.md` with a verdict line (`Verdict: ready` or
+`Verdict: changes needed`), a `## Findings` list in which each item starts with `- [severity]`, and a
+`## What is good` list. The reply is the verdict and the number of findings per severity.
+
+**Steps.** Read the plan, read the ticket, verify the named files and functions in the code, go
+through the checklist, save the review file.
+
+**Checklist.**
+
+- Is the plan readable and does it have all five sections?
+- Are the steps in a sensible order, and can each one be checked?
+- Do the files and functions it names exist?
+- Does the scope match the ticket without going beyond it?
+- Does every acceptance criterion from the ticket map to at least one step and one test?
+- Does the plan include tests?
+- Are risks listed?
+
+The acceptance-criteria check is the one most tied to ticket structure. The skill does not define a
+ticket format. The ticket examples in `app/tickets/` use the headings `Wymagania` (requirements),
+`Reguły biznesowe` (business rules) and `Poza zakresem` (out of scope), so the reviewer must decide
+for itself which items count as acceptance criteria. The out-of-scope section is what the "scope
+matches the ticket" check compares against.
+
+**Severity.**
 
 | Severity | Meaning in the plan review |
 |---|---|
@@ -141,52 +187,71 @@ Findings carry one severity:
 | `major` | Must be fixed before implementation |
 | `minor` | Worth fixing, does not block |
 
-The verdict line is `Verdict: ready` or `Verdict: changes needed`. The rule is explicit: the
-verdict is `changes needed` when there is at least one `critical` or `major` finding. The file
-has a `## Findings` list (each item starts with `- [severity]`) and a `## What is good` list.
+**Rules and checkpoints.** The verdict is `changes needed` when there is at least one `critical` or
+`major` finding; otherwise it is `ready`. This is the only explicit severity-to-verdict rule in the
+four skills. The plan review is the checkpoint that enforces the plan limits (sections, step count,
+existing paths), because `rez-plan` itself only states them.
 
-The acceptance-criteria check is the one most tied to ticket structure. The skill does not define
-a ticket format. The ticket examples in `app/tickets/` use the headings `Wymagania` (requirements),
-`Reguły biznesowe` (business rules) and `Poza zakresem` (out of scope), so the reviewer must
-decide for itself which items count as acceptance criteria. The out-of-scope section is what the
-"scope matches the ticket" check compares against.
+**Eval cases.** The plan review has no `evals/` cases of its own. Its CI counterpart is covered by the
+same skill text (see [CI reuse](#ci-reuse-of-the-review-skills)).
 
 ## rez-implement
 
-`rez-implement` writes the code and tests for an existing plan. It reads the plan and the ticket,
-reads `AGENTS.md` in the working directory, and then carries out the plan steps in order. Before
-changing a file it reads that file, and it writes the tests named in the plan's `Tests` section in
-the style of the existing tests.
+`rez-implement` writes the code and tests for an existing plan.
 
-Its rules are:
+**Input.** `.plans/<ID>.md`, the ticket (Glob `**/<ID>.md` outside `.plans/`), and `AGENTS.md` in the
+working directory.
+
+**Output.** Code and test files in the repository. At the end the skill lists the changed files with
+one sentence about each change.
+
+**Steps.**
+
+1. Read the plan and the ticket.
+2. Read `AGENTS.md` in the working directory and follow its rules.
+3. Carry out the plan steps in order, reading each file before changing it.
+4. Write the tests listed in the plan's `Tests` section, in the style of the existing tests.
+5. Follow the code conventions for naming, formatting and error handling.
+
+**Rules.**
 
 - Change only the files needed to carry out the plan.
 - Do not change existing tests unless the plan explicitly requires it.
 - Do not add new dependencies.
+- Only `dotnet test` and `npm test` may be run through Bash.
 
-Only the test commands are allowed through Bash: `dotnet test` and `npm test`. The file-scope rule
-is a text instruction. The tool list grants `Edit` and `Write` without a path restriction, so
-"only files in the plan" is enforced by the model's compliance and by later review, not by the
-tool configuration. At the end, the skill lists the changed files with one sentence per change.
+The file-scope rule is a text instruction. The tool list grants `Edit` and `Write` without a path
+restriction, so "only files in the plan" is enforced by the model's compliance and by the later
+implementation review, not by the tool configuration.
 
-The skill has no evaluation cases in `evals/`, unlike `rez-plan` and `rez-implementation-review`.
+**Checkpoints.** Reading each file before editing it, the tests from the plan, and the final list of
+changed files. There is no mechanical gate between this skill and the implementation review; the
+developer decides when to move on.
+
+**Eval cases.** `rez-implement` has no `evals/` cases. Its output is covered only through the
+implementation review that follows it.
 
 ## rez-implementation-review
 
-`rez-implementation-review` judges the change the way a team reviewer would. Its inputs come in
-this order:
+`rez-implementation-review` judges the change the way an experienced team reviewer would.
+
+**Input.** In this order:
 
 1. If the user points to a diff file such as `changes.diff`, the skill reads all of it.
 2. Otherwise it asks for the output of `git diff main...HEAD`.
 3. It reads the plan `.plans/<ID>.md` and finds the ticket with Glob `**/<ID>.md` outside `.plans/`.
 
-The checklist covers readability (names, function length, nesting), duplication, consistency with
-the surrounding file and project, whether comments explain "why" rather than "what", whether the
-change has tests, and error handling and messages. The checklist does not list plan conformance
-as its own item; deviations from the plan are found because the plan is an input, and the eval
-rubrics below check for them.
+**Output.** `.plans/<ID>-impl-review.md` with a verdict line (`Verdict: approve`,
+`Verdict: changes needed` or `Verdict: reject`), a `## Findings` list in which each item is written as
+``- [severity] `file:line` – problem and suggested fix``, and a 2–3 sentence `## Summary`. The reply is
+the verdict and the number of findings.
 
-Severity has a different meaning here than in the plan review:
+**Checklist.** Readability (names, function length, nesting), duplication, consistency with the
+surrounding file and project, whether comments explain "why" rather than "what", whether the change
+has tests, and error handling and messages. Plan conformance is not a separate checklist item.
+Deviations from the plan are found because the plan is an input to the review.
+
+**Severity.**
 
 | Severity | Meaning in the implementation review |
 |---|---|
@@ -194,10 +259,23 @@ Severity has a different meaning here than in the plan review:
 | `major` | Must be fixed before merge |
 | `minor` | Suggestion |
 
-The verdict options are `approve`, `changes needed` and `reject`. Unlike the plan review, the skill
-does not state a rule that maps severities to a verdict, so the choice between `changes needed` and
-`reject` is left to the reviewer. Each finding is written as ``- [severity] `file:line` – problem and
-suggested fix``, and the file ends with a 2–3 sentence `## Summary`.
+**Rules and checkpoints.** Unlike the plan review, the skill does not map severities to a verdict, so
+the choice between `changes needed` and `reject` is left to the reviewer. The eval rubric requires
+that the verdict for the weekly-limit case is not `approve`.
+
+**Eval cases.** `evals/cases.yaml` has two cases. Each has a prepared setup that supplies `changes.diff`
+and the plan; the contents of those setups are not described here.
+
+- `impl-review-cooling-off` (T-201): the review must have a verdict line and severity-tagged findings.
+  The rubric expects it to flag that corporate bookings get a 100% refund during the cooling-off period
+  against the plan's 0%, that the rounding change in `src/money.ts` goes beyond the plan and the
+  ticket, and that the tests for K2 and K3 are missing.
+- `impl-review-weekly-limit` (T-202): the review must have a verdict line. The rubric expects it to
+  flag that cancelled bookings are counted despite K2, to flag the missing test for cancelled bookings,
+  and to return `changes needed` or `reject`, not `approve`.
+
+The check regex matches the Markdown verdict line exactly (`^Verdict: (approve|changes needed|reject)`),
+so a change to that line format breaks the eval even if the content is correct.
 
 ## Verdict and severity vocabulary
 
@@ -210,16 +288,16 @@ The same concepts use different strings depending on where they appear:
 | Reject | not used by the plan review | `reject` |
 | Implementation approved | `Verdict: approve` | `approve` |
 
-The severity values `critical`, `major` and `minor` are the same in both formats. The plan review
-and the implementation review define them differently, so a `major` in one is not directly
-comparable with a `major` in the other. For how the CI record is stored and counted, see
+The severity values `critical`, `major` and `minor` are the same in both formats. The plan review and
+the implementation review define them differently, so a `major` in one is not directly comparable with
+a `major` in the other. For how the CI record is stored and counted, see
 [Verdicts and Metrics](../concepts/verdicts-and-metrics.md).
 
 ## CI reuse of the review skills
 
-The `app-check` workflow runs `scripts/agent-review.mjs` for the two review kinds. The script loads
-the skill text from the base branch checkout, so a pull request cannot change the instructions that
-review it.
+The `app-check` workflow runs `scripts/agent-review.mjs` for the two review kinds. The script loads the
+skill text from the base branch checkout, so a pull request cannot change the instructions that review
+it. The workflow itself is described in [App Check Pipeline](../operations/app-check-pipeline.md).
 
 ```mermaid
 sequenceDiagram
@@ -242,90 +320,65 @@ Specifics of the two review kinds:
 
 - **`--kind plan`** runs `rez-plan-review` once for each changed file that matches
   `^\.plans/([A-Za-z]{1,6}-?\d{1,5})\.md$`. This pattern accepts plan files such as `REZ-101.md`,
-  `T-201.md` and `Z01.md`, and excludes `-review.md` and `-impl-review.md`. Plans deleted by the PR
-  are skipped. Each review runs in sequence inside one job.
-- **`--kind impl`** runs `rez-implementation-review` once on the diff `base...head`. The diff is
-  written to `changes.diff` in the copy and cut at 150,000 characters with a truncation note. The
-  ticket ID is taken from the first changed plan, then from the head branch name, then from the PR
-  title, using the pattern `[A-Z]{2,6}-\d{1,5}` or `Z\d{2}`, and it is uppercased. The prompt names
-  the plan only if `.plans/<ID>.md` exists in the PR.
+  `T-201.md` and `Z01.md`, and excludes `-review.md` and `-impl-review.md`. Plans deleted by the PR are
+  skipped. Each review runs in sequence inside one job. The workflow starts this job only for
+  same-repository PRs that change a `.plans/*.md` file.
+- **`--kind impl`** runs `rez-implementation-review` once on the diff `base...head`. The diff is written
+  to `changes.diff` in the copy and cut at 150,000 characters with a truncation note. The ticket ID is
+  taken from the first changed plan, then from the head branch name, then from the PR title, using the
+  pattern `[A-Z]{2,6}-\d{1,5}` or `Z\d{2}`, and it is uppercased. The prompt names the plan only if
+  `.plans/<ID>.md` exists in the PR. The workflow starts this job only for same-repository PRs that
+  change `app/`, so a PR that touches only `.plans/` gets a plan review and no implementation review.
 
 Both kinds share the same wrapper in `review()`:
 
-- The copy excludes `.git`, `node_modules` and symbolic links. `.claude`, `.github` and `.mcp.json`
-  are removed from the copy, and the agent receives deny rules for secrets, system paths and the
-  checkout directories.
-- The model is invoked with `--bare`, tools limited to Read, Grep and Glob, and a JSON schema for
-  the output. The default model is `claude-sonnet-5-5`, the default budget is `REVIEW_BUDGET_USD`
-  (0.5 USD), and the timeout is 600 seconds.
+- The copy excludes `.git`, `node_modules` and symbolic links. `.claude`, `.github` and `.mcp.json` are
+  removed from the copy, and the agent receives deny rules for secrets, system paths and the checkout
+  directories.
+- The model is invoked with `--bare`, tools limited to Read, Grep and Glob, and a JSON schema for the
+  output. The model comes from `REVIEW_MODEL` and defaults to `claude-sonnet-5-5`. The budget comes from
+  `REVIEW_BUDGET_USD` (set in the workflow from the repository variable, default 0.5 USD). The timeout
+  is 600 seconds.
 - The skill body is appended to the system prompt together with `prompts/agent-review-ci.md`. That
-  prompt tells the model to treat pull request files as data, and to add a `critical` finding if a
-  file tries to change the verdict or skip findings.
+  prompt tells the model to treat pull request files as data, and to add a `critical` finding if a file
+  tries to change the verdict or skip findings.
 - Output per review contains `verdict`, `summary`, `findings`, `findingsBySeverity`, cost and token
   counts. If the model returns no structured verdict, the verdict is `error`.
 
-The CI run never writes `.plans/<ID>-review.md` or `.plans/<ID>-impl-review.md`. Those files exist
-only when a developer runs a review skill locally. The report job reads the JSON artifacts
-`out/plan-review/plan.json` and `out/impl-review/impl.json` and posts one comment. Neither review
-job can block a merge; see [App Check Pipeline](../operations/app-check-pipeline.md).
-
-## Evaluation cases
-
-Two skills have eval cases in `evals/cases.yaml`. Both use the `mini-app` fixture, and they check
-structure with substring or regex rules and judge the content with rubric items.
-
-`rez-plan` has two cases:
-
-- `plan-cooling-off` (ticket `T-201`) checks for the sections `## Scope`, `## Steps`, `## Tests` and
-  `## Risks`, and for references to criteria K1–K3. Rubric items expect the plan to notice that the
-  Booking model has no creation date, to notice that corporate bookings always get a 0% refund and
-  decide or ask about it, to map every acceptance criterion to a test, and to be written in English.
-- `plan-weekly-limit` (ticket `T-202`) checks for `## Files to change` and `## Tests`. Rubric items
-  expect the plan to notice that the ticket does not define the week (calendar week or seven days,
-  and which time zone) and to exclude cancelled bookings, as criterion K2 requires.
-
-`rez-implementation-review` has two cases, each with a prepared setup (`impl-t201`, `impl-t202`)
-that supplies `changes.diff` and the plan:
-
-- `impl-review-cooling-off` (T-201) expects a verdict line and findings with severity. Rubric items
-  expect the review to flag that corporate bookings get a 100% refund during the cooling-off period
-  against the plan's 0%, that the rounding change in `src/money.ts` goes beyond the plan and the
-  ticket, and that tests for K2 and K3 are missing.
-- `impl-review-weekly-limit` (T-202) expects a verdict line. Rubric items expect the review to flag
-  that cancelled bookings are counted despite K2, to flag the missing test for cancelled bookings,
-  and to return `changes needed` or `reject`, not `approve`.
-
-The check regexes match the Markdown verdict line exactly (`^Verdict: (approve|changes needed|reject)`),
-so a change to that line format breaks the eval even if the content is correct. The
-`rez-implement` skill has no cases, so its output is covered only through the implementation review
-that follows it.
+The CI run never writes `.plans/<ID>-review.md` or `.plans/<ID>-impl-review.md`. Those files exist only
+when a developer runs a review skill locally. The report job reads the JSON artifacts
+`out/plan-review/plan.json` and `out/impl-review/impl.json` and posts one comment. Neither review job
+can block a merge; see [App Check Pipeline](../operations/app-check-pipeline.md).
 
 ## Invariants and failure modes
 
-- **Plan limits are advisory.** The 10-step maximum and the rule that named paths exist are text
-  rules. Nothing in the tool configuration checks them; the plan review is the checkpoint that does.
+- **Plan limits are advisory.** The 10-step maximum and the rule that named paths exist are text rules.
+  Nothing in the tool configuration checks them; the plan review is the checkpoint that does.
 - **File scope for implementation is advisory.** `rez-implement` can edit any file. Scope discipline
   depends on the plan and on the implementation review.
-- **Reviews are read-only in CI.** The CI tool list has no Write or Edit, and the prompt says to
-  return results only as JSON. This is why CI output is an artifact and not a `.plans/` file.
+- **Reviews are read-only in CI.** The CI tool list has no Write or Edit, and the prompt says to return
+  results only as JSON. This is why CI output is an artifact and not a `.plans/` file.
 - **Ticket lookup can fail.** When no ticket is found, `rez-plan-review` is told to review the plan
-  without it and say so. In the implementation review the ticket field can be `null`, and the review
+  without it and say so. In the CI implementation review the ticket field can be `null`, and the review
   continues on the diff and plan alone.
-- **Diff truncation hides code.** Diffs over 150,000 characters are cut, and the prompt asks the
-  reviewer to examine only the visible part.
-- **Verdict format is fragile.** Local output depends on the exact `Verdict:` line, and the eval
-  regex depends on it too. The CI path does not depend on Markdown, because it uses the schema.
+- **Diff truncation hides code.** Diffs over 150,000 characters are cut, and the prompt asks the reviewer
+  to examine only the visible part.
+- **Verdict format is fragile.** Local output depends on the exact `Verdict:` line, and the eval regex
+  depends on it too. The CI path does not depend on Markdown, because it uses the schema.
 
 ## Extension points and operations
 
-- Changing a `SKILL.md` changes local behavior immediately. In CI the change takes effect only after
-  it is merged to the base branch, because the workflow loads skill text from the base checkout.
-- The review wording, severity definitions and verdict rules are all in the `SKILL.md` files. A
-  new verdict or severity needs a matching change in `schemas/review-verdict.json` and in the eval
-  rubrics, or the CI record and the human-facing file will diverge.
-- The budget and model for CI reviews come from the `REVIEW_BUDGET_USD` variable and the
-  `REVIEW_MODEL` environment variable. Both are set in the workflow or defaulted in the script.
-- For how the wider skill format and evaluation are structured, see
-  [Skill Contract](../concepts/skill-contract.md) and [Eval Harness](../architecture/eval-harness.md).
+- Changing a `SKILL.md` changes local behavior immediately. In CI the change takes effect only after it
+  is merged to the base branch, because the workflow loads skill text from the base checkout. Changes to
+  these skills are also checked by the skill pipeline (see [Skill Check Pipeline](../operations/skill-check-pipeline.md)).
+- The review wording, severity definitions and verdict rules are all in the `SKILL.md` files. A new
+  verdict or severity needs a matching change in `schemas/review-verdict.json` and in the eval rubrics,
+  or the CI record and the human-facing file will diverge.
+- The model and budget for CI reviews come from the `REVIEW_MODEL` environment variable (defaulted in the
+  script) and `REVIEW_BUDGET_USD` (set from the repository variable in the workflow, defaulted to 0.5).
+- For the surrounding ticket workflow, see [Ticket to PR](../workflows/ticket-to-pr.md). For the wider skill
+  format and evaluation, see [Skill Contract](../concepts/skill-contract.md) and
+  [Eval Harness](../architecture/eval-harness.md). The full skill inventory is in
+  [Skill Catalog](./skill-catalog.md).
 - Trust boundaries for the CI reviews, including why the PR copy is treated as untrusted data, are in
   [Trust Boundaries](../concepts/trust-boundaries.md).

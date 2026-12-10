@@ -5,12 +5,18 @@ description: How the CI scripts run `claude -p` through runClaude, including fla
 tags: [claude-code, cli, stream-json, ci, sandbox, skills, github-actions]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
+  - id: openwiki-source-09160a15c85836458c6d2077
+    resource: repo://.claude-plugin/marketplace.json
+  - id: openwiki-source-1fe463fcf07912e5cdbb5a91
+    resource: repo://.claude/settings.json
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
+  - id: openwiki-source-ff0fc3c16fd4fc3132052fcb
+    resource: repo://plugins/rezerwo-skills/.claude-plugin/plugin.json
   - id: openwiki-source-0c46795906c98e75e014e395
     resource: repo://schemas/security-verdict.json
   - id: openwiki-source-dc1e0c2496af73906d0b3e46
@@ -25,7 +31,7 @@ sources:
     resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-b0e34df01d3fb0a99df0ea6e
     resource: repo://scripts/security-review.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # Claude Code CLI integration in CI scripts
@@ -53,6 +59,18 @@ The version is pinned with `CLAUDE_CODE_VERSION: "2.1.340"` in the `env` block o
 
 The `detect`, `lint`, `report`, and `gate` jobs do not install the CLI. `ANTHROPIC_API_KEY` is set only in the same steps that run the model.
 
+## Plugin marketplace and project settings
+
+The skills are shipped as one Claude Code plugin, distributed from the repository itself through a directory marketplace:
+
+- `.claude-plugin/marketplace.json` declares the marketplace `rezerwo-skills` with one plugin entry, also named `rezerwo-skills`, whose `source` is `./plugins/rezerwo-skills`.
+- `plugins/rezerwo-skills/.claude-plugin/plugin.json` is the plugin manifest. Its version matches the marketplace entry (`0.2.0`). The skills themselves live under `plugins/rezerwo-skills/skills/`.
+- `.claude/settings.json` registers the repository root as a directory marketplace under `extraKnownMarketplaces` and sets `enabledPlugins` to `rezerwo-skills@rezerwo-skills`. Opening the repository in Claude Code therefore enables the plugin without a separate install step. No release pipeline for the plugin was found; publication is the commit itself.
+
+The same settings file also holds developer-side permissions (an allow rule for `dotnet test`, deny rules for application secrets and a production database, and ask rules for `git push`) and `PreToolUse` hooks for Bash and PowerShell that run scripts under `app/.claude/hooks/`. These apply to interactive sessions in the repository.
+
+CI does not use that file. The model-running scripts remove `.claude` from their working copies and write their own deny rules, so the marketplace and enabled-plugin entries are not in effect during CI runs. Eval skills reach the model by being copied into `.claude/skills/<name>` of the fixture workspace instead (see [Where the skill text goes](#where-the-skill-text-goes)).
+
 ## Call sites and options
 
 Each caller passes its own tool allow list, budget, timeout, and optional schema:
@@ -61,7 +79,7 @@ Each caller passes its own tool allow list, budget, timeout, and optional schema
 |---|---|---|---|---|
 | `agent-review.mjs` | `Read`, `Grep`, `Glob` | `REVIEW_BUDGET_USD`, 0.5 | 600 s | `bare: true`, `appendSystemPromptFile`, inline `settings`, `review-verdict.json` schema |
 | `security-review.mjs` | `Read`, `Grep`, `Glob` | `SECURITY_BUDGET_USD`, 0.3 | 180 s | `security-verdict.json` schema |
-| `run-eval.mjs` candidate and reference | `Skill`, `Read`, `Grep`, `Glob`, `Write`, `Edit` | `EVAL_CASE_BUDGET_USD`, 0.5 | default 300 s | none |
+| `run-eval.mjs` candidate and reference | `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)`, `Edit(./**)` | `EVAL_CASE_BUDGET_USD`, 0.5 | default 300 s | none |
 | `run-eval.mjs` judge | none (flag omitted) | fixed 0.2 | 120 s | `judge-verdict.json` schema, model `EVAL_JUDGE_MODEL`, default `claude-haiku-5-5` |
 
 Models default to `claude-sonnet-5-5` through `REVIEW_MODEL`, `SECURITY_MODEL`, and `EVAL_MODEL`.

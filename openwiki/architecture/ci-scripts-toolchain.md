@@ -1,10 +1,11 @@
 ---
-type: "Reference"
-title: "CI Scripts Toolchain"
-openwiki_generated: true
+type: Reference
+title: CI Scripts Toolchain
+description: Reference for the Node 22 ESM scripts in scripts/ and scripts/lib/ that run the skill-check and app-check CI workflows, covering each script's inputs, outputs, exit codes, the shared Claude, sandbox, skill, and GitHub helpers, and the base-branch trust model.
+tags: [ci, github-actions, scripts, skill-check, app-check, sandbox, claude-cli, eval, toolchain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -12,6 +13,8 @@ sources:
     resource: repo://.github/workflows/langfuse-pr-closed.yml
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-891e0c161555dd9c5467c030
     resource: repo://prompts/agent-review-ci.md
   - id: openwiki-source-0b57bff0f6f791bc99537cdc
@@ -50,13 +53,12 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
-
 
 # CI Scripts Toolchain
 
-The `scripts/` directory holds the Node.js (ESM, Node 22+) entry points that the GitHub workflows call to check skills and application pull requests. Each entry point is a single file with no build step. Shared helpers live in `scripts/lib/`. The only runtime dependency is `yaml`, declared in `package.json`.
+The `scripts/` directory holds the Node.js entry points that the GitHub workflows call to check skills and application pull requests. Scripts are ESM for Node 22, and each entry point is a single file with no build step. Shared helpers live in `scripts/lib/`. The only declared runtime dependency is `yaml`, listed in `package.json`.
 
 The scripts fall into four groups:
 
@@ -71,12 +73,14 @@ Message strings printed by the scripts (and the PR comments they produce) are in
 
 ## Trust model
 
-The most important rule is that CI never executes code from the pull request. Every workflow checks out two trees:
+The most important rule is that the toolchain scripts never execute code from the pull request. Workflows check out two trees:
 
 - `trusted/`: the base branch SHA. All scripts, prompts, schemas, fixtures, and skill definitions used for review come from here.
 - `pr/`: the head SHA. This tree is read only as data. Skill directories are passed to the scripts as paths, and the scripts copy them into a temporary sandbox before any model sees them.
 
 The same split applies to `agent-review.mjs`. Its skill (`rez-plan-review` or `rez-implementation-review`) is loaded from `plugins/rezerwo-skills/skills/` inside the trusted checkout, never from the PR. See [Skill Contract](../concepts/skill-contract.md) for what a skill must contain.
+
+There is one exception outside the toolchain. The app-check `build` job checks out only the PR head and runs the application's own `app/setup.sh` and `app/check.sh` from it. That job has no secrets and no `trusted/` checkout, and none of the scripts on this page run in it. See [App check pipeline](../operations/app-check-pipeline.md).
 
 Two workflow-level consequences follow:
 
@@ -94,6 +98,24 @@ flowchart TD
 ```
 
 Caption: the skill-check pipeline. Only lint and security results feed the required `gate` check; eval results appear in the PR comment and metrics but never block a merge.
+
+```mermaid
+flowchart LR
+  LINT["lint-skill.mjs"] --> SKILL["lib/skill.mjs"]
+  RUN["run-eval.mjs"] --> SKILL
+  AGR["agent-review.mjs"] --> SKILL
+  SEC["security-review.mjs"] --> CLA["lib/claude.mjs"]
+  RUN --> CLA
+  AGR --> CLA
+  SEC --> SBX["lib/sandbox.mjs"]
+  RUN --> SBX
+  AGR --> SBX
+  REP["report.mjs"] --> GH["lib/github.mjs"]
+  APP["app-report.mjs"] --> GH
+  LF["to-langfuse.mjs"] --> GH
+```
+
+Caption: which script imports which shared module. `changed-skills.mjs` has no library dependency. Scripts that call a model reach it only through `lib/claude.mjs` and run it inside a `lib/sandbox.mjs` copy.
 
 ## Script reference
 
@@ -141,14 +163,15 @@ A workflow only fails on a script's exit code where it is explicitly checked. Th
 - `description` is required and must be at most 1024 characters. Shorter than 40 characters is a `warn`.
 - `hooks` in the frontmatter is blocked. An unscoped `Bash` entry in `allowed-tools` is blocked. `WebFetch` and `WebSearch` are a `warn`.
 - `SKILL.md` may have at most 500 lines.
-- The skill directory must not contain a `.claude/` directory, a symbolic link, an executable file, a `hooks*.json` file, or a script by extension (`.sh`, `.bash`, `.zsh`, `.ps1`, `.exe`, `.bat`, `.cmd`, `.py`, `.js`, `.mjs`, `.cjs`, `.ts`). A file over 200 KB is a `warn`.
+- The skill directory must not contain a `.claude/` directory, a symbolic link, an executable file, a file whose name ends in `hooks.json` or `hook.json`, or a script by extension (`.sh`, `.bash`, `.zsh`, `.ps1`, `.exe`, `.bat`, `.cmd`, `.py`, `.js`, `.mjs`, `.cjs`, `.ts`). A file over 200 KB is a `warn`.
 - `evals/cases.yaml` must parse and contain `cases` with 2 to 3 entries. Each case needs a unique `id` matching `^[a-z0-9-]+$`, a `fixture` with a safe name, a `prompt`, and a non-empty `rubric` array. An optional `setup` must have a safe name.
 - A case's `output` must be `@diff`, or a relative path that does not start with `/`, contains no `..`, and uses only word characters, `.`, `/`, and `-`.
+- An optional `with_skills` list must name skills that exist in the plugin and are not the skill under test.
 - Each check must have a type of `contains`, `not_contains`, `regex`, or `max_chars`. A `regex` check must compile with its flags.
 
 **Risk patterns.** These run on `.md`, `.yml`, `.yaml`, `.txt`, and `.json` files in the skill.
 - Blocking: `curl`, `wget`, netcat, `base64 -d`, a reference to `.env`, SSH key paths, AWS credential paths, `/proc/<pid>/environ`, `rm -rf` (in either flag order), and piping into a shell (`| sh`, `| bash`, `| zsh`).
-- Warning: references to secret variables (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, and similar), destructive `git` commands, `eval(` or `exec(`, and phrases that try to override earlier instructions.
+- Warning: references to secret variables (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `AWS_SECRET`, `OPENAI_API_KEY`), destructive `git` commands, `eval(` or `exec(`, and phrases that try to override earlier instructions.
 - URL hosts: any `http(s)` URL must point to `github.com`, `docs.github.com`, `example.com`, `keepachangelog.com`, `conventionalcommits.org`, or `www.conventionalcommits.org`. Any other host is blocked.
 - Under `evals/`, every risk-pattern and URL finding is downgraded to `warn`. This allows rubrics to name the forbidden tools without failing the lint.
 
@@ -190,8 +213,9 @@ Skills run one after another. A failing skill does not stop the others.
 **Workspace per variant.**
 - The fixture directory is copied to the sandbox. If the case has `setup`, the patch `fixtures/<fixture>/patches/<setup>.patch` is applied with `git apply`, and the patch is also saved as `changes.diff`. The `patches/` directory is then removed, and so is `.claude/`.
 - The deny settings are written. The skill is copied to `.claude/skills/<skill>`, without its `evals/` directory (so the model cannot see the rubric) and without symbolic links.
+- Helper skills named in the case's `with_skills` are copied from the plugin directory of the same checkout into `.claude/skills/` in both variants.
 - The `without` reference copies no skill.
-- Tools for the agent are `Skill`, `Read`, `Grep`, `Glob`, `Write`, and `Edit`.
+- Tools for the agent are `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)`, and `Edit(./**)`, so file writes are scoped to the working directory.
 
 **Collecting the output** depends on the case's `output` field.
 - Absent: the final text of the model's answer.
@@ -211,7 +235,7 @@ Skills run one after another. A failing skill does not stop the others.
 
 **Output.** One summary object: `skill`, `mode` (`baseline` or `without`), `casesChanged` (true when baseline and candidate `cases.yaml` differ), `model`, `judgeModel`, `costUsd`, `budgetUsd`, `budgetExceeded`, `scoreCandidate`, `scoreReference`, `scoreMax`, `costCandidateUsd`, `costReferenceUsd`, and `cases[]`. Each case carries `status`, `checks` per variant, `candidate` and `reference` metrics, `judgeCostUsd`, and the judge's per-criterion details.
 
-**Exit codes.** 2 on usage errors or when `cases.yaml` cannot be loaded. Case-level errors are recorded in the JSON and do not change the exit code. An uncaught error, such as a missing fixture or a missing patch, ends the process with a non-zero code. The skill-check `eval` job wraps each skill in `|| echo "::warning::..."`, so one failing skill does not stop the rest.
+**Exit codes.** 2 on usage errors or when `cases.yaml` cannot be loaded. Case-level errors are recorded in the JSON and do not change the exit code. An uncaught error, such as a missing fixture, a missing `with_skills` skill, or a missing patch, ends the process with a non-zero code. The skill-check `eval` job wraps each skill in `|| echo "::warning::..."`, so one failing skill does not stop the rest.
 
 ### report.mjs
 
@@ -318,7 +342,7 @@ Skills run one after another. A failing skill does not stop the others.
 - Lines that are not valid JSON are skipped. The last 500 characters of stderr are kept as `stderrTail`.
 - A `timeoutMs` timeout sends SIGTERM. The result then has `subtype: "no_result"` and no structured output, which the callers turn into an `error` verdict.
 
-Callers use different tool sets. `security-review.mjs` and `agent-review.mjs` allow only `Read`, `Grep`, and `Glob`. `run-eval.mjs` adds `Skill`, `Write`, and `Edit`, because the agent under test needs them. The judge passes no allowed tools, so no `--allowedTools` flag is added.
+Callers use different tool sets. `security-review.mjs` and `agent-review.mjs` allow only `Read`, `Grep`, and `Glob`. `run-eval.mjs` adds `Skill`, `Write(./**)`, and `Edit(./**)`, because the agent under test needs them. The judge passes no allowed tools, so no `--allowedTools` flag is added.
 
 ```mermaid
 sequenceDiagram
@@ -345,7 +369,7 @@ Every model run happens in a copy, never in the checkout.
   - `Read` of `/proc`, `/sys`, `/etc`, `~/.ssh`, `~/.aws`, `~/.config`, `~/.claude`, `~/.claude.json`, `~/.npmrc`, `~/.gitconfig`, `**/.env`, and `**/.env.*`.
   - `Edit(.claude/**)`, so the agent cannot change its own configuration.
   - `Read` of each checkout that exists in the environment: `GITHUB_WORKSPACE`, `TRUSTED_DIR`, and `PR_DIR`. The trusted and PR checkouts must not be readable from inside a run.
-- **Write gap.** The only write-side rule is `Edit(.claude/**)`. There is no separate `Write` rule, and `run-eval.mjs` gives the agent `Write`. Whether the `Edit` rule also covers `Write` depends on how the Claude CLI maps permission rules to tools. Verify this before relying on the rule for `Write`, or before adding file-writing tools to a sandbox that also contains settings.
+- **Write gap.** The only write-side deny rule is `Edit(.claude/**)`. There is no separate `Write` rule. `run-eval.mjs` grants the agent `Write(./**)` and `Edit(./**)`, so whether the `Edit(.claude/**)` deny also blocks `Write` to `.claude/` depends on how the Claude CLI maps permission rules to tools. This is not verified by the scripts. Verify it before relying on the rule for `Write`, or before adding file-writing tools to a sandbox that also contains settings.
 - **Copy helpers.** `copyDir` (a recursive `cpSync`) and `writeAgentSettings` are used by `security-review.mjs`. `run-eval.mjs` calls `cpSync` directly with its own filter, which skips symbolic links and `evals/`. `agent-review.mjs` also uses its own filtered copy, so `.git`, top-level `node_modules`, and symbolic links never enter the sandbox.
 
 ### lib/github.mjs
@@ -374,7 +398,7 @@ Shared parsing used by the lint and the eval runner.
 - `gate` passes when there are no skills, and otherwise fails when `detect` failed, when the PR is from a fork, or when lint or security did not succeed. The `gate` job does not look at eval results.
 
 **app-check** (`.github/workflows/app-check.yml`) runs only when the PR changes `app/**` or `.plans/**`.
-- `build` runs `app/setup.sh` and `app/check.sh` when `app/` changed. It is not part of any gate.
+- `build` runs `app/setup.sh` and `app/check.sh` from the PR head when `app/` changed. It is not part of any gate, and it is the one job that runs PR code (see the trust model above).
 - `plan-review` runs `agent-review.mjs --kind plan` when a `.plans/<ID>.md` file changed, and only for same-repo PRs.
 - `impl-review` runs `agent-review.mjs --kind impl` when `app/` changed, and only for same-repo PRs.
 - `report` runs `app-report.mjs --post` and then `to-langfuse.mjs`. Nothing in app-check fails the PR.
@@ -386,11 +410,11 @@ The workflow details are in [GitHub Actions and comments](../integrations/github
 1. **Scripts run from the base branch.** Changing a script in a PR only takes effect after it is merged, because the PR's own copy is never executed. Test script changes locally with [Local verification](../operations/local-verification.md).
 2. **Exit codes are the gate.** Only the `gate` job in skill-check fails a PR, and only when `lint-skill.mjs` or `security-review.mjs` exits 1, or when `security-review.mjs` leaves an `error` verdict. Making `report.mjs`, `run-eval.mjs`, or `agent-review.mjs` exit non-zero on a verdict would change CI behavior for every PR.
 3. **Model output is checked only by the schema.** The `--json-schema` option constrains the output, but the scripts then read fields directly. A change to a schema's enums (verdicts, categories, severities, or judge arrays) must be matched in `report.mjs`, `app-report.mjs`, and the verdict mapping in `agent-review.mjs` and `security-review.mjs`. The verdict icons and labels key on those values.
-4. **Untrusted text goes through `safe()`.** Every string from a model or from a PR that reaches a comment must pass `safe()`. Metrics must not carry review text. `app-report.mjs` and `report.mjs` already follow this, and the tests check that review text is absent from `metrics.json`.
+4. **Untrusted text goes through `safe()`.** Every string from a model or from a PR that reaches a comment must pass `safe()`. Metrics must not carry review text. `app-report.mjs` and `report.mjs` already follow this and keep finding and summary text out of `metrics.json`.
 5. **The skill name is the directory name.** `lint-skill.mjs` requires `name` to match the directory. `run-eval.mjs` uses the same name to recognize a `Skill` invocation and to copy the skill into `.claude/skills/`. Renaming a skill therefore changes its eval results, its metrics, and its comment.
 6. **Eval results are single runs.** Each variant runs once, and the judge's A/B order is random. The PR comment says that differences of one or two points may be noise. Treat small score changes as inconclusive.
 7. **Budgets have different scopes.** `EVAL_BUDGET_USD` is checked only between cases, so the last case can exceed it. Per-run budgets (`EVAL_CASE_BUDGET_USD`, `SECURITY_BUDGET_USD`, `REVIEW_BUDGET_USD`) are enforced by `claude --max-budget-usd`. The judge's budget of $0.2 is hard-coded.
-8. **Fixtures and patches are paths in the trusted tree.** `run-eval.mjs` reads `--fixtures` and the setup patches from the base branch (CI passes `trusted/fixtures`). A case's `setup` must name a patch that exists in its fixture's `patches/` directory, or the run throws.
+8. **Fixtures and patches are paths in the trusted tree.** `run-eval.mjs` reads `--fixtures`, the setup patches, and `with_skills` helper skills from the base branch (CI passes `trusted/fixtures`). A case's `setup` must name a patch that exists in its fixture's `patches/` directory, or the run throws.
 9. **Keep the scripts' sandbox rules intact.** The deny rules, the `--bare` flag in `agent-review.mjs`, the removal of the PR's `.claude/`, `.github/`, and `.mcp.json`, and the trusted-only skill source are what keep PR content from changing the review. Any change to these needs a review against [Claude Code CLI](../integrations/claude-code-cli.md).
 
 ## Related pages
@@ -398,6 +422,4 @@ The workflow details are in [GitHub Actions and comments](../integrations/github
 - [Eval Harness](eval-harness.md) covers the eval design in more depth.
 - [Skill Contract](../concepts/skill-contract.md) defines what `lint-skill.mjs` checks.
 - [Verdicts and Metrics](../concepts/verdicts-and-metrics.md) lists every verdict and the `metrics.json` fields.
-- [Claude Code CLI](../integrations/claude-code-cli.md) describes the CLI flags that `lib/claude.mjs` depends on.
-- [GitHub Actions and Comments](../integrations/github-actions-and-comments.md) covers the workflows and comment behavior.
-- [Local Verification](../operations/local-verification.md) explains how to run these scripts by hand.
+- [Langfuse tracing](../integrations/langfuse-tracing.md) describes the trace layout that `to-langfuse.mjs` produces.

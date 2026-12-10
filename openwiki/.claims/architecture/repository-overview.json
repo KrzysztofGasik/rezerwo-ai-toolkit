@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af48680c1ce51d9312043894975c2f0f4437920e9e725760f53db5b81fff2f4e",
+  "pageVersion": "sha256:f10aa82dc9372e7ab07e8431a27eb55b24e1799c1b7b3cc80054e8a39352e8dd",
   "claims": [
     {
       "id": "claim_aa6c5a915c1e49fba25b324a6c18e7f6",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:20978cc6e9a8cf234abba8eded1b865524adcbbba3fa0f9384f504e641133f86"
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
         },
         {
           "resource": "repo://.claude/settings.json",
@@ -30,7 +30,7 @@
         },
         {
           "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:afa7cf2a142cab82f54eeb6b0198649f491cd7778f23219df00cf4b7738cc7d9"
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
         }
       ]
     },
@@ -40,21 +40,21 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         },
         {
           "resource": "repo://test/lint.test.mjs",
-          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
+          "version": "repo-file-v1:sha256:ced4cf8c196d1ea139a8aa36a1c4d45f257aa4a55ab8dedb1b290a5b06589dcd"
         }
       ]
     },
     {
       "id": "claim_6e5562be8ee94c11aa47834d289ebc79",
-      "statement": "The skills form an SDLC flow rez-plan, then rez-plan-review, then rez-implement, then rez-implementation-review, with three standalone helper skills (pr-description, tests-from-criteria, decision-record).",
+      "statement": "The plugin ships eight skills: the SDLC flow skills rez-plan, rez-plan-review, rez-implement and rez-implementation-review, plus three standalone helper skills (pr-description, tests-from-criteria, decision-record).",
       "evidence": [
         {
           "resource": "repo://README.md#L1-L30",
-          "version": "repo-lines-v1:sha256:7f71f68052728d357d95bdd30e8ff254175f0574f321a831823fcdd8fa02b648:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNGQ3MWYyZDg4MDI1MzkwOWJmMzBiOGZjZjFlZTRhYmU1YTI1YjdjM2JiMDBlNDM1ZTQ0MDY0Y2IwZDFmODQifQ"
+          "version": "repo-lines-v1:sha256:7b9a704a6d16dd0bfaeaba5b97fe5f51e846340f607bab889a113a9e5667406c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZDFmMjY1NDdlOTg4MTA0MzVlN2JiZTU1NzgzZjM1OThiN2Y1N2M4MzEzYzBkYzg2MDYxMTMyYTNhOWJkYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NjQ3OTBlNDc2YzJiMDNmNTJlNWMzMDIzZjIxYWJiYjdmMzU1N2VlNjA2OGUwNjc3MDI1ZmVmMTVjOWE0YTIifQ"
         },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
@@ -63,6 +63,10 @@
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
           "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:ced4cf8c196d1ea139a8aa36a1c4d45f257aa4a55ab8dedb1b290a5b06589dcd"
         }
       ]
     },
@@ -90,7 +94,7 @@
         },
         {
           "resource": "repo://CONTRIBUTING.md",
-          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+          "version": "repo-file-v1:sha256:a2abcae7d46242b28539820953a083639c83c0ded1c7358d69e0b94b6bfc498a"
         }
       ]
     },
@@ -158,21 +162,25 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_31e429d2f0154219a10485c550579991",
-      "statement": "Model budgets are enforced per call: security review defaults to 0.3 USD, eval total to 2 USD with 0.5 USD per case, judge calls to 0.2 USD, and agent reviews to 0.5 USD (overridable through EVAL_BUDGET_USD, EVAL_CASE_BUDGET_USD, REVIEW_BUDGET_USD and SECURITY_BUDGET_USD); exhausted eval budget marks remaining cases skipped_budget.",
+      "statement": "Model budgets are passed to each model call as --max-budget-usd: security review defaults to 0.3 USD, each eval variant run to 0.5 USD and the eval total to 2 USD (checked before each case, so an exhausted total marks remaining cases skipped_budget), judge calls to 0.2 USD and agent reviews to 0.5 USD; these are overridable through SECURITY_BUDGET_USD, EVAL_CASE_BUDGET_USD, EVAL_BUDGET_USD and REVIEW_BUDGET_USD.",
       "evidence": [
         {
           "resource": "repo://scripts/agent-review.mjs",
           "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
         },
         {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        },
+        {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
@@ -248,19 +256,11 @@
     },
     {
       "id": "claim_333d02b45d194795805e7029804cfcba",
-      "statement": "The openwiki workflow runs on pushes to main that touch plugins/, app/, openwiki/INSTRUCTIONS.md or scripts/openwiki/, generates the wiki in update or init mode, commits it to main with a [skip ci] message, and publishes an exported visualizer to GitHub Pages; the openwiki-update workflow runs daily and opens a pull request on the openwiki/update branch.",
+      "statement": "The openwiki workflow runs on pushes to main that touch plugins/, app/, openwiki/INSTRUCTIONS.md or scripts/openwiki/, and on manual dispatch; it generates the wiki in update mode, or init mode when openwiki/index.md is missing or init is chosen, commits it to main with the message 'docs: deploy OpenWiki [skip ci]' and deploys an exported visualizer to GitHub Pages. No separate daily openwiki-update workflow is defined in the repository.",
       "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:213ad8bf35b1c6c0379d81392773ff1b3c3bf57088bd25e55e528dcd03344322"
-        },
         {
           "resource": "repo://.github/workflows/openwiki.yml",
           "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
-        },
-        {
-          "resource": "repo://scripts/openwiki/langfuse-preload.mjs",
-          "version": "repo-file-v1:sha256:04d8b19eaab5533f36a5b339829c518a69539a1da76e0e6edf956d60731624b8"
         }
       ]
     },
@@ -306,7 +306,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -320,7 +320,7 @@
         },
         {
           "resource": "repo://test/ci-scripts.test.mjs",
-          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
+          "version": "repo-file-v1:sha256:775e535e054e3cbf725d0b9c948d22d814aeed7d22c21e99d9f55cef3d554941"
         },
         {
           "resource": "repo://test/leak-probe.mjs",
@@ -355,10 +355,38 @@
           "version": "repo-lines-v1:sha256:e16fce0c8c7df20eaedcb05e85993e3eb0d2a4f730cd0fdf7b8bcd1e7b6ff618:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMjRiYjczZGRmYjJkYzc4YjY3OGIwOGE3OWI2ODQ2YWFkYmRhMjg3ZGJhZDk3NTFjOWY5NWZhY2EzY2QzZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NTBlMjk1NWQzMDg5YjIwYTlhZGY0Mzg3NjA2YmZkMzQ2YjgzM2VjNThlOWExZWFjMjA1MzgzYTFlOWMwMjkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_83ffe88ac76b4c9b8df1b10768d54c0d",
+      "statement": "The rez-delivery skill runs rez-plan, rez-plan-review, rez-implement, rez-implementation-review and pr-description in order for one ticket, stops for the user's approval after the plan review, and limits git to read-only commands, leaving commits, pushes and PR creation to the user.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e89c8892a5c477a99e0acf05449ebc5",
+      "statement": "scripts/openwiki/ is the dependency of the OpenWiki generator, installed with npm ci --prefix scripts/openwiki by the openwiki workflow; it is not part of the rezerwo-skills plugin, and its Langfuse preload is loaded through NODE_OPTIONS.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+        },
+        {
+          "resource": "repo://scripts/openwiki/langfuse-preload.mjs",
+          "version": "repo-file-v1:sha256:04d8b19eaab5533f36a5b339829c518a69539a1da76e0e6edf956d60731624b8"
+        },
+        {
+          "resource": "repo://scripts/openwiki/package.json",
+          "version": "repo-file-v1:sha256:640d1c7e047c33ae7c1dad3fa98536ba2bbf9b6a5f99ebfb14a2a29fbd92dbff"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

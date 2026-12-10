@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:33a3286d0c56d0a7a0beb2efe1b24d2186c86f6dc6f12ea7b33b24a25706627d",
+  "pageVersion": "sha256:5b4fe2b72a342fded2b0b8398cf3db83fcd391b33d1878548a5a22eca9fdc30d",
   "claims": [
     {
       "id": "claim_e168b84878324c589f6b74d26acc8f15",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://CONTRIBUTING.md",
-          "version": "repo-file-v1:sha256:30d2f6a01cc41ae46e596792484cded5e4d3a60f2a674eed942faf219b549396"
+          "version": "repo-file-v1:sha256:a2abcae7d46242b28539820953a083639c83c0ded1c7358d69e0b94b6bfc498a"
         }
       ]
     },
@@ -40,7 +40,7 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -54,7 +54,7 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -68,7 +68,7 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -82,17 +82,17 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
     {
       "id": "claim_ae256a9df7e14c9c8a301e6afdddb957",
-      "statement": "Skill directories may not contain a .claude directory, symbolic links, executable files, script files (for example .sh, .py, .js, .ts), or hook files; content risk patterns such as curl, wget, .env references, SSH or AWS credential paths and rm -rf block in SKILL.md and are downgraded to warnings inside evals/, and URLs must use an allowlisted host.",
+      "statement": "Skill directories may not contain a .claude directory, symbolic links, executable files, script files (for example .sh, .py, .js, .ts), or hook files. Content risk patterns such as curl, wget, .env references, SSH or AWS credential paths and rm -rf block in any non-eval text file (.md, .yaml, .yml, .txt, .json) of the skill, are downgraded to warnings inside evals/, and URLs whose host is not on the allowlist are blocked in the same way.",
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -116,7 +116,7 @@
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
         }
       ]
     },
@@ -160,13 +160,13 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_fc34c2dd9ade444aae0f9e7560eb33da",
-      "statement": "Eval cost is bounded by EVAL_CASE_BUDGET_USD (default 0.5 per agent run), a fixed 0.20 USD judge cap per case, and EVAL_BUDGET_USD (default 2, set from a repository variable in CI) checked between cases, so a case that has started can finish above the total and later cases are recorded as skipped_budget.",
+      "statement": "Eval cost is bounded per run-eval invocation, which is one process per changed skill: EVAL_CASE_BUDGET_USD (default 0.5 USD per agent run), a fixed 0.20 USD judge cap per case, and EVAL_BUDGET_USD (default 2 USD, set from a repository variable in CI) checked between cases within that process, so a case that has started can finish above the total and later cases of that skill are recorded as skipped_budget.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
@@ -174,7 +174,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -184,7 +184,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -194,7 +194,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -208,7 +208,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -251,10 +251,102 @@
           "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
         }
       ]
+    },
+    {
+      "id": "claim_2911557c72a846099c50f13a349df084",
+      "statement": "The security review is read-only and bounded: it runs Claude with only Read, Grep and Glob tools, a default budget of 0.3 USD per skill (SECURITY_BUDGET_USD) and a 180-second timeout, and the script exits with code 1 when any skill's verdict is block or error.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_92507b9857ff48a69b02814a8dd4141b",
+      "statement": "The gate job is the only required check and decides as follows: it fails when detect did not succeed, passes when no skill directory changed (even from a fork), fails when a PR from a fork changes a skill, and fails when lint or security did not succeed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6a1445ce0db4584a481492eb5fbcc2e",
+      "statement": "The skill-check workflow runs on PR opened, synchronize, reopened and labeled events, cancels an in-flight run for the same PR when a new one starts, and the security and eval jobs are gated on the same-repository flag and the run-eval label: adding run-eval re-runs the whole workflow, including the security review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_80890a6f137649a5b875a53d106885a8",
+      "statement": "The eval job runs one run-eval process per changed skill in sequence; if one skill's eval exits with an error, the job only emits a warning and continues with the remaining skills, and --baseline is passed only when the base checkout contains that skill's SKILL.md.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc04e56be65b4d95a4ba2fb7e45f2325",
+      "statement": "The report job runs after lint, security and eval whenever changed skills exist from the same repository, posts or updates a single PR comment, and removes the run-eval label via the GitHub API when the run was requested with it, ignoring removal errors.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2a1ed4bf86e4bd09ca34d9454a20bdc",
+      "statement": "Skill selection is derived from changed file paths: any changed file under plugins/<plugin>/skills/<name>/ selects that skill, changes outside skill directories select none, and skill paths are restricted to lowercase letters, digits and hyphens before they reach workflow commands.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8aacf65ecf54af084476a8da2691b50",
+      "statement": "When a later run does not evaluate a skill, the report keeps the eval section from the previous PR comment and labels it as coming from an earlier commit; the eval columns are labelled Przed (main) and Po (PR) in baseline mode and Bez skilla and Ze skillem for a new skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8516a77407f4569a7a99e21ddaa327d",
+      "statement": "npm run lint runs scripts/lint-skill.mjs over every directory under plugins/rezerwo-skills/skills/*, and the linter performs only static checks with no network access and no secrets.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

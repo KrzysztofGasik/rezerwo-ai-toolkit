@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1af2dd6234d9af9533621163de53352236bc15fd8163a4d144c184b5202e38b0",
+  "pageVersion": "sha256:c62890b4da5952e1aeb9034088e24bbfcc90447fafe057552ff3a0f158a5a844",
   "claims": [
     {
       "id": "claim_26bddc972bd34bec99c08cef1c083939",
@@ -54,7 +54,7 @@
     },
     {
       "id": "claim_8a6468a1a01b41bbb2ba2af8c5307acf",
-      "statement": "Plans and reviews are kept in .plans/ at the repository root, not in app/, in English, and they are part of the pull request, while tickets stay in their original language.",
+      "statement": "Plans and reviews live in .plans/ at the repository root, not in app/, and are written in English; the README says they are part of the pull request. Tickets in app/tickets/ are in Polish and stay in their original language.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -62,7 +62,7 @@
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
         },
         {
           "resource": "repo://app/AGENTS.md",
@@ -167,10 +167,124 @@
           "version": "repo-file-v1:sha256:24d1c25b8d68315b8a2c111d9218b2d8ab6aaf8094505c1b9bc82eb1010de8b3"
         }
       ]
+    },
+    {
+      "id": "claim_c99024b53a2a4cdfa1cc67dbf5cdae68",
+      "statement": "rez-delivery runs rez-plan and rez-plan-review, then stops at a checkpoint and asks the user whether to approve the plan; only after approval does it run rez-implement, collect the changes, run rez-implementation-review and pr-description, and it reports the files and both verdicts at the end.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_866f0f0af9d0497f9bb3802d638a4286",
+      "statement": "rez-delivery chooses its starting step from the .plans/ state: no <ID>.md means start at planning, an unapproved <ID>.md means start at plan review, and an approved plan means start at implementation.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_f47e9eee6cb7412b9116995d3d2ec2a8",
+      "statement": "rez-delivery reviews uncommitted changes: it collects them with git diff and git status --short and reads new untracked files, so no commit is needed before the implementation review; its git use is read-only, and committing, pushing, switching branches and opening the pull request are left to the user.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff40e3b9b3964b218ad88d9f04353e43",
+      "statement": "The app-check workflow cancels an in-progress run for the same pull request number when a newer commit is pushed, so only the latest head is reviewed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_10509b353ecc4c3aa40dc34f40f3a431",
+      "statement": "Each CI agent review call is limited to a REVIEW_BUDGET_USD budget (default 0.5 USD) and a 600000 ms timeout; the implementation diff is truncated at 150000 characters, and the review prompt asks for at most 15 findings.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c47481695cc46f1837ecdf1e8cebd4e",
+      "statement": "The app-check plans filter is broader than the plan review: detect sets plans to true for any top-level .plans/<name>.md file, but agent-review.mjs reviews only files whose names match a ticket-shaped ID, so other .plans files start the plan-review job without a model call.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d79f6ff613f4325b22c0fd8b77390f5",
+      "statement": "The CI implementation review (impl-review) reviews the whole base-to-head PR diff, including .plans files, not only the app/ files, and it takes the ticket ID from the first changed plan file, then the head branch name, then the PR title.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2260b93b46004757b261caba7681c4ef",
+      "statement": "For fork pull requests app-check runs detect and build, but the plan-review, impl-review and report jobs are skipped because they require same_repo to be true, so no agent review and no PR comment or Langfuse metrics are produced.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_362249f88ab8454a8d900fc3b3dd001b",
+      "statement": "If an agent review returns no structured output, the CI script records the verdict error with the run subtype in the summary; if the script fails before writing its JSON file, the review artifact is uploaded with if-no-files-found ignore and the report omits that review without an error comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

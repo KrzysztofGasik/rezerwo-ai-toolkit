@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f674a1abacac86d3999e95341401699ffe84eb99dc8f812fa0c580f29473ba5",
+  "claims": [
+    {
+      "id": "claim_9416ff82a27e415fa6296455c178c53d",
+      "statement": "The rez-delivery skill runs one ticket through a fixed sequence: rez-plan, rez-plan-review, a user approval checkpoint, rez-implement, collection of git changes, rez-implementation-review, and pr-description, invoking each step skill rather than doing its work itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fa198f0f6ff46e7aac22a31efffe596",
+      "statement": "Resume state is derived from the ticket file and .plans/: with no <ID>.md the flow starts at step 1 (rez-plan); with <ID>.md present but not approved it starts at step 2 (rez-plan-review); with the plan present and the user saying it is approved it starts at step 4 (rez-implement).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5b4324cdb524636a1808b5ed507d873",
+      "statement": "Plan approval is a conversational statement from the user, not a file marker: the plan format written by rez-plan has no approval field and rez-delivery writes no state file to .plans/.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_5baca539b4364992807fc403e28eef92",
+      "statement": "After the plan review, rez-delivery stops at a checkpoint: it reports the plan path, a two-sentence summary, the review verdict with finding counts per severity, and asks whether to approve the plan and start implementation, then waits for the user's answer without continuing in the same turn.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f26ceb33c5a4f1aab6c9bf510ccd3f8",
+      "statement": "When the user asks for plan changes at the checkpoint, rez-delivery updates the plan, runs rez-plan-review again and returns to the same checkpoint, because rez-plan overwrites .plans/<ID>.md.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_70fe6a67f5a74c0a8ce8e10405335d6e",
+      "statement": "Before implementation, rez-delivery collects changes by running git diff and git status --short and reading every untracked file in full, keeping the result for the implementation review and PR description; if git cannot run it reads the files listed in the implementation step output.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_accfeea814cd4a7899a7fb794e3bda69",
+      "statement": "rez-delivery's git use is read-only: its allowed-tools permit only git diff and git status among git commands, and committing, pushing, switching branches and opening pull requests are left to the user.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_fba4470119a24c898684e1d43d7e2b24",
+      "statement": "rez-delivery's allowed-tools include the Skill tool, which is how it invokes the step skills, and also Write, Edit, and Bash for dotnet test and npm test; the skill text assigns no step that runs tests, so it must not claim tests passed.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bb3e0b6632f494bb44394452118d447",
+      "statement": "The rez-delivery skill looks up the ticket with Glob **/<ID>.md outside .plans/ and stops with a message if no ticket is found, before any step runs.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bdeaaf1ccf642fda5c20f81f3604bee",
+      "statement": "The eval suite for rez-delivery has two cases on the mini-app fixture: delivery-stops-for-approval uses with_skills rez-plan and rez-plan-review and checks the plan path, the review path and an approval request; delivery-continues-after-approval applies the plan-t201-ok patch, uses with_skills rez-implement and rez-implementation-review, and checks the git diff output for changes to src/refunds.ts and a new impl-review file.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4b7ae71d3ed4dca967a03202b1160de",
+      "statement": "The run-eval harness installs each with_skills helper from plugins/rezerwo-skills/skills into .claude/skills without evals/ in both the candidate and reference variants, always taking helpers from the checkout that runs the harness, which in CI is the base commit rather than the pull request head.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs#L66-L68",
+          "version": "repo-lines-v1:sha256:de489c0fda202274c965db1ff69b4985c2b22e9592adb36c9c7e22023dbfc0c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZlZTYxNGEwZmEzZTQ1YmFkN2IyODQwZWUyMTMzNzI1ZWE3ZDAxMDY3NmIyMzllODAyOTNlNmI4MmQ5YzFlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwNmI5ZTljNzNhNmUyNDVkYTgyNjc0YzkxY2I4YjNmZWU3ZDI3NTk2NTM0YzAxMWRkNWM1ZGM5OTFmMGYwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZjNGZlOTZiZjYxNjBiZWM4NTYwYWNlNGJlMTQzNWVmNGIwNzk0NTNiNjFmODhiN2M3MmQyNjI0NGUxOWM2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgwYTRlMGY2N2YzMTI3YjA0YzY2OGMwNmM3M2Q2NGUwNmQxOTMxYWM5YTZlYTIwODA3ZTdiZTFkOWU2NWNiYSJ9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L99-L105",
+          "version": "repo-lines-v1:sha256:290c7aa111c696d71237ef3bd867eccae99128284dd835a665b1e73da6efd59a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdhYTNmMmJhMjk0NTgwOGM3Y2QwMTU4MjJiNWI4YjdiZTM0ZDljN2M1ODI2MmRjM2Y1ZTMwMjkzMzM1YzcxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFhMzRhNTAyNTRlZjkzMGJjY2ViYjc3YWY0Yzk0ODFmNmUzNTU1NTA1MDg4M2UxOThmYzg5YzUxZDQ4NGVkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM3ZmRiNjU4NWRkMTUzYmRmMzk4NTA4MmQwZGE1YTBkMzExNTliZGQ3ZTI4ZjZlNTM5ZGI1ZGJiOTA3MDJlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d91e38ca89e4609906bd3ef221f02fa",
+      "statement": "In run-eval, the reference variant is the base copy of the evaluated skill in baseline mode when a baseline directory has SKILL.md, and otherwise the same helpers without the skill in without mode; a case whose candidate does not invoke the skill is reported as skill_not_invoked.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T04:36:42.495Z"
+  }
+}

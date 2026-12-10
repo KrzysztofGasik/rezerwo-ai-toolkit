@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:235728dac54b8cdf4a95f9af6ddd6dac83798aa4d30833913505381ecd4ec559",
+  "pageVersion": "sha256:449ea402b5c0e9e7367f363e7418baf90f50292c820e3ba8ded26e1af5f4996f",
   "claims": [
     {
       "id": "claim_e81c657073924c1383ae0a90cc929776",
@@ -137,10 +137,6 @@
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Pricing/PricingService.cs",
           "version": "repo-file-v1:sha256:12ad0545bd8d709a269ae72543a4d62945c2a696eec40a16aa27d4aaeba19ef9"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BusinessRulesTests.cs",
-          "version": "repo-file-v1:sha256:3777ef65a25e04b312f359dfcccb3dbc7c602af8f477ecc1d9299b4f22ee3edd"
         }
       ]
     },
@@ -155,10 +151,6 @@
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Pricing/PricingService.cs",
           "version": "repo-file-v1:sha256:12ad0545bd8d709a269ae72543a4d62945c2a696eec40a16aa27d4aaeba19ef9"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BusinessRulesTests.cs",
-          "version": "repo-file-v1:sha256:3777ef65a25e04b312f359dfcccb3dbc7c602af8f477ecc1d9299b4f22ee3edd"
         }
       ]
     },
@@ -173,10 +165,6 @@
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingsController.cs",
           "version": "repo-file-v1:sha256:05a1bd885832f5f579d6200ee53c3623dd554ce121cda72be91b13c13f4b02d3"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingAccessTests.cs",
-          "version": "repo-file-v1:sha256:bc88c39f99809add782b6136d39e1741b63f668bfb6ee110a7b914a8262302b2"
         }
       ]
     },
@@ -206,15 +194,11 @@
     },
     {
       "id": "claim_b899d4163ad94f48aa14a51568094fcf",
-      "statement": "The minimum-notice check in BookingService.Create subtracts a Lisbon wall-clock time from a Warsaw wall-clock time, so for Lisbon rooms the check is shifted by one hour and a booking may start up to 30 minutes before the current time; no test covers this path.",
+      "statement": "The minimum-notice check in BookingService.Create subtracts a Lisbon wall-clock time from a Warsaw wall-clock time, so for Lisbon rooms the check is shifted by one hour and a booking may start up to 30 minutes before the current time.",
       "evidence": [
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Bookings/BookingService.cs",
           "version": "repo-file-v1:sha256:0ee284a8d948de1c57890289c609914f6944522b3d7678fbffe027309be80baa"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingRulesTests.cs",
-          "version": "repo-file-v1:sha256:4625a3d250073455af1d81f7b33237b2973883eab12e1c7f69e881b2d702ebd6"
         }
       ]
     },
@@ -239,10 +223,6 @@
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Rooms/RoomsController.cs",
           "version": "repo-file-v1:sha256:774a0dc635dd8e036a8471084ba54219ca02e6d206a742b8e547a9a8da11ec41"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/HttpSmokeTests.cs",
-          "version": "repo-file-v1:sha256:96def72b65a2bb3622b861cbc8578e01560b322f60ad5d8d8e28363a6d55db1d"
         }
       ]
     },
@@ -275,22 +255,8 @@
       ]
     },
     {
-      "id": "claim_78c28b4c145042eda195e671c8800538",
-      "statement": "Many private Legacy* helper methods in BillingService.cs are not called from the run or read paths, and no test in the API test project exercises billing, admin rooms, or PUT /bookings.",
-      "evidence": [
-        {
-          "resource": "repo://app/api/src/Rezerwo.Api/Billing/BillingService.cs",
-          "version": "repo-file-v1:sha256:587babacaf23759a928dc1a541088d12362bd67bf5792eec2b2b0f874cd3a35b"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/Rezerwo.Api.Tests.csproj",
-          "version": "repo-file-v1:sha256:ef155333efb865a6cb13860d9b2a1947e6c68f8e08524b2973cb85c5275e5039"
-        }
-      ]
-    },
-    {
       "id": "claim_4ef92f25d38742a882d6e2a4ef0bf82d",
-      "statement": "POST /maintenance/anonymize is admin-only and anonymizes users whose last_active_at is older than twelve months and who are not already anonymized; the test seeds the data and checks that exactly two users are updated.",
+      "statement": "POST /maintenance/anonymize is admin-only and anonymizes users whose last_active_at is older than twelve months and who are not already anonymized.",
       "evidence": [
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Maintenance/MaintenanceController.cs",
@@ -299,10 +265,6 @@
         {
           "resource": "repo://app/api/src/Rezerwo.Api/Maintenance/MaintenanceService.cs",
           "version": "repo-file-v1:sha256:381f6e4c9fe588c3499455d5658e61cd90c8385b3eda58c35842ca8aadc7f5a8"
-        },
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/MaintenanceTests.cs",
-          "version": "repo-file-v1:sha256:82e63cc299276dd3edc348a28983e9b28f30a54fa3de9db5c3e18595cef2c68b"
         }
       ]
     },
@@ -345,44 +307,6 @@
         {
           "resource": "repo://app/api/tools/DbAdmin/Program.cs",
           "version": "repo-file-v1:sha256:777dc157260599b7bfb45000c5ba8a7b30c9ad81a51a37cf1c2f34dd7da7495f"
-        }
-      ]
-    },
-    {
-      "id": "claim_b057b1d81e974db28d63f7b87c109e74",
-      "statement": "The API test harness ApiFactory runs the app in the Testing environment against a temporary SQLite file and a FakeTimeProvider fixed at 2026-12-01T09:00Z, and deletes the file on dispose.",
-      "evidence": [
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/ApiFactory.cs",
-          "version": "repo-file-v1:sha256:4fcddac7c7f68391a2192468f98e48a454708612016f33c7eb533d925eeab544"
-        }
-      ]
-    },
-    {
-      "id": "claim_12573569dbdf4da380a7fa1017519116",
-      "statement": "The test OverlappingBooking_IsRejected catches all exceptions and asserts nothing, so it does not verify the overlap rule.",
-      "evidence": [
-        {
-          "resource": "repo://app/api/tests/Rezerwo.Api.Tests/BookingRulesTests.cs",
-          "version": "repo-file-v1:sha256:4625a3d250073455af1d81f7b33237b2973883eab12e1c7f69e881b2d702ebd6"
-        }
-      ]
-    },
-    {
-      "id": "claim_01934e6ff64a41c59fa6e551c636f5ac",
-      "statement": "Frontend tests use Vitest in jsdom: api-client tests cover the API response mapping and default X-User-Id, and booking page tests cover office filtering and creating a booking.",
-      "evidence": [
-        {
-          "resource": "repo://app/web/apps/booking/__tests__/booking.test.tsx",
-          "version": "repo-file-v1:sha256:9b71a0c110ee6682774973914c8dcd72de5bebd675d930a5bab2db897712a7d8"
-        },
-        {
-          "resource": "repo://app/web/packages/api-client/src/index.test.ts",
-          "version": "repo-file-v1:sha256:8a93146d14590c5a1fb30a5532f97791323db82d10cbe9b0aad11ce376e83524"
-        },
-        {
-          "resource": "repo://app/web/vitest.config.ts",
-          "version": "repo-file-v1:sha256:9e274da720053f60e64bb41f0b31fe18b94beac94e9bb25ea263ba37f482fc6d"
         }
       ]
     },
@@ -431,10 +355,24 @@
           "version": "repo-file-v1:sha256:f04ff9698cf853ae2b9f87724fdea859dc6075898463b07519ab413ba9fce69e"
         }
       ]
+    },
+    {
+      "id": "claim_208d4e2607a34de9b2883bd41000e899",
+      "statement": "app/ is a practice sandbox for the skill workflow rather than a production system; its prod.db is a local SQLite file, and tickets in app/tickets are written in Polish while documentation and plans are written in English.",
+      "evidence": [
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        },
+        {
+          "resource": "repo://app/README.md",
+          "version": "repo-file-v1:sha256:fc34f8d23e16a069b43c0ad3e91780ff55a9d3465bcffbab2e653eacc7c7aae9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

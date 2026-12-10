@@ -1,10 +1,12 @@
 ---
 type: "Reference"
 title: "GitHub Integration: Checkouts, Labels, Artifacts, and Comments"
+description: "How the skill-check and app-check workflows use GitHub: trusted base versus untrusted PR checkouts, job-to-job artifacts and retention, the marker-based PR comment upsert, the run-eval label lifecycle, fork-PR behavior, and per-job token scopes."
+tags: [github-actions, ci, pull-requests, artifacts, pr-comments, permissions, skill-check, app-check]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -28,7 +30,7 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 
@@ -40,10 +42,10 @@ The main rule is that the scripts, prompts, skills, and schemas always come from
 
 ## Checkouts: trusted base and untrusted head
 
-Each job checks out the base commit into `trusted/`, and, when it needs PR content, the head commit into `pr/`:
+Every job that runs repository scripts checks out the base commit into `trusted/`, and the jobs that read PR content also check out the head commit into `pr/`. The `app-check` `detect` job and the `build` job check out only the head, because they only inspect paths or build PR code:
 
-- The report and gate jobs use only the base checkout (`trusted/`). `report.mjs` and `app-report.mjs` run from there.
-- `detect` in `skill-check` checks out the head with `fetch-depth: 0` so that `changed-skills.mjs` can diff `BASE_SHA...HEAD_SHA`. The script itself runs from `trusted/` and reads the PR tree only as data through `--repo pr`.
+- The report jobs use only the base checkout (`trusted/`). `report.mjs` and `app-report.mjs` run from there. The `gate` job checks out nothing and reads only job results.
+- `detect` in `skill-check` checks out the head with `fetch-depth: 0` and the base into `trusted/`, so that `changed-skills.mjs` can diff `BASE_SHA...HEAD_SHA`. The script itself runs from `trusted/` and reads the PR tree only as data through `--repo pr`.
 - `lint`, `security`, and `eval` check out both trees. They run the base scripts against the PR's skill directories (`pr/<skill>`).
 - In `app-check`, `build` checks out only the head and runs `app/setup.sh` and `app/check.sh` from the PR. It is the only job that executes PR code, and it has no secrets and only `contents: read`.
 - `plan-review` and `impl-review` check out base and head. `agent-review.mjs` takes its skill text from the base (`ROOT`), so a PR cannot replace the reviewer's instructions.
@@ -158,7 +160,7 @@ The eval section has a carry-over rule. When this run did not evaluate anything 
 
 Two limits follow from the lookup. Only the first 1,000 comments on the PR are searched, so on a very long PR the script posts a new comment instead of updating the old one. A run with `--comment` and without `--post` does not read or update the PR comment at all; the workflows always pass `--post` and separately append `comment.md` to `$GITHUB_STEP_SUMMARY`.
 
-`report.mjs` also contains a `--fork` branch that writes a fixed explanation for fork PRs. No seed workflow calls it: fork PRs are handled by skipping the report job and by the `gate` message.
+`report.mjs` also contains a `--fork` branch that writes a fixed explanation for fork PRs (no secrets, model steps skipped, pointer to CONTRIBUTING.md). No workflow in `.github/workflows/` calls it, so in the current repository a fork PR gets no PR comment at all. The no-secrets explanation reaches the contributor only through the `gate` error annotation, which is the same explanation the `--fork` branch would post.
 
 ## Untrusted text: `safe()` and `redact()`
 
@@ -194,7 +196,7 @@ Both workflows use `concurrency` with group `skill-check-<PR number>` or `app-ch
 
 - `GITHUB_REPOSITORY`, `GITHUB_TOKEN`, and `PR_NUMBER` must be set for the report scripts to post. `PR_NUMBER` is what the report jobs pass from `github.event.pull_request.number`; without it, `report.mjs` sends `null` into the comment API path and the post fails.
 - Changing the marker strings (`skill-check-report`, `app-check-report`, `skill-check-eval-start/end`) orphans existing comments. The next run posts a new comment and the old one stays on the PR.
-- A forked PR gets no comment from either workflow. Its feedback is the `gate` error message and the instructions in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- A forked PR gets no comment from either workflow. Its feedback is the `gate` error message (which says the PR has no secrets and points to [CONTRIBUTING.md](../../CONTRIBUTING.md)). Wiring `report.mjs --fork --post` into the `report` job would add a comment, but that is a workflow change, not current behavior.
 - `to-langfuse.mjs --pr-closed` lists `skill-check` and `app-check` runs for the PR branch through `github()` and posts a `merged` score on each trace. The workflow for this, `langfuse-pr-closed`, runs only for same-repository PRs. Langfuse errors never fail CI; the script reports them as warnings.
 
 ## Extension points

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b0025c8fe72df58120ed919169ecef10a5e95293da972bec66c264078ed89cec",
+  "pageVersion": "sha256:ad4b3e0e504925db483d4357681196c65e1cf6141ee5803ced1a2391fa9033d2",
   "claims": [
     {
       "id": "claim_57efdb44859245e59235cfb6b158301e",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -36,7 +36,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -98,12 +98,8 @@
     },
     {
       "id": "claim_4ebe21ea12544d5eb6385310e742297c",
-      "statement": "The OpenWiki build job has a 60 minute timeout and the deploy job 5 minutes, while the openwiki-update workflow sets no explicit timeout and so runs under the GitHub default; the openwiki workflow queues runs in a single concurrency group without cancelling in-progress generations.",
+      "statement": "The OpenWiki build job in openwiki.yml has a 60 minute timeout and its deploy job 5 minutes; the openwiki workflow queues runs in a single concurrency group named openwiki without cancelling in-progress generations. The current workflow directory contains no openwiki-update.yml, so no separate update workflow with its own limits exists.",
       "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:213ad8bf35b1c6c0379d81392773ff1b3c3bf57088bd25e55e528dcd03344322"
-        },
         {
           "resource": "repo://.github/workflows/openwiki.yml",
           "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
@@ -144,7 +140,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -162,7 +158,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
@@ -186,19 +182,19 @@
     },
     {
       "id": "claim_bd5367fc5cd94b32afebff1b593fbc47",
-      "statement": "The OpenWiki model is OPENWIKI_MODEL_ID from repository variables with a fallback to claude-haiku-5-5 in openwiki.yml, but openwiki-update.yml hard-codes claude-haiku-5-5, so the variable does not affect the scheduled update; page concurrency is set to 8, the maximum the OpenWiki library accepts.",
+      "statement": "The OpenWiki model is taken from the repository variable OPENWIKI_MODEL_ID with a fallback to claude-haiku-5-5 in openwiki.yml, which is the only OpenWiki workflow in the tree; OPENWIKI_PAGE_CONCURRENCY is set to 8, the maximum the bundled OpenWiki library accepts, while the library default when unset is 1, and values outside 1 to 8 make the run fail.",
       "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:213ad8bf35b1c6c0379d81392773ff1b3c3bf57088bd25e55e528dcd03344322"
-        },
         {
           "resource": "repo://.github/workflows/openwiki.yml",
           "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
         },
         {
-          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js",
-          "version": "repo-file-v1:sha256:02f721a2eb4ca9214f94e13a8e9dbd204f554bd4e33772d31a0a846e6a91a6c9"
+          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js#L76-L84",
+          "version": "repo-lines-v1:sha256:e43009452325727cc231b825c79c38aa3fcc5f0b793b8e940dc76a51bc6d5ead:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViOWRjMjQ1NDFjYWVkYWE1ZWNiZjc5YWU0YzI0YWI1YThiNjY0MGY1MjcxOGZmNjI5MjNkYzQ2YTI4ZjUzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNzU4Njk3MDQ3NDJhMDhkNWNhM2EwOTNmN2ViNTdlOWFiNjFmODEwMDQ2MDMxODJlYjc4MDBlZTBmMzY2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE2NmJkNGVhYmQ3MTBhNDA4MjBiZGE0MzNlY2I1NmE2YjA0ODJiNTFjNjQ0YmE0NTcwOTlhYzUzMDQxMjkwYyJ9"
+        },
+        {
+          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js#L760-L780",
+          "version": "repo-lines-v1:sha256:86890065e75e74b0b40526c17f039bc1f42e3a0c28257745abb0b223dea4ab9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZDA2YWVmNGE1MDk1YmY4MTZiMGIxYTJlZmU3ZjYxMmM5ZmFlOTBhNGZjZWIxOGE1ZmNjNzg5Njk1ZDhmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZThhZTdiNDcwNmQ3MjFjMjQyNWY3MTQxMTNiOTQyNDczMzcyNzdkYjY4NGRlZjk1ZjBiMzNhYWVhMTc0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzZkMjg4OTczMjA1YjQ3MmI2ZjM2NTk2MDAxYTU4OGQ0ZjI3NDgzZTU5ZWViOTdlODZjNDQ0OTdlMzcyYjIifQ"
         }
       ]
     },
@@ -211,10 +207,30 @@
           "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
         }
       ]
+    },
+    {
+      "id": "claim_221e99cd28174b9cb162d95537c89041",
+      "statement": "lint-skill.mjs does not run its risky-pattern scan or URL-host check on a skill file larger than 200 000 bytes; it emits only a contract-size warning for such a file and skips the rest of the file's checks.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_c36dff9c3ade407588a4e40120bfffcf",
+      "statement": "In openwiki.yml the commit-to-main and visualizer-export steps have no if override and no continue-on-error is set anywhere in the workflows, so a failed generation step prevents the commit and Pages export, leaving main and the published site unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:f79415e75b745e7c9146f63ff505031e5a498d9a2d80d5b06a764fd0693669de"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

@@ -1,11 +1,11 @@
 ---
 type: Reference
 title: "Helper skills: pr-description, tests-from-criteria, decision-record"
-description: Reference for the three standalone helper skills in rezerwo-skills. Covers each skill's input (diff, criteria file, note or thread), mandatory output format, rules, and how its eval cases check it.
-tags: [skills, pr-description, tests-from-criteria, decision-record, adr, rezerwo-skills]
+description: Reference for the three helper skills in rezerwo-skills. Covers each skill's purpose, input, output, allowed-tools and eval outline, and which of them rez-delivery calls (pr-description, as its final step) versus which are for standalone use.
+tags: [skills, pr-description, tests-from-criteria, decision-record, adr, rez-delivery, rezerwo-skills]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-bcc3d03b15ffd92f6e3e6ed1
     resource: repo://plugins/rezerwo-skills/skills/decision-record/evals/cases.yaml
@@ -15,34 +15,42 @@ sources:
     resource: repo://plugins/rezerwo-skills/skills/pr-description/evals/cases.yaml
   - id: openwiki-source-d1c4b6ce804ad3297f49c1aa
     resource: repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md
+  - id: openwiki-source-865aac334dc4aa6cf6d70eb0
+    resource: repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md
   - id: openwiki-source-b2250b5d9764994b2a89dd78
     resource: repo://plugins/rezerwo-skills/skills/tests-from-criteria/evals/cases.yaml
   - id: openwiki-source-cf3240b7d022fae71db01578
     resource: repo://plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-ba916ab094314f1f0c341910
+    resource: repo://scripts/lint-skill.mjs
+  - id: openwiki-source-b9219e1abc7e176bf422726c
+    resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-6424660703e36ee75d6f59cc
     resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # Helper skills: pr-description, tests-from-criteria, decision-record
 
-The `rezerwo-skills` plugin contains seven skills. Four of them form the ticket flow
-(`rez-plan`, `rez-plan-review`, `rez-implement`, `rez-implementation-review`). The other three are
-helper skills that work on their own, on material the user already has. This page describes those three.
-It covers what each one reads, what it must produce, and what its eval cases verify. The full
-instructions are in each `SKILL.md`; this page does not repeat them.
+The `rezerwo-skills` plugin contains eight skills. Five of them are the `rez-*` ticket flow: `rez-plan`,
+`rez-plan-review`, `rez-implement`, `rez-implementation-review`, and the orchestrator `rez-delivery`, which
+runs the four steps in order. The other three are helper skills: `pr-description`, `tests-from-criteria`
+and `decision-record`. This page describes the helpers: purpose, input, output, `allowed-tools`, and the
+eval cases that check them. It also records the one place where a helper is part of an automated flow.
+The full instructions are in each `SKILL.md`; this page does not repeat them.
 
-| Skill | Input | Output | Main file |
-|---|---|---|---|
-| `pr-description` | A diff file (for example `changes.diff`) or the output of `git diff main...HEAD` | One PR description: title plus four fixed sections | [SKILL.md](../../plugins/rezerwo-skills/skills/pr-description/SKILL.md) |
-| `tests-from-criteria` | A file with numbered acceptance criteria (K1, K2, ...), and optionally the code they refer to | Given/When/Then test cases, a coverage table, and questions for the analyst | [SKILL.md](../../plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) |
-| `decision-record` | A meeting note, a chat thread, or a written description of a technical decision | One ADR in the team format, in the reply (written to a file only on request) | [SKILL.md](../../plugins/rezerwo-skills/skills/decision-record/SKILL.md) |
+| Skill | Called by | Input | Output | `allowed-tools` (frontmatter) | Main file |
+|---|---|---|---|---|---|
+| `pr-description` | `rez-delivery` (step 7, last); or run by hand | A diff: a named file (for example `changes.diff`) or `git diff main...HEAD` | One PR description: title line plus four fixed sections | `Read, Grep, Glob` | [SKILL.md](../../plugins/rezerwo-skills/skills/pr-description/SKILL.md) |
+| `tests-from-criteria` | Standalone only | A file with numbered acceptance criteria (K1, K2, ...), optionally the code they refer to | Given/When/Then test cases, a coverage table, questions for the analyst | `Read, Grep, Glob` | [SKILL.md](../../plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) |
+| `decision-record` | Standalone only | A meeting note, a chat thread, or a written description of a decision | One ADR in the team format, returned as the reply | `Read, Grep, Glob, Write` | [SKILL.md](../../plugins/rezerwo-skills/skills/decision-record/SKILL.md) |
 
 ```mermaid
 flowchart LR
-  D[changes.diff or git diff] --> P[pr-description]
+  RD[rez-delivery] -->|step 7, diff from step 5| P[pr-description]
+  M[changes.diff or git diff] --> P
   P --> PR[PR description]
   C[criteria file K1..Kn] --> T[tests-from-criteria]
   T --> TC[TC cases, coverage table, questions]
@@ -50,123 +58,146 @@ flowchart LR
   R --> ADR[ADR-NNNN]
 ```
 
-Where the skills sit in the workflow: the README places `pr-description` as the last step of the ticket
-flow (`rez-plan` → `rez-plan-review` → `rez-implement` → PR), while `tests-from-criteria` and
-`decision-record` are not part of that chain. The repository overview describes all three as standalone.
-Nothing in the repository chains them to the other skills at runtime.
+## Where the helpers sit in the workflow
+
+- **`pr-description` is the last step of the delivery flow.** In the automated flow, `rez-delivery` runs
+  `rez-plan`, `rez-plan-review`, a user approval checkpoint, `rez-implement`, and `rez-implementation-review`,
+  and then runs `pr-description` as step 7. Before calling it, `rez-delivery` collects the changes itself
+  (`git diff`, `git status --short`, and the full text of every untracked file) and keeps them in the
+  conversation, so the helper does not need to ask the user for a diff. In the manual flow described in the
+  [README](../../README.md), the same skill comes after `rez-implement`, and the user runs it by hand.
+- **`tests-from-criteria` and `decision-record` are not called by any skill.** The README lists them as
+  helper skills outside the ticket chain, and no `rez-*` skill invokes them. They are used on material the
+  user already has.
+
+The per-skill catalog is in [Skill Catalog](skill-catalog.md). The ticket flow as a whole is in
+[Ticket to PR](../workflows/ticket-to-pr.md), and the orchestrator is described on the
+[rez-delivery](rez-delivery.md) page.
 
 ## pr-description
 
-**Input.** The skill reads a diff. If the user names a file, it reads that file in full. Otherwise it asks
-for `git diff main...HEAD` or a file. For each changed file it may also read the code around the change when
-the diff alone does not explain what a changed function does.
+**Purpose.** Write a pull request description a reviewer can read in a minute and know what to check.
 
-**Output.** A ready-to-paste description with no preamble and no closing comment. The format is fixed:
+**Input.** A diff. If the user names a file, the skill reads it in full. Otherwise it asks for
+`git diff main...HEAD` or a file. For each changed file it may read the code around the change when the diff
+alone does not explain what a changed function does. When `rez-delivery` calls it, the diff is the material
+collected in its step 5.
 
-- Line 1 is the title: an area tag in brackets followed by an imperative verb and the change, at most 72
-  characters. The area is the module or directory most of the change touches.
-- Then four sections, in this order: `## Co się zmienia` (one bullet per behavior change, with concrete
-  before and after values), `## Dlaczego` (1 to 3 sentences), `## Jak sprawdzić` (checkboxes `- [ ]`, each
-  a step a reviewer can run), and `## Ryzyka` (who or what outside the code could be affected).
-- The whole text is capped at 2500 characters.
+**Output.** A ready-to-paste description with no preamble and no closing comment. The format is fixed: a
+title line in the form `[area] imperative summary`, at most 72 characters, where the area is the module or
+directory most of the change touches. It is followed by four sections in this order: `## Co się zmienia`
+(one bullet per behavior change, with concrete before and after values), `## Dlaczego` (one to three
+sentences), `## Jak sprawdzić` (checkboxes `- [ ]`, each a step a reviewer can run), and `## Ryzyka`. The
+whole text is capped at 2500 characters.
 
 **Rules that matter.**
 
-- It describes only what is in the diff. If the reason for a change is not in the code or comments, the
-  text must say `Powód: do uzupełnienia przez autora`.
+- It describes only what is in the diff. If the reason for a change is not in code or comments, the text
+  says `Powód: do uzupełnienia przez autora` instead of inventing one.
 - Risks always consider data and records created before the change, API clients, and communication with
-  users. If there is no risk, it must say `Brak zidentyfikowanych ryzyk` and explain why.
+  users. If there is no risk, the section says `Brak zidentyfikowanych ryzyk` and explains why.
 - Test changes are described only when they change the expected behavior.
 
-**How it is checked.** Both eval cases use the `mini-app` fixture. One applies the `refund-change` setup
-patch and checks for a threshold change and a risk for existing bookings. The other checks the rounding
-rule change and that the text does not present an invented business reason as fact. Deterministic checks
-cover the title regex, the four headings, checkboxes, and the length limit.
+**Eval outline.** Both cases use the `mini-app` fixture. The first applies the `refund-change` setup and
+checks the title pattern, the sections, checkboxes and the 2500-character limit, with rubric items for the
+threshold change (24 h to 12 h, refund share 50% to 70%) and for a risk to existing bookings. The second
+applies the `money-rounding` setup and checks that the text explains the change from rounding down to
+rounding to the nearest grosz, and that it does not present an invented business reason as fact.
 
 ## tests-from-criteria
 
-**Input.** A criteria file whose items are numbered (the skill uses K1, K2, ... as they appear in the file).
-If the repository contains code that the criteria refer to, the skill reads it so that names and values in
-the cases match the code. It must not modify code.
+**Purpose.** Turn acceptance criteria into test cases a tester or developer can implement directly, and show
+with a coverage table that no criterion was skipped.
 
-**Output.** A list of test cases, a coverage table, and a questions section. Each case has this shape:
+**Input.** A criteria file whose items are numbered; the skill uses the numbers as they appear in the file
+(K1, K2, ...). If the repository has code that the criteria refer to, the skill reads it so that names and
+values in the cases match the code. It must not modify code.
 
-- a heading `### TC-<criterion>.<number> [type] short name`, where `type` is one of `[pozytywny]`,
-  `[brzegowy]` or `[negatywny]`. For example, `TC-3.2` is the second case for criterion K3;
-- three bullets, `Given:` (initial state with concrete values), `When:` (one action), and `Then:`
-  (a checkable result).
-
-The output ends with `## Pokrycie`, a table with columns `Kryterium` and `Przypadki`, and
-`## Pytania do analityka`. The questions section lists ambiguities in the criteria, or says `Brak`.
+**Output.** A list of cases, a coverage table, and a questions section. Each case has a heading
+`### TC-<criterion>.<number> [type] short name`, where `type` is `[pozytywny]`, `[brzegowy]` or `[negatywny]`
+(for example `TC-3.2` is the second case for K3), and three bullets: `Given:` (initial state with concrete
+values), `When:` (one action) and `Then:` (a checkable result). The output ends with `## Pokrycie` (a table
+with columns `Kryterium` and `Przypadki`) and `## Pytania do analityka`, which lists ambiguities or says
+`Brak`.
 
 **Rules that matter.**
 
-- Every criterion gets at least one positive case. A criterion with a number, threshold, or limit also gets
-  boundary cases, exactly at the limit and just beyond it. A criterion that forbids something gets a
-  negative case.
+- Every criterion gets at least one positive case. A criterion with a number, threshold or limit also gets
+  boundary cases, exactly at the limit and just beyond it. A criterion that forbids something gets a negative
+  case.
 - One case checks one thing.
 - Anything not stated in the criteria goes to the questions section, not into a case.
 
-**How it is checked.** Both eval cases use the `mini-app` fixture with a refund-related criteria file. The
-checks require the `TC-x.y [typ]` heading pattern, a `## Pokrycie` section, a row for the last criterion (K7),
-a `## Pytania do analityka` section, at least one `[brzegowy]` case, and the Given/When/Then keywords. The
-rubric expects boundary cases around a 12-hour threshold and a two-reschedule limit. It also expects a
-question about an open point in the criteria, and no requirements invented beyond them.
+**Eval outline.** Both cases use the `mini-app` fixture and a refund-related criteria file
+(`kryteria/refund.md`) about rescheduling. The first checks the `TC-x.y [typ]` heading pattern, the
+`## Pokrycie` and `## Pytania do analityka` sections, a row for K7, and a `[brzegowy]` case. Its rubric expects
+boundary cases around the 12-hour threshold, cases for the two-reschedule limit including a third attempt,
+and a question about an open point. The second case focuses on surcharges and refunds of the price
+difference and checks the heading pattern, the Given/When/Then keywords and the coverage section; its rubric
+expects concrete amounts and no requirements invented beyond the criteria.
 
 ## decision-record
 
-**Input.** A note, a thread, or a description of a decision. The user may supply it as a file path or in the
-prompt. The skill reads the source material and extracts the problem, the options considered with their
-arguments, the chosen option, and the conditions under which the decision should be reconsidered.
+**Purpose.** Write an architecture decision record (ADR) that lets a newcomer see what was chosen, among what
+options, and what would have to change for the decision to be revisited.
 
-**Output.** One ADR, returned as the reply. The skill writes it to a file only when the user asks for that
-(its `allowed-tools` list includes `Write`). The ADR has this structure:
+**Input.** A note, a thread, or a description of a decision, given as a file path or in the prompt. The skill
+extracts the problem, the options with their arguments, the chosen option, and the conditions for
+reconsidering it.
 
-- a title `# ADR-NNNN: <decision as an affirmative sentence>`. The title states what was decided, not the topic;
-- a metadata list with `Status:` (fixed to `Zaakceptowana` in the template), `Data:` and `Uczestnicy:`;
-- sections `## Kontekst`, `## Rozważane opcje` (one `### Opcja N: name` block per option, including rejected
-  ones, each with `Za:` and `Przeciw:`), `## Decyzja`, `## Konsekwencje` (positive, negative, and concrete
-  follow-up tasks), and `## Kiedy wrócić do decyzji` (a measurable trigger).
+**Output.** One ADR, returned as the reply. The skill writes a file only when the user asks for one; this is
+why `Write` is in its `allowed-tools`. The structure is: a title `# ADR-NNNN: <decision as an affirmative
+sentence>` (it states what was decided, not the topic); a metadata list with `Status:` (fixed to
+`Zaakceptowana`), `Data:` and `Uczestnicy:`; and the sections `## Kontekst`, `## Rozważane opcje` (one
+`### Opcja N: name` block per option, rejected ones included, each with `Za:` and `Przeciw:`), `## Decyzja`,
+`## Konsekwencje` (positive, negative, and concrete follow-up tasks) and `## Kiedy wrócić do decyzji` (a
+measurable trigger).
 
-**Numbering.** The skill looks for `docs/adr/` or `adr/`, takes the last number there, and uses the next one.
-If neither directory exists, it uses `0001`. This repository currently has no ADR directory, so the default
-applies here.
+**Numbering.** The skill looks for `docs/adr/` or `adr/`, takes the last number and uses the next one. If
+neither directory exists it uses `0001`. This repository has neither directory, so the default applies.
 
 **Rules that matter.**
 
-- Anything the format requires but the source does not contain is written as `Nie ustalono`. The skill must
-  not guess a date or participants. Participants are recorded by role, not by name, when names are absent.
+- Anything the format requires but the source lacks is written as `Nie ustalono`. The skill does not guess a
+  date or participants; participants are recorded by role when names are absent.
 - It does not add options or arguments that are not in the source.
 - The ADR is capped at 4000 characters.
 
-**How it is checked.** Both eval cases use the `mini-app` fixture. One turns a meeting note about a notification
-queue into an ADR and checks for the three options and a revisit condition tied to a volume threshold. The other
-turns a chat thread about API date formats into an ADR and checks that the rejected option is kept and that
-the consequences include removing old fields after two releases. Deterministic checks cover the title pattern,
-`Status: Zaakceptowana`, the sections, and the 4000-character limit.
+**Eval outline.** Both cases use the `mini-app` fixture. One turns a meeting note about a notification queue
+into an ADR and checks the title pattern, `Status: Zaakceptowana`, the options section and the revisit section.
+Its rubric expects the three options with arguments, a revisit condition tied to a volume of about 50 thousand
+messages a day, and a consequence about showing messages not sent after three attempts. The other turns a chat
+thread about API date formats into an ADR and checks the title, `## Konsekwencje` and the revisit section. Its
+rubric expects the rejected header-versioning option to be kept, removal of old fields after two releases with
+notice to the partner, and no invented date or participants.
+
+## Eval runs and `allowed-tools`
+
+The `allowed-tools` frontmatter is documentation for the model; it is not what the eval runner enforces. The
+runner passes its own fixed tool list, `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)` and `Edit(./**)`, to every
+eval run. So `pr-description` and `tests-from-criteria` can write during evals even though their frontmatter
+lists only the read tools. The linter does enforce a part of the frontmatter: an unrestricted `Bash` in
+`allowed-tools` blocks the skill, and `WebFetch` or `WebSearch` produce a warning.
 
 ## Shared contract
 
 All three skills follow the common skill contract: a `SKILL.md` with frontmatter, and `evals/cases.yaml` with
-two cases, each with checks and a rubric. The contract, the linter, and the eval runner are described in
-[Skill contract](../concepts/skill-contract.md). Two points are specific to these skills:
-
-- The `allowed-tools` frontmatter lists `Read`, `Grep` and `Glob` for `pr-description` and
-  `tests-from-criteria`, and adds `Write` for `decision-record`. The eval runner enforces its own tool list
-  rather than this one, so the frontmatter is documentation for the model, not the enforced boundary.
-- The linter tests in `test/lint.test.mjs` require all three skills to pass lint on `main`, so changing
-  their frontmatter, file layout, or `cases.yaml` shape is caught by that test before review.
+two cases, each with checks and a rubric. The contract, the linter and the eval runner are described in
+[Skill contract](../concepts/skill-contract.md). The linter tests in `test/lint.test.mjs` require these three
+skills, among the eight in the plugin, to pass lint on `main`.
 
 ## Changing these skills
 
 When you change a helper skill, keep its output format and its eval checks in step. The eval `regex` and
-`contains` checks encode the mandatory headings and title pattern, so a renamed section breaks the check
-even when the content is correct. The format items that the checks pin down are:
+`contains` checks encode the mandatory headings and title pattern, so a renamed section breaks the check even
+when the content is correct. The format items the checks pin down are:
 
 - `pr-description`: the title pattern, the four section headings, and the `- [ ]` checkbox.
 - `tests-from-criteria`: the `TC-x.y [typ]` heading, `## Pokrycie`, and `## Pytania do analityka`.
 - `decision-record`: the `# ADR-NNNN:` title, `## Konsekwencje`, `## Kiedy wrócić do decyzji`, and
   `Status: Zaakceptowana`.
 
-Keep the `description` frontmatter specific: the model decides whether to invoke a skill from that text alone.
-For the general change process, see the [Skill contract](../concepts/skill-contract.md) page.
+Because `rez-delivery` invokes `pr-description` by name at step 7, renaming that skill or changing what it
+expects as input breaks the automated flow as well as its evals. Keep the `description` frontmatter specific:
+the model decides whether to invoke a skill from that text alone. For the general change process, see the
+[Skill contract](../concepts/skill-contract.md) page.

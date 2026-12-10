@@ -1,18 +1,22 @@
 ---
 type: operations
-title: Pipeline app-check w GitHub Actions
+title: Pipeline app-check in GitHub Actions
 description: How the app-check workflow decides which jobs run for a pull request (app/ and .plans/ path filters, same-repo rules), what build, plan-review, impl-review and report do, and which limits (budget, timeouts, finding and diff caps) and failure modes apply.
 tags: [app-check, github-actions, ci, pull-request, build, agent-review, plan-review, metrics, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
+  - id: openwiki-source-350c097d6d1addfe8f953db5
+    resource: repo://app/check.ps1
   - id: openwiki-source-eee47cdf9bce3fa9e032215a
     resource: repo://app/check.sh
   - id: openwiki-source-df2f4a6b2990cc1225c046b4
     resource: repo://app/global.json
+  - id: openwiki-source-95425331d62966a52508621e
+    resource: repo://app/setup.ps1
   - id: openwiki-source-2283ee02a968fecedf8ca3cf
     resource: repo://app/setup.sh
   - id: openwiki-source-891e0c161555dd9c5467c030
@@ -29,12 +33,12 @@ sources:
     resource: repo://scripts/lib/github.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
-# Pipeline app-check w GitHub Actions
+# Pipeline app-check in GitHub Actions
 
-The `app-check` workflow (`.github/workflows/app-check.yml`) checks pull requests that change the application code under `app/` or the ticket plans under `.plans/`. It has five jobs: `detect` decides what applies, `build` compiles and tests the application, `plan-review` and `impl-review` ask a Claude agent to review the plan and the implementation, and `report` posts one comment on the PR and records metrics. No job in the workflow can block a merge: build results and agent verdicts are only reported.
+The `app-check` workflow (`.github/workflows/app-check.yml`) checks pull requests that change the application code under `app/` or the ticket plans under `.plans/`. It has five jobs: `detect` decides what applies, `build` compiles and tests the application, `plan-review` and `impl-review` ask a Claude agent to review the plan and the implementation, and `report` posts one comment on the PR and records metrics. No job in the workflow can block a merge: build results and agent verdicts are only reported. The agent only reads the pull request's files, which it treats as data, not instructions.
 
 The workflow's design follows the rule described in [Trust boundaries](../concepts/trust-boundaries.md): the code that decides (scripts, prompts, schema, skills) always comes from the base commit, while the pull request is treated as data. The reader-facing vocabulary (verdicts, severities, metrics fields) is in [Verdicts, severity levels, and metrics](../concepts/verdicts-and-metrics.md). The scripts themselves are described in [CI scripts toolchain](../architecture/ci-scripts-toolchain.md).
 
@@ -69,7 +73,7 @@ The workflow runs on `pull_request` events of types `opened`, `synchronize` and 
 
 ### build
 
-`build` runs when `app` is `true`. It runs on `ubuntu-latest` only (the Windows counterpart `app/check.ps1` is not used in CI), installs .NET `10.x` and Node 22, and then runs:
+`build` runs when `app` is `true`. It is Linux-only: it runs on `ubuntu-latest`, and the Windows counterparts `app/setup.ps1` and `app/check.ps1` are not used in CI. It installs .NET `10.x` and Node 22, and then runs:
 
 ```bash
 bash app/setup.sh all
@@ -82,7 +86,7 @@ What the two scripts do is described in [Build scripts](#build-scripts).
 
 ### plan-review
 
-`plan-review` runs when `plans` and `same_repo` are both `true`. It checks out the base commit into `trusted/` and the PR head into `pr/`, runs `npm ci --ignore-scripts` in `trusted/`, installs `@anthropic-ai/claude-code@2.1.340` globally, and then calls:
+`plan-review` runs when `plans` and `same_repo` are both `true`. Its gate is broader than its review: the job starts for any changed `.plans/<name>.md`, but the script calls the model only for ticket plans named `.plans/<ID>.md` (see [Path filters](#path-filters)). It checks out the base commit into `trusted/` and the PR head into `pr/`, runs `npm ci --ignore-scripts` in `trusted/`, installs `@anthropic-ai/claude-code@2.1.340` globally, and then calls:
 
 ```bash
 node trusted/scripts/agent-review.mjs --kind plan --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json out/plan.json

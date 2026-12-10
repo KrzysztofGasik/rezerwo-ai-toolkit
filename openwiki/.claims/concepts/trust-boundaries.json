@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b1db98b2e2763d894d852f98019b2c90660d755ec590fc8078e6df3423ced9c1",
+  "pageVersion": "sha256:15ecb062b1d63e316051f688ad454fb4b04c6ab6b3f728566db7c9630005f4ef",
   "claims": [
     {
       "id": "claim_154c9895066e40b6a09ef9793a87a18e",
@@ -84,15 +84,15 @@
     },
     {
       "id": "claim_181fc8879e7c44ea81c2011b74b7f04a",
-      "statement": "The plan and implementation review script runs claude with --bare, which skips hooks, plugins, MCP servers and automatic CLAUDE.md, and works on a copy of the PR tree from which .claude, .github and .mcp.json are removed and a fresh deny-rule settings file is written.",
+      "statement": "The plan and implementation review script runs claude with --bare, which skips hooks, plugins, MCP servers and automatic CLAUDE.md. It works on a copy of the PR tree made with cpSync that excludes .git, node_modules and symbolic links; it then removes .claude, .github and .mcp.json from that copy and writes a fresh deny-rule settings file, so the agent cannot see the PR's git metadata, its configuration, or its MCP definitions.",
       "evidence": [
         {
-          "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "resource": "repo://scripts/agent-review.mjs#L44-L55",
+          "version": "repo-lines-v1:sha256:5e96d096b384a63eb2484025dcaf9299e68c5063b1263a41aed48d687750c499:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NmU5ZGNlZjZmZGVkZjk5NGQxZmY0OTgwYjRiMDZlYTQyYmM2ZmI5MzJlYjljN2QyYmJkYzM0NzhhYTQ5ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0OWQ2MmYyZDZhODRlNzNiOTc5ZDc1OTE2MWNmY2M5MDllMjgyNjkwOGFhN2JiYzNmNGY0ZDFjOTA0Y2IzNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNmI0YjM2ZjUwZWFmOTM4NDgxMmUzMDYwMDk2OWM1Y2EzNWQ5NWNiNmIwZDU3MTk4MTEzMDYyZWI5MWM3NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NDJlZjVkNzQ2N2JhN2UxOTlmMmVlNzNlMDI2MjZkZTAzYWJmZWZlY2MwOWY0ZmE5YjU3MGYyYmYyNjZmMTMifQ"
         },
         {
-          "resource": "repo://scripts/lib/claude.mjs",
-          "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
+          "resource": "repo://scripts/lib/claude.mjs#L5-L20",
+          "version": "repo-lines-v1:sha256:0d971fa3a4bfe7b43b569b826a3c5895e2ab6ee020b6db4e41b5280d5f474eaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MzVjZmViMjUzNTliZTk3NzExMmE1ODNkNzg2MDUyM2UxOTQ3NTYzZGJiYzA5MmFiNmJiMzA4YzNhMzNmYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNzQ4OGU4YjEwODNhOTJmZjczY2UyYzk3MTEyYzc4NmUxZmUxOTFkZmQwYTM3ZDJmM2M5MTFmMDRjYWZkZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0NWNlNWMwNTQ5OGI2ODljZDZmN2IxZTViZjdkNTkwOGI0MTA5MWNiYjFiYTVhNDk1MzZkYmE1ZjBiOTY5MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YmVlYTU0OTA2ZmQ1ZTE3N2UzN2JiNDBhZTYwYmY1OWI2M2I3YWI5NGVjODY4NTg2NjVlNzVhNzc2ZmU1NzEifQ"
         }
       ]
     },
@@ -132,11 +132,15 @@
     },
     {
       "id": "claim_d1d7995ac4574cfda9a246cb6716d01f",
-      "statement": "lint-skill.mjs runs without a model or network and blocks skills containing curl, wget, netcat, base64 decoding, .env, SSH or AWS credential paths, /proc environ reads, rm -rf, or pipes into a shell, and it warns on a prompt-override phrase pattern, so the prompt-override check alone does not block.",
+      "statement": "lint-skill.mjs runs without a model, network, or secrets. It blocks skills containing curl, wget, netcat, base64 decoding, .env, SSH or AWS credential paths, /proc environ reads, rm -rf, or pipes into a shell, and it blocks any URL whose host is not on its allowlist. It only warns on a prompt-override phrase pattern, so that pattern alone never blocks a skill.",
       "evidence": [
         {
-          "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "resource": "repo://scripts/lint-skill.mjs#L15-L30",
+          "version": "repo-lines-v1:sha256:ffcc7cb139d6caf6e96650ccad6fccd406823cfe2290f8081ff9a671dd85f6d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTJkMWI3MmNjNjNjMTVkMDgwNDE3MGM5N2VkNzJkZTdhNmM4ZTM1YzFlZmFiYmNlNGMzYzI1MGI2MGJkZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OTc1MWJmOWNjNGNkYjZiYjZhZWY5ZGNiMWVlNzFkZDQ4YjI1ZGEyNjJkZjFiYWZmODMzMTM0ZDk1ODIxODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZjRkOWI0ODIyOTkxNDFkMzZmNDE4NDg5OGJjNmRhOWMxYmEwN2FhZjZhNmJkMzQ5ZDA2Y2ZjNWU2NzFjNDMifQ"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L85-L85",
+          "version": "repo-lines-v1:sha256:05adc6126622a568a2338040fe354b9993eda2f31948edfca1fb60ae53ec0953:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVhZGM2MTI2NjIyYTU2OGEyMzM4MDQwZmUzNTRiOTk5M2VkYTJmMzE5NDhlZGZjYTFmYjYwYWU1M2VjMDk1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVhZGM2MTI2NjIyYTU2OGEyMzM4MDQwZmUzNTRiOTk5M2VkYTJmMzE5NDhlZGZjYTFmYjYwYWU1M2VjMDk1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTcxMDVkYWVhOTFhMjg5ZTYyNmNkZDE5ZTI2NTEwMzM4YTNiOTFjYTRjZGVlZmNhMTZmNmI2NDkwM2M5ODY5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyJ9"
         }
       ]
     },
@@ -319,10 +323,50 @@
           "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
         }
       ]
+    },
+    {
+      "id": "claim_648e03b0e7274567a1a589354cb95d6f",
+      "statement": "In skill-check the gate job fails whenever the lint or security job result is not success, so an error verdict from security-review (exit code 1) makes the required check red, and report.mjs maps a security verdict of error to the same block gate verdict as a security block.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L241-L265",
+          "version": "repo-lines-v1:sha256:4ac5625a85187003dc2b0403e0606835d055073292d57afe649d78435fce1826:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYWNjNjVjZjQ3NWFhODQ0NWMyZjljMjgxZDJlNzY4MmRkNmQ4ZTk1NGM5MWI2NjFjYzVhYWY3YWY2MTFjNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NTlmN2MyYjE1ZGUyODc1OTY5YmVkMTFmMjIwZjgxNjU4NDNiNTlhMGU3ZmZlNzg0ZWRiYTk5MmFlMjQ1NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMjlmMDIwODljMmQ3YTNkYmRmNGQ0ODVmOWEyOTQyNTk1NmEwNTZkNTQxZjhhYTY2NzYxNzU3YzZkMDNlZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/report.mjs#L52-L54",
+          "version": "repo-lines-v1:sha256:8609b80db525574c7c6b0c1da41c2a62502da0fdbddb573d6c97667a68e53a13:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ1N2M5MDE3N2ViZjllOWYwNDZkMDM5OTlmOGE1YzQyMTkyYWU5ZDlkMDI3MDNhMjQxOWYwMTU0NzFmNTM3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQyOWE4YTRjZjVjMTRlZjNhOThhOWZmZWY2ZmVlNjI3ZDRmMWZmZmYxOGEyNTE2YTFlMjQyZmU4ZjEwZWViMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFlOWU3ZGI5M2Y0ODRhMmE4ZmZhYjg2MWM0MmE5MzdhMmQ5YzczNDEyN2VkMTFjMmM2YjM0ZmU2ZjhhZDM3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJiZTJiMTkzNjU5ZDRkNGYxYWM1ZTI3Mzk1NjhjNTYxZDZlZTMxZGYxYTNmZTRjM2I0NWEyMmJjYTQyMzA1YSJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L36-L36",
+          "version": "repo-lines-v1:sha256:28268d3675c4ae11a3c77203574d76dcc1358923b4c4b2ea844f372256aa48b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyNjhkMzY3NWM0YWUxMWEzYzc3MjAzNTc0ZDc2ZGNjMTM1ODkyM2I0YzRiMmVhODQ0ZjM3MjI1NmFhNDhiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgyNjhkMzY3NWM0YWUxMWEzYzc3MjAzNTc0ZDc2ZGNjMTM1ODkyM2I0YzRiMmVhODQ0ZjM3MjI1NmFhNDhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNiMmQxZmExYzA2Y2FlNGUwYjg0ZmZjZTEyZWY1ZGE2MzRiZDZmN2Y1YmE4YTFjZmI4YzA1ZGMzZDU2NTJmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE1ZmFjYzg3YzBhMWFjYTNiYzc2MmNjYmUwMDkyNTcxZjZkNGE1ZTQzMGJjOTVhNjhmNDQ1NTE5MGQ1NjZkYyJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L68-L68",
+          "version": "repo-lines-v1:sha256:fb727f1304c57b76a3937ea6979eba32b599f96dce8ef83c2e8432dfe47fa00e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwNzEyN2ExODU4MDA2NGU4NTA1OGQwYmRjNGRjOTRlZGUyY2E3YmEwZGU0YjFmMzAwNjViOWFjNDA1ZTA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb7c862a0f49496b8941c706f45758a6",
+      "statement": "to-langfuse.mjs is a no-op that exits successfully when LANGFUSE_PUBLIC_KEY or LANGFUSE_SECRET_KEY is missing, and any upload or scoring error is caught and logged only as a ::warning:: so that Langfuse failures can never fail a PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L227-L240",
+          "version": "repo-lines-v1:sha256:a36d06196862ec1784204ee20a3deee8b17c05022509e7b0107d31b05f16c29c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODVkMWJiYzMzYTQ5YTFiZTgxYjJiMzE1ZjhmNmI2NjA0OGU0ZTFlOTQ4YjdjNGQ1ZWY5YmVhZGQ0ZjA0ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YmI0YzM4NDA4YTA1YmNiNGIwMWFhNGEyNjI3OWQ4OWY4M2FjODJiMDYwMjFjZDYwNjY3OTUyNWEwMWQ5YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NjA3NTQ5ODA4YjVjY2RmNzUyOWVjM2VjMDYyY2NiNWI4YTBmZDk4N2E2MTNiYWFjYTRkZGEwZDE3OTZiMzMifQ"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L17-L22",
+          "version": "repo-lines-v1:sha256:bcacaed96ff748c9ff93616e59a805498319c0d3c46c472c4e30e19185ee18c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5NGE5M2M1NjNjYmFiZjI3YWQzYjM0NGE1NGM5MDQyNzQyNjE2YTU2ZjE3OWY0YzgxOTE4ZGZlYjI1YjYzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc5M2JjNzU0N2M1NjU1MDdmMDA5Y2MyMzljNzgzNWNhYTAwMjA3MjZjMzM2NTVhN2YzODEyM2FiY2U0NjlmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVjN2U2NzVmNzE1OGUzODg5M2E1MGQzZTdkOTE5ZTA5OTI3YzBkOTE4YTc1ZGMzMDFmMTkxYzJmOGJhNDZiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlkYjk5YTIzNzJhOWZkYWZkMjAwYzZmNjVjM2EzMDM0N2Y3MDIxOWU5YTY0ZWJlNmZjNGI4N2YwOWNiNjM2NyJ9"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs#L177-L180",
+          "version": "repo-lines-v1:sha256:ce72351d706bf4b80f2beb356bbcaf61d49a8622514b8694b0059f5cd8f7d4ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiMmFlMGJiNGU1OTdmZDZiYjA2NjAwZmM5MDI3OTkyOTgzZmZlNGU3ZjcyZjI3ZGRiMDA2ZWE0ZDY0NDRjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAyZDA3Nzk2ZmNkYmIwM2FmYjUzN2ZhMzcwMmVhODEwNTFhNWFiY2JhNjZiZWMzMGJiN2ExMjcwM2FkOTY0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

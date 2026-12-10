@@ -5,7 +5,7 @@ description: Map of the rezerwo-skills repository (skills plugin, CI workflows a
 tags: [repository, architecture, skills, ci, ownership, plans, prompts, schemas, code-owners]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-09160a15c85836458c6d2077
     resource: repo://.claude-plugin/marketplace.json
@@ -17,8 +17,6 @@ sources:
     resource: repo://.github/workflows/app-check.yml
   - id: openwiki-source-18652bc88a7327118ebe199f
     resource: repo://.github/workflows/langfuse-pr-closed.yml
-  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
-    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-6d3ac2bdfb0e76882a670989
     resource: repo://.github/workflows/openwiki.yml
   - id: openwiki-source-b27de6cbc17c225c5a526564
@@ -37,6 +35,8 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-ff0fc3c16fd4fc3132052fcb
     resource: repo://plugins/rezerwo-skills/.claude-plugin/plugin.json
+  - id: openwiki-source-865aac334dc4aa6cf6d70eb0
+    resource: repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md
   - id: openwiki-source-306a3ef85e8c3b370cab15b5
     resource: repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md
   - id: openwiki-source-8d1e523f8de9268442c35740
@@ -73,6 +73,8 @@ sources:
     resource: repo://scripts/lint-skill.mjs
   - id: openwiki-source-dbe2b6f2079c698a9f922357
     resource: repo://scripts/openwiki/langfuse-preload.mjs
+  - id: openwiki-source-80d079355f2d0d0d52371e1b
+    resource: repo://scripts/openwiki/package.json
   - id: openwiki-source-0cb0d19b03b774eb62ef10f7
     resource: repo://scripts/report.mjs
   - id: openwiki-source-b9219e1abc7e176bf422726c
@@ -87,27 +89,28 @@ sources:
     resource: repo://test/leak-probe.mjs
   - id: openwiki-source-6424660703e36ee75d6f59cc
     resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # Repository Layout and Area Owners
 
 This repository is a workshop playground. It holds a shared set of Claude Code skills (the `rezerwo-skills` plugin), the CI that lints, security-reviews, and evaluates every skill, the scripts behind that CI, the prompts and JSON schemas those scripts use, a `.plans/` directory for ticket plans and reviews, and a practice application under `app/`. This page maps those areas, explains how they connect, and states who must approve a change to each one.
 
-Scope: the skills, the CI workflows and `scripts/`, and the shape of the other areas. `app/` is covered only briefly here; see [Rezerwo App](../app/rezerwo-app.md) for it. `fixtures/`, `demo/`, `node_modules/`, and `test/` are outside the documented scope. `fixtures/` is input to the evals, and the rest is not part of the documented system.
+Scope: the skills, the CI workflows and `scripts/`, the plugin configuration, and the shape of the other areas. The `app/` area is covered only briefly here; see [Rezerwo App](../app/rezerwo-app.md). The application also has its own wiki in [app/openwiki/](../../app/openwiki/), separate from the repository wiki. The `test/`, `demo/`, and `fixtures/` directories are not documented here.
 
 ## Area map
 
 | Area | Path | What it is | Approval (CODEOWNERS) |
 |---|---|---|---|
-| Skills plugin | `plugins/rezerwo-skills/skills/` | Seven skills (four `rez-*` SDLC skills and three helpers), each with `SKILL.md` and `evals/cases.yaml` | Not listed in CODEOWNERS; merge gate applies |
+| Skills plugin | `plugins/rezerwo-skills/skills/` | Eight skills: five `rez-*` skills (the four SDLC steps plus the `rez-delivery` orchestrator) and three helpers. Each has a `SKILL.md` and `evals/cases.yaml` | Not listed in CODEOWNERS; merge gate applies |
 | Plugin registration | `.claude-plugin/marketplace.json`, `plugins/rezerwo-skills/.claude-plugin/plugin.json`, `.claude/settings.json` | Marketplace and plugin manifests; project settings that enable the plugin | `.claude/` owned by `@matwiatrzyk @jploskonka` |
-| CI workflows | `.github/workflows/` | `skill-check`, `app-check`, `langfuse-pr-closed`, `openwiki`, `openwiki-update` | `.github/` owned by `@matwiatrzyk @jploskonka` |
-| Scripts | `scripts/` (Node 22 ESM) | Lint, security review, eval, agent review, reporting, Langfuse export, OpenWiki preload | `scripts/` owned by `@matwiatrzyk @jploskonka` |
+| CI workflows | `.github/workflows/` | `skill-check`, `app-check`, `langfuse-pr-closed`, `openwiki` | `.github/` owned by `@matwiatrzyk @jploskonka` |
+| Scripts | `scripts/` (Node 22 ESM) | Lint, security review, eval, agent review, reporting, Langfuse export; `scripts/openwiki/` is the wiki generator's dependency | `scripts/` owned by `@matwiatrzyk @jploskonka` |
+| Package manifest | `package.json`, `package-lock.json` | Node package for the scripts (ESM, one runtime dependency, `yaml`) | Owned by `@matwiatrzyk @jploskonka` |
 | Prompts | `prompts/` | Instructions for the security reviewer, the judge, and the CI agent reviewer | `prompts/` owned by `@matwiatrzyk @jploskonka` |
 | Schemas | `schemas/` | JSON schemas for model verdicts and the metrics artifact | `schemas/` owned by `@matwiatrzyk @jploskonka` |
 | Plans | `.plans/` (repo root) | Ticket plans and reviews: `<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md` | Not listed in CODEOWNERS |
-| Practice app | `app/` | Rezerwo application (API and web) used for implementation exercises; has its own `AGENTS.md` | `app/.claude/` owned by `@matwiatrzyk @jploskonka`; the rest not listed |
+| Practice app | `app/` | Rezerwo application (API and web) used for implementation exercises; has its own `AGENTS.md` and its own wiki in `app/openwiki/` | `app/.claude/` owned by `@matwiatrzyk @jploskonka`; the rest not listed |
 | Wiki | `openwiki/` | Generated OpenWiki pages and `INSTRUCTIONS.md` | Not listed; generated by CI |
 
 The repository-level instructions in [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) describe the same layout and the team rules. Where this page and those files disagree, the files are authoritative.
@@ -116,19 +119,33 @@ The repository-level instructions in [AGENTS.md](../../AGENTS.md) and [CONTRIBUT
 
 ```mermaid
 flowchart TD
-  PR["Pull request to main"] --> D["detect: changed skills"]
-  D --> L["lint: contract and risk patterns"]
+  PR["Pull request to main"] --> D["skill-check detect: changed skills"]
+  PR --> AC["app-check: app or plans changes"]
+  D --> L["lint: skill contract and risk patterns"]
   D --> S["security: read-only model review"]
-  S --> E["eval: before vs after, needs run-eval label"]
+  S --> E["eval: before vs after, run-eval label"]
   L --> G["gate: required check"]
   S --> G
   E --> R["report: PR comment and metrics.json"]
   L --> R
   S --> R
   R --> LF["to-langfuse: trace"]
+  AC --> B["build: app/setup.sh and app/check.sh"]
+  AC --> PR1["plan review: .plans/ID.md"]
+  AC --> IR["impl review: PR diff"]
+  PLANS[".plans/ artifacts"] --> PR1
+  PLANS --> IR
+  PR1 --> AR["app-report: comment"]
+  IR --> AR
+  SK["skills and scripts from base commit"] --> L
+  SK --> S
+  SK --> PR1
+  SK --> IR
+  MAIN["push to main touching plugins, app, openwiki input"] --> OW["openwiki: generate wiki"]
+  OW --> PAGES["commit to main and GitHub Pages"]
 ```
 
-Caption: the `skill-check` pipeline for a PR that changes skills. The `app-check` pipeline is separate and triggers on `app/**` and `.plans/**` changes.
+Caption: the `skill-check` pipeline for PRs that change skills, the `app-check` pipeline for PRs that change `app/` or `.plans/`, and the wiki pipeline that runs on pushes to `main`. Scripts, prompts, schemas, and skill definitions come from the base commit; PR content is read as data.
 
 The skills are the content. The scripts, prompts, and schemas are the checking machinery. The workflows decide which checks run for a PR and which of them gate the merge. Every check takes the scripts, prompts, and skill definitions from the base commit, not from the PR, so a PR cannot change the checker that reviews it.
 
@@ -145,11 +162,11 @@ Each skill is a directory with `SKILL.md` and `evals/cases.yaml`. The skill cont
 - A skill may not declare hooks, contain a `.claude/` directory, contain scripts or executable files, or use symlinks.
 - `evals/cases.yaml` must hold two or three cases, each with `id`, `fixture`, `prompt`, and a non-empty `rubric`.
 
-The skills form an SDLC flow for a ticket: `rez-plan` writes `.plans/<TICKET>.md`, `rez-plan-review` reviews it, `rez-implement` produces the code and tests, and `rez-implementation-review` reviews the diff. Three helper skills stand alone: `pr-description`, `tests-from-criteria`, and `decision-record`. The per-skill catalog is in [Skill Catalog](../skills/skill-catalog.md).
+The skills form an SDLC flow for a ticket. `rez-plan` writes `.plans/<TICKET>.md`, `rez-plan-review` reviews it, `rez-implement` produces the code and tests, and `rez-implementation-review` reviews the diff. The `rez-delivery` orchestrator runs these four steps in that order for one ticket and stops for the user's approval after the plan review. Three helper skills stand alone: `pr-description`, `tests-from-criteria`, and `decision-record`. The per-skill catalog is in [Skill Catalog](../skills/skill-catalog.md).
 
 ## CI workflows
 
-All five workflows are in `.github/workflows/`. The jobs pin `actions/checkout` and the other actions to commit SHAs, and most workflows set `permissions: {}` at the top level (`openwiki-update` grants `contents` and `pull-requests` write access instead). Node 22 is used throughout. The CLI `@anthropic-ai/claude-code` is pinned to `2.1.340` where a model is called.
+All four workflows are in `.github/workflows/`. The jobs pin `actions/checkout` and the other actions to commit SHAs, and most workflows set `permissions: {}` at the top level (the `openwiki` build job grants `contents: write` to commit the wiki). Node 22 is used throughout. The CLI `@anthropic-ai/claude-code` is pinned to `2.1.340` where a model is called.
 
 **`skill-check`** runs on every PR to `main` with no path filter, so a PR with no skill changes still gets a green `gate`. The jobs are:
 
@@ -164,9 +181,7 @@ All five workflows are in `.github/workflows/`. The jobs pin `actions/checkout` 
 
 **`langfuse-pr-closed`** runs when a PR to `main` is closed. It checks out the base SHA and calls `to-langfuse.mjs --pr-closed`, which writes a `merged` score (1 or 0) onto the traces of that PR's `skill-check` and `app-check` runs. Fork PRs are skipped.
 
-**`openwiki`** runs on pushes to `main` that touch `plugins/**`, `app/**`, `openwiki/INSTRUCTIONS.md`, or `scripts/openwiki/**`, and on manual dispatch. It runs OpenWiki in `update` mode, or `init` mode when the wiki has no `index.md` yet or when `init` is chosen manually. On `main` it commits the wiki with the message `docs: deploy OpenWiki [skip ci]` and publishes an exported visualizer to GitHub Pages. Runs are queued, not cancelled, so a long generation is not lost.
-
-**`openwiki-update`** runs daily at 08:00 UTC and on manual dispatch. It runs `openwiki code --update --print`, then opens a pull request on the `openwiki/update` branch with the wiki and the workflow file. If OpenWiki fails, the pull request still keeps the pages that completed, and the job then fails.
+**`openwiki`** runs on pushes to `main` that touch `plugins/**`, `app/**`, `openwiki/INSTRUCTIONS.md`, or `scripts/openwiki/**`, and on manual dispatch. It runs OpenWiki in `update` mode, or `init` mode when `openwiki/index.md` does not exist yet or when `init` is chosen manually. On `main` it commits the wiki with the message `docs: deploy OpenWiki [skip ci]` and deploys an exported visualizer to GitHub Pages. A manual run from another branch generates the wiki but does not commit or deploy it. Runs are queued, not cancelled, so a long generation is not lost. The repository has no separate daily update workflow; the wiki is refreshed by this workflow only.
 
 ## Scripts
 
@@ -177,7 +192,8 @@ All five workflows are in `.github/workflows/`. The jobs pin `actions/checkout` 
 - Agent reviews: `agent-review.mjs` runs `rez-plan-review` or `rez-implementation-review` on a PR.
 - Reporting: `report.mjs` (skill-check), `app-report.mjs` (app-check), `to-langfuse.mjs`, and `changed-skills.mjs`.
 - Shared helpers under `scripts/lib/`: `claude.mjs` wraps `claude -p`, `sandbox.mjs` builds work directories and deny rules, `skill.mjs` parses `SKILL.md` and `cases.yaml`, and `github.mjs` wraps the GitHub REST API and redacts secrets.
-- `scripts/openwiki/` holds the OpenWiki package and a Langfuse preload that is loaded through `NODE_OPTIONS`.
+
+`scripts/openwiki/` is a different kind of directory. It is the dependency of the wiki generator, not part of the `rezerwo-skills` plugin. The `openwiki` workflow installs it with `npm ci --prefix scripts/openwiki` and runs the installed `openwiki` binary from it. It also holds a Langfuse preload (`langfuse-preload.mjs`) that the workflow loads through `NODE_OPTIONS`. Changes there affect wiki generation, not the skill checks.
 
 Model calls go through `claude -p` with `--output-format stream-json`, `--setting-sources project`, and `--disallowedTools` for `Bash`, `WebFetch`, `WebSearch`, `NotebookEdit`, `Task`, and `Agent`. Each call has its own `--max-budget-usd` and a timeout. Results come from the final `result` event.
 
@@ -204,11 +220,11 @@ Four schemas constrain the output:
 - `<TICKET>-review.md`: the plan review, written by `rez-plan-review`.
 - `<TICKET>-impl-review.md`: the implementation review.
 
-The CI reviewer picks up plans by name. `agent-review.mjs` matches only `.plans/<ID>.md` with a ticket-shaped ID, so `-review` files are not reviewed as plans. For implementation reviews, the ticket ID is taken from the first changed plan, then from the head branch name, then from the PR title.
+The CI reviewer picks up plans by name. `agent-review.mjs` matches only `.plans/<ID>.md` with a ticket-shaped ID, so `-review` files are not reviewed as plans. For implementation reviews, the ticket ID is taken from the first changed plan, then from the head branch name, then from the PR title. The handoff between steps is described in [Plans and Handoff Artifacts](../concepts/plans-and-handoff-artifacts.md).
 
 ## The `app/` area
 
-`app/` is the Rezerwo practice application: a .NET 10 API (`api/`) and a Next.js frontend (`web/`). It has its own [AGENTS.md](../../app/AGENTS.md), its own generated wiki, and setup and check scripts (`setup.sh`, `check.sh`, and PowerShell variants). The root `.claude/settings.json` denies reading `app/.env`, `app/.env.local`, and `app/prod.db`, and registers a `PreToolUse` hook from `app/.claude/hooks/` for `Bash` and `PowerShell` tool calls. Details belong in [Rezerwo App](../app/rezerwo-app.md).
+`app/` is the Rezerwo practice application: a .NET 10 API (`api/`) and a Next.js frontend (`web/`). It has its own [AGENTS.md](../../app/AGENTS.md), its own wiki in [app/openwiki/](../../app/openwiki/), and setup and check scripts (`setup.sh`, `check.sh`, and PowerShell variants). The repository wiki under `openwiki/` does not document the application in depth; read the application wiki for application details. The root `.claude/settings.json` denies reading `app/.env`, `app/.env.local`, and `app/prod.db`, and registers a `PreToolUse` hook from `app/.claude/hooks/` for `Bash` and `PowerShell` tool calls. Details belong in [Rezerwo App](../app/rezerwo-app.md).
 
 ## Ownership and approval rules
 
@@ -218,7 +234,7 @@ The CODEOWNERS file ([`.github/CODEOWNERS`](../../.github/CODEOWNERS)) assigns `
 - `/scripts/`, `/prompts/`, and `/schemas/`,
 - `/fixtures/`, `/package.json`, and `/package-lock.json`.
 
-The same list appears in [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md). Changes to those paths need owner review. `plugins/`, `.plans/`, and `app/` (outside `app/.claude/`) have no code owner in the repository; the merge gate is the `gate` check, and the docs ask for owner review on the owned paths.
+The same rule appears in [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md): changes in `.github/`, `.claude/`, `scripts/`, `prompts/`, `schemas/`, and `fixtures/` need owner review. `plugins/`, `.plans/`, and `app/` (outside `app/.claude/`) have no code owner in the repository; the merge gate is the `gate` check, and the docs ask for owner review on the owned paths.
 
 Process rules that apply across areas:
 
@@ -250,9 +266,8 @@ Repository secrets and variables used by CI and the scripts:
 | `EVAL_BUDGET_USD` | variable | eval total budget (default 2) |
 | `REVIEW_BUDGET_USD` | variable | agent review budget (default 0.5) |
 | `OPENWIKI_MODEL_ID` | variable | OpenWiki model (default `claude-haiku-5-5`) |
-| `OPENWIKI_LANGSMITH_API_KEY` | secret | LangSmith connector in `openwiki-update` |
 
-Per-call defaults in the scripts are: security review 0.3 USD, eval case 0.5 USD, judge 0.2 USD per call, and agent review 0.5 USD. The eval model is `claude-sonnet-5-5` and the judge model is `claude-haiku-5-5`, both overridable through environment variables.
+Budgets are passed to each model call as `--max-budget-usd`. The defaults in the scripts are: security review 0.3 USD (`SECURITY_BUDGET_USD`), each eval variant run 0.5 USD (`EVAL_CASE_BUDGET_USD`), the eval total 2 USD (`EVAL_BUDGET_USD`, checked before each case), judge calls 0.2 USD per call, and agent review 0.5 USD. The eval model is `claude-sonnet-5-5` and the judge model is `claude-haiku-5-5`, both overridable through environment variables.
 
 Local commands, from [README.md](../../README.md) and `package.json`:
 
@@ -260,14 +275,16 @@ Local commands, from [README.md](../../README.md) and `package.json`:
 - `npm test` runs `node --test test/*.test.mjs`, which does not call a model.
 - `npm run test:leak` runs `test/leak-probe.mjs`. It calls a model, so it is not part of `npm test`, and it checks that an eval run cannot read files outside its fixture copy.
 
-Focused tests that matter for the scripts are in `test/lint.test.mjs` (skill contract, risk patterns, and `changed-skills`) and `test/ci-scripts.test.mjs` (`app-report`, `to-langfuse`, `agent-review` workspace isolation, `run-eval` before and after mode, and symlink blocking). Run `npm test` after any change to `scripts/` or to skill contract rules.
+Run `npm test` after any change to `scripts/` or to skill contract rules. The focused tests live in `test/lint.test.mjs` (skill contract and `changed-skills`) and `test/ci-scripts.test.mjs` (`app-report`, `to-langfuse`, `agent-review` workspace isolation, `run-eval` before and after mode, and symlink blocking). For the CI and script details, see [CI and Scripts Toolchain](ci-scripts-toolchain.md) and [Eval Harness](eval-harness.md).
 
-Root `.claude/settings.json` also sets local guardrails for agents working in this repository: `Bash(dotnet test *)` is allowed, `git push` asks for confirmation, and reads of `.env`, `app/.env`, `app/.env.local`, and `app/prod.db` are denied. The same settings file wires the `app/.claude/hooks/` scripts as `PreToolUse` hooks for `Bash` and `PowerShell`.
+Root `.claude/settings.json` also sets local guardrails for agents working in this repository: `Bash(dotnet test *)` is allowed, `git push` asks for confirmation, and reads of `.env`, `app/.env`, `app/.env.local`, and `app/prod.db` are denied. The same settings file wires the `app/.claude/hooks/` scripts as `PreToolUse` hooks for `Bash` and `PowerShell`. For how the CLI loads these settings, see [Claude Code CLI](../integrations/claude-code-cli.md).
 
 ## Related pages
 
 - [Quickstart](../quickstart.md) for the first steps in the repository.
 - [CI and Scripts Toolchain](ci-scripts-toolchain.md) for the detailed behavior of the workflows and scripts.
+- [Eval Harness](eval-harness.md) for how skill evals are run and scored.
+- [Plans and Handoff Artifacts](../concepts/plans-and-handoff-artifacts.md) for the `.plans/` lifecycle.
 - [Trust Boundaries](../concepts/trust-boundaries.md) for the security model behind base-SHA checkouts and sandboxed agents.
 - [Skill Catalog](../skills/skill-catalog.md) for the skills and their inputs and outputs.
 - [Rezerwo App](../app/rezerwo-app.md) for the practice application.

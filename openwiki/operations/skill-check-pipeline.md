@@ -5,7 +5,7 @@ description: How the skill-check workflow runs on pull requests, which jobs gate
 tags: [ci, github-actions, skill-check, operations, gate, artifacts, fork-prs, timeouts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
@@ -27,18 +27,21 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # Skill-check pipeline in GitHub Actions
 
-The `skill-check` workflow (`.github/workflows/skill-check.yml`) checks the skills that a pull request changes. It runs six jobs: `detect`, `lint`, `security`, `eval`, `report`, and `gate`. Only `gate` is meant to be a required status check. The jobs `lint` and `security` decide whether a PR is blocked. `eval` is opt-in and only reports results. `report` posts the PR comment and metrics.
+The `skill-check` workflow (`.github/workflows/skill-check.yml`) checks the skills that a pull request changes. It runs six jobs: `detect`, `lint`, `security`, `eval`, `report`, and `gate`. Only `gate` is meant to be a required status check. `gate` turns the results of `lint` and `security` into the PR result. `eval` is opt-in and only reports results. `report` posts the PR comment and metrics.
 
 This page describes the job graph, the conditions under which each job runs, the timeouts, the artifacts, and the fork-PR behavior. For the trust rules behind the checkout layout, see [Trust boundaries](../concepts/trust-boundaries.md). For what each script does internally, see [CI scripts toolchain](../architecture/ci-scripts-toolchain.md).
 
 ## Triggers, concurrency, and permissions
 
-The workflow runs on `pull_request` events of types `opened`, `synchronize`, `reopened`, and `labeled`, for PRs that target `main`. It has no path filter. A PR that changes no skills still runs, so that `gate` always produces a result. The `labeled` type is included so that adding a label, such as `run-eval`, starts a new run. Any other label also starts a run, which is intentional.
+The workflow runs on `pull_request` events of types `opened`, `synchronize`, `reopened`, and `labeled`, for PRs that target `main`. It has no path filter. A PR that changes no skills still runs, so that `gate` always produces a result. Two consequences follow from this design:
+
+- **Why `gate` always runs.** A required check that is skipped counts as success on GitHub. If `gate` were skipped, a PR could merge without any check having decided anything. So `gate` has `if: always()`, and the workflow has no path filter that could skip the whole run. A PR without skill changes gets `count == 0` from `detect`, and `gate` passes after recording that decision.
+- **Why `labeled` is a trigger.** The `run-eval` label is the on-demand request for the model eval. Adding the label fires a `labeled` event, and that event starts a new run, which then reaches `eval`. Any other label also starts a run. The workflow's own comment gives the reason: `labeled` re-runs the whole pipeline, so `gate` is never skipped. Removing the label does not fire a run, because `unlabeled` is not a trigger (see [report](#report)).
 
 Concurrency uses the group `skill-check-<PR number>` with `cancel-in-progress: true`. A new event for the same PR cancels the run in progress. That includes a run that is in the middle of `eval`.
 
@@ -48,7 +51,7 @@ The top-level `permissions` is `{}`. Each job then sets its own permissions:
 - `report` also has `pull-requests: write` and `issues: write`, because it posts the comment and removes the label.
 - `gate` has `permissions: {}`.
 
-Environment variables are pinned at the workflow level: `CLAUDE_CODE_VERSION` is `2.1.340`, `NODE_VERSION` is `22`, and `BASE_SHA` and `HEAD_SHA` come from the PR's base and head commit SHAs. Every `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, and `actions/download-artifact` step is pinned to a full commit SHA, with the release tag in a trailing comment. Every checkout sets `persist-credentials: false`.
+Environment variables are pinned at the workflow level: `CLAUDE_CODE_VERSION` is `2.1.340`, `NODE_VERSION` is `22`, and `BASE_SHA` and `HEAD_SHA` come from the PR's base and head commit SHAs. The Claude Code CLI is installed globally with `npm i -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"`, and only in the `security` and `eval` steps that call the model. Every `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, and `actions/download-artifact` step is pinned to a full commit SHA, with the release tag in a trailing comment. Every checkout sets `persist-credentials: false`.
 
 ## Job graph
 
@@ -78,7 +81,7 @@ Caption: the `needs` graph of the skill-check jobs. `gate` depends only on `dete
 | `report` | `detect`, `lint`, `security`, `eval` | `always()`, `detect` succeeded, `count != '0'`, and `same_repo == 'true'` | 5 | artifact `metrics` (`metrics.json`), PR comment |
 | `gate` | `detect`, `lint`, `security` | `always()` | 2 | the required check result |
 
-`eval` and `report` have a `needs` on a job that might be skipped. Because `eval` has no `always()`, it runs only when `security` succeeded. `report` uses `always()`, so it still runs when `lint`, `security`, or `eval` failed or was skipped. It only needs `detect` to have succeeded.
+`eval` and `report` have a `needs` on a job that might be skipped. Because `eval` has no `always()`, it runs only when `security` succeeded. Since `security` runs one review per changed skill and fails if any skill is blocked, one blocked skill means that no skill in the PR is evaluated. `report` uses `always()`, so it still runs when `lint`, `security`, or `eval` failed or was skipped. It only needs `detect` to have succeeded.
 
 ## Where scripts and PR content come from
 
@@ -87,7 +90,7 @@ Every job that runs a script checks out two trees:
 - `trusted/` at `BASE_SHA`. All scripts, prompts, schemas, and fixtures come from here.
 - `pr/` at `HEAD_SHA`. This tree is read only as data. The workflow passes skill directories from it to the scripts as arguments.
 
-This has a direct consequence for PR authors. A PR that changes only `scripts/`, `.github/`, or anything else outside `plugins/*/skills/*` does not run the new code. Its `count` is `0`, so `gate` passes without checking those changes.
+This has a direct consequence for PR authors. A PR that changes only `scripts/`, `.github/`, or anything else outside `plugins/*/skills/*` does not run the new code. Its `count` is `0`, so `gate` passes without checking those changes. Changes to the pipeline take effect only after they reach `main`.
 
 The `detect` job runs `changed-skills.mjs` from `trusted/` against the `pr/` checkout. It diffs `base...head` and keeps only paths that match `plugins/<plugin>/skills/<skill>/...`. A skill is kept only when its directory still exists at head. A directory that exists but has no `SKILL.md` is still kept, so that `lint` can block it. Skill names must match a strict lowercase pattern. If a name does not match, the script exits with `1`, `detect` fails, and `gate` fails.
 
@@ -112,9 +115,11 @@ The `detect` job runs `changed-skills.mjs` from `trusted/` against the `pr/` che
 
 `ANTHROPIC_API_KEY` appears only in this step's `env`, next to `SKILLS`, `TRUSTED_DIR`, and `PR_DIR`. The script reviews each skill in turn. A `block` or `error` verdict for any skill makes the script exit with `1`. The `security` artifact is uploaded with `if: always()`.
 
+Each model review is capped at `SECURITY_BUDGET_USD` (default `0.3` USD) and a 180-second timeout per call. The review runs in a sandbox copy of the skill, with read-only tools.
+
 ### eval
 
-`eval` runs only when the PR carries the `run-eval` label and `same_repo` is `true`. It also needs `security` to have succeeded, so a skill that was blocked by the model review is never evaluated.
+`eval` runs only when the PR carries the `run-eval` label and `same_repo` is `true`. It also needs `security` to have succeeded. Because `security` fails when any changed skill is blocked, a blocked skill also prevents evaluation of the other changed skills in the same PR.
 
 The step loops over the changed skills in order, and runs `run-eval.mjs` once per skill:
 
@@ -124,7 +129,7 @@ The step loops over the changed skills in order, and runs `run-eval.mjs` once pe
 
 If a `run-eval.mjs` call fails, the loop prints `::warning::Eval <name> zakończył się błędem` and moves on to the next skill. One skill's failure does not stop the others. The warning only fires when the process exits non-zero, for example on a usage error, on unloadable `cases.yaml`, or on an uncaught exception. A case that ends with an error status is recorded in the JSON and does not produce a warning.
 
-The budget is passed through `EVAL_BUDGET_USD`, which defaults to `2` when the repository variable is unset. Each `run-eval.mjs` process keeps its own spend counter starting at zero. The budget therefore applies per skill, not to the whole job, so a run with several changed skills can spend up to that amount for each of them. Eval never affects `gate`. Its results appear in the PR comment and in `metrics.json`.
+The budget is passed through `EVAL_BUDGET_USD`, which defaults to `2` when the repository variable is unset. Each `run-eval.mjs` process keeps its own spend counter starting at zero. The budget therefore applies per skill, not to the whole job, so a run with several changed skills can spend up to that amount for each of them. Inside one process, each case variant is capped at `EVAL_CASE_BUDGET_USD` (default `0.5` USD), and each judge call is capped at `0.2` USD. Eval never affects `gate`. Its results appear in the PR comment and in `metrics.json`.
 
 ### report
 
@@ -132,7 +137,7 @@ The budget is passed through `EVAL_BUDGET_USD`, which defaults to `2` when the r
 
 The comment is created or updated by a marker. `report.mjs` and `findComment` only update a comment that a bot wrote, and that contains the marker. If the current run has no eval results, the previous eval section in the comment is kept and labeled as coming from an earlier commit. The comment text is also appended to `GITHUB_STEP_SUMMARY`.
 
-After the comment step, `report` uploads `metrics.json` as the `metrics` artifact, sends it to Langfuse, and removes the `run-eval` label. Label removal runs only when `run_eval` was `true`, and its failure is ignored (`|| true`). Removing the label does not trigger a new run, because the workflow does not listen for `unlabeled`. The label therefore works as a one-shot request for eval.
+After the comment step, `report` uploads `metrics.json` as the `metrics` artifact, sends it to Langfuse, and removes the `run-eval` label. Label removal runs only when `run_eval` was `true`, and its failure is ignored (`|| true`). Removing the label does not trigger a new run, because the workflow does not listen for `unlabeled`. The label therefore works as a one-shot request for eval. The label is removed only after the report step has run, so the request stays in place until the run has produced a report.
 
 ### gate
 
@@ -164,7 +169,7 @@ If `detect` did not succeed, `gate` fails. If `count` is `0`, it passes. If the 
 | `count == 0` (no changed skills) | `lint`, `security`, `eval`, and `report` are skipped or do nothing. `gate` passes. |
 | `same_repo != true` (fork PR) | `security`, `eval`, and `report` are skipped. `lint` still runs. `gate` fails if skills changed. |
 | `run_eval != true` (no label) | `eval` is skipped. `report` still runs, and the comment says eval was not run. |
-| `security` blocks or errors | `eval` is skipped. `report` still runs. `gate` fails. |
+| `security` blocks or errors | `eval` is skipped for the whole PR. `report` still runs. `gate` fails. |
 | `lint` blocks | `security` and `eval` are skipped. `report` still runs. `gate` fails. |
 
 ## Fork pull requests

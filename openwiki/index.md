@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Quickstart and documentation map](quickstart.md) - Entry point to the rezerwo-skills wiki. Explains what the repository contains (Claude Code skills, CI checks, scripts, and the app/ practice application), which page to read for each task, and the local commands to run.
+- [Quickstart and documentation map](quickstart.md) - Entry point to the rezerwo-skills wiki. Explains what the repository contains (Claude Code skills, CI checks, scripts, the .plans/ hand-off files and the app/ practice application), which page to read for each task, and the local commands to run.
 
 # Directories
 

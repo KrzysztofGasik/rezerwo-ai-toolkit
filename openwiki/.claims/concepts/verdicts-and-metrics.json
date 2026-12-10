@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c9eb68ca6fecc5fc699f12635e713a3d44f10ba018141a2037bf9590a8a58a54",
+  "pageVersion": "sha256:c69222552b306ccc5cd5aa636554990daeeee7b5b0c08bd4b250de1a462acfd8",
   "claims": [
     {
       "id": "claim_f4a3aad1dcc54fa4914e0fb053114cbc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -116,7 +116,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -126,7 +126,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -174,29 +174,21 @@
     },
     {
       "id": "claim_cf0a4c3ce9404346874a61d91842080c",
-      "statement": "app-report.mjs stores only finding counts and severity counts in metrics.json and omits review summaries and finding text, because findings can quote PR code; the comment-level tests assert that sentinel finding text does not appear in metrics.",
+      "statement": "app-report.mjs stores only the verdict, finding counts, and findingsBySeverity integer counts per review in metrics.json; it omits review summaries and finding text (where and issue), because findings can quote PR code.",
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
           "version": "repo-file-v1:sha256:b51d0f6ba25ead0683f1c41afe545192825d65f76f36ecfa76dbe8f9dff14883"
-        },
-        {
-          "resource": "repo://test/ci-scripts.test.mjs",
-          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
         }
       ]
     },
     {
       "id": "claim_85a5b377791a425e8d9891bc11748e99",
-      "statement": "report.mjs strips checks and judge details from eval cases before writing metrics, keeps only security finding category names, and keeps only lint finding counts; the lint test asserts that judge reason text does not appear in metrics.json.",
+      "statement": "report.mjs strips checks and judge details from eval cases before writing metrics, keeps only security finding category names, and keeps only lint finding counts.",
       "evidence": [
         {
           "resource": "repo://scripts/report.mjs",
           "version": "repo-file-v1:sha256:4139feb9feb69431f15316ad25ed234e9450bfbdf2b4cbc48776e6d7506be660"
-        },
-        {
-          "resource": "repo://test/lint.test.mjs",
-          "version": "repo-file-v1:sha256:25187ccd1ca2540da06803759c11d38d4143fe65d869aab0be2cb651f16fbd9b"
         }
       ]
     },
@@ -227,16 +219,22 @@
         {
           "resource": "repo://scripts/to-langfuse.mjs",
           "version": "repo-file-v1:sha256:6d49e4ac3ddbba8e262bc9a82f5fcfe8b92d757974074d7437995aacbf199f85"
-        },
+        }
+      ]
+    },
+    {
+      "id": "claim_082a6283190b4265af490d14aebd6d23",
+      "statement": "The eval job is not in the gate job's needs list in skill-check.yml, so eval results and eval failures never fail the skill-check gate; eval runs only when the run-eval label is present.",
+      "evidence": [
         {
-          "resource": "repo://test/ci-scripts.test.mjs",
-          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

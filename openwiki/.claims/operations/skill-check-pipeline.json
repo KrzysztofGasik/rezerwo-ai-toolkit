@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6e692a80553f3fedf1591327419a4426053599aa2e3f4ac50a541e5bdf40faa7",
+  "pageVersion": "sha256:8eb4eb0a7feb9d5e3b7be01e98cee5c8540025fc3f6da4b3997ebcca3b3ee9fb",
   "claims": [
     {
       "id": "claim_f3d430632aec41be922e1afe7622ce8c",
@@ -175,15 +175,15 @@
       "statement": "lint-skill.mjs is a model-free static check that blocks skills for contract violations (name mismatch, missing description, hooks, unrestricted Bash, scripts or .claude directories inside the skill, eval case count outside 2 to 3, and invalid case fields) and for risky patterns such as curl, wget, .env references, rm -rf, and URL hosts outside an allowlist, and exits with code 1 if any skill is blocked.",
       "evidence": [
         {
-          "resource": "repo://scripts/lint-skill.mjs#L10-L26",
+          "resource": "repo://scripts/lint-skill.mjs#L13-L29",
           "version": "repo-lines-v1:sha256:0c26ee217d5ce87c626077effde4c5d1fcff6d09ac2a96e8f82eaf9eebf3f8b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDhhNmQ2ZmU5ZmRkYzA0OTY4MmFjMmE4MTUyMWFkYTVmMzQzYWM3OWZlYTVhY2U5MjE2NzRlYTRiYTMxNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzM2OTc0MzUxZjY5Nzk3NWZjOTQ1NjE0MmFiODlkNzAwY2RiZDBhYjYwOTNlZjA1NTNjYzhiMDQxNDFhNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0Y2IxNjZmMWIyOWY0NTUwZWVmNTc2ZGIzOWY5ZThiODhiYTAzNDg4MjFhMWM2Y2VlNWYzOTQ1MGY0ZGNhMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NDY3YjNmMjQ2MDVjMGQ1MGQ1ZjkzOTdmMGUwMzU2ZDM3N2IxY2Q2OGRkZTQxYmEyZWZkZWY3YTQ3MGIxNmUifQ"
         },
         {
-          "resource": "repo://scripts/lint-skill.mjs#L136-L136",
+          "resource": "repo://scripts/lint-skill.mjs#L146-L146",
           "version": "repo-lines-v1:sha256:1224f86593b74dc4059b1c2ae1f35c96259cf3700d8c5340a317246e5283eb14:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyNGY4NjU5M2I3NGRjNDA1OWIxYzJhZTFmMzVjOTYyNTljZjM3MDBkOGM1MzQwYTMxNzI0NmU1MjgzZWIxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIyNGY4NjU5M2I3NGRjNDA1OWIxYzJhZTFmMzVjOTYyNTljZjM3MDBkOGM1MzQwYTMxNzI0NmU1MjgzZWIxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNjNDQ2YThkYjljMDhiZjhhNjFjOGM2NjRiNWM3NzAyNTA0MDU0NWUyZDg5N2RhMTFkZDM2MDRkNDZmNzJkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://scripts/lint-skill.mjs#L36-L50",
+          "resource": "repo://scripts/lint-skill.mjs#L39-L53",
           "version": "repo-lines-v1:sha256:fa58bf12d15aa3d607dbbc88b6f02d8cf2c7544875caebffff7621e4ebd2053b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2OTBiZmUxOWMxY2E1ODVjNTNlMTViMWU3NGQxZjBmNWNhZjA2OTZlNjE2NmYwMDhiMTI0YTlkOWNjYTFkZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZWE1OTQwZjFhZjRiYWY0OWNiMzZlMzFkZDAyNGViM2RmM2Y0NmQ2M2NkMGQ2YjBkNWVkYjgwYjM3YTI4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjYjFhNWQ4ZGE3NWE2NDRiZjYzM2JjNGU4NzNhMDc0MmI4NWY4MjlhOTE0MDBmMWE4ODAzMDY0ZGU0NjY0NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOTUyN2E1MDYxNGJiMWZlMGFiOTI1ODRlOTkzMWRhNjMyNzkzMjkyNmNiMDM2YzUxNjQ0ZTZlNjVjZDcyNjgifQ"
         }
       ]
@@ -257,7 +257,7 @@
           "version": "repo-lines-v1:sha256:5163eb4a7469f1827ac811a318bc4cb773bcf517aaeba4874e41137cb4f771a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY1YjZhNzU3ODBjYmE1NDM4ZGQ2NzZhZTJlZDliOGU4M2Y3YzI1Y2Y1ZmVkNTAzMWQ5NGNlMGE4ZTlmN2UwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M5YTJmZGYxODI2MmE3MWQ1MjYyNmE0YTFiZDUxMmY5NzE1YzdhOGQzNzAzYjE5ZTVlNzY0YTllOWMyZmYyOSJ9"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L40-L60",
+          "resource": "repo://scripts/run-eval.mjs#L42-L62",
           "version": "repo-lines-v1:sha256:69de06248e1442a80adf025172673658852e5bc9e0f5a5a5fc6529221b6cec9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OGZlMTUzNzgyOWUyNjMzZDViZjU3MWU4ZDcxYTZiN2NlY2NhZGNlMGI2MmNjNGQyYjgxNDA1MGEwNjZhNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MjdjM2RmMWNlMzc5NDQzYjFiNWFiMmVjMWE4YjM2NjcwY2I2MjNiMWFjYjM2NGRkOTU5MmFkN2Q1NGYyZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YzFjODkwZDdlYTAyM2NkN2ZiZmUwMWY3NTc0ZWU1MGM2ODhhMmM4MTU5ZWQxMWVlYjIyNmEwY2M5Zjk2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YzRmZTk2YmY2MTYwYmVjODU2MGFjZTRiZTE0MzVlZjRiMDc5NDUzYjYxZjg4YjdjNzJkMjYyNDRlMTljNjUifQ"
         },
         {
@@ -271,11 +271,11 @@
       "statement": "run-eval.mjs exits non-zero only for usage errors, unloadable cases.yaml, or uncaught exceptions; a case whose status is error is recorded in the JSON output without changing the process exit code.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L196-L206",
+          "resource": "repo://scripts/run-eval.mjs#L209-L219",
           "version": "repo-lines-v1:sha256:b464661f09eead3efed8edf851f85c5a4a7bdf73042cf2fc1f53cc60f634c516:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNmI5NzIxNDdkYWJjMzQ2YzVkODk4YTM0MTYxN2QwZGIzY2QzYWIwZjhiNzJiNDEyNjk2MGE4N2NmYWI5MTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNGY5OTQ5NGMyNDc4M2RjNGIwOGUwMjg1ODMyYzk5NDI5MWIyMDc4MGNjMGVmODljZGE2NzAzZjNjNGU3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwNmVhMWYyMjY2MzM5MTlkNDNiN2EyOGQwNmNlZWNjNTQxMTQ2NTdiZWYyZWZiOTNiOWE2Y2Q0YmY3MWI5MzcifQ"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L210-L262",
+          "resource": "repo://scripts/run-eval.mjs#L223-L275",
           "version": "repo-lines-v1:sha256:a72e0bdaecb963093cf5b37c015cfec67b87617099db972cfa314f713531c435:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNmVhMWYyMjY2MzM5MTlkNDNiN2EyOGQwNmNlZWNjNTQxMTQ2NTdiZWYyZWZiOTNiOWE2Y2Q0YmY3MWI5MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YTY5MzkzYzcyNzIxM2JlMzg1ODQ1MDU3NGYxMjc0MGIxMzRhNmIyM2QyZTZlNjc4YTFjMDQ3NGE3N2ZmNDIifQ"
         }
       ]
@@ -411,10 +411,74 @@
           "version": "repo-lines-v1:sha256:3005571857c02d6507940352636dec5560e983456dcf6600679243503fc1cbde:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNThlOTkwOTRiNDdiYzY3YjM2NzA1ZDQ5YmYwNmYzODBmNmI4ODc4NzE0YjkwNTM4ZmVmZWYyYzUxMWQ3OWQwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlMjQ4ZjNiMTA3ZGYwMjhiMDA1MDRiNDljNWM0MjdiMmQwZGQ1ZTZkMGU5NjliZjg1NDZiZDE1Y2Y0NDU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ4YWJlNDljMDYzN2VkMTQ5NzY5NjQ5MmVmZDYyMjNlMTczMzY3NTExZDFmZDBmMjU0YzY2YWFhNjAzYTljMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQ4M2FjYmJiMGY1MjEzYmFkMWQ4NTA0OTRlMGRjYmNlOWEyZDg1ODRlMjZkY2QzODdmYTU5MWVjZjMwNTNkYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_c518e687e4ae476bbc9a4264ca8607c3",
+      "statement": "Because the security job fails when any changed skill is blocked or errors, and eval requires security success, a single blocked skill causes the eval job to be skipped for the entire PR, not only for that skill.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L141-L142",
+          "version": "repo-lines-v1:sha256:4a7f7af04121dd333fe61124708684a654ffcdba64866de1354521dda36bfccc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNmQxM2Q3YjE3M2ZjZmZjNmYxYmJlZjZmNGM3YmE2YzM0N2JlZjk4OGI1MGRjNjcxZmY1NmEyZWMwN2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhM2Y5ZDNkMmI5YzM1MmYyNTliNDJhODZiMTkxNDIwYzQyODA3NTc3ZWRmYzA5ZWQzOTNmMGUyZDdlYTI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2U1YWMzZjE2ZTM0MTk0MTI5OWFiMjUxNzQxZjZmZmRmM2NjNjBkOTIzZTk3NTFkNTBjMzVhNWI1NzcyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1NDZmYjVjNzAyMTIxYWMzOWUyYjRmNGQ3N2I1M2YyODFjNjNjOTRiYTA0NDg2MTlmMTQxNTY2ZTdkN2E4YSJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L68-L68",
+          "version": "repo-lines-v1:sha256:fb727f1304c57b76a3937ea6979eba32b599f96dce8ef83c2e8432dfe47fa00e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI3MjdmMTMwNGM1N2I3NmEzOTM3ZWE2OTc5ZWJhMzJiNTk5Zjk2ZGNlOGVmODNjMmU4NDMyZGZlNDdmYTAwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwNzEyN2ExODU4MDA2NGU4NTA1OGQwYmRjNGRjOTRlZGUyY2E3YmEwZGU0YjFmMzAwNjViOWFjNDA1ZTA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5a35d42376c447dbeed63a66a5a075d",
+      "statement": "The skill-check workflow pins the Claude Code CLI with CLAUDE_CODE_VERSION set to 2.1.340, and installs @anthropic-ai/claude-code globally at that version only in the security and eval steps that call the model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L115-L119",
+          "version": "repo-lines-v1:sha256:f29c9d5318469808704d373be67b421ebfbc5c4f32f6e0366548f70205d2fbc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0OGQ1YmY3OThjZGY0MjBkMzgyNWM0OTYxODczNjkzNjI4ZTEzNDk1YWJlNjgxMTIxZGExY2I3MjU2ZTA0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4ZDM3MjU1NjI2YzY3OGIwOGZhZjllYTI0NGVhMGI4OTU4MDBjNjdmNjE4MGFlMjNiMWFhMmRkODEyNDk3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU4MjhiNGI4ZWJlY2I5NGM3MjhiMDI4ZjU0YmRkYjQxMDQzY2Y3MjBkNmU1YWU5Y2U3NWM0MWVkMDFhMzRhNCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L154-L158",
+          "version": "repo-lines-v1:sha256:f29c9d5318469808704d373be67b421ebfbc5c4f32f6e0366548f70205d2fbc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk0OGQ1YmY3OThjZGY0MjBkMzgyNWM0OTYxODczNjkzNjI4ZTEzNDk1YWJlNjgxMTIxZGExY2I3MjU2ZTA0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY5NGNkYjY5NzFkMTdhMzkyM2EwZTNjNWExOGI5M2ViMTY1MTJjMzA5MTQ4YzZlYjU2ZTgxZmFlMzhjYWJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM4ZDM3MjU1NjI2YzY3OGIwOGZhZjllYTI0NGVhMGI4OTU4MDBjNjdmNjE4MGFlMjNiMWFhMmRkODEyNDk3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M5YTJmZGYxODI2MmE3MWQ1MjYyNmE0YTFiZDUxMmY5NzE1YzdhOGQzNzAzYjE5ZTVlNzY0YTllOWMyZmYyOSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L22-L22",
+          "version": "repo-lines-v1:sha256:e0d79e93fe1a6b5d04859e2fcf8a0e6f572426be3bff323e4724edc0f2c1a8a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNzllOTNmZTFhNmI1ZDA0ODU5ZTJmY2Y4YTBlNmY1NzI0MjZiZTNiZmYzMjNlNDcyNGVkYzBmMmMxYThhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNzllOTNmZTFhNmI1ZDA0ODU5ZTJmY2Y4YTBlNmY1NzI0MjZiZTNiZmYzMjNlNDcyNGVkYzBmMmMxYThhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQxZDRmMDM3NDE4OGVhNmFiNzgxNmJiNGFjNGExMjZhZmJmNjhkZjc3YjU1MWZkMDRlOTAwZWYwYWM0NDBjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2MzBhZTljNTQzOThkNDViYTk5OWVjNzRhMGMzOTQ5NDExOWVhYWY5N2JiMWYzYzUwNmVlYzAwYzYwZjA0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_97d46d7b45f447718ad390998fa6b12e",
+      "statement": "Model budgets are bounded per call: security-review.mjs caps each skill review at SECURITY_BUDGET_USD (default 0.3 USD) with a 180-second timeout, run-eval.mjs caps each case variant at EVAL_CASE_BUDGET_USD (default 0.5 USD) and each judge call at 0.2 USD, and run-eval.mjs stops starting new cases once its per-process EVAL_BUDGET_USD total (default 2) is spent.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs#L120-L180",
+          "version": "repo-lines-v1:sha256:17cc245b9dbc07b507356f1b932078d88ddae6108f7cfacff68b3f3123eb7a85:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTIzNGRiOWMxNDFhYzk5YmQ2Y2M5ZTk3NDU4MWFiYjEzNTNjNTM0MzBiOGM0ZmIwNmY5YTQ1MDcwYzQ0ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjZmOTE4NDlmMWU4YzVmMzQ5MGUzM2IwZDA1ODVlZTE2ZWYzNjExNGZlNDdkYjEwY2E5M2IxMDUzOTA4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzN2M0NzVhZjJkNTUzNTRhYzVlMjFiNTFmNDk1YmM4ZmQ0ZTc5MTBiMDJiNTVlNDZmOWZiMDM3MmU3YTRjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlOWIxNmU4YjZjNjk4OTA1NTlhNDIwYzA2MzI4ZWU1MzQzMmM2YWZlYzc4YjY0ODY5OTUzOGY0MTZhYzRiMGEifQ"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs#L9-L14",
+          "version": "repo-lines-v1:sha256:bc091d7cf63e32e16541a694bb63c579aacde2b621c5f14aec9ca98d6a9fbb15:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZWFkOTM2YTIyODFkNTNkY2MwNjRiN2UyYTJhYjBkNTNiOTJlZjNlZjdiMzRiNjY4NjczMDA3ODk1Yzg2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QzNmM4YWI1N2FkMDI1MjliZTA3ZDM3ODczZTIyOTUwYTdmZjIwYzc4YmRkNWI4M2ZlZTYwM2JjMTc1MDhjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZhOThkYzVjODBmYzY1MmVjOWU3MGI1N2I5ZDBkMTViODgyN2ZhZWViOThlYmUzNWQ3ZmVlNjRkMWYxMGE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM5YjU4MzJlZTI1NTU1NDdhNzJmOTVlMzdhNjNjZGUzMjU1ODQ1YTY3OTRiZDIwMjFmNjRjZTI1MmZiNzQ1ZCJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L10-L12",
+          "version": "repo-lines-v1:sha256:c7e0dde6e214701e39b7e2e2aeec97f7ca979a21fe6c8f67dda12f87a47845e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI5N2M1ZGRmZGU0NmI1Njk1NGRmZjJmY2Q3YmI2NjA0NzFiMDBmZDNlMGUyMTI3MDVlYzUzMjcyNjBkNTNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM3M2IxNDg5Nzc1MTYwNDYxZWIwYmE4NjE2NjViMGI2Yzg4M2Y2ZWM2ODhkZDY4Y2U5NjE5MjhhZmFiYzU5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTViNmQ1MmMyM2RiNmIyNzIxYWM1Zjg2YWJlYjMzOTQyYTYxNDM2OTZlOGFkNGVmZTUwZGRiMTQ0OWJmMGY4OSJ9"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs#L20-L30",
+          "version": "repo-lines-v1:sha256:a688463482446e156abe0a8c1decfa6e774628820b8aa53eb6162718c062672c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYTkxNTYyZTlkYjJiYTExYzI1OGZmNTgyMmJkNzRhMzkwNjUwNDU0YmQyZjgyMDI2YmJiNzQ5MjM5MDM0MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNjU2OTgyZjU3YWIzOTg2ZDk1MzIyYjZiNDcwNzdkOGRiYmU3ODA3MDdlYTc2Mzk1YjE0ZWI5YTQ2YmM0ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZGJkMTU1YjFlOWQzZDI5ZTRiNzMzYTcwNGY3NGVlNmM3ZjI0NjE1YmY4MDM0NzcwZThkYzNlZTg3NzVkZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzOGQ0YzljNzFjZTgxOTRjYTYyMDZkZjc0ZTg5ZDA5NTQ1YWQzMmRjNzQ3MGJhOTU0MjVhNTUzNTY0OGEyNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5983a5b21cd84023923ad4066cd2a730",
+      "statement": "The workflow's labeled trigger is what turns the run-eval label into an on-demand eval request, and it also re-runs the whole pipeline so that the required gate job is never left skipped.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L5-L13",
+          "version": "repo-lines-v1:sha256:6311c08d068cb98e04dcec9651a28ff832c9ffb3382e593fbdc1ceb9edd9e579:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQyYTgyMjM1MzI5MDEwZDE2YmJiNTMzMDc2NjJkZjdlZDI3Nzk3ZWYwMzczNWZjMmRlNjA4ZDBiNjUzMTQ4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNlMzM2ZmVjMDg4M2YwZTY4NGU5MmYwMjRjNDNiMWEzZmMyNWE0MjlkMGVlYWExNzBmMzI2ZjAxZTNjZTc0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwNTMxZDM0MjBmZTVkZTI2YmYyNGYzMjJjMzIwMzE1MjE2ZjcxNTBiNmY2MTA0MmZmYThmYTBjODk1NWY0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQyN2Y1MjQxYjVkYmYzZGM4Y2VmNmQ5MzAwNTU1NTI3ZDQ5YjIyNGE2ZjRmN2Q3ZTMzNTE2NmU0MGU4YWQyNyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

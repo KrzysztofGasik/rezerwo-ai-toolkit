@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: From ticket to pull request
-description: Step-by-step workflow for taking a Rezerwo ticket (for example REZ-101) to a pull request with the rez-* skills and the app-check CI job - plan, plan review, implementation, implementation review, PR description, and the automated checks that run on the PR.
-tags: [workflow, ticket, pull-request, planning, code-review, skills, app-check, rezerwo]
+description: Step-by-step workflow for taking a Rezerwo ticket (for example REZ-101) to a pull request, either by running the rez-* skills by hand or with the rez-delivery shortcut - plan, plan review, approval, implementation, implementation review, PR description - plus the files that land in .plans/ and the app-check CI checks that run on the PR.
+tags: [workflow, ticket, pull-request, planning, code-review, skills, rez-delivery, app-check, rezerwo]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -21,6 +21,8 @@ sources:
     resource: repo://app/tickets/REZ-101.md
   - id: openwiki-source-d1c4b6ce804ad3297f49c1aa
     resource: repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md
+  - id: openwiki-source-865aac334dc4aa6cf6d70eb0
+    resource: repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md
   - id: openwiki-source-a9cc89c263bc6f8ddfcea560
     resource: repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md
   - id: openwiki-source-306a3ef85e8c3b370cab15b5
@@ -41,12 +43,17 @@ sources:
     resource: repo://scripts/lib/claude.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
 # From ticket to pull request
 
-This page describes the workflow a team member or a workshop student follows to move a ticket from `app/tickets/` to an open pull request. The workflow uses five skills from the `rezerwo-skills` plugin in a fixed order, keeps the plan and both reviews as files in `.plans/`, and ends with the `app-check` GitHub Actions workflow reviewing the pull request. The skills themselves are described in [Planning and review skills](../skills/planning-and-review-skills.md) and [Helper skills](../skills/helper-skills.md) when those pages are available; this page focuses on the order of steps, the artifacts they leave behind, and where the automated checks fit.
+This page describes the workflow a team member or a workshop student follows to move a ticket from `app/tickets/` to an open pull request. There are two routes to the same result:
+
+- **Manual route**: run `rez-plan`, `rez-plan-review`, `rez-implement`, `rez-implementation-review` and `pr-description` one by one from the repository root.
+- **Shortcut route**: run `/rez-delivery <ID>`, which calls the same skills in order and stops for your approval after the plan review. See [rez-delivery](../skills/rez-delivery.md).
+
+Both routes keep the plan and the reviews as files in `.plans/`. Once the branch is pushed and a pull request to `main` is open, the `app-check` GitHub Actions workflow runs its build and agent reviews. The skills themselves are described in [Planning and review skills](../skills/planning-and-review-skills.md) and [Helper skills](../skills/helper-skills.md). The README skill table lists the four `rez-*` flow skills, `rez-delivery`, and the helper skills `pr-description`, `tests-from-criteria` and `decision-record`; the last two are not part of this ticket flow. This page focuses on the order of steps, the artifacts they leave behind, and where the automated checks fit. For the artifact contract itself see [Plan and handoff artifacts](../concepts/plans-and-handoff-artifacts.md).
 
 The workshop ticket is `app/tickets/REZ-101.md`: the API should return, for each room, the number of reservations in the current week. Cancelled reservations are not counted, and a room with no reservations stays in the list with the value `0`. The ticket asks for tests and explicitly excludes the office manager panel, charts, export, and other weeks.
 
@@ -76,6 +83,7 @@ sequenceDiagram
     alt verdict is changes needed
         Dev->>RP: fix plan and rerun review
     else verdict is ready
+        Note over Dev,PRV: approval point - the developer approves the plan
         Dev->>RI: run rez-implement
     end
     RI->>PL: read plan steps in order
@@ -94,7 +102,7 @@ sequenceDiagram
     AC-->>PRX: one report comment with verdicts and cost
 ```
 
-Caption: the developer drives five local steps (plan, plan review, implement, implementation review, PR description) and the pull request then triggers `app-check`, which repeats build and both reviews in CI. The loop back to planning happens only when the local plan review returns "changes needed".
+Caption: the developer drives five local steps (plan, plan review, implement, implementation review, PR description). The approval point sits between a ready plan review and implementation; with `rez-delivery` the skill stops there and waits for the answer. The pull request then triggers `app-check`, which repeats the build and both reviews in CI. The loop back to planning happens only when the local plan review returns "changes needed".
 
 ## Step 1: Plan the ticket (`rez-plan`)
 
@@ -102,27 +110,31 @@ Start in the repository root and run `claude` there, then ask for a plan, for ex
 
 The skill finds the ticket with a Glob for `**/<ID>.md`, reads the whole ticket, reads `AGENTS.md` or `README.md` of the touched directory, and reads every code location it names before putting it in the plan. It writes `.plans/<ID>.md` in English, with these sections in this order: `Scope`, `Files to change`, `Steps`, `Tests`, and `Risks`. The plan is limited to at most 10 steps, each of which is a check-able change that leaves the code building, and it names real files and functions. An existing plan file is overwritten.
 
-For REZ-101 a good plan names the API endpoint that lists rooms, the reservation query that the count depends on, the cancelled-status filter, and tests for the three rules in the ticket: counting the current week, excluding cancelled reservations, and returning `0` for empty rooms. The exact file names must come from reading the code, not from this page.
+For REZ-101 the plan has to cover the three rules in the ticket: counting only reservations in the current week, excluding cancelled reservations, and returning `0` for rooms with no counted reservations. It must name the code that lists rooms and the code that counts their reservations, as found by reading `app/api/src`. The page does not prescribe those file or function names; the plan must take them from the code.
 
 ## Step 2: Review the plan (`rez-plan-review`)
 
 Run `rez-plan-review` on the same ticket. The skill reads `.plans/<ID>.md`, reads the ticket outside `.plans/`, checks in the code that the named files and functions exist, and walks a checklist: all sections present, sensible step order, scope matching the ticket, every acceptance criterion mapped to at least one step and one test, tests present, and risks listed. Findings carry one of three severities: `critical` (wrong behavior or cannot be carried out), `major` (must be fixed before implementation), and `minor` (does not block).
 
-The result is saved to `.plans/<ID>-review.md` with a `Verdict: ready | changes needed` line. The verdict is `changes needed` when there is at least one `critical` or `major` finding. This is the only point in the local flow where the workflow forces a return to planning: fix `.plans/<ID>.md`, then review again. A plan that is `ready` (or has only `minor` findings) may move on to implementation.
+The result is saved to `.plans/<ID>-review.md` with a `Verdict: ready | changes needed` line. The verdict is `changes needed` when there is at least one `critical` or `major` finding. This is the only point in the local flow where the workflow forces a return to planning: fix `.plans/<ID>.md`, then review again. A plan that is `ready` (or has only `minor` findings) can move on to the approval point and then to implementation.
 
-## Step 3: Implement the plan (`rez-implement`)
+## Step 3: Approve and implement the plan (`rez-implement`)
 
-Run `rez-implement` with the plan. The skill reads `.plans/<ID>.md`, reads the ticket, reads `AGENTS.md` in the directory it works in (for `app/` changes that is `app/AGENTS.md`, which requires reading the domain rules and running `setup.sh` and `check.sh` when tools are available), and then carries out the steps in order. It reads each file before changing it and writes the tests listed in the plan's `Tests` section in the style of the existing tests.
+Approval is a human decision. In the manual route it is implicit: you decide to run `rez-implement`. In the `rez-delivery` route the skill stops after the plan review and asks for it explicitly (see the shortcut section below).
 
-The skill has three hard rules: change only the files the plan needs, do not change existing tests unless the plan requires it, and do not add dependencies. Its allowed tools include `Bash(dotnet test:*)` and `Bash(npm test:*)`, so tests can be run during implementation. At the end it lists the changed files with one sentence each. The source of this behavior is [`rez-implement/SKILL.md`](../../plugins/rezerwo-skills/skills/rez-implement/SKILL.md).
+Run `rez-implement` with the plan. The skill reads `.plans/<ID>.md`, reads the ticket, reads `AGENTS.md` in the directory it works in (for `app/` changes that is `app/AGENTS.md`, which asks for the domain rules in `context/foundation/` and for `setup.sh` and `check.sh` when the tools are available), and then carries out the steps in order. It reads each file before changing it and writes the tests listed in the plan's `Tests` section in the style of the existing tests.
 
-Run the narrowest check that proves the change first (for the API, `dotnet test` on the relevant project). Before opening the pull request, run the same checks as CI, described in Step 6.
+The skill's rules are: change only the files the plan needs, do not change existing tests unless the plan requires it, and do not add dependencies. Its allowed tools include `Bash(dotnet test:*)` and `Bash(npm test:*)`, so tests can be run during implementation. At the end it lists the changed files with one sentence each. The source of this behavior is [`rez-implement/SKILL.md`](../../plugins/rezerwo-skills/skills/rez-implement/SKILL.md).
+
+Run the narrowest check that proves the change first (for the API, `dotnet test` on the relevant project). Before opening the pull request, run the same scripts that CI runs, described in Step 6.
 
 ## Step 4: Review the implementation (`rez-implementation-review`)
 
-Run `rez-implementation-review` after the code is committed on the feature branch. The skill takes the diff from a file if one is named (for example `changes.diff`), or asks for the output of `git diff main...HEAD`. It also reads `.plans/<ID>.md` and the ticket. It looks at readability, duplication, consistency with the surrounding code, whether comments explain "why", whether tests exist, and error handling.
+In the manual route, run `rez-implementation-review` after the code is committed on the feature branch. The skill takes the diff from a file if one is named (for example `changes.diff`), or asks for the output of `git diff main...HEAD`. It also reads `.plans/<ID>.md` and the ticket. It looks at readability, duplication, consistency with the surrounding code, whether comments explain "why", whether tests exist, and error handling.
 
-The output is `.plans/<ID>-impl-review.md` with a verdict of `approve`, `changes needed`, or `reject`, and findings in the form ``[critical|major|minor] `file:line` – problem and suggested fix``. Only `critical` and `major` findings should block the merge. Fix the code, rerun the review if needed, and keep the final review file in the branch.
+The output is `.plans/<ID>-impl-review.md` with a verdict of `approve`, `changes needed`, or `reject`, and findings in the form ``[critical|major|minor] `file:line` – problem and suggested fix``. The skill defines `major` as "must be fixed before merge", so treat `critical` and `major` findings as blocking. Fix the code, rerun the review if needed, and keep the final review file in the branch.
+
+The `rez-delivery` route runs this review earlier, on uncommitted changes; see the shortcut section.
 
 ## Step 5: Write the PR description (`pr-description`)
 
@@ -140,29 +152,46 @@ The description is limited to 2500 characters. The skill's output is only the de
 
 ## Step 6: Open the pull request and run app-check
 
-Push the branch and open a pull request to `main`. Commit the plan and review files in `.plans/` with the PR, because the workshop rules say that plans and reviews are part of the pull request. Keep commit messages short and in English, as the root `AGENTS.md` asks.
+Push the branch and open a pull request to `main`. Commit the plan and review files in `.plans/` with the PR, because the workshop rules say that plans and reviews are part of the pull request. Keep commit messages short and in English, as the root `AGENTS.md` asks. Nothing in the skills commits, pushes or opens the PR; those steps are yours.
 
-The `app-check` workflow ([`app-check.yml`](../../.github/workflows/app-check.yml)) starts on `opened`, `synchronize`, and `reopened` events for PRs to `main` that touch `app/**` or `.plans/**`. Its jobs and their limits are described in [Pipeline app-check w GitHub Actions](../operations/app-check-pipeline.md); the points that matter for this workflow are:
+The `app-check` workflow ([`app-check.yml`](../../.github/workflows/app-check.yml)) starts on `opened`, `synchronize`, and `reopened` events for PRs to `main` that touch `app/**` or `.plans/**`. A newer push to the same PR cancels the run that is still in progress. Its jobs and their limits are described in [Pipeline app-check w GitHub Actions](../operations/app-check-pipeline.md); the points that matter for this workflow are:
 
 - `build` runs when the PR changes anything under `app/`. It runs `bash app/setup.sh all` and then `bash app/check.sh all` on Linux. The Windows variant is `app/setup.ps1` and `app/check.ps1`. `setup.sh` restores and builds the API solution, validates configuration with the DbAdmin tool, initializes the local `dev.db` and `prod.db` files, and runs `npm ci` in `web/`. `check.sh` builds and tests the API solution with `dotnet`, then runs `npm run check` in `web/`. The local setup and checks are described in [Rezerwo application](../app/rezerwo-app.md).
-- `plan-review` runs when a changed path is a top-level plan `.plans/<ID>.md` and the PR comes from the same repository. It runs the base copy of `rez-plan-review` on each changed plan.
-- `impl-review` runs when `app/` changes and the PR comes from the same repository. It reviews the whole PR diff against the plan and ticket with the base copy of `rez-implementation-review`.
-- `report` posts one comment on the PR with the build result, each review verdict, the number of findings by severity, the model, and the cost. It also uploads `metrics.json` and sends the trace to Langfuse.
+- `plan-review` runs when the PR changes a top-level `.plans/<name>.md` file and the PR comes from the same repository. The trigger is broad, but the script reviews only plans whose names look like a ticket ID (`.plans/REZ-101.md`, `.plans/T-201.md`, `.plans/Z01.md`); files such as `README.md` or `REZ-101-review.md` produce no model call. It runs the base copy of `rez-plan-review` on each changed plan.
+- `impl-review` runs when `app/` changes and the PR comes from the same repository. It reviews the whole PR diff, including `.plans/` files, against the plan and ticket, using the base copy of `rez-implementation-review`.
+- `report` posts one comment on the PR with the build result, each review verdict, the number of findings by severity, the model, and the cost. It also uploads `metrics.json` and sends the trace to Langfuse. It runs only for same-repository PRs.
 
-The agent reviews in CI are read-only. They run `claude -p --bare` with `Read`, `Grep`, and `Glob` only, in a copy of the PR checkout that has `.claude`, `.github`, and `.mcp.json` removed and that carries deny rules for secrets and host paths. They return JSON that matches a schema instead of writing `.plans/` files, so the verdicts appear in the PR comment and the `plan-review` and `impl-review` artifacts rather than as new review files. The skills and scripts come from the base commit, and the PR code is treated as data that cannot change the verdict. The trust model is described in [Trust boundaries](../concepts/trust-boundaries.md).
+The agent reviews in CI are read-only. They run `claude -p --bare` with `Read`, `Grep`, and `Glob` only, in a copy of the PR checkout that has `.claude`, `.github`, and `.mcp.json` removed and that carries deny rules for secrets and host paths. They return JSON that matches a schema instead of writing `.plans/` files, so the verdicts appear in the PR comment and the `plan-review` and `impl-review` artifacts rather than as new review files. The skills and scripts come from the base commit, and the PR code is treated as data that cannot change the verdict. Each review call has a budget of `REVIEW_BUDGET_USD` (default 0.5 USD) and a 10-minute timeout. The trust model is described in [Trust boundaries](../concepts/trust-boundaries.md).
 
-No CI result blocks merge by itself. A developer should treat a red `build` as a stop sign, and read the review comment before asking for a human review. Pull requests from forks skip both agent reviews (`same_repo` is false), and the build still runs for them.
+No CI result blocks merge by itself: the workflow defines no required gate job. A developer should treat a red `build` as a stop sign, and read the review comment before asking for a human review. Pull requests from forks skip both agent reviews and the report (`same_repo` is false), but the build still runs for them.
+
+## Shortcut: `rez-delivery`
+
+[`rez-delivery`](../skills/rez-delivery.md) runs the local flow for one ticket in a single conversation. Start it from the repository root with `/rez-delivery REZ-101` or with an equivalent request such as "deliver REZ-101". It reads its own starting point from `.plans/`:
+
+- no `.plans/<ID>.md` yet: it starts with `rez-plan`;
+- the plan exists but is not approved: it starts with `rez-plan-review`;
+- the plan exists and you say it is approved: it starts with `rez-implement`.
+
+The sequence is: plan, plan review, then a checkpoint. At the checkpoint the skill shows the plan path, a two-sentence summary, the review verdict with finding counts, and the question "Approve the plan and start the implementation?", and it does not continue in that turn. If you ask for changes, it updates the plan, reruns the plan review and returns to the checkpoint. After approval it runs `rez-implement`, then collects the changes.
+
+Collecting the changes means running `git diff` and `git status --short` and reading every new untracked file in full. `rez-implementation-review` then runs on those uncommitted changes, which is why this route does not need a commit before the review. Its verdict is written to `.plans/<ID>-impl-review.md`. The last step is `pr-description`, whose output the skill shows to you.
+
+Two boundaries apply. Git is read-only in this flow: committing, pushing, switching branches and opening the pull request remain your work. The skill's own allowed tools do not include `app/setup.sh` or `app/check.sh`, so run those yourself before pushing. The skill finishes with a list of files created or changed in each step and the verdicts of both reviews.
+
+Because the local implementation review reads uncommitted changes and the CI review reads the committed PR diff from `base...head`, the two reviews can disagree; the CI comment is the one that matters for the merge discussion.
 
 ## Where the artifacts live
 
 | Artifact | Created by | Location | Part of the PR |
 |---|---|---|---|
-| Plan | `rez-plan` | `.plans/<ID>.md` | Yes |
-| Plan review | `rez-plan-review` | `.plans/<ID>-review.md` | Yes |
+| Ticket (Polish) | Already in the repository | `app/tickets/<ID>.md` | Input to the flow, not a flow output |
+| Plan | `rez-plan` (or `rez-delivery`) | `.plans/<ID>.md` | Yes |
+| Plan review | `rez-plan-review` (or `rez-delivery`) | `.plans/<ID>-review.md` | Yes |
 | Implementation | `rez-implement` | application files under `app/`, tests | Yes |
-| Implementation review | `rez-implementation-review` | `.plans/<ID>-impl-review.md` | Yes |
+| Implementation review | `rez-implementation-review` (or `rez-delivery`) | `.plans/<ID>-impl-review.md` | Yes |
 | PR description | `pr-description` | PR body (text output) | No, pasted in |
-| CI review verdicts | `app-check` agent reviews | PR comment, `plan-review` and `impl-review` artifacts | No |
+| CI review verdicts | `app-check` agent reviews | PR comment, `plan-review` and `impl-review` artifacts (7 days) | No |
 
 Keep the ticket file in its original language. Plans and reviews are in English, as the root `AGENTS.md` and `app/AGENTS.md` require. The ticket identifier in the plan and review file names must match the ticket file name, because `agent-review.mjs` uses the same identifier to locate the ticket.
 
@@ -178,6 +207,7 @@ This means the branch name and PR title should contain the ticket identifier. A 
 - **Implementation diverges from the plan.** `rez-implementation-review` reads the diff together with `.plans/<ID>.md` and the ticket; the skill's rules ask `rez-implement` itself to change only files the plan needs.
 - **Build fails in CI.** `app-check` reports `failure` in the comment; the build uses `setup.sh all` before `check.sh all`, so a missing .NET 10 SDK or Node 22 shows up as a setup error with the install link printed by the script.
 - **Review returns no verdict.** The CI script records `error` as the verdict and includes the run subtype in the summary; the report still posts.
+- **Review script fails before writing its result.** The review artifact is uploaded with `if-no-files-found: ignore`, so the comment silently omits that review. Check the Actions job status when a review section is missing.
 - **Very large diff.** The CI script truncates the diff at 150,000 characters and marks the review as truncated.
 - **Ticket file not found.** The review continues and names the missing ticket in the comment.
 - **Budget limit.** Each agent review has a budget (`REVIEW_BUDGET_USD`, default 0.5) and a 10-minute timeout. Costs are reported per review in the comment and in the metrics.
@@ -186,11 +216,11 @@ This means the branch name and PR title should contain the ticket identifier. A 
 
 1. Read `app/tickets/REZ-101.md`, or an archived ticket from `app/archive/prior-tickets/` if you finish early.
 2. Prepare the application: `cd app` and run `./setup.sh all` (Windows: `./setup.ps1 all`).
-3. From the repository root, run `rez-plan`, then `rez-plan-review`, and repeat until the verdict is `ready`.
+3. From the repository root, run `rez-plan`, then `rez-plan-review`, and repeat until the verdict is `ready`. Alternatively run `/rez-delivery REZ-101` and answer the approval question.
 4. Run `rez-implement`, then run the narrow test for the change.
 5. Run `rez-implementation-review` and fix `critical` and `major` findings.
 6. Keep `.plans/<ID>.md` consistent with what was implemented before the PR is opened.
 7. Run `pr-description` and paste the result into the PR body.
 8. Open the PR, wait for `app-check`, and read the comment before asking for review.
 
-The local `./check.sh all` run is the same check as the CI build, so a green local run predicts a green build on Linux. Do not run the agent reviews or the skill security and eval workflows locally unless needed: each run costs model budget.
+The local `./check.sh all` run uses the same scripts as the CI build (`setup.sh all` then `check.sh all`), so a green local run is a good predictor of a green build on Linux. Do not run the agent reviews or the skill security and eval workflows locally unless needed: each run costs model budget.

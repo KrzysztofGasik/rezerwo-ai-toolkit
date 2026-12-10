@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6fbfe2073fb00bf00ae44ea1877c5cfb3d4d81ea3afff6018413f9f57518e354",
+  "pageVersion": "sha256:e0eff236e179bad3d2e3a10c477d5fef1736b948ca18b178b914dd1705564d77",
   "claims": [
     {
       "id": "claim_7323666e4ebf4ee2946f092bd9dfc36f",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -38,21 +38,21 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         },
         {
           "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
-          "version": "repo-lines-v1:sha256:0924b58f1b6664cbc108d9ec67b275e698d23f3a2d3da21ea9f26515ab6da756:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+          "version": "repo-lines-v1:sha256:0482f91adc1e5e665faeb143d8cb132d7f1ce714b58c026803d65647aebeaf32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
         }
       ]
     },
     {
       "id": "claim_e59738569e2a45c8b0dcfe7c7fedd797",
-      "statement": "The graded text depends on the case output field: the final model result when no output is set, the content of a workspace-relative file (rejecting absolute paths and paths starting with ..; a missing file yields empty text), or the @diff of agent changes.",
+      "statement": "The graded text depends on the case output field: the final model result when no output is set, the content of a workspace-relative file (absolute paths and paths starting with .. make outputPath throw and stop the run; a missing file yields empty text), or the @diff of agent changes.",
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -62,17 +62,17 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_2511800101e84b84a10d74a2a0e0ed1d",
-      "statement": "The rubric is graded by a separate tool-less judge model call in a blind A/B comparison: the candidate and reference answers are placed in random order, the judge prompt from prompts/judge.md is used, the response must match schemas/judge-verdict.json, and each criterion is clamped to 0–2 points before summing.",
+      "statement": "The rubric is graded by a separate judge model call in a blind A/B comparison: the candidate and reference answers are placed in random order, the judge prompt from prompts/judge.md is used, the judge is called without an allowedTools allowlist and sees only the case prompt, the rubric and the two answers, the response must match schemas/judge-verdict.json, and each criterion is clamped to 0–2 points before summing.",
       "evidence": [
         {
           "resource": "repo://prompts/judge.md",
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -108,13 +108,13 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_9c4355b7de804059b11cf7d212e77166",
-      "statement": "runClaude starts claude -p with stream-json output, project-only settings, no session persistence, the disallowed tools Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, the agent tool allowlist Skill, Read, Grep, Glob, Write and Edit, and a default 300-second timeout that sends SIGTERM, and it collects skill invocations and the final result event.",
+      "statement": "runClaude starts claude -p with stream-json output, project-only settings, no session persistence, the disallowed tools Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, the agent allowlist Skill, Read, Grep, Glob, Write(./**) and Edit(./**) so writes are confined to the working directory, and a default 300-second timeout that sends SIGTERM, and it collects skill invocations and the final result event.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/claude.mjs",
@@ -122,13 +122,13 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_ec39310856a649d092eeb78098d80805",
-      "statement": "Each workspace receives a .claude/settings.json with deny rules that block reads of /proc, /sys, /etc, user credential and config files, .env files and checkout directories from the environment, and block Edit of .claude/**, so the evaluated agent cannot change its own configuration.",
+      "statement": "Each workspace receives a .claude/settings.json with deny rules that block reads of /proc, /sys, /etc, user credential and config files, .env files, and (when set in CI) the checkout directories, and block Edit of .claude/**; the rules contain no Write rule for .claude/**, so they do not by themselves prevent the agent from rewriting its settings with Write.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
@@ -136,7 +136,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -160,7 +160,7 @@
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
         },
         {
           "resource": "repo://scripts/report.mjs",
@@ -178,27 +178,69 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
     {
       "id": "claim_a4eb4df68d274cb0bd4fdf9a48c85a54",
-      "statement": "Harness testing is split: test/ci-scripts.test.mjs exercises baseline mode, the @diff output, and the absence of .git inside the agent workspace with a fake claude binary in the normal test run, while test/leak-probe.mjs checks isolation with a real model and is excluded from npm test because it costs money.",
+      "statement": "Harness testing is split: test/ci-scripts.test.mjs exercises baseline mode, the @diff output, with_skills installation in both variants, and the absence of .git inside the agent workspace with a fake claude binary, and runs in npm test (node --test test/*.test.mjs); test/leak-probe.mjs checks isolation with a real model and is excluded from npm test because it costs money and its name does not match the test glob.",
       "evidence": [
         {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
           "resource": "repo://test/ci-scripts.test.mjs#L115-L146",
-          "version": "repo-lines-v1:sha256:0924b58f1b6664cbc108d9ec67b275e698d23f3a2d3da21ea9f26515ab6da756:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
+          "version": "repo-lines-v1:sha256:0482f91adc1e5e665faeb143d8cb132d7f1ce714b58c026803d65647aebeaf32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOTExMWI1M2M5OTkzMTNhZWFmYzAwZGE2MTJmMTU1N2IyYTc0YWFlM2RmYTE1ZDFiNTM2NjNhYWNlYTIwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYmY0MTBkZjFiYzMxMWM0NzcyZTVhYjlhMDUxOWIwYzEyZGIwYmQwMGI5MTA5ZjJkODAyOTgxNDQ1ZjlkNGEifQ"
         },
         {
           "resource": "repo://test/leak-probe.mjs",
           "version": "repo-file-v1:sha256:31f575e1452b69bca588e2bdafeaa41b99ef31b5dddaf16ea66972c0dcb94c0d"
         }
       ]
+    },
+    {
+      "id": "claim_8bb73486c09142239f857d1553f3d299",
+      "statement": "A case's with_skills list names other skills from the plugin's skills directory in the harness checkout; each name must match the slug pattern, must not equal the evaluated skill, and must exist with a SKILL.md, and the helpers are installed without evals/ into both the candidate and the reference variant, so they come from the base commit in CI rather than from the PR.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b9846889990497992319c8ab8784833",
+      "statement": "The CI eval job runs only when the PR carries the run-eval label and comes from the same repository, after the security job; it uses the base checkout's scripts and fixtures, grades the PR's skill, selects baseline mode when trusted/<skill>/SKILL.md exists and without mode otherwise, and a failing skill only emits a warning so other skills still run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d41154a8820490ab4c4a4225b682590",
+      "statement": "EVAL_MODEL defaults to claude-sonnet-5-5, EVAL_JUDGE_MODEL to claude-haiku-5-5, EVAL_CASE_BUDGET_USD to 0.5 per agent invocation, and EVAL_BUDGET_USD to 2 for the whole run; CI reads EVAL_BUDGET_USD from a repository variable with a default of 2.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

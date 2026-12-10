@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b5539cbaddd18025efde260f57dd8dd7486c816022062a0076e450cd0f6e9fe",
+  "pageVersion": "sha256:228195055d789cadd5d4281d4a3b5b29d87d7e54163da3921fad3e10ed29b318",
   "claims": [
     {
       "id": "claim_0cc346812f194b0f9c070482a94d3de3",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -32,24 +32,28 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
     {
       "id": "claim_ee774ecb25ef4c3b8c6a5f8ac5bb6029",
-      "statement": "The skill lint blocks skills that contain executables, script files, a `.claude/` directory, or risk patterns such as curl, wget, netcat, base64 decoding, `.env` or SSH/AWS credential references, `rm -rf`, or URLs outside an allow-list.",
+      "statement": "The skill lint blocks skills that contain executables, script files, a `.claude/` directory, or risk patterns such as curl, wget, netcat, base64 decoding, `.env` or SSH/AWS credential references, or `rm -rf` in SKILL.md and other non-eval files, and blocks URLs outside an allow-list there; inside `evals/` these patterns and URLs only produce warnings.",
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
     {
       "id": "claim_45e92a8568084679bd405086206ee284",
-      "statement": "`npm test` runs `node --test test/*.test.mjs` and does not call a model: the agent-review test substitutes a fake `claude` executable via the `CLAUDE_BIN` environment variable, and other tests exercise scripts locally.",
+      "statement": "`npm test` runs `node --test test/*.test.mjs`, is documented as the script test suite that runs without a model, and `npm run test:leak` is a separate script that is not part of `npm test`; the model-calling helper reads `CLAUDE_BIN` to choose the Claude executable.",
       "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:83e7f4b0a8fd17c70d1d2a0d2c8e5c0142a1823ec6b93b5fac3edd7d43c5492d"
+        },
         {
           "resource": "repo://package.json",
           "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
@@ -57,10 +61,6 @@
         {
           "resource": "repo://scripts/lib/claude.mjs",
           "version": "repo-file-v1:sha256:8acb29eba011e43486f1ef6274c98dd2973a8287dfb762aec6269f939ec8326d"
-        },
-        {
-          "resource": "repo://test/ci-scripts.test.mjs",
-          "version": "repo-file-v1:sha256:daadafb259c2a9e4275c997df589d29581382e4d2a1b8a71ff6167e49a5da070"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -162,15 +162,19 @@
     },
     {
       "id": "claim_c462c00a2bb44db88e29524b7ef005d7",
-      "statement": "Running a model-backed script requires a logged-in Claude Code session or `ANTHROPIC_API_KEY`, and the scripts do not verify the installed Claude Code version, while CI pins Claude Code 2.1.340 for its paid checks.",
+      "statement": "Running a model-backed script requires a logged-in Claude Code session or `ANTHROPIC_API_KEY`, and the scripts do not verify the installed Claude Code version, while the CI workflows `skill-check` and `app-check` pin Claude Code 2.1.340 for their paid steps.",
       "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
           "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
@@ -180,15 +184,11 @@
     },
     {
       "id": "claim_2c14db9320a841f7a640f3291270939c",
-      "statement": "In CI, the security review runs on every same-repository PR with changed skills, while the eval runs only when the `run-eval` label is present and is advisory rather than a merge condition.",
+      "statement": "In the `skill-check` CI workflow, the security review runs on every same-repository PR with changed skills, while the eval runs only when the `run-eval` label is present; the merge gate requires lint and security but not the eval, so the eval is advisory.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
           "version": "repo-file-v1:sha256:99bbfd84fc34f14c618c120f6ebcbf736c52f0999294766fdb0420d65b8da446"
-        },
-        {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
         }
       ]
     },
@@ -208,17 +208,17 @@
     },
     {
       "id": "claim_fdf30276e262499a9c54e4478e55a871",
-      "statement": "Claude Code's sandbox (`/sandbox`) works only under WSL2, which needs `bubblewrap` and `socat` installed and the repository cloned outside `/mnt/c`, and a changed skill can be tried with `claude --plugin-dir ./plugins/rezerwo-skills`.",
+      "statement": "Claude Code's sandbox (`/sandbox`) works only under WSL2, which needs `bubblewrap` and `socat` installed and the repository cloned under `~/` rather than `/mnt/c`, and a changed skill can be tried with `claude --plugin-dir ./plugins/rezerwo-skills`.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:d967f7d5dd7e8798a750c93242f69ad754f40900c43c7c8b6e991235d68fbdcd"
+          "version": "repo-file-v1:sha256:545fd2d32c5700f16d0bae70417ef56e8de1d939a85a1a01cccbf712149a1053"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

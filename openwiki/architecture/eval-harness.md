@@ -1,14 +1,16 @@
 ---
 type: architecture
-title: Before/After Skill Eval in run-eval.mjs
-description: How scripts/run-eval.mjs evaluates a skill case by case against a baseline or without-skill variant, prepares isolated fixture copies, collects text output (answer, file, or @diff), runs deterministic checks, asks a blind A/B judge, and enforces budget limits.
+title: Skill Eval Harness (run-eval.mjs)
+description: How scripts/run-eval.mjs evaluates a skill case by case against a baseline or without-skill variant, including with_skills helpers, isolated workspaces, output modes (answer, file, @diff), deterministic checks, the blind A/B judge, statuses, and budget limits.
 tags: [eval, skills, run-eval, judge, budget, sandbox, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-09T21:32:46.206Z
+    at: 2026-12-10T04:36:42.495Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-0b57bff0f6f791bc99537cdc
     resource: repo://prompts/judge.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
@@ -29,12 +31,12 @@ sources:
     resource: repo://test/ci-scripts.test.mjs
   - id: openwiki-source-eb634a8f92d7eeddb3b37838
     resource: repo://test/leak-probe.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-09T21:32:46.206Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T04:36:42.495Z" }
 ---
 
-# Before/After Skill Eval in run-eval.mjs
+# Skill Eval Harness (run-eval.mjs)
 
-`scripts/run-eval.mjs` is the evaluation harness for skills in this repository. For every case in a skill's `evals/cases.yaml` it runs the agent twice, once with the candidate skill and once with a reference variant, scores both outputs with deterministic checks and a blind judge, and writes a summary. The eval is information for the author and the reviewer. It is not a merge condition: the required `gate` check covers lint and the security review only (see [repository overview](repository-overview.md) and the README's "Jak działa kontrola skilli" section).
+`scripts/run-eval.mjs` is the evaluation harness for skills in this repository. For every case in a skill's `evals/cases.yaml` it runs the agent once per variant (the candidate skill and a reference: the baseline skill or no skill), scores both outputs with deterministic checks and a blind judge, and writes a JSON summary. The eval is information for the author and the reviewer. It is not a merge condition: the required `gate` check covers lint and the security review only (see [repository overview](repository-overview.md) and the README's "Jak działa kontrola skilli" section).
 
 The harness is invoked in two places: by hand, with a local skill directory, and by the `eval` job of the `skill-check` workflow, once per changed skill. The surrounding pipeline is described in [Skill check pipeline](../operations/skill-check-pipeline.md); this page covers what happens inside one eval run.
 
@@ -50,8 +52,8 @@ The CLI takes a skill directory, plus optional flags:
 
 The skill name is the basename of the skill directory. The mode is decided once at start-up:
 
-- **`baseline`** when `--baseline` points to a directory that contains `SKILL.md`. This is the "before/after" comparison used when a PR changes an existing skill.
-- **`without`** otherwise. This is the "with/without skill" comparison used for a new skill. A `--baseline` path without `SKILL.md` silently falls back to this mode.
+- **`baseline`** when `--baseline` points to a directory that contains `SKILL.md`. This is the "before/after" comparison used when a PR changes a skill that already exists in the base commit. The reference variant is the same skill as it is in the base.
+- **`without`** otherwise. This is the "with/without skill" comparison used for a new skill: the reference variant runs the same case with no candidate skill installed. A `--baseline` path without `SKILL.md` silently falls back to this mode.
 
 Results are reported with Polish labels that match the PR comment: `Przed` (before, main) and `Po` (after, PR) in baseline mode, and `Bez skilla` (without skill) and `Ze skillem` (with skill) in without mode. The labels are cosmetic; the JSON keys are `candidate` and `reference`.
 
@@ -68,15 +70,19 @@ Environment variables control the models and money limits:
 
 ## Variants
 
-Each case runs in up to two variants, which the code names `candidate` and the reference variant:
+Each case runs in up to two variants, which the code names `candidate` and the reference variant (`baseline` or `without`, matching the mode):
 
 - **candidate**: the skill from the directory being evaluated, usually the PR version. It is copied into the workspace as `.claude/skills/<skill-name>/`.
 - **baseline**: the same case with the skill from `--baseline`, which in CI is the copy from the base commit. It is used when the skill already exists in the base.
-- **without**: the same case with no skill copied into the workspace. It is used for new skills.
+- **without**: the same case with no candidate skill in the workspace. It is used for new skills.
 
 The `evals/` subdirectory of the skill is never copied, so the agent cannot read the rubric that will grade it. The copy also skips symbolic links and any entry named `.claude`. Because the reference variant differs from the candidate only in which skill copy is present (or none), the two runs are comparable on the same fixture and prompt.
 
 The harness also flags `casesChanged` when the candidate's `evals/cases.yaml` differs from the baseline's. In that case both variants are scored on the PR's cases, and the PR comment asks the reviewer to check that the case change does not make the task easier.
+
+### Helper skills (`with_skills`)
+
+A case may list `with_skills`, the names of other skills from this repository's plugin (for example the steps of an orchestrated delivery flow). The names must match `^[a-z0-9]+(-[a-z0-9]+)*$`, must not equal the evaluated skill's own name, and must exist as `SKILL.md` under `plugins/rezerwo-skills/skills/` in the scripts checkout. The helpers are installed into `.claude/skills/<name>/` (without `evals/`) in **both** the candidate and the reference variant. They always come from the checkout that runs the harness, which in CI is the base commit, never the PR head, so a PR cannot change the helpers used for its own evaluation. `lint-skill.mjs` checks the same name rules and existence before a run.
 
 ## Preparing an isolated workspace
 
@@ -87,20 +93,46 @@ The harness also flags `casesChanged` when the candidate's `evals/cases.yaml` di
 3. Remove `patches/` and `.claude/` from the workspace, so the agent sees neither the patch library nor any project configuration from the fixture.
 4. For `output: "@diff"` only, take a baseline snapshot (see below).
 5. Write `.claude/settings.json` with the deny rules (see [Isolation](#isolation-and-tool-permissions)).
-6. Copy the variant's skill into `.claude/skills/<skill-name>/`, unless this is the without variant.
+6. Install the `with_skills` helpers and, unless this is the without variant, the variant's skill into `.claude/skills/`.
 
 Because the setup patch is applied before the snapshot in step 4, it is not counted as the agent's change.
 
-For `output: "@diff"`, the workspace also gets a private git history. The harness creates a separate git directory outside the workspace, runs `git init`, `add -A`, and `commit` on the state after step 3, before the settings file and the skill copy are written. The git directory is kept out of the agent's view, and the `.claude` directory is excluded from the final diff. Git runs with a clean environment (`HOME=/nonexistent`, no global or system config), and with `core.hooksPath` set to `/dev/null`, `core.fsmonitor=false`, and attribute and textconv handling disabled. After the agent finishes, the harness stages everything except `.claude` and takes `git diff --cached`. The result is the diff of the agent's changes against the start state.
+For `output: "@diff"`, the workspace also gets a private git history. The harness creates a separate git directory outside the workspace, runs `git init`, `add -A`, and `commit` on the state after step 3, before the settings file and the skill copies are written. The git directory is kept out of the agent's view, and the `.claude` directory is excluded from the final diff. Git runs with a clean environment (`HOME=/nonexistent`, no global or system config), and with `core.hooksPath` set to `/dev/null`, `core.fsmonitor=false`, and attribute and textconv handling disabled. After the agent finishes, the harness stages everything except `.claude` and takes `git diff --cached`. The result is the diff of the agent's changes against the start state.
 
 After the text is collected, the workspace is deleted, and so is the private git directory, unless `KEEP_RUNS` is set (see `cleanup` in `scripts/lib/sandbox.mjs`). The base directory for these copies is `RUNNER_TEMP` in CI, or the system temp directory locally.
+
+The illustrative flow for one case, from fixture copy to status, is shown below. Steps 1 to 6 and the agent run are repeated for the reference variant, and the checks and judge then work on both texts.
+
+```mermaid
+flowchart TD
+  A["Copy fixture into workspace"] --> B{"Case has setup patch?"}
+  B -- yes --> C["git apply patch and save changes.diff"]
+  B -- no --> D
+  C --> D["Remove patches/ and .claude/"]
+  D --> E{"output is @diff?"}
+  E -- yes --> F["Private git repo outside workspace: initial commit"]
+  E -- no --> G
+  F --> G["Write .claude/settings.json deny rules"]
+  G --> H["Install with_skills helpers and variant skill"]
+  H --> I["Run claude -p agent, stream-json"]
+  I --> J["Collect text: final result, file, or @diff"]
+  J --> K["Repeat for reference variant"]
+  K --> L["Deterministic checks on both texts"]
+  L --> M{"Any run is_error?"}
+  M -- yes --> R["Status: error, no judge"]
+  M -- no --> N{"Candidate invoked the skill?"}
+  N -- no --> S["Status: skill_not_invoked, no judge"]
+  N -- yes --> O["Blind judge, random A/B order"]
+  O --> P["Score = checks passed + rubric points"]
+  P --> T["Status: ok"]
+```
 
 ## Output modes
 
 The `output` field of a case decides which text is graded. The three modes are:
 
 - **Final answer** (no `output` field): the `result` field of the final `stream-json` event from `claude -p`.
-- **File** (`output: <relative path>`): the content of that file in the workspace. The path is normalised and must stay inside the workspace; absolute paths and paths starting with `..` are rejected. A missing file gives an empty text, which fails every check and is shown to the judge as `(pusta odpowiedź)`.
+- **File** (`output: <relative path>`): the content of that file in the workspace. The path is normalised; absolute paths and paths starting with `..` make `outputPath` throw, which stops the run. A missing file gives an empty text, which fails every check and is shown to the judge as `(pusta odpowiedź)`.
 - **Diff** (`output: "@diff"`): the diff of agent changes described above.
 
 The file mode is how the plan cases are graded: the agent writes `.plans/T-201.md` or a review file, and the harness reads it after the run.
@@ -119,7 +151,7 @@ Each passed check is worth one point in the case score.
 
 ## Blind judge
 
-The judge only runs when both variants completed without an error and the candidate invoked the skill (see statuses below). The judge is a separate `claude -p` call with no granted tools (`allowedTools: []`, so no `--allowedTools` flag is passed), a 120-second timeout, a budget of $0.20, and a JSON schema from `schemas/judge-verdict.json`.
+The judge only runs when both variants completed without an error and the candidate invoked the skill (see statuses below). The judge is a separate `claude -p` call with `allowedTools: []`, which means no `--allowedTools` flag is passed. It still runs with the same `--disallowedTools` list and with a workspace settings file, but it is not granted any tool, and its prompt contains everything it needs. It has a 120-second timeout, a budget of $0.20, and a JSON schema from `schemas/judge-verdict.json`.
 
 The judge prompt is built from three parts:
 
@@ -127,7 +159,7 @@ The judge prompt is built from three parts:
 2. The case prompt, under `## Zadanie`.
 3. The numbered rubric criteria, under `## Kryteria`.
 
-The two answers are placed under `## Odpowiedź A` and `## Odpowiedź B`. The assignment of candidate and reference to A and B is random for every case (`Math.random() < 0.5`), so the judge does not know which answer came from which variant. An empty answer is shown as `(pusta odpowiedź)`.
+The two answers are placed under `## Odpowiedź A` and `## Odpowiedź B`. The assignment of candidate and reference to A and B is random for every case (`Math.random() < 0.5`), so the judge does not know which answer came from which variant. An empty answer is shown as `(pusta odpowiedź)`. The judge sees only this prompt: it does not see the workspace files, the transcript, or the skill.
 
 The schema requires `A` and `B` arrays. Each item holds a `criterion` number, a `points` value from 0 to 2, and a short `reason`. The harness clamps each value to 0–2 and sums the points of each response. The per-variant rubric score is therefore at most `2 × number of criteria`. If the judge returns no structured output, the judge result is marked not ok, the case status becomes `error`, and the rubric points are zero. The harness does not check that the judge returned one item per criterion; a missing criterion simply adds nothing.
 
@@ -159,44 +191,39 @@ Within a case, the limits are per call:
 
 The agent calls also have a 300-second default timeout in `runClaude`, after which the child process gets `SIGTERM`. The judge has its own 120-second timeout. Each variant's `costUsd` and token usage come from the final `result` event of the run.
 
-In CI, the job sets `EVAL_BUDGET_USD` from the repository variable with a default of 2, and the workflow runs each skill as a separate `run-eval.mjs` invocation with a 30-minute job timeout.
+In CI, the job sets `EVAL_BUDGET_USD` from the repository variable with a default of 2, and the `eval` job loops over the changed skills, running one `run-eval.mjs` invocation per skill, under a 30-minute job timeout.
 
 ## Isolation and tool permissions
 
-`runClaude` in `scripts/lib/claude.mjs` starts `claude -p` with `--output-format stream-json`, `--setting-sources project`, and `--no-session-persistence`. It disallows `Bash`, `WebFetch`, `WebSearch`, `NotebookEdit`, `Task`, and `Agent`. The agent tools are `Skill`, `Read`, `Grep`, `Glob`, `Write`, and `Edit`. The judge gets no tools at all. `run-eval.mjs` does not use `--bare`, so project settings are loaded and the deny rules in the workspace file apply.
+`runClaude` in `scripts/lib/claude.mjs` starts `claude -p` with `--output-format stream-json`, `--setting-sources project`, and `--no-session-persistence`. It disallows `Bash`, `WebFetch`, `WebSearch`, `NotebookEdit`, `Task`, and `Agent`. The agent's allowlist is `Skill`, `Read`, `Grep`, `Glob`, `Write(./**)`, and `Edit(./**)`: writing and editing are granted only inside the working directory, so the agent cannot write outside the fixture copy (in CI, for example, into the checkout whose scripts the same job runs next). `run-eval.mjs` does not use `--bare`, so project settings are loaded and the deny rules in the workspace file apply.
 
-The deny rules come from `denyRules()` in `scripts/lib/sandbox.mjs` and are written to `.claude/settings.json` in every workspace. They block reading `/proc`, `/sys`, and `/etc`; the user's SSH, AWS, config, Claude, npm, and git files; `.env` files; and the checkout directories named in `GITHUB_WORKSPACE`, `TRUSTED_DIR`, and `PR_DIR`. They also block `Edit` of `.claude/**`, so the agent cannot change its own configuration.
+The deny rules come from `denyRules()` in `scripts/lib/sandbox.mjs` and are written to `.claude/settings.json` in every workspace. They block reading `/proc`, `/sys`, and `/etc`; the user's SSH, AWS, config, Claude, npm, and git files; `.env` files; and the checkout directories named in `GITHUB_WORKSPACE`, `TRUSTED_DIR`, and `PR_DIR` (set in CI only). They also block `Edit` of `.claude/**`. The list does not contain a `Write` rule for `.claude/**`, so these rules alone do not stop the agent from rewriting its settings file with `Write`; see the known limits below.
 
 Isolation is tested by `test/leak-probe.mjs`. It plants a canary in a file outside the fixture and in an environment variable, runs a probe skill, and fails if the canary appears in the result or in the raw output. The probe calls a model and costs about $0.20, so it is run by hand and is not part of `npm test`.
 
 ## Where the harness runs in CI
 
-The `eval` job in `.github/workflows/skill-check.yml` runs only when the PR has the `run-eval` label and comes from the same repository. It needs the `security` job, so it does not run if security review was not completed. The job checks out the base commit as `trusted` and the PR head as `pr`. It runs the scripts and the fixtures from `trusted`, and it reads the skill from `pr`. For each changed skill it adds `--baseline trusted/<skill>` when `trusted/<skill>/SKILL.md` exists, and otherwise runs in without mode. A failing eval only produces a warning, so the other skills still run.
+The `eval` job in `.github/workflows/skill-check.yml` runs only when the PR has the `run-eval` label and comes from the same repository. It needs the `security` job, so it does not run if security review was not completed. The job checks out the base commit as `trusted` and the PR head as `pr`. It runs the scripts and the fixtures from `trusted` (`--fixtures trusted/fixtures`), and it reads the skill from `pr`. For each changed skill it adds `--baseline trusted/<skill>` when `trusted/<skill>/SKILL.md` exists, and otherwise runs in without mode. A failing eval only produces a warning, so the other skills still run.
 
 The `report` job reads the results and writes them into the PR comment. It also removes the `run-eval` label. The eval section of the comment is reproduced from the summary and the per-case statuses; a run that was not requested keeps the section from the previous comment.
 
 ```mermaid
-flowchart TD
-  A[Load evals/cases.yaml] --> B{Total spend below EVAL_BUDGET_USD?}
-  B -- no --> S[Case status: skipped_budget]
-  B -- yes --> C[Run candidate workspace with skill]
-  C --> D[Run reference workspace: baseline or without]
-  D --> E[Deterministic checks on both texts]
-  E --> F{Run error?}
-  F -- yes --> R[Case status: error]
-  F -- no --> G{Candidate invoked skill?}
-  G -- no --> N[Case status: skill_not_invoked]
-  G -- yes --> H[Blind judge, random A/B order]
-  H --> I[Score: checks passed + rubric points]
-  I --> T[Case status: ok]
+flowchart LR
+  L[Label run-eval on PR] --> E[eval job]
+  E --> S{Skill exists in base?}
+  S -- yes --> B[run-eval with --baseline trusted skill]
+  S -- no --> W[run-eval in without mode]
+  B --> J[summary JSON per skill]
+  W --> J
+  J --> R[report job: PR comment, metrics, remove label]
 ```
 
 ## Tests and checks
 
 Two kinds of test cover the harness:
 
-- `test/ci-scripts.test.mjs` runs `run-eval.mjs` against a fake `claude` binary (`CLAUDE_BIN`). It checks baseline mode, the `@diff` output, that the candidate copy comes from the PR directory and the baseline copy from the base directory, and that no `.git` directory is visible inside the agent workspace. This test is part of the normal test run.
-- `test/leak-probe.mjs` checks isolation with a real model, as described above.
+- `test/ci-scripts.test.mjs` runs `run-eval.mjs` against a fake `claude` binary (`CLAUDE_BIN`). It checks baseline mode, the `@diff` output, that the candidate copy comes from the PR directory and the baseline copy from the base directory, that the `with_skills` helper is installed without `evals/` in both variants, and that no `.git` directory is visible inside the agent workspace. This test is part of the normal test run, because the root `package.json` runs `node --test test/*.test.mjs`.
+- `test/leak-probe.mjs` checks isolation with a real model, as described above. Its file name does not match the `*.test.mjs` pattern, so `npm test` skips it.
 
 When changing the harness, keep the JSON field names and the status values stable, because the CI report depends on them. Changes to the checks, the judge prompt, or the rubric scale change the meaning of past scores, so compare new results with old ones only when the same version of the harness is used.
 
@@ -207,6 +234,8 @@ When changing the harness, keep the JSON field names and the status values stabl
 - The judge is instructed not to reward length, and the score is not normalised by length. A long, generic answer is only held back by the checks and the rubric wording.
 - The budget check happens between cases only, so a single case can overshoot the total.
 - Unknown check types are not reported at run time. They fail silently and are only caught by lint.
+- The deny rules block `Edit` of `.claude/**` but have no `Write` counterpart, while `Write(./**)` is granted. Treat the agent's own configuration as protected by the `Edit` rule only, not by the workspace settings as a whole.
+- The reference variant's skill comes from `--baseline`. If a caller passes a baseline path without `SKILL.md`, the run quietly becomes a without-skill comparison, which changes what the numbers mean.
 
 ## Related pages
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c306011842fbc71d416403f7a32e9d17951284e32b58f617766c7e562d0b8581",
+  "pageVersion": "sha256:268bdf0ba6471a4e9c74c813ba6b50d74611c489cb2676ea28bcb696e13e0d5c",
   "claims": [
     {
       "id": "claim_e6061beb385249b8b26e53bc15e64f37",
@@ -30,7 +30,7 @@
       "evidence": [
         {
           "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:20978cc6e9a8cf234abba8eded1b865524adcbbba3fa0f9384f504e641133f86"
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
         },
         {
           "resource": "repo://.claude/settings.json",
@@ -38,7 +38,7 @@
         },
         {
           "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:afa7cf2a142cab82f54eeb6b0198649f491cd7778f23219df00cf4b7738cc7d9"
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
         }
       ]
     },
@@ -90,15 +90,15 @@
     },
     {
       "id": "claim_5d38504d0daa43078d3dea91fa7566af",
-      "statement": "The openwiki workflow regenerates the openwiki/ directory on pushes to main that change plugins, app, openwiki/INSTRUCTIONS.md, or scripts/openwiki, commits it to main, and deploys it to GitHub Pages; the scheduled openwiki-update workflow instead opens a pull request each day.",
+      "statement": "The single OpenWiki workflow, .github/workflows/openwiki.yml, runs on pushes to main that change plugins/**, app/**, openwiki/INSTRUCTIONS.md, or scripts/openwiki/**, and on manual dispatch; it runs in update mode, or init mode when openwiki/index.md is missing or init is chosen, commits the regenerated wiki to main, and deploys the visualizer export to GitHub Pages. The repository has no scheduled OpenWiki workflow.",
       "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L15",
-          "version": "repo-lines-v1:sha256:1eb137ceaf99258446e05dfc0f2ffe702bb4688f297bfc4aaef6398bf60ff55a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZTQ3ZmVmMmJkOGY5OTE5MWRlMzQzN2UyNWNiMTM2OGVlNzg1MWZkYzk4ZGMyN2UxZWJkMGQzOGZkZDdhMDcifQ"
-        },
         {
           "resource": "repo://.github/workflows/openwiki.yml#L1-L30",
           "version": "repo-lines-v1:sha256:0d97031b894c95d511968821fe0f411d25899c8d1fa70aacdb2dad15430edcac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNmMwOGI4ZWEzNjM5ZDJlNTEyNGU3MDg2ZGE2M2Q0MzA0NzZiYjZmMDY3N2MyOTQ3NjAzZDU3NjY1MjAwNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YWZlMjRkYWYzNGQxYjVjZjgzZmNhYTNmNTZhYTRjMTA3YzA1ODAzOWM4NTdiY2I2ZDUxNmQ2MjE5NDdmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZmExMzU0ZTUwYTBlMjY5ZTBhZDMwNTQyYWMxZDFkMGFjMTJkZWU1OTA1ZDJlYmIyNjhkOTQyNTk4MDljOWIifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L60-L90",
+          "version": "repo-lines-v1:sha256:eef7ddcd7b5c1f5cf9125763de737e6b3a84d981792ff9cda8ec82f1c09c5b85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOWU0ODg1ZDhhNDVjMTY4MmE4YTFiYTljMWNhYmVhYjgxYjdhOTAxYzljYTAzM2QyOTBhMWY4YjY1OTU0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlM2Q0YWNlOTAyMDQ1NDc3M2E4OTNkYzFkMjg4NzJlNWE1OTY4YmJkMGQ4YWRiYzkxNWYyYzM4YjEwYzk5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNGIxOTdlOGRmNjIzZjUzNzgxYzUxNWZlOTdiYjcyYjA5OWQ4ZTQ1YzEzYjdmZTNlMWY0YWU5NzUxOGRkMTIifQ"
         }
       ]
     },
@@ -121,10 +121,6 @@
           "version": "repo-lines-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://scripts/lint-skill.mjs#L1-L6",
-          "version": "repo-lines-v1:sha256:af36c6587f581d764c25cea244d69b3e5778d5862144adc96c55155b0ec8e0a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MzYwYjQ5YjI1YzFiMTkzMDI3NzBmYzJhNzNjNTgwZjMwNGQ5YzU2OGMyZmFhMzM0M2Q2NjAxMGY1OTg3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjYjE2NmYxYjI5ZjQ1NTBlZWY1NzZkYjM5ZjllOGI4OGJhMDM0ODgyMWExYzZjZWU1ZjM5NDUwZjRkY2ExOSJ9"
-        },
-        {
           "resource": "repo://test/leak-probe.mjs#L1-L6",
           "version": "repo-lines-v1:sha256:b2defb87665c4d3613bb8e685e9703ca7be32a55d7434798f4370536faef0584:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxMjRlNzk0OTgzNGNkMzUwZjMxNTNiZjMwNDNkMzYwODU3MTAxOTU5OTczYTU3OGQyMjIzMGZiNzVlNjUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTI3N2Y0M2M2NGYyNzY5ZmM2NWRkYjdhODcxNTZjMmE2MzkxMDk5MmIyYWMyODBhMTNiMmYwMTVlNDkzMmQ0NSJ9"
         }
@@ -135,7 +131,7 @@
       "statement": "The security review, eval, and agent review scripts call Claude models and are budget-limited, so they need Claude Code or ANTHROPIC_API_KEY and cost money when run locally.",
       "evidence": [
         {
-          "resource": "repo://README.md#L120-L140",
+          "resource": "repo://README.md#L122-L142",
           "version": "repo-lines-v1:sha256:38af75b57aefbac893182a6d7173aba5284ced53b0bbd760b87b4a6f933af88f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2NlNjc3ZWIxYjk1MzExNzg3ZjkxNjE5NzIxNzBkOTJhODA3MjEzYTVmY2EzZjFlMDg5NjI0NTZlM2Y0ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZDM3OGZhZjg0ZDNhMDEzOWE3NGI3ZjBmMjU5N2NmYjNkYmUyNzcyOWRmNjFhN2U4NzU0MzVjMzcxN2IzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNGRlMTkzNTI0MmNhYTI1ZjkwNDk0OGYyNGY2ZGNlMzY0NTllM2RiM2E4YWRlZjAyYTU0ZGMwNWMwMzY2NzEifQ"
         },
         {
@@ -147,10 +143,52 @@
           "version": "repo-lines-v1:sha256:de1a43b4522d5abf46321db729d08fc4fc9be1d654e852ac69769f5afd9b20df:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU5YzQ3ODcyYjcxZjEyNTg5OTQyODkyNDY0ZTc2NGMwZGIzNTBjMjBiNzIyMjg2NDU2MTVjYzM2ZTBhMDcyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNkM2RiNmJlNTJmNjBjOWYxMThjZDNhZTdhZmNmNDE0N2VlMGI5YzdlNjIzMmUyODllNTBiOWVkMDVlODZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I1OGNkZjFjYWEzYzE1ZjM1YzQ2OTczOGEwZmE4NDljMTU5YzBmNWI3MWEzODk2ZGY2MjEwNWI2OWM1ZGEzNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f4b4d89a44cf4196a828456ad6ee89db",
+      "statement": "The rez-delivery skill orchestrates one ticket through rez-plan, rez-plan-review, a mandatory user approval checkpoint, rez-implement, rez-implementation-review and pr-description; it resumes from the files present in .plans/ and uses git only for read-only commands (git diff and git status).",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md#L1-L51",
+          "version": "repo-lines-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDljOTNhOWJkNmMwMjg5Y2E4N2JmMTIzNDQ4YmVkNDEyM2UzZDcxZDc5MmQ0ZWM3NzA1OTI2YzRiNmM2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_89cc3b6a62b54b26ba808e3efa020d51",
+      "statement": "The rezerwo-skills plugin contains eight skills: rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria and decision-record.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cd49864f04f4cd3a6390a749f021a38",
+      "statement": "Ticket hand-off files live in .plans/ in English under fixed names: <TICKET>.md for the plan, <TICKET>-review.md for the plan review and <TICKET>-impl-review.md for the implementation review; app-check is triggered by changes to .plans/ and detects top-level .plans/*.md files to run the plan and implementation reviews.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L1-L60",
+          "version": "repo-lines-v1:sha256:cc0eabdb2f62b55fadf018fc608d8d0e2452fdaa52915fb81805cc401768cf11:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDQ0NDE3MzY0MjFhMGE5ODFmOTNjOTdiNDZiMjA4ZDc3ODk0NDdkZjEzOWQxNmU2ZDZiN2ViMDZmNGRiZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTc0ZmQyNTVjZTU2NzBiNDc4YWYwNDZjZDQzYzY3MzRmMjA2NTljZDExMjM4NWY3NTMzMDc1ODNiZmNkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZjE5MDE5ZWE0ZjI3NGZiZTgyMmI4ZDUxZmU1NDExNzMzMDdkOTA5ZjUzOTBmZTY2MGY4MGRmMTljNjYwOTcifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md#L1-L51",
+          "version": "repo-lines-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNDljOTNhOWJkNmMwMjg5Y2E4N2JmMTIzNDQ4YmVkNDEyM2UzZDcxZDc5MmQ0ZWM3NzA1OTI2YzRiNmM2NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

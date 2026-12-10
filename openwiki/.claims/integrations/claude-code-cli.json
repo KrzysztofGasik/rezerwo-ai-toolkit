@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7ddbfd4be99e3d5217e0ee306f32db023801fc498eb897cc53af626613b35139",
+  "pageVersion": "sha256:df5924b0376bd6bcc30c8eaf4149a4068dcf5b8d6ff57c8f9700b2d8769f1d67",
   "claims": [
     {
       "id": "claim_4d1c9044d1d04cd2aa6b954f501affe1",
@@ -21,7 +21,7 @@
           "version": "repo-lines-v1:sha256:3c6f28bc17c7e113ab526c7ac215fb95576f074dbaa1fb2f75f295475f6d83f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNzQ4OGU4YjEwODNhOTJmZjczY2UyYzk3MTEyYzc4NmUxZmUxOTFkZmQwYTM3ZDJmM2M5MTFmMDRjYWZkZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZTk3MGU3ZDBhN2RhZGYwNjUwYTcyYjY0Y2IyYzRlMTY0ZmU5ODM2YWQ4YzI0MTE4YmI2MGJhZTAxYjRmMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzMGYzOTYyYjM4NTQ3Y2M1ZTcxYzIzMTBhNTFjZjQ0MTdhOTIyNTYzM2M5YTQ1NjFkNTFlYzdmMmFiM2YxOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNWE5MjE5MmNkZmZlNWE0MTAxMDRjNmYxMjYyZGU3MDU2MWRmYjJiYzI0ODZmMzBmMDFkNGIwMDc3ZTlkNjQifQ"
         },
         {
-          "resource": "repo://scripts/run-eval.mjs#L155-L165",
+          "resource": "repo://scripts/run-eval.mjs#L168-L178",
           "version": "repo-lines-v1:sha256:10c753b25839aa88532b99e953edccfcad3433cfe68f22f2e272622ef12da00c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDgzMDY2M2IyN2YwNmRhYjY1ZDVhZDUzYmI5MTE5MDg5MTFhN2RjZGEyNjMxYjBkNWNmMjQxN2VmNjkwNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MjE3NTQyMTY1NzEwNTY5NGQ1MjY1YjBiOTFlNWE1ODQ4NGI2ZmIzYTY3ZjgzNzcxMGRlNzg4YjA3NmRkZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYWViYjg1NDE1N2RmYTEyMjNhYzA4OTljMWZiMTlmOGU4YzI1NjI1OGE1YzQ2MDkxOTdiYTIyYzBmNDViNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZGIzNGQ3N2QwMzQ1OWQ2ZDM2YTRhZjVkNzliOTgxY2EyMGJlNGFmYWVhMDM3ZjI0MjNiNGVkNTU3YzljMmIifQ"
         }
       ]
@@ -40,7 +40,7 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -92,7 +92,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
@@ -161,14 +161,74 @@
       "statement": "run-eval.mjs stops starting new cases once the cumulative cost reaches EVAL_BUDGET_USD, which is checked before each case rather than before each call, so a case already in progress can exceed the total; it marks a case skill_not_invoked when the candidate's skillsInvoked lacks the skill name or a plugin:skill suffix match.",
       "evidence": [
         {
-          "resource": "repo://scripts/run-eval.mjs#L225-L250",
+          "resource": "repo://scripts/run-eval.mjs#L238-L263",
           "version": "repo-lines-v1:sha256:5e2b529eb34170e1ea094eee418bda0c5f09532b067149f204dbbb09931d05cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTYyMDFlYzRlYzQxYTI2ZTA2ODVjNzM1MjYwMWM4ZTIxMGJhYjU0OTM0YzQwNTFkOWZhMmU1OTdkYjM3NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjM4NTJhNWYwNjNlODRlM2ZjZjRhYjY1OWQ1NDNmY2NjZTg3ZGYxOGMxYzk4MjlmZGRiZDc3YjkxZjFmMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYzliZjk5YmI2NGI1YWFkM2FkNWUxZjI5YTlkZTYwMmQ5YWM4N2QxODBmOThjMGYyY2U5ZDY1MDhkODQ5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYjA3YTk3ODhlZDUxY2VlYzU2OTM0YWJlOGJmYTYxOTRkOWExZWJlZWI1MDgxODFlMjc3ZGY1MTdlODk1M2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b6b4b85ffe44b23a23272c468044c8c",
+      "statement": "The skills are published as one Claude Code plugin through a repository-local directory marketplace: .claude-plugin/marketplace.json declares marketplace rezerwo-skills with a single plugin entry named rezerwo-skills whose source is ./plugins/rezerwo-skills, the plugin manifest plugins/rezerwo-skills/.claude-plugin/plugin.json has the same name and version 0.2.0, and .claude/settings.json registers the repository root as a directory marketplace and sets enabledPlugins to rezerwo-skills@rezerwo-skills.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_9199bafdffb44b12acb914be2802f715",
+      "statement": "The repository's .claude/settings.json also carries developer-side permissions (allow Bash(dotnet test *), deny reads of app/.env, app/.env.local, app/prod.db and .env, ask on git push) and PreToolUse hooks for Bash and PowerShell that run scripts under app/.claude/hooks/; these govern interactive Claude Code sessions in the repository rather than CI runs.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        }
+      ]
+    },
+    {
+      "id": "claim_0aee3ef341dd4db09771186db39d79d6",
+      "statement": "The model-running CI scripts agent-review.mjs, security-review.mjs and run-eval.mjs delete .claude from their working copies (agent-review.mjs also removes .github and .mcp.json) and then write their own .claude/settings.json containing only deny rules, so the repository's marketplace and enabledPlugins entries are not loaded during CI model runs.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L46-L66",
+          "version": "repo-lines-v1:sha256:f2d177fa7c8ba52637490ba8489f4af90804fe7059350905b52011f76477f935:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTVmNTM0NDA4MmIzODhjMzg0NWY4NDY1OTAzNjQzMGViMWZmZTE0Mjg3MDU5ZWY0NGQxNmUwYWUwYWE1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMjk0MTM0ZjA1ZTQ2NDI1ZWVkNTc1ZDM2MDNjYjY4MDQ3YWI5M2I4YjNiYjE1OWRlMzAyMjgwNDVlZGY0NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjOTllYzE0ZjNmYzZhNjJlZGFiNDUzZGQyMDY4NjNiNDA1NDIwNTJmODNjMTIwMTRhNzllYjA2NzJjNjc0MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYTZlNjNlYjVjYzQ5OTYwNzNkZGQ1ZTM2ZDEzM2JhYzkwMTMwZTM0NmU3ZWE0ZGVhODZiMjg1MTg3ZTg0YjMifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:be494396d08ca1dd55101e88e1a4a9e0dcee3229a23c5c03d39da770b21c3337"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:3716386c76f1381d06e712e381f30d3ffc75993c33bdab91a96a447e3c76a35f"
+        }
+      ]
+    },
+    {
+      "id": "claim_6710abc2d38d42f0ad74021e4f066c33",
+      "statement": "The run-eval.mjs candidate and reference runs allow the tools Skill, Read, Grep, Glob, Write(./**) and Edit(./**), so file writes and edits are scoped to the fixture working directory rather than unrestricted.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }

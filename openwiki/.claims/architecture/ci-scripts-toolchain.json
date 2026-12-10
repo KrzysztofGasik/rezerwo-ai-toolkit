@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd3350e2b9b64035faf2ded9de87b5b0ab5a6e3d8c8af10ac8f05cf1af270b62",
+  "pageVersion": "sha256:1a23324aee6b1939a5ccd939f4805425d479cea628af5a8cd470353cd122708d",
   "claims": [
     {
       "id": "claim_acc5e0db04034f43a1e990d082a9952f",
-      "statement": "CI never executes pull-request code: the skill-check and app-check workflows check out the base SHA as trusted/ (scripts, prompts, schemas, fixtures, and review skills) and the head SHA as pr/, which is read only as data passed to scripts.",
+      "statement": "The toolchain scripts never execute pull-request code: skill-check and app-check take scripts, prompts, schemas, fixtures, and review skills from the base-SHA trusted/ checkout and treat the head-SHA pr/ checkout only as data passed to those scripts.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
@@ -64,7 +64,7 @@
     },
     {
       "id": "claim_d9677148cc5b4c1b976858e2a9170ae8",
-      "statement": "lint-skill.mjs enforces the skill contract: name must equal the directory name, description is required and at most 1024 characters, SKILL.md is at most 500 lines, hooks and unscoped Bash in allowed-tools are blocked, and evals/cases.yaml must have 2 to 3 cases with unique safe ids, fixtures, prompts, non-empty rubrics, and valid check types (contains, not_contains, regex, max_chars).",
+      "statement": "lint-skill.mjs enforces the skill contract: name must equal the directory name, description is required and at most 1024 characters, SKILL.md is at most 500 lines, hooks and unscoped Bash in allowed-tools are blocked, and evals/cases.yaml must have 2 to 3 cases with unique safe ids, fixtures, prompts, non-empty rubrics, valid check types (contains, not_contains, regex, max_chars), an output that is @diff or a safe relative path, and with_skills entries that name existing plugin skills other than the skill under test.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/skill.mjs",
@@ -72,17 +72,17 @@
         },
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
     {
       "id": "claim_c8672bc3e2444195a25c89626c777887",
-      "statement": "lint-skill.mjs blocks skill directories containing a .claude/ directory, symbolic links, executable files, scripts by extension (.sh, .py, .js, .mjs, .ts and similar), or hooks*.json files.",
+      "statement": "lint-skill.mjs blocks skill directories containing a .claude/ directory, symbolic links, executable files, scripts by extension (.sh, .py, .js, .mjs, .ts and similar), or files whose names end in hooks.json or hook.json.",
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -92,7 +92,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -102,7 +102,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -112,7 +112,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/lint-skill.mjs",
-          "version": "repo-file-v1:sha256:a1713e824f9295d9a692858063deafd373b65d0b8d3a60f56625abf466860c20"
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
     },
@@ -184,7 +184,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
@@ -214,7 +214,7 @@
     },
     {
       "id": "claim_b4eafd3adb674208849deaba1ef40350",
-      "statement": "The sandbox deny rules have no separate Write rule, yet run-eval.mjs gives the agent under test the Write tool, so the write protection for .claude/ depends on how Edit rules apply to Write.",
+      "statement": "The sandbox deny rules have no separate Write rule and their only write-side deny is Edit(.claude/**), while run-eval.mjs grants the agent under test Write(./**) and Edit(./**); whether the Edit deny also blocks Write to .claude/ depends on how the Claude CLI maps permission rules to tools and is not verified by the scripts.",
       "evidence": [
         {
           "resource": "repo://scripts/lib/sandbox.mjs",
@@ -222,7 +222,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -242,7 +242,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -252,7 +252,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -262,7 +262,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -280,7 +280,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -290,7 +290,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -304,7 +304,7 @@
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
-          "version": "repo-file-v1:sha256:caa27e75409348ae4a33b8c1786caacc3aab3b3007f72e091e6c96f8b3db611f"
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
         }
       ]
     },
@@ -463,10 +463,44 @@
           "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
         }
       ]
+    },
+    {
+      "id": "claim_b0af4a00e1c046cd83b36e83bfe14f24",
+      "statement": "The app-check build job checks out the PR head and runs app/setup.sh and app/check.sh from it, with no secrets and no trusted/ checkout; it is the one job in these workflows that executes pull-request code, and none of the toolchain scripts run there.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:c2e47443638de11845c910e418f86225fe8b2b62fc9637b98b8dee18fcc386f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_52c30daff23d4fbbb229f301b1e81559",
+      "statement": "run-eval.mjs copies each helper skill named in a case's with_skills list from the plugin directory of its own checkout into .claude/skills/ in both variants, and aborts the run for an invalid name, the skill under test itself, or a skill missing from the plugin.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:26dce6c41e590ad7db5002008c8cc788da183a25da2eca6736e8f1ced391c033"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6e3a8b09cae4c47944bae95c5d8d734",
+      "statement": "The toolchain scripts are ESM modules targeting Node 22 (package.json declares engines node >=22), and the only declared runtime dependency is yaml, used to parse SKILL.md frontmatter and evals/cases.yaml.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lib/skill.mjs",
+          "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-09T21:32:46.206Z"
+    "at": "2026-12-10T04:36:42.495Z"
   }
 }
