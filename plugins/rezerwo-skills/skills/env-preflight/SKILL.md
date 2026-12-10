@@ -68,7 +68,9 @@ Każde sprawdzenie kończy się stanem, a blokada – konkretnym obejściem.
    Usługa niepotrzebna → `n/d`.
 
 6. **Fork** – gdy praca kończy się PR-em. Z istniejącym PR-em: `gh pr view --json isCrossRepository`.
-   Bez PR-a: `gh repo view --json isFork,parent`. Fork → `uwaga`: workflowy `pull_request` z forka
+   Bez PR-a ustal repozytorium źródłowe (cel push; gdy jest nieznane, zapytaj użytkownika),
+   a następnie uruchom `gh repo view OWNER/REPO --json isFork,parent`, zastępując `OWNER/REPO`
+   nazwą tego repozytorium. Fork → `uwaga`: workflowy `pull_request` z forka
    mogą czekać na zatwierdzenie albo w ogóle się nie uruchomić. Obejście: po otwarciu PR-a sprawdź
    `gh pr checks` przed merge'em. Brak checków nie oznacza zielonego CI.
 
