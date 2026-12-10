@@ -5,7 +5,7 @@ run-name: "langfuse-pr-closed PR #${{ github.event.pull_request.number }}"
 
 on:
   pull_request_target:
-    branches: [main]
+    branches: [main, 'workshop-a', 'workshop-b']
     types: [closed]
     paths:
       - "**"
