@@ -38,7 +38,6 @@ test("eval-preflight: dopuszcza dane i blokuje konfigurację oraz uruchamianie p
   for (const [field, body, expected] of [
     ["hooks: {}", undefined, /frontmattera/],
     ["context: fork", undefined, /frontmattera/],
-    ["allowed-tools: WebFetch", undefined, /allowed-tools/],
     ["allowed-tools: Read", "Dane !`tekst`", /polecenie dynamiczne/],
     ["allowed-tools: Read", "```!\ntekst\n```", /polecenie dynamiczne/],
   ]) {
@@ -50,6 +49,16 @@ test("eval-preflight: dopuszcza dane i blokuje konfigurację oraz uruchamianie p
   writeFileSync(join(skill, "settings.json"), "{}");
   assert.throws(check, { status: 1 });
   assert.match(JSON.parse(readFileSync(out, "utf8"))[0], /settings\.json/);
+});
+
+test("eval-preflight: przyjmuje rez-delivery z ograniczonymi regułami Bash", (t) => {
+  const tmp = mkdtempSync(join(tmpdir(), "eval-preflight-rez-delivery-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const skill = "plugins/rezerwo-skills/skills/rez-delivery";
+  execFileSync("node", [join(ROOT, "scripts/eval-preflight.mjs"), ROOT, join(tmp, "errors.txt")], {
+    env: { ...process.env, SKILLS: JSON.stringify([skill]) },
+    stdio: "pipe",
+  });
 });
 
 test("app-report: komentarz z werdyktem i metrics bez treści uwag", () => {
@@ -150,7 +159,7 @@ test("run-eval: tryb przed/po, output @diff, .git poza katalogiem agenta, bez se
   const cases = "cases:\n  - id: diff-case\n    fixture: mini-app\n    with_skills: [rez-plan]\n    prompt: zmień kod\n    output: \"@diff\"\n    checks:\n      - type: contains\n        value: \"+++ b/src/added.ts\"\n    rubric: [r]\n  - id: second\n    fixture: mini-app\n    prompt: druga\n    rubric: [r]\n";
   for (const v of ["base", "cand"]) {
     mkdirSync(join(tmp, v, "demo-skill", "evals"), { recursive: true });
-    writeFileSync(join(tmp, v, "demo-skill", "SKILL.md"), `---\nname: demo-skill\ndescription: x\n---\n${v}\n`);
+    writeFileSync(join(tmp, v, "demo-skill", "SKILL.md"), `---\nname: demo-skill\ndescription: x\nallowed-tools: Bash(dotnet test:*), Bash(npm test:*), Bash(git diff:*), Bash(git status:*)\n---\n${v}\n`);
     writeFileSync(join(tmp, v, "demo-skill", "evals", "cases.yaml"), cases);
   }
   const bin = join(tmp, "claude");
@@ -162,7 +171,8 @@ if (args.includes("--json-schema")) {
   const crit = [{ criterion: 1, points: 2, reason: "ok" }];
   console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_cost_usd: 0.01, structured_output: { A: crit, B: crit } }));
 } else {
-  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), skill: fs.existsSync(".claude/skills/demo-skill/SKILL.md") && fs.readFileSync(".claude/skills/demo-skill/SKILL.md", "utf8").trim().split("\\n").pop(), helper: fs.existsSync(".claude/skills/rez-plan/SKILL.md"), helperEvals: fs.existsSync(".claude/skills/rez-plan/evals") }) + "\\n");
+  const dir = ".claude/skills/demo-skill";
+  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ gitInWork: fs.existsSync(".git"), adapter: fs.readFileSync(dir + "/SKILL.md", "utf8"), skill: fs.readFileSync(dir + "/.eval-instructions.md", "utf8").trim(), helper: fs.existsSync(".claude/skills/rez-plan/SKILL.md"), helperEvals: fs.existsSync(".claude/skills/rez-plan/evals") }) + "\\n");
   fs.writeFileSync("src/added.ts", "export const x = 1;\\n");
   console.log(JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name: "Skill", input: { skill: "demo-skill" } }] } }));
   console.log(JSON.stringify({ type: "result", result: "gotowe", is_error: false, total_cost_usd: 0.02, usage: { input_tokens: 1, output_tokens: 1 } }));
@@ -171,7 +181,7 @@ if (args.includes("--json-schema")) {
   chmodSync(bin, 0o755);
   const out = join(tmp, "out.json");
   execFileSync("node", [join(ROOT, "scripts/run-eval.mjs"), join(tmp, "cand", "demo-skill"), "--baseline", join(tmp, "base", "demo-skill"), "--case", "diff-case", "--json", out],
-    { env: { ...process.env, CLAUDE_BIN: bin, RUNNER_TEMP: tmp }, encoding: "utf8" });
+    { env: { ...process.env, CLAUDE_BIN: bin, RUNNER_TEMP: tmp, PR_DIR: join(tmp, "cand") }, encoding: "utf8" });
   const r = JSON.parse(readFileSync(out, "utf8"));
   assert.equal(r.mode, "baseline");
   assert.equal(r.cases[0].status, "ok");
@@ -179,6 +189,7 @@ if (args.includes("--json-schema")) {
   assert.equal(r.cases[0].checks.candidate[0].passed, true, "diff zawiera nowy plik");
   const calls = readFileSync(log, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   assert.deepEqual(calls.map((c) => c.skill), ["cand", "base"], "kandydat z PR-a, baseline z bazy");
+  for (const { adapter } of calls) assert.doesNotMatch(adapter, /^allowed-tools:/m);
   assert.ok(calls.every((c) => !c.gitInWork), ".git nie leży w katalogu agenta");
   assert.ok(calls.every((c) => c.helper && !c.helperEvals), "with_skills instaluje rez-plan bez evals/ w obu wariantach");
 });

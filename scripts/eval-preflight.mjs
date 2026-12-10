@@ -6,8 +6,8 @@ import { parseSkillFile } from "./lib/skill.mjs";
 const [checkout, output] = process.argv.slice(2);
 const root = resolve(checkout);
 const errors = [];
+// Adapter CI w run-eval.mjs nie przekazuje pola allowed-tools do Claude.
 const metadata = new Set(["name", "description", "allowed-tools"]);
-const tools = /^(?:Skill|Read|Grep|Glob|Write|Edit)$/;
 
 function validate(path) {
   const st = lstatSync(path);
@@ -30,13 +30,7 @@ function validate(path) {
     throw new Error(`Niepoprawny frontmatter: ${rel}`);
   }
   for (const field of Object.keys(fm)) {
-    if (!metadata.has(field)) throw new Error(`Niedozwolone pole frontmattera (dozwolone tylko metadane i bezpieczne narzędzia): ${rel}`);
-  }
-  if (Object.hasOwn(fm, "allowed-tools")) {
-    const list = Array.isArray(fm["allowed-tools"]) ? fm["allowed-tools"] : [fm["allowed-tools"]];
-    if (list.some((item) => typeof item !== "string" || item.split(/[\s,]+/).filter(Boolean).some((name) => !tools.test(name)))) {
-      throw new Error(`Niedozwolone narzędzie w allowed-tools: ${rel}`);
-    }
+    if (!metadata.has(field)) throw new Error(`Niedozwolone pole frontmattera (dozwolone: name, description, allowed-tools): ${rel}`);
   }
 }
 
