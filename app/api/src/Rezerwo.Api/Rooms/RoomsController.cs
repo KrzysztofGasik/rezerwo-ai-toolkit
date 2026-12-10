@@ -7,7 +7,7 @@ using Rezerwo.Api.Infrastructure;
 namespace Rezerwo.Api.Rooms;
 
 [ApiController, Route("rooms")]
-public class RoomsController(Db db) : ControllerBase
+public class RoomsController(Db db, TimeProvider time) : ControllerBase
 {
     [HttpGet]
     public async Task<IEnumerable<Room>> List(
@@ -21,7 +21,7 @@ public class RoomsController(Db db) : ControllerBase
                 + "FROM rooms WHERE (@officeId IS NULL OR office_id=@officeId) AND is_active=1",
             new { officeId }
         );
-        return rows.Select(r => new
+        var rooms = rows.Select(r => new
             {
                 r,
                 Equipment = JsonSerializer.Deserialize<string[]>(r.equipment ?? "[]")
@@ -31,15 +31,71 @@ public class RoomsController(Db db) : ControllerBase
                 equipment is null
                 || r.Equipment.Contains(equipment, StringComparer.OrdinalIgnoreCase)
             )
-            .Select(r => new Room(
-                r.r.id,
-                r.r.office_id,
-                r.r.name,
-                r.r.capacity,
-                r.r.hourly_rate_minor,
-                r.Equipment.Length > 0 ? r.Equipment : null,
-                r.r.is_active != 0
-            ));
+            .ToList();
+        var weeklyCounts = await WeeklyBookingCounts(
+            c,
+            rooms.Select(r => (r.r.id, r.r.office_id)).ToList()
+        );
+        return rooms.Select(r => new Room(
+            r.r.id,
+            r.r.office_id,
+            r.r.name,
+            r.r.capacity,
+            r.r.hourly_rate_minor,
+            r.Equipment.Length > 0 ? r.Equipment : null,
+            r.r.is_active != 0,
+            weeklyCounts.GetValueOrDefault(r.r.id)
+        ));
+    }
+
+    /// <summary>
+    /// Confirmed bookings per room that start in the current week (Monday 00:00 to the next
+    /// Monday 00:00) in the time zone of the room's office.
+    /// </summary>
+    private async Task<Dictionary<int, int>> WeeklyBookingCounts(
+        System.Data.Common.DbConnection c,
+        IReadOnlyCollection<(int id, int office_id)> rooms
+    )
+    {
+        var counts = new Dictionary<int, int>();
+        foreach (var office in rooms.GroupBy(r => r.office_id))
+        {
+            var zoneId = await c.ExecuteScalarAsync<string>(
+                "SELECT time_zone FROM offices WHERE id=@id",
+                new { id = office.Key }
+            );
+            if (zoneId is null)
+                continue;
+            var (start, end) = CurrentWeekUtc(TimeZoneInfo.FindSystemTimeZoneById(zoneId));
+            var rows = await c.QueryAsync<(long roomId, long count)>(
+                "SELECT room_id, COUNT(*) FROM bookings WHERE status='confirmed' "
+                    + "AND starts_at_utc >= @start AND starts_at_utc < @end "
+                    + "AND room_id IN @rooms GROUP BY room_id",
+                new
+                {
+                    start,
+                    end,
+                    rooms = office.Select(r => r.id),
+                }
+            );
+            foreach (var row in rows)
+                counts[(int)row.roomId] = (int)row.count;
+        }
+        return counts;
+    }
+
+    private (DateTime start, DateTime end) CurrentWeekUtc(TimeZoneInfo zone)
+    {
+        var localToday = TimeZoneInfo.ConvertTime(time.GetUtcNow(), zone).Date;
+        var daysSinceMonday = ((int)localToday.DayOfWeek + 6) % 7;
+        var localMonday = DateTime.SpecifyKind(
+            localToday.AddDays(-daysSinceMonday),
+            DateTimeKind.Unspecified
+        );
+        return (
+            TimeZoneInfo.ConvertTimeToUtc(localMonday, zone),
+            TimeZoneInfo.ConvertTimeToUtc(localMonday.AddDays(7), zone)
+        );
     }
 
     [HttpGet("{id:int}/availability")]

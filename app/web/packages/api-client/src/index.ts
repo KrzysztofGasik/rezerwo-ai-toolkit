@@ -1,18 +1,18 @@
-export type Room = { id: string; name: string; office: string; capacity: number; equipment: string[] | null; hourlyRateMinor: number };
+export type Room = { id: string; name: string; office: string; capacity: number; equipment: string[] | null; hourlyRateMinor: number; bookingsThisWeek?: number };
 export type Availability = { startsAt: string; endsAt: string };
 export type Office = { id: string; code: string; name: string; timeZone: string };
 export type Booking = { id: string; roomId: string; roomName: string; office: string; startsAt: string; endsAt: string; title: string; attendees: number; status: "confirmed" | "cancelled" };
 export type BookingInput = { roomId: string; startsAt: string; endsAt: string; title: string; attendees: number };
 
 export const sampleRooms: Room[] = [
-  { id: "wisla", name: "Wisła", office: "Warszawa", capacity: 12, equipment: ["projektor", "wideokonferencja", "tablica"], hourlyRateMinor: 12000 },
-  { id: "odra", name: "Odra", office: "Warszawa", capacity: 8, equipment: ["wideokonferencja", "tablica"], hourlyRateMinor: 8000 },
-  { id: "warta", name: "Warta", office: "Warszawa", capacity: 6, equipment: ["tablica"], hourlyRateMinor: 6000 },
-  { id: "narew", name: "Narew", office: "Warszawa", capacity: 4, equipment: ["wideokonferencja"], hourlyRateMinor: 4000 },
-  { id: "pilica", name: "Pilica", office: "Warszawa", capacity: 2, equipment: null, hourlyRateMinor: 2000 },
-  { id: "tejo", name: "Tejo", office: "Lizbona", capacity: 10, equipment: ["projektor", "wideokonferencja"], hourlyRateMinor: 10000 },
-  { id: "douro", name: "Douro", office: "Lizbona", capacity: 6, equipment: ["tablica"], hourlyRateMinor: 6000 },
-  { id: "sado", name: "Sado", office: "Lizbona", capacity: 4, equipment: ["wideokonferencja"], hourlyRateMinor: 4000 },
+  { id: "wisla", name: "Wisła", office: "Warszawa", capacity: 12, equipment: ["projektor", "wideokonferencja", "tablica"], hourlyRateMinor: 12000, bookingsThisWeek: 0 },
+  { id: "odra", name: "Odra", office: "Warszawa", capacity: 8, equipment: ["wideokonferencja", "tablica"], hourlyRateMinor: 8000, bookingsThisWeek: 0 },
+  { id: "warta", name: "Warta", office: "Warszawa", capacity: 6, equipment: ["tablica"], hourlyRateMinor: 6000, bookingsThisWeek: 0 },
+  { id: "narew", name: "Narew", office: "Warszawa", capacity: 4, equipment: ["wideokonferencja"], hourlyRateMinor: 4000, bookingsThisWeek: 0 },
+  { id: "pilica", name: "Pilica", office: "Warszawa", capacity: 2, equipment: null, hourlyRateMinor: 2000, bookingsThisWeek: 0 },
+  { id: "tejo", name: "Tejo", office: "Lizbona", capacity: 10, equipment: ["projektor", "wideokonferencja"], hourlyRateMinor: 10000, bookingsThisWeek: 0 },
+  { id: "douro", name: "Douro", office: "Lizbona", capacity: 6, equipment: ["tablica"], hourlyRateMinor: 6000, bookingsThisWeek: 0 },
+  { id: "sado", name: "Sado", office: "Lizbona", capacity: 4, equipment: ["wideokonferencja"], hourlyRateMinor: 4000, bookingsThisWeek: 0 },
 ];
 
 export const sampleOffices: Office[] = [
@@ -45,11 +45,11 @@ const roomDetails: Record<string, Pick<Room, "name" | "office">> = {
   "9": { name: "Sado", office: "Lizbona" },
 };
 
-type ApiRoom = { id: number | string; office_id?: number; officeId?: number; name: string; capacity: number; equipment: string[] | null; hourly_rate_minor?: number; hourlyRateMinor?: number; is_active?: boolean; isActive?: boolean };
+type ApiRoom = { id: number | string; office_id?: number; officeId?: number; name: string; capacity: number; equipment: string[] | null; hourly_rate_minor?: number; hourlyRateMinor?: number; is_active?: boolean; isActive?: boolean; bookings_this_week?: number };
 type ApiBooking = { id: number | string; room_id?: number; roomId?: number; title?: string; attendees_count?: number; attendeesCount?: number; starts_at_utc?: string; startsAtUtc?: string; ends_at_utc?: string; endsAtUtc?: string; status: "confirmed" | "cancelled" };
 
 function mapRoom(raw: ApiRoom): Room {
-  return { id: String(raw.id), name: raw.name, office: officeNames[raw.office_id ?? raw.officeId ?? 0] ?? String(raw.office_id ?? raw.officeId ?? ""), capacity: raw.capacity, equipment: raw.equipment, hourlyRateMinor: raw.hourly_rate_minor ?? raw.hourlyRateMinor ?? 0 };
+  return { id: String(raw.id), name: raw.name, office: officeNames[raw.office_id ?? raw.officeId ?? 0] ?? String(raw.office_id ?? raw.officeId ?? ""), capacity: raw.capacity, equipment: raw.equipment, hourlyRateMinor: raw.hourly_rate_minor ?? raw.hourlyRateMinor ?? 0, bookingsThisWeek: raw.bookings_this_week };
 }
 
 function mapBooking(raw: ApiBooking): Booking {
