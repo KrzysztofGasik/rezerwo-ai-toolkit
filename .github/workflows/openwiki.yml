@@ -2,7 +2,7 @@
 # Po zmianie wygenerowanych stron na main: Pages publikuje stan z main, nigdy z PR-a.
 # Tryb update aktualizuje strony przyrostowo; init wymaga braku wiki albo ręcznego wyboru.
 # Wywołania modelu trafiają do Langfuse (scripts/openwiki/langfuse-preload.mjs, tag "openwiki").
-# Wymaga: ANTHROPIC_API_KEY, GitHub App w środowisku openwiki-pr, Pages z GitHub Actions.
+# Wymaga: ANTHROPIC_API_KEY, tworzenie PR-ów przez GitHub Actions i Pages z GitHub Actions.
 # Opcjonalnie: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, zmienna LANGFUSE_HOST.
 # Ręczne uruchomienie poza main zapisuje tylko podgląd jako artefakt.
 name: openwiki
@@ -22,9 +22,6 @@ permissions: {}
 defaults:
   run:
     shell: bash
-
-env:
-  OPENWIKI_BRANCH: openwiki/update
 
 jobs:
   changes:
@@ -69,11 +66,10 @@ jobs:
       group: openwiki-generate-${{ github.ref }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    environment: ${{ github.ref == 'refs/heads/main' && 'openwiki-pr' || 'openwiki-preview' }}
     timeout-minutes: 60
     permissions:
-      contents: read
-      pull-requests: read
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,24 +101,30 @@ jobs:
           echo "OpenWiki: --$mode"
           scripts/openwiki/node_modules/.bin/openwiki "--$mode" -p
           rm -f openwiki/.run.json
-      - name: Prepare documentation PR
-        id: proposal
+      - name: Open or update documentation PR
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          branch=openwiki/update
+          repo="repos/$GITHUB_REPOSITORY"
+          find_open_pr() {
+            gh api --method GET "$repo/pulls" \
+              -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$branch" --jq '.[0].number // empty'
+          }
+
           git add -A -- openwiki ':(exclude)openwiki/INSTRUCTIONS.md'
           # Te dwa pliki stanu OpenWiki mogą się zmienić nawet bez zmian stron lub dowodów.
           content=(openwiki ':(exclude)openwiki/.last-update.json' ':(exclude)openwiki/.page-manifest.json')
           if git diff --cached --quiet -- "${content[@]}"; then
-            pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
-              -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$OPENWIKI_BRANCH" --jq '.[0].number // empty')
-            echo "close=$pr" >> "$GITHUB_OUTPUT"
+            pr=$(find_open_pr)
+            if [[ -n "$pr" ]]; then
+              gh api --method PATCH "$repo/pulls/$pr" -f state=closed --jq .html_url
+            fi
             echo "Wiki bez zmian - nie otwieram PR-a."
             exit 0
           fi
 
-          echo "changed=true" >> "$GITHUB_OUTPUT"
           base=$(git rev-parse HEAD)
           body="$RUNNER_TEMP/openwiki-pr.md"
           {
@@ -136,40 +138,18 @@ jobs:
             git -c core.quotePath=false diff --cached --no-renames --name-only -- "${content[@]}" |
               while IFS= read -r path; do printf -- "- \`%s\`\n" "$path"; done
           } > "$body"
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        if: steps.proposal.outputs.changed == 'true' || steps.proposal.outputs.close != ''
-        with:
-          client-id: ${{ vars.OPENWIKI_APP_CLIENT_ID }}
-          private-key: ${{ secrets.OPENWIKI_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-      - name: Open or update documentation PR
-        if: steps.proposal.outputs.changed == 'true' || steps.proposal.outputs.close != ''
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          CLOSE_PR: ${{ steps.proposal.outputs.close }}
-        run: |
-          repo="repos/$GITHUB_REPOSITORY"
-          if [[ -n "$CLOSE_PR" ]]; then
-            gh api --method PATCH "$repo/pulls/$CLOSE_PR" -f state=closed --jq .html_url
-            exit 0
-          fi
-
           title="docs(openwiki): odśwież dokumentację po ${GITHUB_SHA:0:7}"
-          body=$(<"$RUNNER_TEMP/openwiki-pr.md")
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "docs: update OpenWiki"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-            push --force origin "HEAD:refs/heads/$OPENWIKI_BRANCH"
+            push --force origin "HEAD:refs/heads/$branch"
 
-          pr=$(gh api --method GET "$repo/pulls" \
-            -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$OPENWIKI_BRANCH" --jq '.[0].number // empty')
+          pr=$(find_open_pr)
           if [[ -n "$pr" ]]; then
-            gh api --method PATCH "$repo/pulls/$pr" -f title="$title" -f body="$body" --jq .html_url
+            gh api --method PATCH "$repo/pulls/$pr" -f title="$title" -f body="$(<"$body")" --jq .html_url
           else
-            gh api --method POST "$repo/pulls" -f head="$OPENWIKI_BRANCH" -f base=main \
-              -f title="$title" -f body="$body" --jq .html_url
+            gh api --method POST "$repo/pulls" -f head="$branch" -f base=main \
+              -f title="$title" -f body="$(<"$body")" --jq .html_url
           fi
       - name: Export preview
         if: github.ref != 'refs/heads/main'
