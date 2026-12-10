@@ -81,6 +81,9 @@ test("Copilot: akceptuje blok JSON i odrzuca odpowiedź spoza schematu", () => {
   assert.deepEqual(parseCopilotVerdict(prose, schema),
     { verdict: "changes", summary: "Brak {testu}", findings: [{ severity: "major", where: null, issue: "x" }] });
   assert.equal(parseCopilotVerdict("brak JSON", schema), null);
+  const wrapped = 'Sprawdzam plan.\n\n{"verdict":"changes","summary":"Plan is not\nimplementation-ready","findings":[{"severity":"major","where":"Steps\n4","issue":"x"}]}';
+  assert.deepEqual(parseCopilotVerdict(wrapped, schema),
+    { verdict: "changes", summary: "Plan is not implementation-ready", findings: [{ severity: "major", where: "Steps 4", issue: "x" }] });
 });
 
 test("app-report: paruje ten sam artefakt, odróżnia pominięcie i nie wysyła surowych uwag w metrykach", (t) => {
