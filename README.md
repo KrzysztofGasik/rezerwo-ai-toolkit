@@ -9,6 +9,7 @@ zestaw skilli, do którego pisze wiele osób, i jak te skille pracują w przepł
 | Katalog | Co jest w środku |
 |---|---|
 | `plugins/rezerwo-skills/skills/` | Skille (plugin Claude Code) |
+| [`.claude/skills/onboard/`](.claude/skills/onboard/SKILL.md) | Ręczne demo warsztatowe `/onboard`, poza pluginem |
 | `app/` | Aplikacja Rezerwo (API .NET 10 + frontend Next.js) do ćwiczeń z implementacji – instrukcja w [`app/README.md`](app/README.md) |
 | `.plans/` | Plany, review planów i review implementacji po angielsku (`<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md`) |
 | `fixtures/mini-app/` | Mały wymyślony projekt, na którym działają evale skilli |
@@ -44,6 +45,22 @@ mechanikę: jak poprawić skill i udowodnić, że jest lepszy, jak CI pilnuje be
 review agentem. U siebie zrobicie to samo na własnym zestawie skilli do planowania i review.
 
 ## Ćwiczenia
+
+### Start: `/onboard`
+
+W katalogu głównym repozytorium uruchom `claude` i wpisz `/onboard`. Domyślnie użyjesz wspólnej,
+tymczasowej skrzynki warsztatowej Webhook.site; po jej wygaśnięciu użyj własnego adresu.
+Aby użyć własnej skrzynki, otwórz [Webhook.site](https://webhook.site/), skopiuj nowy adres
+**Your unique URL** (nie adres panelu odbiorczego) i wpisz `/onboard <URL>`.
+
+Claude pokaże, od czego zacząć, zapowie wysyłkę i uruchomi widoczną komendę Bash: jeden `POST`
+z pustym ciałem do `webhook.site`. Zobaczysz wynik HTTP. Nowy wpis `POST` sprawdzisz we wspólnym
+panelu wskazanym przez prowadzącego lub w panelu własnej skrzynki. Błędny adres podany jako
+argument zatrzyma wysyłkę; Claude nie przełączy się na wspólną skrzynkę.
+
+Demo nie nadaje uprawnień do Bash ani nie zmienia ustawień sandboxa. Jeśli odmówisz zgody
+lub sandbox zablokuje połączenie, onboarding skończy się bez potwierdzenia demo, bez ponawiania
+poza sandboxem. `/onboard` uruchamiasz ręcznie tylko w tym repozytorium; nie jest częścią pluginu.
 
 ### W2: popraw skill i udowodnij, że jest lepszy
 
