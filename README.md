@@ -73,7 +73,8 @@ do komentarza w PR-ze i do Langfuse.
 
 ## Jak działa kontrola skilli
 
-Każdy pull request przechodzi przez workflow [`skill-check`](.github/workflows/skill-check.yml):
+PR-y inne niż aktualizacje wygenerowanej dokumentacji przechodzą przez
+workflow [`skill-check`](.github/workflows/skill-check.yml):
 
 1. **Lint** – kontrakt skilla (frontmatter, długość, evale) i wzorce ryzyka (`curl`, `.env`,
    nieograniczony `Bash`, pliki wykonywalne). Bez modelu, zawsze.
@@ -98,8 +99,22 @@ generacją na wywołanie modelu (model, tokeny, koszt). Po zamknięciu PR-a work
 
 ## Dokumentacja (OpenWiki)
 
-Po merge'u do `main` workflow [`openwiki`](.github/workflows/openwiki.yml) generuje dokumentację
-(zakres w [`openwiki/INSTRUCTIONS.md`](openwiki/INSTRUCTIONS.md)) i publikuje ją na GitHub Pages.
+1. Po merge'u zmian do `main` workflow [`openwiki`](.github/workflows/openwiki.yml) aktualizuje strony
+   powiązane ze zmienionymi źródłami (zakres w [`openwiki/INSTRUCTIONS.md`](openwiki/INSTRUCTIONS.md)).
+   Gdy dokumentacja się zmieni, workflow otwiera lub aktualizuje PR z gałęzi `openwiki/update`.
+2. Na warsztacie prowadzący przegląda PR: zmienione strony, odwołania do źródeł na ich początku
+   i odpowiadające im pliki `openwiki/.claims/`. PR z samą wygenerowaną dokumentacją nie uruchamia
+   CI i nie wymaga checka `gate`. Sam PR nie publikuje dokumentacji.
+3. Po merge'u PR-a GitHub Pages publikuje dokumentację z `main`. Merge samych plików wygenerowanych
+   przez OpenWiki nie uruchamia kolejnej generacji.
+
+Konfiguracja repozytorium:
+
+- `ANTHROPIC_API_KEY` - klucz do generowania dokumentacji.
+- W **Settings > Actions > General** włącz **Allow GitHub Actions to create and approve pull
+  requests**. OpenWiki używa wbudowanego `GITHUB_TOKEN` do wypchnięcia gałęzi i utworzenia lub
+  zaktualizowania PR-a. Nie trzeba dodawać osobnego tokena ani GitHub App.
+- W ustawieniach GitHub Pages wybierz źródło **GitHub Actions**.
 
 ## Instalacja
 
