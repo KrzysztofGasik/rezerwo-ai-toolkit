@@ -1,11 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, chmodSync, rmSync, realpathSync, symlinkSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { reviewModel } from "../scripts/lib/review-models.mjs";
+import { readReviewPath, runOpenAI } from "../scripts/lib/openai-review.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -61,17 +63,94 @@ test("eval-preflight: przyjmuje rez-delivery z ograniczonymi regułami Bash", (t
   });
 });
 
-test("app-report: komentarz z werdyktem i metrics bez treści uwag", () => {
+test("reviewModel: etykiety są mapowane niezależnie i nie pozwalają podać dowolnego modelu", () => {
+  const env = { REVIEW_MODEL: "configured-claude", REVIEW_MODEL_2: "gpt-5.4-mini" };
+  const labels = (...names) => ({ ...env, REVIEW_LABELS: JSON.stringify(names) });
+  assert.equal(reviewModel("claude", labels("model:haiku", "model:gpt-5.4")), "claude-haiku-5-5");
+  assert.equal(reviewModel("openai", labels("model:haiku", "model:gpt-5.4")), "gpt-5.4");
+  assert.equal(reviewModel("claude", labels("model:haiku", "model:opus")), "configured-claude");
+  assert.equal(reviewModel("openai", labels("model:gpt-6", "__proto__")), "gpt-5.4-mini");
+});
+
+test("OpenAI: narzędzie odczytu nie wychodzi poza kopię i nie odczytuje sekretów", (t) => {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "openai-read-")));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "app"));
+  writeFileSync(join(dir, "app/example.cs"), "class Example {}");
+  writeFileSync(join(dir, "app/.env.local"), "secret");
+  symlinkSync("/etc", join(dir, "app/alias"));
+  assert.equal(readReviewPath(dir, { path: "app", offset: 0 }), "example.cs");
+  assert.equal(readReviewPath(dir, { path: "app/example.cs", offset: 0 }), "class Example {}");
+  assert.match(readReviewPath(dir, { path: "app/.env.local", offset: 0 }), /Invalid/);
+  assert.match(readReviewPath(dir, { path: "../outside", offset: 0 }), /Invalid/);
+  assert.match(readReviewPath(dir, { path: "app/alias/passwd", offset: 0 }), /outside|cannot/);
+});
+
+test("OpenAI: recenzja używa odczytu pliku i sumuje płatne tokeny obu odpowiedzi", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "openai-review-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, "changes.diff"), "+visible change");
+  const verdict = { verdict: "approve", summary: "OK", findings: [] };
+  const responses = [
+    { status: "completed", output: [{ type: "function_call", name: "read_path", call_id: "read", arguments: '{"path":"changes.diff","offset":0}' }],
+      usage: { input_tokens: 1000, input_tokens_details: { cached_tokens: 200 }, output_tokens: 10 } },
+    { status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(verdict) }] }],
+      usage: { input_tokens: 500, output_tokens: 20 } },
+  ];
+  const calls = t.mock.method(globalThis, "fetch", async () => Response.json(responses.shift()));
+  const r = await runOpenAI({ apiKey: "test-key", prompt: "Review", instructions: "Trusted skill",
+    cwd: dir, model: "gpt-5.4-mini", maxBudgetUsd: 0.5, jsonSchema: {}, timeoutMs: 1000 });
+  assert.deepEqual(r.structured, verdict);
+  assert.equal(r.inputTokens, 1500);
+  assert.equal(r.outputTokens, 30);
+  assert.equal(r.costUsd.toFixed(7), "0.0011250");
+  const request = JSON.parse(calls.mock.calls[1].arguments[1].body);
+  assert.deepEqual(request.input.at(-1), { type: "function_call_output", call_id: "read", output: "+visible change" });
+});
+
+test("app-report: paruje ten sam artefakt, odróżnia pominięcie i nie wysyła surowych uwag w metrykach", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "app-report-"));
-  writeFileSync(join(dir, "impl.json"), JSON.stringify({ results: [{ kind: "impl-review", skill: "rez-implementation-review", target: "diff", ticket: "REZ-101", ticketFound: true, verdict: "changes", summary: "Brak testu @someone", findings: [{ severity: "major", where: "a.cs:1", issue: "SUROWA_UWAGA <script>" }], findingsBySeverity: { major: 1 }, model: "m", costUsd: 0.12, durationMs: 3000, numTurns: 4, inputTokens: 10, outputTokens: 5 }] }));
-  execFileSync("node", [join(ROOT, "scripts/app-report.mjs"), "--build", "success", "--impl", join(dir, "impl.json"), "--metrics", join(dir, "m.json"), "--comment", join(dir, "c.md")]);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const shared = { kind: "impl-review", skill: "rez-implementation-review", target: "diff", ticket: "REZ-101", ticketFound: true };
+  const result = { ...shared, reviewer: "claude", verdict: "changes", summary: "Brak testu @someone",
+    findings: [{ severity: "major", where: "a.cs:1", issue: "SUROWA_UWAGA <script>" }],
+    findingsBySeverity: { major: 1 }, model: "claude-model", costUsd: 0.12, durationMs: 3000, numTurns: 4, inputTokens: 10, outputTokens: 5 };
+  const openai = { ...shared, reviewer: "openai", verdict: "approve", summary: "OK", findings: [], findingsBySeverity: {},
+    model: "gpt-5.4-mini", costUsd: 0.03, durationMs: 2000, numTurns: 3, inputTokens: 20, outputTokens: 6 };
+  const write = (name, value) => writeFileSync(join(dir, `${name}.json`), JSON.stringify({ results: [value] }));
+  write("impl-claude", result);
+  write("impl-openai", openai);
+  write("plan-openai", { ...openai, kind: "plan-review", skill: "rez-plan-review", target: ".plans/REZ-101.md",
+    verdict: "skipped", summary: "skipped: missing OPENAI_API_KEY", numTurns: 0, costUsd: null });
+  execFileSync("node", [join(ROOT, "scripts/app-report.mjs"), "--build", "success", "--reviews", dir, "--metrics", join(dir, "m.json"), "--comment", join(dir, "c.md")]);
   const m = JSON.parse(readFileSync(join(dir, "m.json"), "utf8"));
   const c = readFileSync(join(dir, "c.md"), "utf8");
-  assert.equal(m.run.kind, "app-check");
-  assert.equal(m.reviews[0].findings, 1);
+  assert.deepEqual(m.totals, { costUsd: 0.15, modelCalls: 2 });
+  assert.equal(m.reviews.find((r) => r.reviewer === "claude").findings, 1);
   assert.ok(!JSON.stringify(m).includes("SUROWA_UWAGA"));
-  assert.ok(c.includes("do poprawy") && c.includes("REZ-101") && c.includes("$0.120"));
+  assert.match(c, /\| Werdykt \| ⚠️ do poprawy \| ✅ zatwierdź \|/);
+  assert.match(c, /\| Koszt \| \$0\.120 \| \$0\.030 \|/);
+  assert.match(c, /\| Werdykt \| brak wyniku \| skipped: missing OPENAI_API_KEY \|/);
   assert.ok(!c.includes("<script>") && !c.includes("@someone"));
+});
+
+test("agent-review: brak sekretu OpenAI daje pominięty wynik dla artefaktu", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "openai-skip-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: dir, encoding: "utf8" }).trim();
+  git("init", "-q");
+  git("commit", "-qm", "base", "--allow-empty");
+  const base = git("rev-parse", "HEAD");
+  mkdirSync(join(dir, ".plans"));
+  writeFileSync(join(dir, ".plans/REZ-101.md"), "# Test plan\n");
+  git("add", ".plans"); git("commit", "-qm", "plan");
+  const out = join(dir, "review.json");
+  execFileSync("node", [join(ROOT, "scripts/agent-review.mjs"), "--kind", "plan", "--reviewer", "openai",
+    "--repo", dir, "--base", base, "--json", out], { env: { ...process.env, OPENAI_API_KEY: "", REVIEW_LABELS: "[]" } });
+  const [r] = JSON.parse(readFileSync(out, "utf8")).results;
+  assert.deepEqual([r.target, r.reviewer, r.verdict, r.summary, r.costUsd], [
+    ".plans/REZ-101.md", "openai", "skipped", "skipped: missing OPENAI_API_KEY", null,
+  ]);
 });
 
 test("to-langfuse: bez kluczy nic nie wysyła i kończy się sukcesem", async () => {

@@ -69,9 +69,10 @@ function modelCalls(m) {
     }
   }
   for (const r of m.reviews ?? []) {
-    calls.push({ name: `${r.kind}${r.ticket ? ` ${r.ticket}` : ""}`, model: r.model, costUsd: r.costUsd, durationMs: r.durationMs,
+    if (r.verdict === "skipped" || !r.numTurns) continue;
+    calls.push({ name: `${r.kind} ${r.reviewer}${r.ticket ? ` ${r.ticket}` : ""}`, model: r.model, costUsd: r.costUsd, durationMs: r.durationMs,
       input: r.inputTokens, output: r.outputTokens,
-      meta: { skill: r.skill, step: r.kind, ticket: r.ticket, verdict: r.verdict, findings: r.findings } });
+      meta: { reviewer: r.reviewer, skill: r.skill, step: r.kind, ticket: r.ticket, verdict: r.verdict, findings: r.findings } });
   }
   return calls;
 }
@@ -111,7 +112,7 @@ async function sendRun(file) {
         "langfuse.observation.type": "generation",
         "langfuse.observation.model.name": c.model,
         "langfuse.observation.usage_details": c.input || c.output ? { input: c.input ?? 0, output: c.output ?? 0 } : null,
-        "langfuse.observation.cost_details": { total: c.costUsd ?? 0 },
+        "langfuse.observation.cost_details": c.costUsd == null ? null : { total: c.costUsd },
         ...Object.fromEntries(Object.entries(c.meta).map(([k, v]) => [`langfuse.observation.metadata.${k}`, v])),
       }),
     };
@@ -126,7 +127,7 @@ async function sendRun(file) {
       "langfuse.observation.output": {
         build: m.build?.result,
         skills: (m.skills ?? []).map((s) => ({ name: s.name, gate: s.gateVerdict, eval: s.eval ? { mode: s.eval.mode, candidate: s.eval.scoreCandidate, reference: s.eval.scoreReference, max: s.eval.scoreMax } : null })),
-        reviews: (m.reviews ?? []).map((r) => ({ kind: r.kind, verdict: r.verdict, findings: r.findings })),
+        reviews: (m.reviews ?? []).map((r) => ({ kind: r.kind, reviewer: r.reviewer, verdict: r.verdict, findings: r.findings })),
         costUsd: m.totals?.costUsd,
       },
     }),

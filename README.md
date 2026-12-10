@@ -81,12 +81,28 @@ Ten sam przepływ jedną komendą: `/rez-delivery REZ-101` (zatrzymuje się po r
 Plan i review planu trafiają do `.plans/` i są częścią PR-a. Funkcji nie testujemy w przeglądarce –
 patrzymy, co zrobi CI.
 
-### W4: review w CI i jego koszt
+### Ćw. 5: review na CI
 
-PR ze zmianami w `app/` lub `.plans/` przechodzi przez [`app-check`](.github/workflows/app-check.yml):
-build i testy aplikacji ([`app-build`](.github/workflows/app-build.yml)), review planu (`rez-plan-review`) i review implementacji (`rez-implementation-review`)
-agentem. Skille, skrypty i prompty pochodzą z `main`, nie z PR-a. Koszt każdego przebiegu trafia
-do komentarza w PR-ze i do Langfuse.
+Otwórz PR ze zmianami w `app/` i planem w `.plans/`. [`app-build`](.github/workflows/app-build.yml)
+buduje aplikację i uruchamia testy. [`app-check`](.github/workflows/app-check.yml) uruchamia
+dwóch niezależnych recenzentów: A (Claude) i B (OpenAI). Obaj dostają ten sam skill z bazy PR-a
+(`rez-plan-review` lub `rez-implementation-review`), ten sam format werdyktu i kopię zmian tylko
+do odczytu. Recenzent OpenAI korzysta z Responses API i może jedynie czytać pliki lub listować
+katalogi w kopii. Nie ma dostępu do powłoki ani narzędzi sieciowych.
+
+Porównaj w komentarzu werdykty, uwagi według wagi, model, czas i koszt w USD (dla OpenAI szacunek
+z użycia API). Langfuse pokazuje osobną generację na wykonane review każdego recenzenta. Uwagi
+porównaj ręcznie: dwa modele mogą wskazać tę samą linię z innych powodów. Zdecyduj, czy przyjąć PR.
+
+- W repozytorium dodaj sekret `OPENAI_API_KEY` z kluczem projektu OpenAI API. Bez niego B wyświetli
+  `skipped: missing OPENAI_API_KEY`, a A i build nadal się uruchomią.
+- Domyślne modele: `REVIEW_MODEL` = `claude-sonnet-5-5`, `REVIEW_MODEL_2` = `gpt-5.4-mini`.
+  `REVIEW_MODEL_2` przyjmuje `gpt-5.4-mini` lub `gpt-5.4` (modele ze stawkami do liczenia budżetu).
+- Aby porównać inne modele na tym samym PR-ze, dodaj etykietę: dla A `model:haiku`, `model:sonnet`
+  lub `model:opus`; dla B `model:gpt-5.4-mini` lub `model:gpt-5.4`. Dodanie lub usunięcie etykiety
+  uruchamia review ponownie. Zostaw jedną etykietę na recenzenta; przy kilku workflow użyje
+  skonfigurowanego modelu tego recenzenta.
+- `REVIEW_BUDGET_USD` (domyślnie 0,5) i limit 10 minut obowiązują osobno dla każdego review artefaktu.
 
 ## Jak działa kontrola skilli
 

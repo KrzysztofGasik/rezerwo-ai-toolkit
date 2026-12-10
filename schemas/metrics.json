@@ -263,12 +263,19 @@
               "null"
             ]
           },
+          "target": {
+            "type": "string"
+          },
+          "reviewer": {
+            "enum": ["claude", "openai"]
+          },
           "verdict": {
             "enum": [
               "approve",
               "changes",
               "reject",
-              "error"
+              "error",
+              "skipped"
             ]
           },
           "findings": {
@@ -287,7 +294,7 @@
             ]
           },
           "costUsd": {
-            "type": "number"
+            "type": ["number", "null"]
           },
           "durationMs": {
             "type": "number"

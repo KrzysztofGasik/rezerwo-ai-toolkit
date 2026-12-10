@@ -8,7 +8,7 @@ run-name: "app-check PR #${{ github.event.pull_request.number }}"
 on:
   pull_request_target:
     branches: [main, 'workshop-a', 'workshop-b']
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     paths:
       - "app/**"
       - ".plans/**"
@@ -24,6 +24,10 @@ env:
   NODE_VERSION: "22"
   BASE_SHA: ${{ github.event.pull_request.base.sha }}
   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+  REVIEW_MODEL_2: ${{ vars.REVIEW_MODEL_2 }}
+  REVIEW_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+  REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
 
 jobs:
   detect:
@@ -34,7 +38,7 @@ jobs:
       contents: read
     outputs:
       app: ${{ steps.paths.outputs.app }}
-      plans: ${{ steps.paths.outputs.plans }}
+      kinds: ${{ steps.paths.outputs.kinds }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,12 +51,22 @@ jobs:
         id: paths
         run: |
           files=$(git -C pr diff --name-only "$BASE_SHA...$HEAD_SHA")
-          if grep -q '^app/' <<<"$files"; then echo "app=true" >> "$GITHUB_OUTPUT"; else echo "app=false" >> "$GITHUB_OUTPUT"; fi
-          if grep -qE '^\.plans/[^/]+\.md$' <<<"$files"; then echo "plans=true" >> "$GITHUB_OUTPUT"; else echo "plans=false" >> "$GITHUB_OUTPUT"; fi
+          kinds=()
+          if grep -qE '^\.plans/[^/]+\.md$' <<<"$files"; then kinds+=(plan); fi
+          if grep -q '^app/' <<<"$files"; then
+            kinds+=(impl)
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "kinds=$(jq -cn '$ARGS.positional' --args "${kinds[@]}")" >> "$GITHUB_OUTPUT"
 
-  plan-review:
+  review:
     needs: detect
-    if: needs.detect.outputs.plans == 'true'
+    if: needs.detect.outputs.kinds != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(needs.detect.outputs.kinds) }}
+        reviewer: [claude, openai]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,63 +80,37 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
-      - name: Install script dependencies and Claude Code
+      - name: Install trusted script dependencies
         working-directory: trusted
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-      - name: Plan review (rez-plan-review from base)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Claude Code
+        if: matrix.reviewer == 'claude'
+        run: npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Review with skill from base
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ matrix.reviewer == 'claude' && secrets.ANTHROPIC_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.reviewer == 'openai' && secrets.OPENAI_API_KEY || '' }}
           TRUSTED_DIR: ${{ github.workspace }}/trusted
           PR_DIR: ${{ github.workspace }}/pr
-          REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
-        run: |
-          mkdir -p out
-          node trusted/scripts/agent-review.mjs --kind plan --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json out/plan.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with: { name: plan-review, path: out/plan.json, if-no-files-found: ignore, retention-days: 7 }
-
-  impl-review:
-    needs: detect
-    if: needs.detect.outputs.app == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.BASE_SHA }}", path: trusted, persist-credentials: false }
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { ref: "${{ env.HEAD_SHA }}", path: pr, allow-unsafe-pr-checkout: true, fetch-depth: 0, persist-credentials: false }
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
-      - name: Install script dependencies and Claude Code
-        working-directory: trusted
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm i -g --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-      - name: Implementation review (rez-implementation-review from base)
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TRUSTED_DIR: ${{ github.workspace }}/trusted
-          PR_DIR: ${{ github.workspace }}/pr
-          REVIEW_BUDGET_USD: ${{ vars.REVIEW_BUDGET_USD || '0.5' }}
           PR_TITLE: ${{ github.event.pull_request.title }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          REVIEW_KIND: ${{ matrix.kind }}
+          REVIEWER: ${{ matrix.reviewer }}
         run: |
           mkdir -p out
-          node trusted/scripts/agent-review.mjs --kind impl --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json out/impl.json
+          node trusted/scripts/agent-review.mjs --kind "$REVIEW_KIND" --reviewer "$REVIEWER" \
+            --repo pr --base "$BASE_SHA" --head "$HEAD_SHA" --json "out/$REVIEW_KIND-$REVIEWER.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
-        with: { name: impl-review, path: out/impl.json, if-no-files-found: ignore, retention-days: 7 }
+        with:
+          name: ${{ matrix.kind }}-${{ matrix.reviewer }}-review
+          path: out/*.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   report:
-    needs: [detect, plan-review, impl-review]
-    if: always() && needs.detect.result == 'success' && (needs.detect.outputs.app == 'true' || needs.detect.outputs.plans == 'true')
+    needs: [detect, review]
+    if: always() && needs.detect.result == 'success' && needs.detect.outputs.kinds != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 24
     permissions:
@@ -170,7 +158,7 @@ jobs:
           BUILD_RESULT: ${{ steps.build.outputs.result || 'skipped' }}
         run: |
           node trusted/scripts/app-report.mjs --build "$BUILD_RESULT" \
-            --plan out/plan.json --impl out/impl.json \
+            --reviews out \
             --metrics metrics.json --comment comment.md --post
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
