@@ -50,6 +50,7 @@ Every such gap without a described safeguard is a `critical` finding.
 - Are the steps in a sensible order, and can each one be checked?
 - Do the files and functions it names exist?
 - Does the scope match the ticket without going beyond it?
+- Does every acceptance criterion from the ticket map to at least one step and one test?
 - Does the plan include tests?
 - Are risks listed?
 
